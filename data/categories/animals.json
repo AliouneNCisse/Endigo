@@ -1,0 +1,10 @@
+{
+  "name": "Animals",
+  "top": 5.3,
+  "words": {
+    "TIGER": 4.6, "RABBIT": 4.6, "TOUCAN": 3.0, "NEWT": 3.1, "TURTLE": 4.2,
+    "EEL": 3.8, "LYNX": 3.4, "XERUS": 1.5, "SALAMANDER": 3.2, "LION": 4.8,
+    "ELEPHANT": 4.5, "SNAKE": 4.5, "RACCOON": 3.6, "NARWHAL": 2.9, "TAPIR": 2.7,
+    "AXOLOTL": 2.6, "OKAPI": 2.0, "QUOKKA": 2.3, "AARDWOLF": 1.6, "NIGHTINGALE": 3.0
+  }
+}
