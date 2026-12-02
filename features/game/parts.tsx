@@ -1,0 +1,59 @@
+import type { Entry } from "./reducer";
+import { LEGEND, TIER_CHIP, TIER_LABEL } from "./tiers";
+
+export function Header({ puzzleNumber }: { puzzleNumber: number }) {
+  return (
+    <header className="border-b border-line">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
+        <div className="font-display text-xl font-bold tracking-[0.06em] md:text-2xl">
+          ENDIGO <span className="font-medium text-muted">#{puzzleNumber}</span>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function CategoryPill({ name, large = false }: { name: string; large?: boolean }) {
+  return (
+    <span
+      className={`rounded-full border-2 border-amber px-3.5 py-0.5 font-display font-bold tracking-[0.08em] text-amber ${
+        large ? "text-lg md:text-xl" : "text-sm"
+      }`}
+    >
+      {name.toUpperCase()}
+    </span>
+  );
+}
+
+export function ChainList({ chain, vertical = false }: { chain: Entry[]; vertical?: boolean }) {
+  return (
+    <ol className={`flex gap-2 font-display font-bold tracking-[0.05em] ${vertical ? "flex-col text-base" : "flex-wrap text-sm"}`}>
+      {chain.map((e) => (
+        <li
+          key={e.word}
+          className={`flex items-center justify-between gap-3 rounded-lg px-3 py-1.5 ${TIER_CHIP[e.tier]}`}
+        >
+          {e.word}
+          {vertical && (
+            <span className="font-sans text-xs font-semibold tracking-normal">
+              {e.tier === "start" ? "start" : `+${e.points + e.bonus}`}
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function Legend() {
+  return (
+    <div className="grid grid-cols-2 gap-2 text-sm text-soft">
+      {LEGEND.map(({ tier, swatch }) => (
+        <div key={tier} className="flex items-center gap-2">
+          <span className={`h-3 w-3 rounded-[3px] ${swatch}`} />
+          {TIER_LABEL[tier]}
+        </div>
+      ))}
+    </div>
+  );
+}

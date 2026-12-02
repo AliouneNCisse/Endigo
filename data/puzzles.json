@@ -1,0 +1,71 @@
+[
+  {
+    "category": "animals",
+    "start": "TIGER",
+    "partOfSpeech": "noun",
+    "definition": "A large wild cat with orange fur and black stripes, found in the forests and grasslands of Asia.",
+    "pronunciation": {
+      "syllables": [
+        "tahy",
+        "ger"
+      ],
+      "stress": 0,
+      "ipa": "ˈtaɪ ɡər"
+    }
+  },
+  {
+    "category": "animals",
+    "start": "PANDA",
+    "partOfSpeech": "noun",
+    "definition": "A black-and-white bear from the mountain forests of China that eats mostly bamboo.",
+    "pronunciation": {
+      "syllables": [
+        "pan",
+        "duh"
+      ],
+      "stress": 0,
+      "ipa": "ˈpæn də"
+    }
+  },
+  {
+    "category": "animals",
+    "start": "SHARK",
+    "partOfSpeech": "noun",
+    "definition": "A large fish with a skeleton made of cartilage, rows of sharp teeth and a fin on its back.",
+    "pronunciation": {
+      "syllables": [
+        "shahrk"
+      ],
+      "stress": 0,
+      "ipa": "ʃɑrk"
+    }
+  },
+  {
+    "category": "animals",
+    "start": "CAMEL",
+    "partOfSpeech": "noun",
+    "definition": "A long-necked desert animal with one or two humps that can go a long time without water.",
+    "pronunciation": {
+      "syllables": [
+        "kam",
+        "uhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈkæm əl"
+    }
+  },
+  {
+    "category": "animals",
+    "start": "FALCON",
+    "partOfSpeech": "noun",
+    "definition": "A fast bird of prey with long pointed wings that dives at great speed to catch its food.",
+    "pronunciation": {
+      "syllables": [
+        "fawl",
+        "kuhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɔl kən"
+    }
+  }
+]

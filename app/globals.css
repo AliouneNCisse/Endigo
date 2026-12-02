@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Endigo colors: use as bg-ink, text-amber, border-line, etc. */
+@theme {
+  --color-ink: #1b1648;
+  --color-surface: #241e5c;
+  --color-line: #332b72;
+  --color-key: #352e78;
+  --color-muted: #b3aedb;
+  --color-soft: #d6d3ee;
+  --color-paper: #f3f1ea;
+  --color-amber: #ffb224;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --animate-shake: shake 0.35s ease-in-out;
+  --animate-clock-pulse: clock-pulse 0.45s ease-out;
+  --animate-nudge: nudge 0.4s ease-out;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Last 10 seconds: the clock briefly grows and wobbles every second. */
+  @keyframes clock-pulse {
+    0% {
+      transform: scale(1);
+    }
+    25% {
+      transform: scale(1.25) rotate(-4deg);
+    }
+    50% {
+      transform: scale(1.2) rotate(4deg);
+    }
+    75% {
+      transform: scale(1.1) rotate(-2deg);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* "Already used": grows a little and shakes when you try to skip again. */
+  @keyframes nudge {
+    0% {
+      transform: scale(1);
+    }
+    25% {
+      transform: scale(1.2) translateX(-3px);
+    }
+    50% {
+      transform: scale(1.2) translateX(3px);
+    }
+    75% {
+      transform: scale(1.1) translateX(-2px);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20%,
+    60% {
+      transform: translateX(-6px);
+    }
+    40%,
+    80% {
+      transform: translateX(6px);
+    }
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
