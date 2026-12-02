@@ -17,7 +17,10 @@ describe("scoring", () => {
     expect(tierFor(10)).toBe("common");
     expect(tierFor(60)).toBe("uncommon");
     expect(tierFor(120)).toBe("rare");
-    expect(tierFor(190)).toBe("veryRare");
+    expect(tierFor(160)).toBe("epic");
+    expect(tierFor(179)).toBe("epic");
+    expect(tierFor(180)).toBe("legendary");
+    expect(tierFor(250)).toBe("legendary");
   });
 
   it("gives the same word the same score every time", () => {

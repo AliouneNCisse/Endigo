@@ -1,4 +1,4 @@
-export type Tier = "common" | "uncommon" | "rare" | "veryRare";
+export type Tier = "common" | "uncommon" | "rare" | "epic" | "legendary";
 
 /** 10 points per letter for the first 8 letters, 5 per letter after that. */
 export function lengthPoints(word: string): number {
@@ -16,10 +16,14 @@ export function rarityPoints(frequency: number, categoryTop: number): number {
   return Math.max(0, Math.min(250, raw));
 }
 
+/** Rarity points needed for each tier (rarity runs 0-250). */
+export const TIER_THRESHOLDS = { uncommon: 50, rare: 100, epic: 150, legendary: 180 } as const;
+
 export function tierFor(rarity: number): Tier {
-  if (rarity >= 150) return "veryRare";
-  if (rarity >= 100) return "rare";
-  if (rarity >= 50) return "uncommon";
+  if (rarity >= TIER_THRESHOLDS.legendary) return "legendary";
+  if (rarity >= TIER_THRESHOLDS.epic) return "epic";
+  if (rarity >= TIER_THRESHOLDS.rare) return "rare";
+  if (rarity >= TIER_THRESHOLDS.uncommon) return "uncommon";
   return "common";
 }
 

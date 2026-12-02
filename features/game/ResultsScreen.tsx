@@ -1,0 +1,132 @@
+"use client";
+
+import { useState } from "react";
+import type { Category } from "@/features/categories";
+import { formatCountdown, msUntilNextPuzzle, nextPuzzleAt } from "@/lib/daily";
+import { useNowSeconds } from "@/shared/useNow";
+import { totalScore, type Entry } from "./reducer";
+import { TIER_EMOJI, TIER_LABEL, TIER_TEXT } from "./tiers";
+
+type Props = {
+  puzzleNumber: number;
+  category: Category;
+  chain: Entry[];
+  onPlayAgain: () => void;
+};
+
+const TIER_RANK: Record<Entry["tier"], number> = { start: -1, common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
+
+export function ResultsScreen({ puzzleNumber, category, chain, onPlayAgain }: Props) {
+  const [copied, setCopied] = useState(false);
+  const nowSec = useNowSeconds();
+
+  const words = chain.slice(1);
+  const total = totalScore(chain);
+  const longest = words.reduce<Entry | null>((a, w) => (!a || w.word.length > a.word.length ? w : a), null);
+  const rarest = words.reduce<Entry | null>(
+    (a, w) => (!a || TIER_RANK[w.tier] > TIER_RANK[a.tier] || (w.tier === a.tier && w.points > a.points) ? w : a),
+    null
+  );
+  const trapBonus = words.reduce((sum, w) => sum + w.bonus, 0);
+
+  const shareText = [
+    `Endigo #${puzzleNumber} · ${category.name} · 60s`,
+    words.map((w) => TIER_EMOJI[w.tier]).join("") || "—",
+    `${words.length} words · ${total.toLocaleString()} pts`,
+  ].join("\n");
+
+  async function share() {
+    try {
+      if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ text: shareText });
+      } else {
+        await navigator.clipboard.writeText(shareText);
+        setCopied(true);
+      }
+    } catch {
+      // Share sheet was closed or clipboard was blocked; nothing to do.
+    }
+  }
+
+  const now = new Date(nowSec * 1000);
+  const countdown = nowSec ? formatCountdown(msUntilNextPuzzle(now)) : "--:--:--";
+  const resetLocal = nowSec
+    ? nextPuzzleAt(now).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+    : "";
+
+  return (
+    <main className="mx-auto grid w-full max-w-6xl flex-1 content-start gap-8 px-5 py-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:px-8 md:py-12">
+      <section className="min-w-0">
+        <div className="text-sm font-semibold uppercase tracking-[0.1em] text-amber">Time!</div>
+        <div className="flex flex-wrap items-baseline gap-4">
+          <div className="font-display text-7xl font-bold leading-none tabular-nums md:text-8xl">{total.toLocaleString()}</div>
+          <div className="text-muted md:text-lg">points</div>
+        </div>
+
+        <div className="mt-6 grid grid-cols-3 gap-2 md:gap-3">
+          <Stat label="words" value={String(words.length)} />
+          <Stat label="longest" value={longest?.word ?? "—"} small />
+          <Stat label="rarest" value={rarest?.word ?? "—"} small className={rarest ? TIER_TEXT[rarest.tier] : ""} />
+        </div>
+
+        <h2 className="mt-8 mb-3 text-xs font-bold uppercase tracking-[0.08em] text-muted">Your words</h2>
+        {words.length === 0 ? (
+          <p className="text-soft">No words this time. Tomorrow&apos;s a new chain!</p>
+        ) : (
+          <ol className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface px-4">
+            {words.map((w) => (
+              <li key={w.word} className="flex items-center justify-between gap-3 py-2.5">
+                <span className={`font-display text-lg font-bold tracking-[0.05em] ${TIER_TEXT[w.tier]}`}>{w.word}</span>
+                <span className="text-sm text-muted">
+                  {w.aliasOf && <span className="text-soft">same as {w.aliasOf} · </span>}
+                  {TIER_LABEL[w.tier]}
+                  {w.bonus > 0 && <span className="text-amber"> · trap +{w.bonus}</span>}
+                  <span className="ml-3 font-semibold text-paper tabular-nums">+{w.points + w.bonus}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+        {trapBonus > 0 && <p className="mt-3 text-sm text-soft">Trap bonus total: +{trapBonus}</p>}
+      </section>
+
+      <aside className="flex flex-col gap-4">
+        <div className="rounded-2xl bg-paper p-4 text-ink">
+          <pre className="whitespace-pre-wrap font-sans text-[15px] leading-relaxed">{shareText}</pre>
+        </div>
+        <button
+          type="button"
+          onClick={share}
+          className="h-14 rounded-2xl bg-amber text-lg font-bold text-ink hover:brightness-105"
+        >
+          {copied ? "Copied!" : "Share result"}
+        </button>
+        <p className="text-center text-sm text-muted">
+          Next puzzle in <span className="font-semibold text-paper tabular-nums">{countdown}</span>
+          {resetLocal && <span className="block text-xs">New puzzles arrive daily at {resetLocal} your time</span>}
+        </p>
+        <div className="rounded-2xl border border-line bg-surface p-4 text-sm text-soft">
+          Coming soon: see how you compare with everyone who played today, and search all of today&apos;s words.
+        </div>
+        <button
+          type="button"
+          onClick={onPlayAgain}
+          className="h-11 rounded-xl border border-line text-sm font-semibold text-muted hover:text-paper"
+        >
+          Play again (testing only)
+        </button>
+      </aside>
+    </main>
+  );
+}
+
+function Stat({ label, value, small = false, className = "" }: { label: string; value: string; small?: boolean; className?: string }) {
+  return (
+    <div className="min-w-0 rounded-2xl border border-line bg-surface p-3 md:p-4">
+      <div className={`truncate font-display font-bold ${small ? "text-sm leading-7 md:text-lg" : "text-2xl"} ${className}`}>
+        {value}
+      </div>
+      <div className="text-xs text-muted">{label}</div>
+    </div>
+  );
+}

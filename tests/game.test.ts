@@ -1,0 +1,171 @@
+import { describe, it, expect } from "vitest";
+import animals from "../data/categories/animals.json";
+import puzzles from "../data/puzzles.json";
+import type { Category } from "../features/categories";
+import {
+  createReducer,
+  initialState,
+  requiredLetter,
+  totalScore,
+  GAME_MS,
+  REVEAL_MS,
+  PASS_PENALTY_MS,
+  TRAP_BONUS,
+  type Action,
+  type GameState,
+} from "../features/game/reducer";
+
+const category = animals as Category;
+const reducer = createReducer(category);
+
+function run(state: GameState, ...actions: Action[]): GameState {
+  return actions.reduce(reducer, state);
+}
+
+function typeWord(rest: string): Action[] {
+  return [...rest.split("").map((letter): Action => ({ type: "type", letter })), { type: "submit" }];
+}
+
+const started = () => run(initialState("TIGER"), { type: "start", now: 1000 });
+
+describe("game reducer", () => {
+  it("starts a 60-second clock", () => {
+    const s = started();
+    expect(s.phase).toBe("playing");
+    expect(s.endAt).toBe(1000 + GAME_MS);
+    expect(requiredLetter(s)).toBe("R");
+  });
+
+  it("accepts a valid word and scores it with fixed points", () => {
+    const s = run(started(), ...typeWord("ABBIT"));
+    expect(s.chain.map((e) => e.word)).toEqual(["TIGER", "RABBIT"]);
+    expect(s.chain[1].points).toBe(95);
+    expect(s.chain[1].tier).toBe("common");
+    expect(requiredLetter(s)).toBe("T");
+    expect(totalScore(s.chain)).toBe(95);
+  });
+
+  it("rejects words outside the category with a message", () => {
+    const s = run(started(), ...typeWord("ADIO"));
+    expect(s.chain).toHaveLength(1);
+    expect(s.message).toBe("Not an animal we know");
+    expect(s.messageKind).toBe("error");
+  });
+
+  it("gives a trap bonus for escaping a hard letter", () => {
+    const s = run(initialState("LYNX"), { type: "start", now: 0 }, ...typeWord("ERUS"));
+    expect(s.chain[1]).toMatchObject({ word: "XERUS", bonus: TRAP_BONUS });
+  });
+
+  it("allows one pass, costing 5 seconds", () => {
+    const s1 = run(started(), { type: "pass" });
+    expect(s1.passUsed).toBe(true);
+    expect(s1.endAt).toBe(1000 + GAME_MS - PASS_PENALTY_MS);
+    expect(requiredLetter(s1)).not.toBe("R");
+    const s2 = run(s1, { type: "pass" });
+    expect(s2.endAt).toBe(s1.endAt);
+    expect(requiredLetter(s2)).toBe(requiredLetter(s1));
+    expect(s2.skipDeniedId).toBe(1);
+  });
+
+  it("reveals the word first, then starts the clock after the countdown", () => {
+    const r = run(initialState("TIGER"), { type: "reveal", now: 0 });
+    expect(r.phase).toBe("reveal");
+    expect(run(r, { type: "tick", now: REVEAL_MS - 1 }).phase).toBe("reveal");
+    const p = run(r, { type: "tick", now: REVEAL_MS });
+    expect(p.phase).toBe("playing");
+    expect(p.endAt).toBe(REVEAL_MS + GAME_MS);
+  });
+
+  it("lets the player skip the countdown", () => {
+    const p = run(initialState("TIGER"), { type: "reveal", now: 0 }, { type: "start", now: 500 });
+    expect(p.phase).toBe("playing");
+    expect(p.endAt).toBe(500 + GAME_MS);
+  });
+
+  it("autocorrects: 1st Enter suggests, 2nd fills it in, 3rd submits", () => {
+    const start = run(initialState("FALCON"), { type: "start", now: 0 });
+    const offered = run(start, ...typeWord("ARWAL"));
+    expect(offered.chain).toHaveLength(1);
+    expect(offered.suggestion).toEqual({ word: "NARWHAL", stage: "offered" });
+    expect(offered.message).toBe("Did you mean NARWHAL? Press Enter to use it");
+
+    const filled = run(offered, { type: "submit" });
+    expect(filled.input).toBe("ARWHAL");
+    expect(filled.suggestion?.stage).toBe("filled");
+    expect(filled.chain).toHaveLength(1);
+
+    const submitted = run(filled, { type: "submit" });
+    expect(submitted.chain.map((e) => e.word)).toEqual(["FALCON", "NARWHAL"]);
+    expect(submitted.suggestion).toBeNull();
+  });
+
+  it("drops the suggestion if the player keeps typing", () => {
+    const start = run(initialState("FALCON"), { type: "start", now: 0 });
+    const offered = run(start, ...typeWord("ARWAL"));
+    const edited = run(offered, { type: "back" });
+    expect(edited.suggestion).toBeNull();
+  });
+
+  it("doesn't suggest anything for words that are way off", () => {
+    const s = run(started(), ...typeWord("QXZZY"));
+    expect(s.suggestion).toBeNull();
+    expect(s.message).toBe("Not an animal we know");
+  });
+
+  it("accepts nicknames, scoring them by the length typed", () => {
+    // TIGER ends in R, so both RHINO and RHINOCEROS can follow it.
+    const viaNickname = run(initialState("TIGER"), { type: "start", now: 0 }, ...typeWord("HINO"));
+    const viaFullName = run(initialState("TIGER"), { type: "start", now: 0 }, ...typeWord("HINOCEROS"));
+    const nick = viaNickname.chain[1];
+    const full = viaFullName.chain[1];
+    expect(nick).toMatchObject({ word: "RHINO", aliasOf: "RHINOCEROS" });
+    expect(full.word).toBe("RHINOCEROS");
+    expect(nick.tier).toBe(full.tier);
+    expect(nick.points).toBeLessThan(full.points);
+  });
+
+  it("treats a nickname and its full name as the same word for repeats", () => {
+    const afterRhino = run(initialState("TIGER"), { type: "start", now: 0 }, ...typeWord("HINO"));
+    // Jump back to R so RHINOCEROS can be tried right after RHINO.
+    const again = run({ ...afterRhino, letterOverride: "R" }, ...typeWord("HINOCEROS"));
+    expect(again.chain).toHaveLength(2);
+    expect(again.message).toBe("Already in your chain");
+  });
+
+  it("ends when time runs out", () => {
+    const s = run(started(), { type: "tick", now: 1000 + GAME_MS });
+    expect(s.phase).toBe("done");
+  });
+});
+
+describe("puzzles.json", () => {
+  it("gives every puzzle a pronunciation", () => {
+    for (const p of puzzles) {
+      expect(p.pronunciation.syllables.length).toBeGreaterThan(0);
+      expect(p.pronunciation.stress).toBeLessThan(p.pronunciation.syllables.length);
+      expect(p.pronunciation.ipa).not.toBe("");
+    }
+  });
+
+  it("only uses start words that are in their category", () => {
+    for (const p of puzzles) {
+      expect(p.category).toBe("animals");
+      expect(Object.keys(category.words)).toContain(p.start);
+    }
+  });
+
+  it("only has nicknames that point to real words", () => {
+    for (const [alias, main] of Object.entries(category.aliases ?? {})) {
+      expect(alias).toMatch(/^[A-Z]{3,}$/);
+      expect(Object.keys(category.words)).toContain(main);
+      expect(Object.keys(category.words)).not.toContain(alias);
+    }
+  });
+
+  it("every letter a word can end with has words that start with it", () => {
+    const words = Object.keys(category.words);
+    const starts = new Set(words.map((w) => w[0]));
+    for (const w of words) expect(starts.has(w[w.length - 1])).toBe(true);
+  });
+});
