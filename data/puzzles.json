@@ -14,6 +14,49 @@
     }
   },
   {
+    "category": "foods",
+    "start": "MANGO",
+    "partOfSpeech": "noun",
+    "definition": "A sweet, juicy tropical fruit with yellow-orange flesh and one large, flat seed.",
+    "pronunciation": {
+      "syllables": [
+        "mang",
+        "goh"
+      ],
+      "stress": 0,
+      "ipa": "ˈmæŋ ɡoʊ"
+    }
+  },
+  {
+    "category": "countries",
+    "start": "CANADA",
+    "partOfSpeech": "noun",
+    "definition": "A large country in North America, north of the United States, known for its forests, lakes and long winters.",
+    "pronunciation": {
+      "syllables": [
+        "kan",
+        "uh",
+        "duh"
+      ],
+      "stress": 0,
+      "ipa": "ˈkæn ə də"
+    }
+  },
+  {
+    "category": "jobs",
+    "start": "PILOT",
+    "partOfSpeech": "noun",
+    "definition": "A person whose job is to fly an aircraft.",
+    "pronunciation": {
+      "syllables": [
+        "pahy",
+        "luht"
+      ],
+      "stress": 0,
+      "ipa": "ˈpaɪ lət"
+    }
+  },
+  {
     "category": "animals",
     "start": "PANDA",
     "partOfSpeech": "noun",
@@ -25,6 +68,48 @@
       ],
       "stress": 0,
       "ipa": "ˈpæn də"
+    }
+  },
+  {
+    "category": "foods",
+    "start": "PRETZEL",
+    "partOfSpeech": "noun",
+    "definition": "A baked snack made from dough twisted into a loose knot and sprinkled with salt.",
+    "pronunciation": {
+      "syllables": [
+        "pret",
+        "suhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈprɛt səl"
+    }
+  },
+  {
+    "category": "countries",
+    "start": "PERU",
+    "partOfSpeech": "noun",
+    "definition": "A country on the west coast of South America, home to the Andes mountains and the ancient city of Machu Picchu.",
+    "pronunciation": {
+      "syllables": [
+        "puh",
+        "roo"
+      ],
+      "stress": 1,
+      "ipa": "pəˈru"
+    }
+  },
+  {
+    "category": "jobs",
+    "start": "BAKER",
+    "partOfSpeech": "noun",
+    "definition": "A person whose job is making bread, cakes and pastries, often for a shop.",
+    "pronunciation": {
+      "syllables": [
+        "bey",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈbeɪ kər"
     }
   },
   {

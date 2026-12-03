@@ -4,6 +4,8 @@ import { useEffect, useMemo, useReducer, useState, useSyncExternalStore } from "
 import puzzlesJson from "@/data/puzzles.json";
 import { getCategory } from "@/features/categories";
 import { pickPuzzle, puzzleNumberFor } from "@/lib/daily";
+import { getDayOffset, subscribeDayOffset } from "@/lib/devDay";
+import { DevTools } from "@/shared/DevTools";
 import { createReducer, initialState } from "./reducer";
 import { Header } from "./parts";
 import { StartScreen } from "./StartScreen";
@@ -28,11 +30,17 @@ export type Puzzle = {
 };
 
 const puzzles = puzzlesJson as Puzzle[];
-const noSubscribe = () => () => {};
 
-/** Picks today's puzzle in the browser (0 while rendering on the server). */
+/**
+ * Picks today's puzzle in the browser (0 while rendering on the server).
+ * In test mode, the day offset lets you jump ahead to other puzzles.
+ */
 export default function Game() {
-  const puzzleNumber = useSyncExternalStore(noSubscribe, () => puzzleNumberFor(new Date()), () => 0);
+  const puzzleNumber = useSyncExternalStore(
+    subscribeDayOffset,
+    () => Math.max(1, puzzleNumberFor(new Date()) + getDayOffset()),
+    () => 0
+  );
   const [round, setRound] = useState(0);
 
   if (puzzleNumber === 0) {
@@ -93,6 +101,12 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
   return (
     <>
       <Header puzzleNumber={puzzleNumber} />
+      <DevTools
+        puzzleNumber={puzzleNumber}
+        categoryName={category.name}
+        startWord={puzzle.start}
+        puzzleCount={puzzles.length}
+      />
       {state.phase === "ready" && (
         <StartScreen
           puzzleNumber={puzzleNumber}
