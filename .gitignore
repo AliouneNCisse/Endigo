@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# word list builder (scripts/build_category.py)
+.venv/
+__pycache__/
+scripts/.cache/
+scripts/review/

@@ -1,4 +1,7 @@
 import animalsJson from "@/data/categories/animals.json";
+import foodsJson from "@/data/categories/foods.json";
+import countriesJson from "@/data/categories/countries.json";
+import jobsJson from "@/data/categories/jobs.json";
 
 export type Category = {
   /** Display name, e.g. "Animals" */
@@ -15,6 +18,9 @@ export type Category = {
 
 export const CATEGORIES: Record<string, Category> = {
   animals: animalsJson as Category,
+  foods: foodsJson as Category,
+  countries: countriesJson as Category,
+  jobs: jobsJson as Category,
 };
 
 export function getCategory(id: string): Category {

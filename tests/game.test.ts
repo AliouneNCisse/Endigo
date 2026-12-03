@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import animals from "../data/categories/animals.json";
 import puzzles from "../data/puzzles.json";
-import type { Category } from "../features/categories";
+import { CATEGORIES, type Category } from "../features/categories";
 import {
   createReducer,
   initialState,
@@ -150,22 +150,28 @@ describe("puzzles.json", () => {
 
   it("only uses start words that are in their category", () => {
     for (const p of puzzles) {
-      expect(p.category).toBe("animals");
-      expect(Object.keys(category.words)).toContain(p.start);
+      expect(Object.keys(CATEGORIES)).toContain(p.category);
+      expect(Object.keys(CATEGORIES[p.category].words)).toContain(p.start);
     }
+  });
+});
+
+describe.each(Object.entries(CATEGORIES))("category: %s", (_id, cat) => {
+  it("has only uppercase words of 3+ letters", () => {
+    for (const w of Object.keys(cat.words)) expect(w).toMatch(/^[A-Z]{3,}$/);
   });
 
   it("only has nicknames that point to real words", () => {
-    for (const [alias, main] of Object.entries(category.aliases ?? {})) {
+    for (const [alias, main] of Object.entries(cat.aliases ?? {})) {
       expect(alias).toMatch(/^[A-Z]{3,}$/);
-      expect(Object.keys(category.words)).toContain(main);
-      expect(Object.keys(category.words)).not.toContain(alias);
+      expect(Object.keys(cat.words)).toContain(main);
+      expect(Object.keys(cat.words)).not.toContain(alias);
     }
   });
 
   it("every letter a word can end with has words that start with it", () => {
-    const words = Object.keys(category.words);
-    const starts = new Set(words.map((w) => w[0]));
-    for (const w of words) expect(starts.has(w[w.length - 1])).toBe(true);
+    const all = [...Object.keys(cat.words), ...Object.keys(cat.aliases ?? {})];
+    const starts = new Set(all.map((w) => w[0]));
+    for (const w of all) expect(starts.has(w[w.length - 1])).toBe(true);
   });
 });
