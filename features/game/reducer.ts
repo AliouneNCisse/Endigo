@@ -166,6 +166,16 @@ export function createReducer(category: Category) {
           canonical
         );
         if (!result.ok) {
+          // Too broad (e.g. BIRD for animals): ask for something more specific instead.
+          if (result.reason === "not-in-category" && category.general?.includes(letter + state.input)) {
+            return {
+              ...state,
+              message: "Be more specific",
+              messageKind: "error",
+              messageId: state.messageId + 1,
+              suggestion: null,
+            };
+          }
           // Misspelled? Offer the nearest word within 1-2 typos.
           const suggested =
             result.reason === "not-in-category"
