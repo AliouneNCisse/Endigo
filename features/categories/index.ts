@@ -14,6 +14,8 @@ export type Category = {
   words: Record<string, number>;
   /** Nicknames and alternate names, mapped to their main word (e.g. RHINO -> RHINOCEROS) */
   aliases?: Record<string, string>;
+  /** Words that are too broad to count, e.g. BIRD or RODENT for animals ("Be more specific"). */
+  general?: string[];
 };
 
 export const CATEGORIES: Record<string, Category> = {

@@ -1,0 +1,29 @@
+{
+  "name": "Mythical creatures",
+  "singular": "mythical creature",
+  "top": 4.5,
+  "words": {
+    "BEHEMOTH": 2.97,
+    "CENTAUR": 2.79,
+    "CYCLOPS": 3.11,
+    "DOPPELGANGER": 2.61,
+    "DRAGON": 4.41,
+    "FIEND": 3.1,
+    "GIANT": 4.62,
+    "GIANTESS": 2.05,
+    "GOLEM": 2.79,
+    "HARPY": 2.5,
+    "HOBBIT": 3.39,
+    "MERMAID": 3.47,
+    "MINOTAUR": 2.76,
+    "MONSTER": 4.49,
+    "ROC": 3.31,
+    "SALAMANDER": 2.76,
+    "SASQUATCH": 2.68,
+    "TROLL": 3.73,
+    "WEREWOLF": 3.33
+  },
+  "aliases": {
+
+  }
+}

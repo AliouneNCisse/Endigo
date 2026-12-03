@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import animals from "../data/categories/animals.json";
 import puzzles from "../data/puzzles.json";
 import { CATEGORIES, type Category } from "../features/categories";
+import { wordScore } from "../lib/scoring";
 import {
   createReducer,
   initialState,
@@ -38,11 +39,13 @@ describe("game reducer", () => {
 
   it("accepts a valid word and scores it with fixed points", () => {
     const s = run(started(), ...typeWord("ABBIT"));
+    // Points come from the word list's fixed frequency, so compute the expected score from the data.
+    const expected = wordScore("RABBIT", category.words.RABBIT, category.top);
     expect(s.chain.map((e) => e.word)).toEqual(["TIGER", "RABBIT"]);
-    expect(s.chain[1].points).toBe(95);
-    expect(s.chain[1].tier).toBe("common");
+    expect(s.chain[1].points).toBe(expected.total);
+    expect(s.chain[1].tier).toBe(expected.tier);
     expect(requiredLetter(s)).toBe("T");
-    expect(totalScore(s.chain)).toBe(95);
+    expect(totalScore(s.chain)).toBe(expected.total);
   });
 
   it("rejects words outside the category with a message", () => {
@@ -133,6 +136,14 @@ describe("game reducer", () => {
     expect(again.message).toBe("Already in your chain");
   });
 
+  it("asks for something more specific when the answer is a group name", () => {
+    // TIGER ends in R: RODENT is a group of animals, not an animal.
+    const s = run(started(), ...typeWord("ODENT"));
+    expect(s.chain).toHaveLength(1);
+    expect(s.message).toBe("Be more specific");
+    expect(s.suggestion).toBeNull();
+  });
+
   it("ends when time runs out", () => {
     const s = run(started(), { type: "tick", now: 1000 + GAME_MS });
     expect(s.phase).toBe("done");
@@ -159,6 +170,10 @@ describe("puzzles.json", () => {
 describe.each(Object.entries(CATEGORIES))("category: %s", (_id, cat) => {
   it("has only uppercase words of 3+ letters", () => {
     for (const w of Object.keys(cat.words)) expect(w).toMatch(/^[A-Z]{3,}$/);
+  });
+
+  it("never lets a too-general word be played", () => {
+    for (const g of cat.general ?? []) expect(Object.keys(cat.words)).not.toContain(g);
   });
 
   it("only has nicknames that point to real words", () => {
