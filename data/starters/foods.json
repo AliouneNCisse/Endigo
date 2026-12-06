@@ -1,0 +1,940 @@
+{
+  "ASPARAGUS": {
+    "partOfSpeech": "noun",
+    "definition": "Edible young shoots of the asparagus plant.",
+    "pronunciation": {
+      "syllables": [
+        "uhs",
+        "pe",
+        "ruh",
+        "guhs"
+      ],
+      "stress": 1,
+      "ipa": "əs ˈpɛ rə ɡəs"
+    }
+  },
+  "BAGEL": {
+    "partOfSpeech": "noun",
+    "definition": "(Yiddish) glazed yeast-raised doughnut-shaped roll with hard crust.",
+    "pronunciation": {
+      "syllables": [
+        "bey",
+        "guhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈbeɪ ɡəl"
+    }
+  },
+  "BANANA": {
+    "partOfSpeech": "noun",
+    "definition": "Elongated crescent-shaped yellow fruit with soft sweet flesh.",
+    "pronunciation": {
+      "syllables": [
+        "buh",
+        "na",
+        "nuh"
+      ],
+      "stress": 1,
+      "ipa": "bə ˈnæ nə"
+    }
+  },
+  "BASIL": {
+    "partOfSpeech": "noun",
+    "definition": "Leaves of the common basil.",
+    "pronunciation": {
+      "syllables": [
+        "ba",
+        "zuhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈbæ zəl"
+    }
+  },
+  "BEEF": {
+    "partOfSpeech": "noun",
+    "definition": "Meat from an adult domestic bovine.",
+    "pronunciation": {
+      "syllables": [
+        "beef"
+      ],
+      "stress": 0,
+      "ipa": "ˈbif"
+    }
+  },
+  "BEET": {
+    "partOfSpeech": "noun",
+    "definition": "Biennial Eurasian plant usually having a swollen edible root.",
+    "pronunciation": {
+      "syllables": [
+        "beet"
+      ],
+      "stress": 0,
+      "ipa": "ˈbit"
+    }
+  },
+  "BISCUIT": {
+    "partOfSpeech": "noun",
+    "definition": "Small round bread leavened with baking-powder or soda.",
+    "pronunciation": {
+      "syllables": [
+        "bis",
+        "kuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɪs kət"
+    }
+  },
+  "BROTH": {
+    "partOfSpeech": "noun",
+    "definition": "Liquid in which meat and vegetables are simmered.",
+    "pronunciation": {
+      "syllables": [
+        "brawth"
+      ],
+      "stress": 0,
+      "ipa": "ˈbrɔθ"
+    }
+  },
+  "BURGER": {
+    "partOfSpeech": "noun",
+    "definition": "A sandwich consisting of a fried cake of minced beef served on a bun, often with other ingredients.",
+    "pronunciation": {
+      "syllables": [
+        "bur",
+        "ger"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɜr ɡər"
+    }
+  },
+  "BUTTER": {
+    "partOfSpeech": "noun",
+    "definition": "An edible emulsion of fat globules made by churning milk or cream.",
+    "pronunciation": {
+      "syllables": [
+        "buh",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈbʌ tər"
+    }
+  },
+  "CARROT": {
+    "partOfSpeech": "noun",
+    "definition": "Orange root.",
+    "pronunciation": {
+      "syllables": [
+        "ka",
+        "ruht"
+      ],
+      "stress": 0,
+      "ipa": "ˈkæ rət"
+    }
+  },
+  "CEREAL": {
+    "partOfSpeech": "noun",
+    "definition": "Foodstuff prepared from the starchy grains of cereal grasses.",
+    "pronunciation": {
+      "syllables": [
+        "si",
+        "ree",
+        "uhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɪ ri əl"
+    }
+  },
+  "CHEDDAR": {
+    "partOfSpeech": "noun",
+    "definition": "Hard smooth-textured cheese.",
+    "pronunciation": {
+      "syllables": [
+        "che",
+        "der"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃɛ dər"
+    }
+  },
+  "CHIPS": {
+    "partOfSpeech": "noun",
+    "definition": "Strips of potato fried in deep fat.",
+    "pronunciation": {
+      "syllables": [
+        "chips"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃɪps"
+    }
+  },
+  "CLAM": {
+    "partOfSpeech": "noun",
+    "definition": "Flesh of either hard-shell or soft-shell clams.",
+    "pronunciation": {
+      "syllables": [
+        "klam"
+      ],
+      "stress": 0,
+      "ipa": "ˈklæm"
+    }
+  },
+  "COCONUT": {
+    "partOfSpeech": "noun",
+    "definition": "The edible white meat of a coconut.",
+    "pronunciation": {
+      "syllables": [
+        "koh",
+        "kuh",
+        "nuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈkoʊ kə nət"
+    }
+  },
+  "CRAB": {
+    "partOfSpeech": "noun",
+    "definition": "The edible flesh of any of various crabs.",
+    "pronunciation": {
+      "syllables": [
+        "krab"
+      ],
+      "stress": 0,
+      "ipa": "ˈkræb"
+    }
+  },
+  "CRACKER": {
+    "partOfSpeech": "noun",
+    "definition": "A thin crisp wafer made of flour and water with or without leavening and shortening.",
+    "pronunciation": {
+      "syllables": [
+        "kra",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈkræ kər"
+    }
+  },
+  "CRISP": {
+    "partOfSpeech": "noun",
+    "definition": "A thin crisp slice of potato fried in deep fat.",
+    "pronunciation": {
+      "syllables": [
+        "krisp"
+      ],
+      "stress": 0,
+      "ipa": "ˈkrɪsp"
+    }
+  },
+  "CUCUMBER": {
+    "partOfSpeech": "noun",
+    "definition": "Cylindrical green fruit with thin green rind and white flesh eaten as a vegetable.",
+    "pronunciation": {
+      "syllables": [
+        "kyoo",
+        "kuhm",
+        "ber"
+      ],
+      "stress": 0,
+      "ipa": "ˈkju kəm bər"
+    }
+  },
+  "DESSERT": {
+    "partOfSpeech": "noun",
+    "definition": "A dish served as the last course of a meal.",
+    "pronunciation": {
+      "syllables": [
+        "di",
+        "zurt"
+      ],
+      "stress": 1,
+      "ipa": "dɪ ˈzɜrt"
+    }
+  },
+  "DILL": {
+    "partOfSpeech": "noun",
+    "definition": "Aromatic threadlike foliage of the dill plant used as seasoning.",
+    "pronunciation": {
+      "syllables": [
+        "dil"
+      ],
+      "stress": 0,
+      "ipa": "ˈdɪl"
+    }
+  },
+  "DONUT": {
+    "partOfSpeech": "noun",
+    "definition": "A small ring-shaped friedcake.",
+    "pronunciation": {
+      "syllables": [
+        "doh",
+        "nuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈdoʊ nət"
+    }
+  },
+  "DRESSING": {
+    "partOfSpeech": "noun",
+    "definition": "Savory dressings for salads.",
+    "pronunciation": {
+      "syllables": [
+        "dre",
+        "sing"
+      ],
+      "stress": 0,
+      "ipa": "ˈdrɛ sɪŋ"
+    }
+  },
+  "DUFF": {
+    "partOfSpeech": "noun",
+    "definition": "A stiff flour pudding steamed or boiled usually and containing e.g. currants and raisins and citron.",
+    "pronunciation": {
+      "syllables": [
+        "duhf"
+      ],
+      "stress": 0,
+      "ipa": "ˈdʌf"
+    }
+  },
+  "EGGPLANT": {
+    "partOfSpeech": "noun",
+    "definition": "Egg-shaped vegetable having a shiny skin typically dark purple but occasionally white or yellow.",
+    "pronunciation": {
+      "syllables": [
+        "eg",
+        "plant"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛɡ plænt"
+    }
+  },
+  "FLOUR": {
+    "partOfSpeech": "noun",
+    "definition": "Fine powdery foodstuff obtained by grinding and sifting the meal of a cereal grain.",
+    "pronunciation": {
+      "syllables": [
+        "flou",
+        "er"
+      ],
+      "stress": 0,
+      "ipa": "ˈflaʊ ər"
+    }
+  },
+  "GARLIC": {
+    "partOfSpeech": "noun",
+    "definition": "Aromatic bulb used as seasoning.",
+    "pronunciation": {
+      "syllables": [
+        "gahr",
+        "lik"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡɑr lɪk"
+    }
+  },
+  "GINGER": {
+    "partOfSpeech": "noun",
+    "definition": "Dried ground gingerroot.",
+    "pronunciation": {
+      "syllables": [
+        "jin",
+        "jer"
+      ],
+      "stress": 0,
+      "ipa": "ˈdʒɪn dʒər"
+    }
+  },
+  "GRAPEFRUIT": {
+    "partOfSpeech": "noun",
+    "definition": "Large yellow fruit with somewhat acid juicy pulp.",
+    "pronunciation": {
+      "syllables": [
+        "greyp",
+        "froot"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡreɪp frut"
+    }
+  },
+  "GREENS": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various leafy plants or their leaves and stems eaten as vegetables.",
+    "pronunciation": {
+      "syllables": [
+        "greenz"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡrinz"
+    }
+  },
+  "HAMBURGER": {
+    "partOfSpeech": "noun",
+    "definition": "A sandwich consisting of a fried cake of minced beef served on a bun, often with other ingredients.",
+    "pronunciation": {
+      "syllables": [
+        "ham",
+        "ber",
+        "ger"
+      ],
+      "stress": 0,
+      "ipa": "ˈhæm bər ɡər"
+    }
+  },
+  "HASH": {
+    "partOfSpeech": "noun",
+    "definition": "Chopped meat mixed with potatoes and browned.",
+    "pronunciation": {
+      "syllables": [
+        "hash"
+      ],
+      "stress": 0,
+      "ipa": "ˈhæʃ"
+    }
+  },
+  "KETCHUP": {
+    "partOfSpeech": "noun",
+    "definition": "Thick spicy sauce made from tomatoes.",
+    "pronunciation": {
+      "syllables": [
+        "ke",
+        "chuhp"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɛ tʃəp"
+    }
+  },
+  "LAMB": {
+    "partOfSpeech": "noun",
+    "definition": "The flesh of a young domestic sheep eaten as food.",
+    "pronunciation": {
+      "syllables": [
+        "lam"
+      ],
+      "stress": 0,
+      "ipa": "ˈlæm"
+    }
+  },
+  "LASAGNA": {
+    "partOfSpeech": "noun",
+    "definition": "Baked dish of layers of lasagna pasta with sauce and cheese and meat or vegetables.",
+    "pronunciation": {
+      "syllables": [
+        "lah",
+        "sahn",
+        "yuh"
+      ],
+      "stress": 1,
+      "ipa": "lɑ ˈsɑn jə"
+    }
+  },
+  "LIVER": {
+    "partOfSpeech": "noun",
+    "definition": "Liver of an animal used as meat.",
+    "pronunciation": {
+      "syllables": [
+        "li",
+        "ver"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɪ vər"
+    }
+  },
+  "LOBSTER": {
+    "partOfSpeech": "noun",
+    "definition": "Flesh of a lobster.",
+    "pronunciation": {
+      "syllables": [
+        "lahb",
+        "ster"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɑb stər"
+    }
+  },
+  "MASH": {
+    "partOfSpeech": "noun",
+    "definition": "Mixture of ground animal feeds.",
+    "pronunciation": {
+      "syllables": [
+        "mash"
+      ],
+      "stress": 0,
+      "ipa": "ˈmæʃ"
+    }
+  },
+  "MEAT": {
+    "partOfSpeech": "noun",
+    "definition": "The flesh of animals (including fishes and birds and snails) used as food.",
+    "pronunciation": {
+      "syllables": [
+        "meet"
+      ],
+      "stress": 0,
+      "ipa": "ˈmit"
+    }
+  },
+  "MOLASSES": {
+    "partOfSpeech": "noun",
+    "definition": "Thick dark syrup produced by boiling down juice from sugar cane.",
+    "pronunciation": {
+      "syllables": [
+        "muh",
+        "la",
+        "suhz"
+      ],
+      "stress": 1,
+      "ipa": "mə ˈlæ səz"
+    }
+  },
+  "MUSHROOM": {
+    "partOfSpeech": "noun",
+    "definition": "Fleshy body of any of numerous edible fungi.",
+    "pronunciation": {
+      "syllables": [
+        "muhsh",
+        "room"
+      ],
+      "stress": 0,
+      "ipa": "ˈmʌʃ rum"
+    }
+  },
+  "NUTMEG": {
+    "partOfSpeech": "noun",
+    "definition": "Hard aromatic seed of the nutmeg tree used as spice when grated or ground.",
+    "pronunciation": {
+      "syllables": [
+        "nuht",
+        "meg"
+      ],
+      "stress": 0,
+      "ipa": "ˈnʌt mɛɡ"
+    }
+  },
+  "OATMEAL": {
+    "partOfSpeech": "noun",
+    "definition": "Porridge made of rolled oats.",
+    "pronunciation": {
+      "syllables": [
+        "oht",
+        "meel"
+      ],
+      "stress": 0,
+      "ipa": "ˈoʊt mil"
+    }
+  },
+  "OYSTER": {
+    "partOfSpeech": "noun",
+    "definition": "Edible body of any of numerous oysters.",
+    "pronunciation": {
+      "syllables": [
+        "ois",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈɔɪs tər"
+    }
+  },
+  "PASTA": {
+    "partOfSpeech": "noun",
+    "definition": "A dish that contains pasta as its main ingredient.",
+    "pronunciation": {
+      "syllables": [
+        "pahs",
+        "tuh"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɑs tə"
+    }
+  },
+  "PEACH": {
+    "partOfSpeech": "noun",
+    "definition": "A very attractive or seductive looking woman.",
+    "pronunciation": {
+      "syllables": [
+        "peech"
+      ],
+      "stress": 0,
+      "ipa": "ˈpitʃ"
+    }
+  },
+  "PEAR": {
+    "partOfSpeech": "noun",
+    "definition": "Sweet juicy gritty-textured fruit available in many varieties.",
+    "pronunciation": {
+      "syllables": [
+        "per"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɛr"
+    }
+  },
+  "PEPPER": {
+    "partOfSpeech": "noun",
+    "definition": "Pungent seasoning from the berry of the common pepper plant of East India.",
+    "pronunciation": {
+      "syllables": [
+        "pe",
+        "per"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɛ pər"
+    }
+  },
+  "PEPPERMINT": {
+    "partOfSpeech": "noun",
+    "definition": "A candy flavored with peppermint oil.",
+    "pronunciation": {
+      "syllables": [
+        "pe",
+        "per",
+        "mint"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɛ pər mɪnt"
+    }
+  },
+  "PITA": {
+    "partOfSpeech": "noun",
+    "definition": "Usually small round bread that can open into a pocket for filling.",
+    "pronunciation": {
+      "syllables": [
+        "pee",
+        "tuh"
+      ],
+      "stress": 0,
+      "ipa": "ˈpi tə"
+    }
+  },
+  "PIZZA": {
+    "partOfSpeech": "noun",
+    "definition": "Italian open pie made of thin bread dough spread with a spiced mixture of e.g. tomato sauce and cheese.",
+    "pronunciation": {
+      "syllables": [
+        "peet",
+        "suh"
+      ],
+      "stress": 0,
+      "ipa": "ˈpit sə"
+    }
+  },
+  "PLUM": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous varieties of small to medium-sized round or oval fruit having a smooth skin and a single pit.",
+    "pronunciation": {
+      "syllables": [
+        "pluhm"
+      ],
+      "stress": 0,
+      "ipa": "ˈplʌm"
+    }
+  },
+  "PUDDING": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various soft thick unsweetened baked dishes.",
+    "pronunciation": {
+      "syllables": [
+        "poo",
+        "ding"
+      ],
+      "stress": 0,
+      "ipa": "ˈpʊ dɪŋ"
+    }
+  },
+  "RELISH": {
+    "partOfSpeech": "noun",
+    "definition": "Spicy or savory condiment.",
+    "pronunciation": {
+      "syllables": [
+        "re",
+        "lish"
+      ],
+      "stress": 0,
+      "ipa": "ˈrɛ lɪʃ"
+    }
+  },
+  "ROAST": {
+    "partOfSpeech": "noun",
+    "definition": "A piece of meat roasted or for roasting and of a size for slicing into more than one portion.",
+    "pronunciation": {
+      "syllables": [
+        "rohst"
+      ],
+      "stress": 0,
+      "ipa": "ˈroʊst"
+    }
+  },
+  "ROLL": {
+    "partOfSpeech": "noun",
+    "definition": "Small rounded bread either plain or sweet.",
+    "pronunciation": {
+      "syllables": [
+        "rohl"
+      ],
+      "stress": 0,
+      "ipa": "ˈroʊl"
+    }
+  },
+  "SALSA": {
+    "partOfSpeech": "noun",
+    "definition": "Spicy sauce of tomatoes and onions and chili peppers to accompany Mexican foods.",
+    "pronunciation": {
+      "syllables": [
+        "sawl",
+        "suh"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɔl sə"
+    }
+  },
+  "SANDWICH": {
+    "partOfSpeech": "noun",
+    "definition": "Two (or more) slices of bread with a filling between them.",
+    "pronunciation": {
+      "syllables": [
+        "san",
+        "dwich"
+      ],
+      "stress": 0,
+      "ipa": "ˈsæn dwɪtʃ"
+    }
+  },
+  "SHELLFISH": {
+    "partOfSpeech": "noun",
+    "definition": "Meat of edible aquatic invertebrate with a shell (especially a mollusk or crustacean).",
+    "pronunciation": {
+      "syllables": [
+        "shel",
+        "fish"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃɛl fɪʃ"
+    }
+  },
+  "SHRIMP": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various edible decapod crustaceans.",
+    "pronunciation": {
+      "syllables": [
+        "shrimp"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃrɪmp"
+    }
+  },
+  "SNOWBALL": {
+    "partOfSpeech": "noun",
+    "definition": "Ball of ice cream covered with coconut and usually chocolate sauce.",
+    "pronunciation": {
+      "syllables": [
+        "snoh",
+        "bawl"
+      ],
+      "stress": 0,
+      "ipa": "ˈsnoʊ bɔl"
+    }
+  },
+  "SOUP": {
+    "partOfSpeech": "noun",
+    "definition": "Liquid food especially of meat or fish or vegetable stock often containing pieces of solid food.",
+    "pronunciation": {
+      "syllables": [
+        "soop"
+      ],
+      "stress": 0,
+      "ipa": "ˈsup"
+    }
+  },
+  "SPINACH": {
+    "partOfSpeech": "noun",
+    "definition": "Southwestern Asian plant widely cultivated for its succulent edible dark green leaves.",
+    "pronunciation": {
+      "syllables": [
+        "spi",
+        "nuhch"
+      ],
+      "stress": 0,
+      "ipa": "ˈspɪ nətʃ"
+    }
+  },
+  "SQUASH": {
+    "partOfSpeech": "noun",
+    "definition": "Edible fruit of a squash plant.",
+    "pronunciation": {
+      "syllables": [
+        "skwahsh"
+      ],
+      "stress": 0,
+      "ipa": "ˈskwɑʃ"
+    }
+  },
+  "STEAMER": {
+    "partOfSpeech": "noun",
+    "definition": "A clam that is usually steamed in the shell.",
+    "pronunciation": {
+      "syllables": [
+        "stee",
+        "mer"
+      ],
+      "stress": 0,
+      "ipa": "ˈsti mər"
+    }
+  },
+  "STUFFING": {
+    "partOfSpeech": "noun",
+    "definition": "A mixture of seasoned ingredients used to stuff meats and vegetables.",
+    "pronunciation": {
+      "syllables": [
+        "stuh",
+        "fing"
+      ],
+      "stress": 0,
+      "ipa": "ˈstʌ fɪŋ"
+    }
+  },
+  "SYRUP": {
+    "partOfSpeech": "noun",
+    "definition": "A thick sweet sticky liquid.",
+    "pronunciation": {
+      "syllables": [
+        "sur",
+        "uhp"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɜr əp"
+    }
+  },
+  "TART": {
+    "partOfSpeech": "noun",
+    "definition": "A small open pie with a fruit filling.",
+    "pronunciation": {
+      "syllables": [
+        "tahrt"
+      ],
+      "stress": 0,
+      "ipa": "ˈtɑrt"
+    }
+  },
+  "TOAST": {
+    "partOfSpeech": "noun",
+    "definition": "Slices of bread that have been toasted.",
+    "pronunciation": {
+      "syllables": [
+        "tohst"
+      ],
+      "stress": 0,
+      "ipa": "ˈtoʊst"
+    }
+  },
+  "TORTILLA": {
+    "partOfSpeech": "noun",
+    "definition": "Thin unleavened pancake made from cornmeal or wheat flour.",
+    "pronunciation": {
+      "syllables": [
+        "tawr",
+        "tee",
+        "uh"
+      ],
+      "stress": 1,
+      "ipa": "tɔr ˈti ə"
+    }
+  },
+  "TUNA": {
+    "partOfSpeech": "noun",
+    "definition": "Important warm-water fatty fish of the genus Thunnus of the family Scombridae.",
+    "pronunciation": {
+      "syllables": [
+        "too",
+        "nuh"
+      ],
+      "stress": 0,
+      "ipa": "ˈtu nə"
+    }
+  },
+  "TURNOVER": {
+    "partOfSpeech": "noun",
+    "definition": "A dish made by folding a piece of pastry over a filling.",
+    "pronunciation": {
+      "syllables": [
+        "tur",
+        "noh",
+        "ver"
+      ],
+      "stress": 0,
+      "ipa": "ˈtɜr noʊ vər"
+    }
+  },
+  "UNDERCUT": {
+    "partOfSpeech": "noun",
+    "definition": "The tender meat of the loin muscle on each side of the vertebral column.",
+    "pronunciation": {
+      "syllables": [
+        "uhn",
+        "der",
+        "kuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈʌn dər kət"
+    }
+  },
+  "VANILLA": {
+    "partOfSpeech": "noun",
+    "definition": "A flavoring prepared from vanilla beans macerated in alcohol (or imitating vanilla beans).",
+    "pronunciation": {
+      "syllables": [
+        "vuh",
+        "ni",
+        "luh"
+      ],
+      "stress": 1,
+      "ipa": "və ˈnɪ lə"
+    }
+  },
+  "VEAL": {
+    "partOfSpeech": "noun",
+    "definition": "Meat from a calf.",
+    "pronunciation": {
+      "syllables": [
+        "veel"
+      ],
+      "stress": 0,
+      "ipa": "ˈvil"
+    }
+  },
+  "VINEGAR": {
+    "partOfSpeech": "noun",
+    "definition": "Sour-tasting liquid produced usually by oxidation of the alcohol in wine or cider and used as a condiment or food preservative.",
+    "pronunciation": {
+      "syllables": [
+        "vi",
+        "nuh",
+        "ger"
+      ],
+      "stress": 0,
+      "ipa": "ˈvɪ nə ɡər"
+    }
+  },
+  "WAFER": {
+    "partOfSpeech": "noun",
+    "definition": "A small thin crisp cake or cookie.",
+    "pronunciation": {
+      "syllables": [
+        "wey",
+        "fer"
+      ],
+      "stress": 0,
+      "ipa": "ˈweɪ fər"
+    }
+  },
+  "YOGURT": {
+    "partOfSpeech": "noun",
+    "definition": "A custard-like food made from curdled milk.",
+    "pronunciation": {
+      "syllables": [
+        "yoh",
+        "gert"
+      ],
+      "stress": 0,
+      "ipa": "ˈjoʊ ɡərt"
+    }
+  }
+}

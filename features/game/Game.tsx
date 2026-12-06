@@ -1,35 +1,24 @@
 "use client";
 
 import { useEffect, useMemo, useReducer, useState, useSyncExternalStore } from "react";
-import puzzlesJson from "@/data/puzzles.json";
 import { getCategory } from "@/features/categories";
-import { pickPuzzle, puzzleNumberFor } from "@/lib/daily";
+import { puzzleNumberFor } from "@/lib/daily";
 import { getDayOffset, subscribeDayOffset } from "@/lib/devDay";
 import { DevTools } from "@/shared/DevTools";
+import { Background } from "@/shared/Background";
+import { backgroundFor, backgroundName } from "@/lib/backgrounds";
 import { createReducer, initialState } from "./reducer";
+import { puzzleFor } from "./puzzles";
 import { Header } from "./parts";
 import { StartScreen } from "./StartScreen";
 import { RevealScreen } from "./RevealScreen";
 import { PlayScreen } from "./PlayScreen";
 import { ResultsScreen } from "./ResultsScreen";
 
-export type Puzzle = {
-  category: string;
-  start: string;
-  partOfSpeech: string;
-  /** How the word sounds, e.g. [tahy-ger] /ˈtaɪ ɡər/ */
-  pronunciation: {
-    /** Syllables in plain spelling, e.g. ["tahy", "ger"] */
-    syllables: string[];
-    /** Which syllable is stressed (shown in bold) */
-    stress: number;
-    /** International Phonetic Alphabet, without the slashes */
-    ipa: string;
-  };
-  definition: string;
-};
+export type { Puzzle } from "./puzzles";
 
-const puzzles = puzzlesJson as Puzzle[];
+/** Puzzle count used by Test mode's "Random day" (any jump gives a new random puzzle). */
+const TEST_MODE_RANGE = 365;
 
 /**
  * Picks today's puzzle in the browser (0 while rendering on the server).
@@ -57,8 +46,9 @@ export default function Game() {
 }
 
 function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlayAgain: () => void }) {
-  const puzzle = pickPuzzle(puzzles, puzzleNumber);
+  const puzzle = useMemo(() => puzzleFor(puzzleNumber), [puzzleNumber]);
   const category = getCategory(puzzle.category);
+  const background = backgroundFor(puzzleNumber);
   const reducer = useMemo(() => createReducer(category), [category]);
   const [state, dispatch] = useReducer(reducer, puzzle.start, initialState);
 
@@ -98,14 +88,20 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
     return () => window.removeEventListener("keydown", onKey);
   }, [state.phase]);
 
+  // The latest accepted word (not the starting word) makes the trees sway; rarer words blow harder.
+  const last = state.chain[state.chain.length - 1];
+  const latestWord = last.tier === "start" ? undefined : { id: state.chain.length, tier: last.tier };
+
   return (
     <>
+      <Background id={background} word={latestWord} />
       <Header puzzleNumber={puzzleNumber} />
       <DevTools
         puzzleNumber={puzzleNumber}
         categoryName={category.name}
         startWord={puzzle.start}
-        puzzleCount={puzzles.length}
+        backgroundName={backgroundName(background)}
+        puzzleCount={TEST_MODE_RANGE}
       />
       {state.phase === "ready" && (
         <StartScreen

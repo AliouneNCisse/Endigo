@@ -1,0 +1,1858 @@
+{
+  "ACTOR": {
+    "partOfSpeech": "noun",
+    "definition": "A theatrical performer.",
+    "pronunciation": {
+      "syllables": [
+        "ak",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈæk tər"
+    }
+  },
+  "ACTRESS": {
+    "partOfSpeech": "noun",
+    "definition": "A female actor.",
+    "pronunciation": {
+      "syllables": [
+        "ak",
+        "truhs"
+      ],
+      "stress": 0,
+      "ipa": "ˈæk trəs"
+    }
+  },
+  "AMBASSADOR": {
+    "partOfSpeech": "noun",
+    "definition": "A diplomat of the highest rank.",
+    "pronunciation": {
+      "syllables": [
+        "am",
+        "ba",
+        "suh",
+        "der"
+      ],
+      "stress": 1,
+      "ipa": "æm ˈbæ sə dər"
+    }
+  },
+  "ANALYST": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who is skilled at analyzing data.",
+    "pronunciation": {
+      "syllables": [
+        "a",
+        "nuh",
+        "luhst"
+      ],
+      "stress": 0,
+      "ipa": "ˈæ nə ləst"
+    }
+  },
+  "ARCHER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who is expert in the use of a bow and arrow.",
+    "pronunciation": {
+      "syllables": [
+        "ahr",
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈɑr tʃər"
+    }
+  },
+  "ARCHITECT": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who creates plans to be used in making something (such as buildings).",
+    "pronunciation": {
+      "syllables": [
+        "ahr",
+        "kuh",
+        "tekt"
+      ],
+      "stress": 0,
+      "ipa": "ˈɑr kə tɛkt"
+    }
+  },
+  "ARTIST": {
+    "partOfSpeech": "noun",
+    "definition": "A person whose creative work shows sensitivity and imagination.",
+    "pronunciation": {
+      "syllables": [
+        "ahr",
+        "tuhst"
+      ],
+      "stress": 0,
+      "ipa": "ˈɑr təst"
+    }
+  },
+  "AUCTIONEER": {
+    "partOfSpeech": "noun",
+    "definition": "An agent who conducts an auction.",
+    "pronunciation": {
+      "syllables": [
+        "ahk",
+        "shuh",
+        "nir"
+      ],
+      "stress": 2,
+      "ipa": "ɑk ʃə ˈnɪr"
+    }
+  },
+  "AUTHOR": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who originates or causes or initiates something.",
+    "pronunciation": {
+      "syllables": [
+        "aw",
+        "ther"
+      ],
+      "stress": 0,
+      "ipa": "ˈɔ θər"
+    }
+  },
+  "BAILIFF": {
+    "partOfSpeech": "noun",
+    "definition": "An officer of the court who is employed to execute writs and processes and make arrests etc.",
+    "pronunciation": {
+      "syllables": [
+        "bey",
+        "luhf"
+      ],
+      "stress": 0,
+      "ipa": "ˈbeɪ ləf"
+    }
+  },
+  "BAKER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who bakes bread or cake.",
+    "pronunciation": {
+      "syllables": [
+        "bey",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈbeɪ kər"
+    }
+  },
+  "BALLERINA": {
+    "partOfSpeech": "noun",
+    "definition": "A female ballet dancer.",
+    "pronunciation": {
+      "syllables": [
+        "ba",
+        "ler",
+        "ee",
+        "nuh"
+      ],
+      "stress": 2,
+      "ipa": "bæ lər ˈi nə"
+    }
+  },
+  "BARBER": {
+    "partOfSpeech": "noun",
+    "definition": "United States composer (1910-1981).",
+    "pronunciation": {
+      "syllables": [
+        "bahr",
+        "ber"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɑr bər"
+    }
+  },
+  "BARTENDER": {
+    "partOfSpeech": "noun",
+    "definition": "An employee who mixes and serves alcoholic drinks at a bar.",
+    "pronunciation": {
+      "syllables": [
+        "bahr",
+        "ten",
+        "der"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɑr tɛn dər"
+    }
+  },
+  "BLACKSMITH": {
+    "partOfSpeech": "noun",
+    "definition": "A smith who forges and shapes iron with a hammer and anvil.",
+    "pronunciation": {
+      "syllables": [
+        "blak",
+        "smith"
+      ],
+      "stress": 0,
+      "ipa": "ˈblæk smɪθ"
+    }
+  },
+  "BREEDER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who breeds animals.",
+    "pronunciation": {
+      "syllables": [
+        "bree",
+        "der"
+      ],
+      "stress": 0,
+      "ipa": "ˈbri dər"
+    }
+  },
+  "BUILDER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who creates a business or who organizes and develops a country.",
+    "pronunciation": {
+      "syllables": [
+        "bil",
+        "der"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɪl dər"
+    }
+  },
+  "BUTCHER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who slaughters or dresses meat for market.",
+    "pronunciation": {
+      "syllables": [
+        "boo",
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈbʊ tʃər"
+    }
+  },
+  "BUTLER": {
+    "partOfSpeech": "noun",
+    "definition": "A manservant (usually the head servant of a household) who has charge of wines and the table.",
+    "pronunciation": {
+      "syllables": [
+        "buht",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈbʌt lər"
+    }
+  },
+  "CAREGIVER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who helps in identifying or preventing or treating illness or disability.",
+    "pronunciation": {
+      "syllables": [
+        "ker",
+        "gi",
+        "ver"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɛr ɡɪ vər"
+    }
+  },
+  "CARETAKER": {
+    "partOfSpeech": "noun",
+    "definition": "An official who performs the duties of an office temporarily.",
+    "pronunciation": {
+      "syllables": [
+        "ker",
+        "tey",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɛr teɪ kər"
+    }
+  },
+  "CARPENTER": {
+    "partOfSpeech": "noun",
+    "definition": "A woodworker who makes or repairs wooden objects.",
+    "pronunciation": {
+      "syllables": [
+        "kahr",
+        "puhn",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɑr pən tər"
+    }
+  },
+  "CARTOONIST": {
+    "partOfSpeech": "noun",
+    "definition": "A person who draws cartoons.",
+    "pronunciation": {
+      "syllables": [
+        "kahr",
+        "too",
+        "nuhst"
+      ],
+      "stress": 1,
+      "ipa": "kɑr ˈtu nəst"
+    }
+  },
+  "CARTWRIGHT": {
+    "partOfSpeech": "noun",
+    "definition": "English clergyman who invented the power loom (1743-1823).",
+    "pronunciation": {
+      "syllables": [
+        "kahr",
+        "trahyt"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɑr traɪt"
+    }
+  },
+  "CENSOR": {
+    "partOfSpeech": "noun",
+    "definition": "A person who is authorized to read publications or correspondence or to watch theatrical performances and suppress in whole or in part anything considered obscene or politically unacceptable.",
+    "pronunciation": {
+      "syllables": [
+        "sen",
+        "ser"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɛn sər"
+    }
+  },
+  "CHANCELLOR": {
+    "partOfSpeech": "noun",
+    "definition": "The British cabinet minister responsible for finance.",
+    "pronunciation": {
+      "syllables": [
+        "chan",
+        "suh",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃæn sə lər"
+    }
+  },
+  "CHEF": {
+    "partOfSpeech": "noun",
+    "definition": "A professional cook.",
+    "pronunciation": {
+      "syllables": [
+        "shef"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃɛf"
+    }
+  },
+  "CHEMIST": {
+    "partOfSpeech": "noun",
+    "definition": "A scientist who specializes in chemistry.",
+    "pronunciation": {
+      "syllables": [
+        "ke",
+        "mist"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɛ mɪst"
+    }
+  },
+  "CLEANER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone whose occupation is cleaning.",
+    "pronunciation": {
+      "syllables": [
+        "klee",
+        "ner"
+      ],
+      "stress": 0,
+      "ipa": "ˈkli nər"
+    }
+  },
+  "COACH": {
+    "partOfSpeech": "noun",
+    "definition": "(sports) someone in charge of training an athlete or a team.",
+    "pronunciation": {
+      "syllables": [
+        "kohch"
+      ],
+      "stress": 0,
+      "ipa": "ˈkoʊtʃ"
+    }
+  },
+  "COLLIER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who works in a coal mine.",
+    "pronunciation": {
+      "syllables": [
+        "kahl",
+        "yer"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɑl jər"
+    }
+  },
+  "COMIC": {
+    "partOfSpeech": "noun",
+    "definition": "A professional performer who tells jokes and performs comical acts.",
+    "pronunciation": {
+      "syllables": [
+        "kah",
+        "mik"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɑ mɪk"
+    }
+  },
+  "COMPOSER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who composes music as a profession.",
+    "pronunciation": {
+      "syllables": [
+        "kuhm",
+        "poh",
+        "zer"
+      ],
+      "stress": 1,
+      "ipa": "kəm ˈpoʊ zər"
+    }
+  },
+  "CONSULTANT": {
+    "partOfSpeech": "noun",
+    "definition": "An expert who gives advice.",
+    "pronunciation": {
+      "syllables": [
+        "kuhn",
+        "suhl",
+        "tuhnt"
+      ],
+      "stress": 1,
+      "ipa": "kən ˈsʌl tənt"
+    }
+  },
+  "COOPER": {
+    "partOfSpeech": "noun",
+    "definition": "United States film actor noted for his portrayals of strong silent heroes (1901-1961).",
+    "pronunciation": {
+      "syllables": [
+        "koo",
+        "per"
+      ],
+      "stress": 0,
+      "ipa": "ˈku pər"
+    }
+  },
+  "CORONER": {
+    "partOfSpeech": "noun",
+    "definition": "A public official who investigates by inquest any death not due to natural causes.",
+    "pronunciation": {
+      "syllables": [
+        "kaw",
+        "ruh",
+        "ner"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɔ rə nər"
+    }
+  },
+  "COUNSELOR": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who gives advice about problems.",
+    "pronunciation": {
+      "syllables": [
+        "koun",
+        "suh",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈkaʊn sə lər"
+    }
+  },
+  "CRITIC": {
+    "partOfSpeech": "noun",
+    "definition": "A person who is professionally engaged in the analysis and interpretation of works of art.",
+    "pronunciation": {
+      "syllables": [
+        "kri",
+        "tik"
+      ],
+      "stress": 0,
+      "ipa": "ˈkrɪ tɪk"
+    }
+  },
+  "DANCER": {
+    "partOfSpeech": "noun",
+    "definition": "A performer who dances professionally.",
+    "pronunciation": {
+      "syllables": [
+        "dan",
+        "ser"
+      ],
+      "stress": 0,
+      "ipa": "ˈdæn sər"
+    }
+  },
+  "DENTIST": {
+    "partOfSpeech": "noun",
+    "definition": "A person qualified to practice dentistry.",
+    "pronunciation": {
+      "syllables": [
+        "den",
+        "tuhst"
+      ],
+      "stress": 0,
+      "ipa": "ˈdɛn təst"
+    }
+  },
+  "DESIGNER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who specializes in designing architectural interiors and their furnishings.",
+    "pronunciation": {
+      "syllables": [
+        "di",
+        "zahy",
+        "ner"
+      ],
+      "stress": 1,
+      "ipa": "dɪ ˈzaɪ nər"
+    }
+  },
+  "DEVELOPER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who develops real estate (especially someone who prepares a site for residential or commercial use).",
+    "pronunciation": {
+      "syllables": [
+        "di",
+        "ve",
+        "luh",
+        "per"
+      ],
+      "stress": 1,
+      "ipa": "dɪ ˈvɛ lə pər"
+    }
+  },
+  "DIRECTOR": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who controls resources and expenditures.",
+    "pronunciation": {
+      "syllables": [
+        "der",
+        "ek",
+        "ter"
+      ],
+      "stress": 1,
+      "ipa": "dər ˈɛk tər"
+    }
+  },
+  "DISHWASHER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who washes dishes.",
+    "pronunciation": {
+      "syllables": [
+        "dish",
+        "wah",
+        "sher"
+      ],
+      "stress": 0,
+      "ipa": "ˈdɪʃ wɑ ʃər"
+    }
+  },
+  "DISPATCHER": {
+    "partOfSpeech": "noun",
+    "definition": "The official who signals the beginning of a race or competition.",
+    "pronunciation": {
+      "syllables": [
+        "dis",
+        "pa",
+        "cher"
+      ],
+      "stress": 1,
+      "ipa": "dɪs ˈpæ tʃər"
+    }
+  },
+  "DOCTOR": {
+    "partOfSpeech": "noun",
+    "definition": "A licensed medical practitioner.",
+    "pronunciation": {
+      "syllables": [
+        "dahk",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈdɑk tər"
+    }
+  },
+  "DRAWER": {
+    "partOfSpeech": "noun",
+    "definition": "An artist skilled at drawing.",
+    "pronunciation": {
+      "syllables": [
+        "drawr"
+      ],
+      "stress": 0,
+      "ipa": "ˈdrɔr"
+    }
+  },
+  "DRESSER": {
+    "partOfSpeech": "noun",
+    "definition": "A wardrobe assistant for an actor.",
+    "pronunciation": {
+      "syllables": [
+        "dre",
+        "ser"
+      ],
+      "stress": 0,
+      "ipa": "ˈdrɛ sər"
+    }
+  },
+  "DRIVER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who drives animals that pull a vehicle.",
+    "pronunciation": {
+      "syllables": [
+        "drahy",
+        "ver"
+      ],
+      "stress": 0,
+      "ipa": "ˈdraɪ vər"
+    }
+  },
+  "DRUMMER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who plays a drum.",
+    "pronunciation": {
+      "syllables": [
+        "druh",
+        "mer"
+      ],
+      "stress": 0,
+      "ipa": "ˈdrʌ mər"
+    }
+  },
+  "DYER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone whose job is to dye cloth.",
+    "pronunciation": {
+      "syllables": [
+        "dahy",
+        "er"
+      ],
+      "stress": 0,
+      "ipa": "ˈdaɪ ər"
+    }
+  },
+  "EDITOR": {
+    "partOfSpeech": "noun",
+    "definition": "A person responsible for the editorial aspects of publication.",
+    "pronunciation": {
+      "syllables": [
+        "e",
+        "duh",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛ də tər"
+    }
+  },
+  "EDUCATOR": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who educates young people.",
+    "pronunciation": {
+      "syllables": [
+        "e",
+        "juh",
+        "key",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛ dʒə keɪ tər"
+    }
+  },
+  "EXPERT": {
+    "partOfSpeech": "noun",
+    "definition": "A person with special knowledge or ability who performs skillfully.",
+    "pronunciation": {
+      "syllables": [
+        "ek",
+        "spert"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛk spərt"
+    }
+  },
+  "FARMER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who operates a farm.",
+    "pronunciation": {
+      "syllables": [
+        "fahr",
+        "mer"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɑr mər"
+    }
+  },
+  "FILMMAKER": {
+    "partOfSpeech": "noun",
+    "definition": "A producer of motion pictures.",
+    "pronunciation": {
+      "syllables": [
+        "fil",
+        "mey",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɪl meɪ kər"
+    }
+  },
+  "FISHER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone whose occupation is catching fish.",
+    "pronunciation": {
+      "syllables": [
+        "fi",
+        "sher"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɪ ʃər"
+    }
+  },
+  "FITTER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who fits a garment to a particular person.",
+    "pronunciation": {
+      "syllables": [
+        "fi",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɪ tər"
+    }
+  },
+  "FOWLER": {
+    "partOfSpeech": "noun",
+    "definition": "English lexicographer who wrote a well-known book on English usage (1858-1933).",
+    "pronunciation": {
+      "syllables": [
+        "fou",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈfaʊ lər"
+    }
+  },
+  "FREELANCER": {
+    "partOfSpeech": "noun",
+    "definition": "A writer or artist who sells services to different employers without a long-term contract with any of them.",
+    "pronunciation": {
+      "syllables": [
+        "free",
+        "lan",
+        "ser"
+      ],
+      "stress": 0,
+      "ipa": "ˈfri læn sər"
+    }
+  },
+  "FULLER": {
+    "partOfSpeech": "noun",
+    "definition": "United States jurist and chief justice of the United States Supreme Court (1833-1910).",
+    "pronunciation": {
+      "syllables": [
+        "foo",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈfʊ lər"
+    }
+  },
+  "GARDENER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who takes care of a garden.",
+    "pronunciation": {
+      "syllables": [
+        "gahr",
+        "duh",
+        "ner"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡɑr də nər"
+    }
+  },
+  "GEOLOGIST": {
+    "partOfSpeech": "noun",
+    "definition": "A specialist in geology.",
+    "pronunciation": {
+      "syllables": [
+        "jee",
+        "ah",
+        "luh",
+        "juhst"
+      ],
+      "stress": 1,
+      "ipa": "dʒi ˈɑ lə dʒəst"
+    }
+  },
+  "GUARD": {
+    "partOfSpeech": "noun",
+    "definition": "The person who plays that position on a football team.",
+    "pronunciation": {
+      "syllables": [
+        "gahrd"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡɑrd"
+    }
+  },
+  "GUITARIST": {
+    "partOfSpeech": "noun",
+    "definition": "A musician who plays the guitar.",
+    "pronunciation": {
+      "syllables": [
+        "gi",
+        "tah",
+        "ruhst"
+      ],
+      "stress": 1,
+      "ipa": "ɡɪ ˈtɑ rəst"
+    }
+  },
+  "HEADMASTER": {
+    "partOfSpeech": "noun",
+    "definition": "Presiding officer of a school.",
+    "pronunciation": {
+      "syllables": [
+        "hed",
+        "mas",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɛd mæs tər"
+    }
+  },
+  "HOST": {
+    "partOfSpeech": "noun",
+    "definition": "A person who acts as host at formal occasions (makes an introductory speech and introduces other speakers).",
+    "pronunciation": {
+      "syllables": [
+        "hohst"
+      ],
+      "stress": 0,
+      "ipa": "ˈhoʊst"
+    }
+  },
+  "HOSTESS": {
+    "partOfSpeech": "noun",
+    "definition": "A woman steward on an airplane.",
+    "pronunciation": {
+      "syllables": [
+        "hohs",
+        "tuhs"
+      ],
+      "stress": 0,
+      "ipa": "ˈhoʊs təs"
+    }
+  },
+  "HUNTER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who hunts game.",
+    "pronunciation": {
+      "syllables": [
+        "huhn",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈhʌn tər"
+    }
+  },
+  "INSPECTOR": {
+    "partOfSpeech": "noun",
+    "definition": "An investigator who observes carefully.",
+    "pronunciation": {
+      "syllables": [
+        "in",
+        "spek",
+        "ter"
+      ],
+      "stress": 1,
+      "ipa": "ɪn ˈspɛk tər"
+    }
+  },
+  "INSTRUCTOR": {
+    "partOfSpeech": "noun",
+    "definition": "A person whose occupation is teaching.",
+    "pronunciation": {
+      "syllables": [
+        "in",
+        "struhk",
+        "ter"
+      ],
+      "stress": 1,
+      "ipa": "ɪn ˈstrʌk tər"
+    }
+  },
+  "KING": {
+    "partOfSpeech": "noun",
+    "definition": "United States woman tennis player (born in 1943).",
+    "pronunciation": {
+      "syllables": [
+        "king"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɪŋ"
+    }
+  },
+  "LAWYER": {
+    "partOfSpeech": "noun",
+    "definition": "A professional person authorized to practice law.",
+    "pronunciation": {
+      "syllables": [
+        "law",
+        "yer"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɔ jər"
+    }
+  },
+  "LECTURER": {
+    "partOfSpeech": "noun",
+    "definition": "A public lecturer at certain universities.",
+    "pronunciation": {
+      "syllables": [
+        "lek",
+        "cher",
+        "er"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɛk tʃər ər"
+    }
+  },
+  "LIFEGUARD": {
+    "partOfSpeech": "noun",
+    "definition": "An attendant employed at a beach or pool to protect swimmers from accidents.",
+    "pronunciation": {
+      "syllables": [
+        "lahyf",
+        "gahrd"
+      ],
+      "stress": 0,
+      "ipa": "ˈlaɪf ɡɑrd"
+    }
+  },
+  "MAID": {
+    "partOfSpeech": "noun",
+    "definition": "A female domestic.",
+    "pronunciation": {
+      "syllables": [
+        "meyd"
+      ],
+      "stress": 0,
+      "ipa": "ˈmeɪd"
+    }
+  },
+  "MANAGER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who controls resources and expenditures.",
+    "pronunciation": {
+      "syllables": [
+        "ma",
+        "nuh",
+        "jer"
+      ],
+      "stress": 0,
+      "ipa": "ˈmæ nə dʒər"
+    }
+  },
+  "MAYOR": {
+    "partOfSpeech": "noun",
+    "definition": "The head of a city government.",
+    "pronunciation": {
+      "syllables": [
+        "mey",
+        "er"
+      ],
+      "stress": 0,
+      "ipa": "ˈmeɪ ər"
+    }
+  },
+  "MECHANIC": {
+    "partOfSpeech": "noun",
+    "definition": "A craftsman skilled in operating machine tools.",
+    "pronunciation": {
+      "syllables": [
+        "muh",
+        "ka",
+        "nik"
+      ],
+      "stress": 1,
+      "ipa": "mə ˈkæ nɪk"
+    }
+  },
+  "MEDIC": {
+    "partOfSpeech": "noun",
+    "definition": "A medical practitioner in the armed forces.",
+    "pronunciation": {
+      "syllables": [
+        "me",
+        "dik"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɛ dɪk"
+    }
+  },
+  "MILLER": {
+    "partOfSpeech": "noun",
+    "definition": "United States bandleader of a popular big band (1909-1944).",
+    "pronunciation": {
+      "syllables": [
+        "mi",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɪ lər"
+    }
+  },
+  "MINER": {
+    "partOfSpeech": "noun",
+    "definition": "Laborer who works in a mine.",
+    "pronunciation": {
+      "syllables": [
+        "mahy",
+        "ner"
+      ],
+      "stress": 0,
+      "ipa": "ˈmaɪ nər"
+    }
+  },
+  "MINISTER": {
+    "partOfSpeech": "noun",
+    "definition": "A person authorized to conduct religious worship.",
+    "pronunciation": {
+      "syllables": [
+        "mi",
+        "nuhs",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɪ nəs tər"
+    }
+  },
+  "NAVIGATOR": {
+    "partOfSpeech": "noun",
+    "definition": "The ship's officer in charge of navigation.",
+    "pronunciation": {
+      "syllables": [
+        "na",
+        "vuh",
+        "gey",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈnæ və ɡeɪ tər"
+    }
+  },
+  "OFFICER": {
+    "partOfSpeech": "noun",
+    "definition": "Any person in the armed services who holds a position of authority or command.",
+    "pronunciation": {
+      "syllables": [
+        "aw",
+        "fuh",
+        "ser"
+      ],
+      "stress": 0,
+      "ipa": "ˈɔ fə sər"
+    }
+  },
+  "PAINTER": {
+    "partOfSpeech": "noun",
+    "definition": "An artist who paints.",
+    "pronunciation": {
+      "syllables": [
+        "peyn",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈpeɪn tər"
+    }
+  },
+  "PARAMEDIC": {
+    "partOfSpeech": "noun",
+    "definition": "A person trained to assist medical professionals and to give emergency medical treatment.",
+    "pronunciation": {
+      "syllables": [
+        "pe",
+        "ruh",
+        "me",
+        "dik"
+      ],
+      "stress": 2,
+      "ipa": "pɛ rə ˈmɛ dɪk"
+    }
+  },
+  "PASTOR": {
+    "partOfSpeech": "noun",
+    "definition": "A person authorized to conduct religious worship.",
+    "pronunciation": {
+      "syllables": [
+        "pas",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈpæs tər"
+    }
+  },
+  "PERFORMER": {
+    "partOfSpeech": "noun",
+    "definition": "An entertainer who performs a dramatic or musical work for an audience.",
+    "pronunciation": {
+      "syllables": [
+        "per",
+        "fawr",
+        "mer"
+      ],
+      "stress": 1,
+      "ipa": "pər ˈfɔr mər"
+    }
+  },
+  "PHARMACIST": {
+    "partOfSpeech": "noun",
+    "definition": "A health professional trained in the art of preparing and dispensing drugs.",
+    "pronunciation": {
+      "syllables": [
+        "fahr",
+        "muh",
+        "sist"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɑr mə sɪst"
+    }
+  },
+  "PIANIST": {
+    "partOfSpeech": "noun",
+    "definition": "A person who plays the piano.",
+    "pronunciation": {
+      "syllables": [
+        "pee",
+        "a",
+        "nuhst"
+      ],
+      "stress": 1,
+      "ipa": "pi ˈæ nəst"
+    }
+  },
+  "PILOT": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who is licensed to operate an aircraft in flight.",
+    "pronunciation": {
+      "syllables": [
+        "pahy",
+        "luht"
+      ],
+      "stress": 0,
+      "ipa": "ˈpaɪ lət"
+    }
+  },
+  "PLUMBER": {
+    "partOfSpeech": "noun",
+    "definition": "A craftsman who installs and repairs pipes and fixtures and appliances.",
+    "pronunciation": {
+      "syllables": [
+        "pluh",
+        "mer"
+      ],
+      "stress": 0,
+      "ipa": "ˈplʌ mər"
+    }
+  },
+  "PORTER": {
+    "partOfSpeech": "noun",
+    "definition": "A person employed to carry luggage and supplies.",
+    "pronunciation": {
+      "syllables": [
+        "pawr",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɔr tər"
+    }
+  },
+  "POSTMASTER": {
+    "partOfSpeech": "noun",
+    "definition": "The person in charge of a post office.",
+    "pronunciation": {
+      "syllables": [
+        "pohs",
+        "tmas",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈpoʊs tmæs tər"
+    }
+  },
+  "PREACHER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone whose occupation is preaching the gospel.",
+    "pronunciation": {
+      "syllables": [
+        "pree",
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈpri tʃər"
+    }
+  },
+  "PRIEST": {
+    "partOfSpeech": "noun",
+    "definition": "A clergyman in Christian churches who has the authority to perform or administer various religious rites.",
+    "pronunciation": {
+      "syllables": [
+        "preest"
+      ],
+      "stress": 0,
+      "ipa": "ˈprist"
+    }
+  },
+  "PRINTER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone whose occupation is printing.",
+    "pronunciation": {
+      "syllables": [
+        "prin",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈprɪn tər"
+    }
+  },
+  "PRODUCER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who manufactures something.",
+    "pronunciation": {
+      "syllables": [
+        "pruh",
+        "doo",
+        "ser"
+      ],
+      "stress": 1,
+      "ipa": "prə ˈdu sər"
+    }
+  },
+  "PROFESSOR": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who is a member of the faculty at a college or university.",
+    "pronunciation": {
+      "syllables": [
+        "pruh",
+        "fe",
+        "ser"
+      ],
+      "stress": 1,
+      "ipa": "prə ˈfɛ sər"
+    }
+  },
+  "PUBLISHER": {
+    "partOfSpeech": "noun",
+    "definition": "A person engaged in publishing periodicals or books or music.",
+    "pronunciation": {
+      "syllables": [
+        "puhb",
+        "li",
+        "sher"
+      ],
+      "stress": 0,
+      "ipa": "ˈpʌb lɪ ʃər"
+    }
+  },
+  "RANCHER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who owns or operates a ranch.",
+    "pronunciation": {
+      "syllables": [
+        "ran",
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈræn tʃər"
+    }
+  },
+  "REALTOR": {
+    "partOfSpeech": "noun",
+    "definition": "A real estate agent who is a member of the National Association of Realtors.",
+    "pronunciation": {
+      "syllables": [
+        "ree",
+        "uhl",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈri əl tər"
+    }
+  },
+  "RECEIVER": {
+    "partOfSpeech": "noun",
+    "definition": "The tennis player who receives the serve.",
+    "pronunciation": {
+      "syllables": [
+        "ruh",
+        "see",
+        "ver"
+      ],
+      "stress": 1,
+      "ipa": "rə ˈsi vər"
+    }
+  },
+  "REGISTRAR": {
+    "partOfSpeech": "noun",
+    "definition": "A person employed to keep a record of the owners of stocks and bonds issued by the company.",
+    "pronunciation": {
+      "syllables": [
+        "re",
+        "jis",
+        "trahr"
+      ],
+      "stress": 0,
+      "ipa": "ˈrɛ dʒɪs trɑr"
+    }
+  },
+  "RESEARCHER": {
+    "partOfSpeech": "noun",
+    "definition": "A scientist who devotes himself to doing research.",
+    "pronunciation": {
+      "syllables": [
+        "ree",
+        "ser",
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈri sər tʃər"
+    }
+  },
+  "REVIEWER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who reads manuscripts and judges their suitability for publication.",
+    "pronunciation": {
+      "syllables": [
+        "reev",
+        "yoo",
+        "er"
+      ],
+      "stress": 1,
+      "ipa": "riv ˈju ər"
+    }
+  },
+  "RUNNER": {
+    "partOfSpeech": "noun",
+    "definition": "A baseball player on the team at bat who is on base (or attempting to reach a base).",
+    "pronunciation": {
+      "syllables": [
+        "ruh",
+        "ner"
+      ],
+      "stress": 0,
+      "ipa": "ˈrʌ nər"
+    }
+  },
+  "SAILOR": {
+    "partOfSpeech": "noun",
+    "definition": "Any member of a ship's crew.",
+    "pronunciation": {
+      "syllables": [
+        "sey",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈseɪ lər"
+    }
+  },
+  "SAWYER": {
+    "partOfSpeech": "noun",
+    "definition": "One who is employed to saw wood.",
+    "pronunciation": {
+      "syllables": [
+        "saw",
+        "yer"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɔ jər"
+    }
+  },
+  "SCIENTIST": {
+    "partOfSpeech": "noun",
+    "definition": "A person with advanced knowledge of one or more sciences.",
+    "pronunciation": {
+      "syllables": [
+        "sahy",
+        "uhn",
+        "tist"
+      ],
+      "stress": 0,
+      "ipa": "ˈsaɪ ən tɪst"
+    }
+  },
+  "SCULPTOR": {
+    "partOfSpeech": "noun",
+    "definition": "An artist who creates sculptures.",
+    "pronunciation": {
+      "syllables": [
+        "skuhl",
+        "pter"
+      ],
+      "stress": 0,
+      "ipa": "ˈskʌl ptər"
+    }
+  },
+  "SENATOR": {
+    "partOfSpeech": "noun",
+    "definition": "A member of a senate.",
+    "pronunciation": {
+      "syllables": [
+        "se",
+        "nuh",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɛ nə tər"
+    }
+  },
+  "SERVANT": {
+    "partOfSpeech": "noun",
+    "definition": "A person working in the service of another (especially in the household).",
+    "pronunciation": {
+      "syllables": [
+        "sur",
+        "vuhnt"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɜr vənt"
+    }
+  },
+  "SEWER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who sews.",
+    "pronunciation": {
+      "syllables": [
+        "soo",
+        "er"
+      ],
+      "stress": 0,
+      "ipa": "ˈsu ər"
+    }
+  },
+  "SHEPHERD": {
+    "partOfSpeech": "noun",
+    "definition": "A clergyman who watches over a group of people.",
+    "pronunciation": {
+      "syllables": [
+        "she",
+        "perd"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃɛ pərd"
+    }
+  },
+  "SHOEMAKER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who makes or repairs shoes.",
+    "pronunciation": {
+      "syllables": [
+        "shoo",
+        "mey",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃu meɪ kər"
+    }
+  },
+  "SINGER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who sings.",
+    "pronunciation": {
+      "syllables": [
+        "si",
+        "nger"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɪ ŋər"
+    }
+  },
+  "SKINNER": {
+    "partOfSpeech": "noun",
+    "definition": "United States actor (1858-1942).",
+    "pronunciation": {
+      "syllables": [
+        "ski",
+        "ner"
+      ],
+      "stress": 0,
+      "ipa": "ˈskɪ nər"
+    }
+  },
+  "SMITH": {
+    "partOfSpeech": "noun",
+    "definition": "Rhodesian statesman who declared independence of Zimbabwe from Great Britain (born in 1919).",
+    "pronunciation": {
+      "syllables": [
+        "smith"
+      ],
+      "stress": 0,
+      "ipa": "ˈsmɪθ"
+    }
+  },
+  "SOLDIER": {
+    "partOfSpeech": "noun",
+    "definition": "An enlisted man or woman who serves in an army.",
+    "pronunciation": {
+      "syllables": [
+        "sohl",
+        "jer"
+      ],
+      "stress": 0,
+      "ipa": "ˈsoʊl dʒər"
+    }
+  },
+  "SONGWRITER": {
+    "partOfSpeech": "noun",
+    "definition": "A composer of words or music for popular songs.",
+    "pronunciation": {
+      "syllables": [
+        "sawng",
+        "rahy",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɔŋ raɪ tər"
+    }
+  },
+  "SPEAKER": {
+    "partOfSpeech": "noun",
+    "definition": "The presiding officer of a deliberative assembly.",
+    "pronunciation": {
+      "syllables": [
+        "spee",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈspi kər"
+    }
+  },
+  "SPECIALIST": {
+    "partOfSpeech": "noun",
+    "definition": "An expert who is devoted to one occupation or branch of learning.",
+    "pronunciation": {
+      "syllables": [
+        "spe",
+        "shuh",
+        "luhst"
+      ],
+      "stress": 0,
+      "ipa": "ˈspɛ ʃə ləst"
+    }
+  },
+  "SPENCER": {
+    "partOfSpeech": "noun",
+    "definition": "English philosopher and sociologist who applied the theory of natural selection to human societies (1820-1903).",
+    "pronunciation": {
+      "syllables": [
+        "spen",
+        "ser"
+      ],
+      "stress": 0,
+      "ipa": "ˈspɛn sər"
+    }
+  },
+  "SPINNER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who spins (who twists fibers into threads).",
+    "pronunciation": {
+      "syllables": [
+        "spi",
+        "ner"
+      ],
+      "stress": 0,
+      "ipa": "ˈspɪ nər"
+    }
+  },
+  "STEWARD": {
+    "partOfSpeech": "noun",
+    "definition": "The ship's officer who is in charge of provisions and dining arrangements.",
+    "pronunciation": {
+      "syllables": [
+        "stoo",
+        "erd"
+      ],
+      "stress": 0,
+      "ipa": "ˈstu ərd"
+    }
+  },
+  "STYLIST": {
+    "partOfSpeech": "noun",
+    "definition": "An artist who is a master of a particular style.",
+    "pronunciation": {
+      "syllables": [
+        "stahy",
+        "list"
+      ],
+      "stress": 0,
+      "ipa": "ˈstaɪ lɪst"
+    }
+  },
+  "SURVEYOR": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who conducts a statistical survey.",
+    "pronunciation": {
+      "syllables": [
+        "ser",
+        "vey",
+        "er"
+      ],
+      "stress": 1,
+      "ipa": "sər ˈveɪ ər"
+    }
+  },
+  "TAILOR": {
+    "partOfSpeech": "noun",
+    "definition": "A person whose occupation is making and altering garments.",
+    "pronunciation": {
+      "syllables": [
+        "tey",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈteɪ lər"
+    }
+  },
+  "TEACHER": {
+    "partOfSpeech": "noun",
+    "definition": "A person whose occupation is teaching.",
+    "pronunciation": {
+      "syllables": [
+        "tee",
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈti tʃər"
+    }
+  },
+  "TELLER": {
+    "partOfSpeech": "noun",
+    "definition": "United States physicist (born in Hungary) who worked on the first atom bomb and the first hydrogen bomb (1908-2003).",
+    "pronunciation": {
+      "syllables": [
+        "te",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈtɛ lər"
+    }
+  },
+  "THATCHER": {
+    "partOfSpeech": "noun",
+    "definition": "British stateswoman.",
+    "pronunciation": {
+      "syllables": [
+        "tha",
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈθæ tʃər"
+    }
+  },
+  "THERAPIST": {
+    "partOfSpeech": "noun",
+    "definition": "A person skilled in a particular type of therapy.",
+    "pronunciation": {
+      "syllables": [
+        "the",
+        "ruh",
+        "puhst"
+      ],
+      "stress": 0,
+      "ipa": "ˈθɛ rə pəst"
+    }
+  },
+  "TINKER": {
+    "partOfSpeech": "noun",
+    "definition": "Formerly a person (traditionally a Gypsy) who traveled from place to place mending pots and kettles and other metal utensils as a way to earn a living.",
+    "pronunciation": {
+      "syllables": [
+        "ting",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈtɪŋ kər"
+    }
+  },
+  "TRAINER": {
+    "partOfSpeech": "noun",
+    "definition": "One who trains other persons or animals.",
+    "pronunciation": {
+      "syllables": [
+        "trey",
+        "ner"
+      ],
+      "stress": 0,
+      "ipa": "ˈtreɪ nər"
+    }
+  },
+  "TUTOR": {
+    "partOfSpeech": "noun",
+    "definition": "A person who gives private instruction (as in singing, acting, etc.).",
+    "pronunciation": {
+      "syllables": [
+        "too",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈtu tər"
+    }
+  },
+  "UNDERTAKER": {
+    "partOfSpeech": "noun",
+    "definition": "One whose business is the management of funerals.",
+    "pronunciation": {
+      "syllables": [
+        "uhn",
+        "der",
+        "tey",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈʌn dər teɪ kər"
+    }
+  },
+  "USHER": {
+    "partOfSpeech": "noun",
+    "definition": "Irish prelate who deduced from the Bible that Creation occurred in the year 4004 BC (1581-1656).",
+    "pronunciation": {
+      "syllables": [
+        "uh",
+        "sher"
+      ],
+      "stress": 0,
+      "ipa": "ˈʌ ʃər"
+    }
+  },
+  "VALET": {
+    "partOfSpeech": "noun",
+    "definition": "A manservant who acts as a personal attendant to his employer.",
+    "pronunciation": {
+      "syllables": [
+        "va",
+        "ley"
+      ],
+      "stress": 1,
+      "ipa": "væ ˈleɪ"
+    }
+  },
+  "VIOLINIST": {
+    "partOfSpeech": "noun",
+    "definition": "A musician who plays the violin.",
+    "pronunciation": {
+      "syllables": [
+        "vahy",
+        "uh",
+        "li",
+        "nuhst"
+      ],
+      "stress": 2,
+      "ipa": "vaɪ ə ˈlɪ nəst"
+    }
+  },
+  "WAINWRIGHT": {
+    "partOfSpeech": "noun",
+    "definition": "A wagon maker.",
+    "pronunciation": {
+      "syllables": [
+        "weyn",
+        "rahyt"
+      ],
+      "stress": 0,
+      "ipa": "ˈweɪn raɪt"
+    }
+  },
+  "WAITER": {
+    "partOfSpeech": "noun",
+    "definition": "A person whose occupation is to serve at table (as in a restaurant).",
+    "pronunciation": {
+      "syllables": [
+        "wey",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈweɪ tər"
+    }
+  },
+  "WAITRESS": {
+    "partOfSpeech": "noun",
+    "definition": "A woman waiter.",
+    "pronunciation": {
+      "syllables": [
+        "weyt",
+        "ruhs"
+      ],
+      "stress": 0,
+      "ipa": "ˈweɪt rəs"
+    }
+  },
+  "WALKER": {
+    "partOfSpeech": "noun",
+    "definition": "New Zealand runner who in 1975 became the first person to run a mile in less that 3 minutes and 50 seconds (born in 1952).",
+    "pronunciation": {
+      "syllables": [
+        "waw",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈwɔ kər"
+    }
+  },
+  "WASHER": {
+    "partOfSpeech": "noun",
+    "definition": "Someone who washes things for a living.",
+    "pronunciation": {
+      "syllables": [
+        "wah",
+        "sher"
+      ],
+      "stress": 0,
+      "ipa": "ˈwɑ ʃər"
+    }
+  },
+  "WEAVER": {
+    "partOfSpeech": "noun",
+    "definition": "A craftsman who weaves cloth.",
+    "pronunciation": {
+      "syllables": [
+        "wee",
+        "ver"
+      ],
+      "stress": 0,
+      "ipa": "ˈwi vər"
+    }
+  },
+  "WHIP": {
+    "partOfSpeech": "noun",
+    "definition": "A legislator appointed by the party to enforce discipline.",
+    "pronunciation": {
+      "syllables": [
+        "wip"
+      ],
+      "stress": 0,
+      "ipa": "ˈwɪp"
+    }
+  },
+  "WORKER": {
+    "partOfSpeech": "noun",
+    "definition": "A person who works at a specific occupation.",
+    "pronunciation": {
+      "syllables": [
+        "wur",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈwɜr kər"
+    }
+  },
+  "WRIGHT": {
+    "partOfSpeech": "noun",
+    "definition": "United States aviation pioneer who (with his brother Orville Wright) invented the airplane (1867-1912).",
+    "pronunciation": {
+      "syllables": [
+        "rahyt"
+      ],
+      "stress": 0,
+      "ipa": "ˈraɪt"
+    }
+  }
+}

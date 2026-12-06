@@ -1,0 +1,129 @@
+{
+  "BAHAMAS": {
+    "partOfSpeech": "noun",
+    "definition": "Island country in the Atlantic to the east of Florida and Cuba.",
+    "pronunciation": {
+      "syllables": [
+        "buh",
+        "hah",
+        "muhz"
+      ],
+      "stress": 1,
+      "ipa": "bə ˈhɑ məz"
+    }
+  },
+  "BARBADOS": {
+    "partOfSpeech": "noun",
+    "definition": "A parliamentary democracy on the island of Barbados.",
+    "pronunciation": {
+      "syllables": [
+        "bahr",
+        "bey",
+        "dohs"
+      ],
+      "stress": 1,
+      "ipa": "bɑr ˈbeɪ doʊs"
+    }
+  },
+  "BELARUS": {
+    "partOfSpeech": "noun",
+    "definition": "A landlocked republic in eastern Europe.",
+    "pronunciation": {
+      "syllables": [
+        "be",
+        "lah",
+        "ruhs"
+      ],
+      "stress": 1,
+      "ipa": "bɛ ˈlɑ rəs"
+    }
+  },
+  "BELGIUM": {
+    "partOfSpeech": "noun",
+    "definition": "A monarchy in northwestern Europe.",
+    "pronunciation": {
+      "syllables": [
+        "bel",
+        "juhm"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɛl dʒəm"
+    }
+  },
+  "CYPRUS": {
+    "partOfSpeech": "noun",
+    "definition": "A country on the island of Cyprus.",
+    "pronunciation": {
+      "syllables": [
+        "sahyp",
+        "ruhs"
+      ],
+      "stress": 0,
+      "ipa": "ˈsaɪp rəs"
+    }
+  },
+  "HONDURAS": {
+    "partOfSpeech": "noun",
+    "definition": "A republic in Central America.",
+    "pronunciation": {
+      "syllables": [
+        "hahn",
+        "doo",
+        "ruhs"
+      ],
+      "stress": 1,
+      "ipa": "hɑn ˈdʊ rəs"
+    }
+  },
+  "LAOS": {
+    "partOfSpeech": "noun",
+    "definition": "A mountainous landlocked communist state in southeastern Asia.",
+    "pronunciation": {
+      "syllables": [
+        "lah",
+        "ohs"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɑ oʊs"
+    }
+  },
+  "MALDIVES": {
+    "partOfSpeech": "noun",
+    "definition": "A republic on the Maldive Islands.",
+    "pronunciation": {
+      "syllables": [
+        "mawl",
+        "dahyvz"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɔl daɪvz"
+    }
+  },
+  "MAURITIUS": {
+    "partOfSpeech": "noun",
+    "definition": "A parliamentary state on the island of Mauritius.",
+    "pronunciation": {
+      "syllables": [
+        "maw",
+        "ri",
+        "tee",
+        "uhs"
+      ],
+      "stress": 1,
+      "ipa": "mɔ ˈrɪ ti əs"
+    }
+  },
+  "VIETNAM": {
+    "partOfSpeech": "noun",
+    "definition": "A communist state in Indochina on the South China Sea.",
+    "pronunciation": {
+      "syllables": [
+        "vee",
+        "et",
+        "nahm"
+      ],
+      "stress": 2,
+      "ipa": "vi ɛt ˈnɑm"
+    }
+  }
+}
