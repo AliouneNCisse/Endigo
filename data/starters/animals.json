@@ -1,0 +1,1445 @@
+{
+  "ALLIGATOR": {
+    "partOfSpeech": "noun",
+    "definition": "Either of two amphibious reptiles related to crocodiles but with shorter broader snouts.",
+    "pronunciation": {
+      "syllables": [
+        "a",
+        "luh",
+        "gey",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈæ lə ɡeɪ tər"
+    }
+  },
+  "ARGUS": {
+    "partOfSpeech": "noun",
+    "definition": "Large brilliantly patterned East Indian pheasant.",
+    "pronunciation": {
+      "syllables": [
+        "ahr",
+        "guhs"
+      ],
+      "stress": 0,
+      "ipa": "ˈɑr ɡəs"
+    }
+  },
+  "BADGER": {
+    "partOfSpeech": "noun",
+    "definition": "Sturdy carnivorous burrowing mammal with strong claws.",
+    "pronunciation": {
+      "syllables": [
+        "ba",
+        "jer"
+      ],
+      "stress": 0,
+      "ipa": "ˈbæ dʒər"
+    }
+  },
+  "BASS": {
+    "partOfSpeech": "noun",
+    "definition": "Nontechnical name for any of numerous edible marine and freshwater spiny-finned fishes.",
+    "pronunciation": {
+      "syllables": [
+        "bas"
+      ],
+      "stress": 0,
+      "ipa": "ˈbæs"
+    }
+  },
+  "BEAR": {
+    "partOfSpeech": "noun",
+    "definition": "Massive plantigrade carnivorous or omnivorous mammals with long shaggy coats and strong claws.",
+    "pronunciation": {
+      "syllables": [
+        "ber"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɛr"
+    }
+  },
+  "BEAVER": {
+    "partOfSpeech": "noun",
+    "definition": "Large semiaquatic rodent with webbed hind feet and a broad flat tail.",
+    "pronunciation": {
+      "syllables": [
+        "bee",
+        "ver"
+      ],
+      "stress": 0,
+      "ipa": "ˈbi vər"
+    }
+  },
+  "BOAR": {
+    "partOfSpeech": "noun",
+    "definition": "Old World wild swine having a narrow body and prominent tusks from which most domestic swine come.",
+    "pronunciation": {
+      "syllables": [
+        "bawr"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɔr"
+    }
+  },
+  "BRILL": {
+    "partOfSpeech": "noun",
+    "definition": "European food fish.",
+    "pronunciation": {
+      "syllables": [
+        "bril"
+      ],
+      "stress": 0,
+      "ipa": "ˈbrɪl"
+    }
+  },
+  "BUFFALO": {
+    "partOfSpeech": "noun",
+    "definition": "Large shaggy-haired brown bison of North American plains.",
+    "pronunciation": {
+      "syllables": [
+        "buh",
+        "fuh",
+        "loh"
+      ],
+      "stress": 0,
+      "ipa": "ˈbʌ fə loʊ"
+    }
+  },
+  "BULL": {
+    "partOfSpeech": "noun",
+    "definition": "Uncastrated adult male of domestic cattle.",
+    "pronunciation": {
+      "syllables": [
+        "bool"
+      ],
+      "stress": 0,
+      "ipa": "ˈbʊl"
+    }
+  },
+  "CAMEL": {
+    "partOfSpeech": "noun",
+    "definition": "Cud-chewing mammal used as a draft or saddle animal in desert regions.",
+    "pronunciation": {
+      "syllables": [
+        "ka",
+        "muhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈkæ məl"
+    }
+  },
+  "CARDINAL": {
+    "partOfSpeech": "noun",
+    "definition": "Crested thick-billed North American finch having bright red plumage in the male.",
+    "pronunciation": {
+      "syllables": [
+        "kahr",
+        "duh",
+        "nuhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɑr də nəl"
+    }
+  },
+  "CATFISH": {
+    "partOfSpeech": "noun",
+    "definition": "Large ferocious northern deep-sea food fishes with strong teeth and no pelvic fins.",
+    "pronunciation": {
+      "syllables": [
+        "kat",
+        "fish"
+      ],
+      "stress": 0,
+      "ipa": "ˈkæt fɪʃ"
+    }
+  },
+  "CHAR": {
+    "partOfSpeech": "noun",
+    "definition": "Any of several small trout-like fish of the genus Salvelinus.",
+    "pronunciation": {
+      "syllables": [
+        "chahr"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃɑr"
+    }
+  },
+  "CHEETAH": {
+    "partOfSpeech": "noun",
+    "definition": "Long-legged spotted cat of Africa and southwestern Asia having nonretractile claws.",
+    "pronunciation": {
+      "syllables": [
+        "chee",
+        "tuh"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃi tə"
+    }
+  },
+  "CLAM": {
+    "partOfSpeech": "noun",
+    "definition": "Burrowing marine mollusk living on sand or mud.",
+    "pronunciation": {
+      "syllables": [
+        "klam"
+      ],
+      "stress": 0,
+      "ipa": "ˈklæm"
+    }
+  },
+  "COBRA": {
+    "partOfSpeech": "noun",
+    "definition": "Venomous Asiatic and African elapid snakes that can expand the skin of the neck into a hood.",
+    "pronunciation": {
+      "syllables": [
+        "kohb",
+        "ruh"
+      ],
+      "stress": 0,
+      "ipa": "ˈkoʊb rə"
+    }
+  },
+  "COCKROACH": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous chiefly nocturnal insects.",
+    "pronunciation": {
+      "syllables": [
+        "kahk",
+        "rohch"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɑk roʊtʃ"
+    }
+  },
+  "COUGAR": {
+    "partOfSpeech": "noun",
+    "definition": "Large American feline resembling a lion.",
+    "pronunciation": {
+      "syllables": [
+        "koo",
+        "ger"
+      ],
+      "stress": 0,
+      "ipa": "ˈku ɡər"
+    }
+  },
+  "CRAB": {
+    "partOfSpeech": "noun",
+    "definition": "Decapod having eyes on short stalks and a broad flattened carapace with a small abdomen folded under the thorax and pincers.",
+    "pronunciation": {
+      "syllables": [
+        "krab"
+      ],
+      "stress": 0,
+      "ipa": "ˈkræb"
+    }
+  },
+  "CRICKET": {
+    "partOfSpeech": "noun",
+    "definition": "Leaping insect.",
+    "pronunciation": {
+      "syllables": [
+        "kri",
+        "kuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈkrɪ kət"
+    }
+  },
+  "CROW": {
+    "partOfSpeech": "noun",
+    "definition": "Black birds having a raucous call.",
+    "pronunciation": {
+      "syllables": [
+        "kroh"
+      ],
+      "stress": 0,
+      "ipa": "ˈkroʊ"
+    }
+  },
+  "CUCKOO": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous European and North American birds having pointed wings and a long tail.",
+    "pronunciation": {
+      "syllables": [
+        "kuh",
+        "koo"
+      ],
+      "stress": 0,
+      "ipa": "ˈkʌ ku"
+    }
+  },
+  "DEER": {
+    "partOfSpeech": "noun",
+    "definition": "Distinguished from Bovidae by the male's having solid deciduous antlers.",
+    "pronunciation": {
+      "syllables": [
+        "dir"
+      ],
+      "stress": 0,
+      "ipa": "ˈdɪr"
+    }
+  },
+  "DINOSAUR": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous extinct terrestrial reptiles of the Mesozoic era.",
+    "pronunciation": {
+      "syllables": [
+        "dahy",
+        "nuh",
+        "sawr"
+      ],
+      "stress": 0,
+      "ipa": "ˈdaɪ nə sɔr"
+    }
+  },
+  "DIVER": {
+    "partOfSpeech": "noun",
+    "definition": "Large somewhat primitive fish-eating diving bird of the northern hemisphere having webbed feet placed far back.",
+    "pronunciation": {
+      "syllables": [
+        "dahy",
+        "ver"
+      ],
+      "stress": 0,
+      "ipa": "ˈdaɪ vər"
+    }
+  },
+  "ELEPHANT": {
+    "partOfSpeech": "noun",
+    "definition": "Five-toed pachyderm.",
+    "pronunciation": {
+      "syllables": [
+        "e",
+        "luh",
+        "fuhnt"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛ lə fənt"
+    }
+  },
+  "EMPEROR": {
+    "partOfSpeech": "noun",
+    "definition": "Large moth of temperate forests of Eurasia having heavily scaled transparent wings.",
+    "pronunciation": {
+      "syllables": [
+        "em",
+        "per",
+        "er"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛm pər ər"
+    }
+  },
+  "FERRET": {
+    "partOfSpeech": "noun",
+    "definition": "Musteline mammal of prairie regions of United States.",
+    "pronunciation": {
+      "syllables": [
+        "fe",
+        "ruht"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɛ rət"
+    }
+  },
+  "FINCH": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous small songbirds with short stout bills adapted for crushing seeds.",
+    "pronunciation": {
+      "syllables": [
+        "finch"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɪntʃ"
+    }
+  },
+  "FLAMINGO": {
+    "partOfSpeech": "noun",
+    "definition": "Large pink to scarlet web-footed wading bird with down-bent bill.",
+    "pronunciation": {
+      "syllables": [
+        "fluh",
+        "ming",
+        "goh"
+      ],
+      "stress": 1,
+      "ipa": "flə ˈmɪŋ ɡoʊ"
+    }
+  },
+  "FLEA": {
+    "partOfSpeech": "noun",
+    "definition": "Any wingless bloodsucking parasitic insect noted for ability to leap.",
+    "pronunciation": {
+      "syllables": [
+        "flee"
+      ],
+      "stress": 0,
+      "ipa": "ˈfli"
+    }
+  },
+  "FLEDGLING": {
+    "partOfSpeech": "noun",
+    "definition": "Young bird that has just fledged or become capable of flying.",
+    "pronunciation": {
+      "syllables": [
+        "flej",
+        "ling"
+      ],
+      "stress": 0,
+      "ipa": "ˈflɛdʒ lɪŋ"
+    }
+  },
+  "FOWL": {
+    "partOfSpeech": "noun",
+    "definition": "A domesticated gallinaceous bird thought to be descended from the red jungle fowl.",
+    "pronunciation": {
+      "syllables": [
+        "foul"
+      ],
+      "stress": 0,
+      "ipa": "ˈfaʊl"
+    }
+  },
+  "FROG": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various tailless stout-bodied amphibians with long hind limbs for leaping.",
+    "pronunciation": {
+      "syllables": [
+        "frahg"
+      ],
+      "stress": 0,
+      "ipa": "ˈfrɑɡ"
+    }
+  },
+  "GOAT": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous agile ruminants related to sheep but having a beard and straight horns.",
+    "pronunciation": {
+      "syllables": [
+        "goht"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡoʊt"
+    }
+  },
+  "GOLDFISH": {
+    "partOfSpeech": "noun",
+    "definition": "Small golden or orange-red freshwater fishes of Eurasia used as pond or aquarium fishes.",
+    "pronunciation": {
+      "syllables": [
+        "gohl",
+        "dfish"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡoʊl dfɪʃ"
+    }
+  },
+  "GORILLA": {
+    "partOfSpeech": "noun",
+    "definition": "Largest anthropoid ape.",
+    "pronunciation": {
+      "syllables": [
+        "ger",
+        "i",
+        "luh"
+      ],
+      "stress": 1,
+      "ipa": "ɡər ˈɪ lə"
+    }
+  },
+  "GRUNT": {
+    "partOfSpeech": "noun",
+    "definition": "Medium-sized tropical marine food fishes that utter grunting sounds when caught.",
+    "pronunciation": {
+      "syllables": [
+        "gruhnt"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡrʌnt"
+    }
+  },
+  "GUINEA": {
+    "partOfSpeech": "noun",
+    "definition": "A west African bird having dark plumage mottled with white.",
+    "pronunciation": {
+      "syllables": [
+        "gi",
+        "nee"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡɪ ni"
+    }
+  },
+  "HAMSTER": {
+    "partOfSpeech": "noun",
+    "definition": "Short-tailed Old World burrowing rodent with large cheek pouches.",
+    "pronunciation": {
+      "syllables": [
+        "ham",
+        "ster"
+      ],
+      "stress": 0,
+      "ipa": "ˈhæm stər"
+    }
+  },
+  "HEDGEHOG": {
+    "partOfSpeech": "noun",
+    "definition": "Relatively large rodents with sharp erectile bristles mingled with the fur.",
+    "pronunciation": {
+      "syllables": [
+        "hej",
+        "hahg"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɛdʒ hɑɡ"
+    }
+  },
+  "HERRING": {
+    "partOfSpeech": "noun",
+    "definition": "Commercially important food fish of northern waters of both Atlantic and Pacific.",
+    "pronunciation": {
+      "syllables": [
+        "he",
+        "ring"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɛ rɪŋ"
+    }
+  },
+  "HOPPER": {
+    "partOfSpeech": "noun",
+    "definition": "Terrestrial plant-eating insect with hind legs adapted for leaping.",
+    "pronunciation": {
+      "syllables": [
+        "hah",
+        "per"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɑ pər"
+    }
+  },
+  "HORNET": {
+    "partOfSpeech": "noun",
+    "definition": "Large stinging paper wasp.",
+    "pronunciation": {
+      "syllables": [
+        "hawr",
+        "nit"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɔr nɪt"
+    }
+  },
+  "IMPALA": {
+    "partOfSpeech": "noun",
+    "definition": "African antelope with ridged curved horns.",
+    "pronunciation": {
+      "syllables": [
+        "im",
+        "pah",
+        "luh"
+      ],
+      "stress": 1,
+      "ipa": "ɪm ˈpɑ lə"
+    }
+  },
+  "JAGUAR": {
+    "partOfSpeech": "noun",
+    "definition": "A large spotted feline of tropical America similar to the leopard.",
+    "pronunciation": {
+      "syllables": [
+        "jag",
+        "wahr"
+      ],
+      "stress": 0,
+      "ipa": "ˈdʒæɡ wɑr"
+    }
+  },
+  "JELLYFISH": {
+    "partOfSpeech": "noun",
+    "definition": "Large siphonophore having a bladderlike float and stinging tentacles.",
+    "pronunciation": {
+      "syllables": [
+        "je",
+        "lee",
+        "fish"
+      ],
+      "stress": 0,
+      "ipa": "ˈdʒɛ li fɪʃ"
+    }
+  },
+  "KANGAROO": {
+    "partOfSpeech": "noun",
+    "definition": "Any of several herbivorous leaping marsupials of Australia and New Guinea having large powerful hind legs and a long thick tail.",
+    "pronunciation": {
+      "syllables": [
+        "kang",
+        "ger",
+        "oo"
+      ],
+      "stress": 2,
+      "ipa": "kæŋ ɡər ˈu"
+    }
+  },
+  "KOALA": {
+    "partOfSpeech": "noun",
+    "definition": "Sluggish tailless Australian arboreal marsupial with grey furry ears and coat.",
+    "pronunciation": {
+      "syllables": [
+        "koh",
+        "ah",
+        "luh"
+      ],
+      "stress": 1,
+      "ipa": "koʊ ˈɑ lə"
+    }
+  },
+  "LAMB": {
+    "partOfSpeech": "noun",
+    "definition": "Young sheep.",
+    "pronunciation": {
+      "syllables": [
+        "lam"
+      ],
+      "stress": 0,
+      "ipa": "ˈlæm"
+    }
+  },
+  "LEOPARD": {
+    "partOfSpeech": "noun",
+    "definition": "Large feline of African and Asian forests usually having a tawny coat with black spots.",
+    "pronunciation": {
+      "syllables": [
+        "le",
+        "perd"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɛ pərd"
+    }
+  },
+  "LING": {
+    "partOfSpeech": "noun",
+    "definition": "Elongated marine food fish of Greenland and northern Europe.",
+    "pronunciation": {
+      "syllables": [
+        "ling"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɪŋ"
+    }
+  },
+  "LIZA": {
+    "partOfSpeech": "noun",
+    "definition": "Similar to the striped mullet and takes its place in the Caribbean region.",
+    "pronunciation": {
+      "syllables": [
+        "lee",
+        "zuh"
+      ],
+      "stress": 0,
+      "ipa": "ˈli zə"
+    }
+  },
+  "LIZARD": {
+    "partOfSpeech": "noun",
+    "definition": "Relatively long-bodied reptile with usually two pairs of legs and a tapering tail.",
+    "pronunciation": {
+      "syllables": [
+        "li",
+        "zerd"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɪ zərd"
+    }
+  },
+  "LOBSTER": {
+    "partOfSpeech": "noun",
+    "definition": "Any of several edible marine crustaceans of the families Homaridae and Nephropsidae and Palinuridae.",
+    "pronunciation": {
+      "syllables": [
+        "lahb",
+        "ster"
+      ],
+      "stress": 0,
+      "ipa": "ˈlɑb stər"
+    }
+  },
+  "LOCUST": {
+    "partOfSpeech": "noun",
+    "definition": "Migratory grasshoppers of warm regions having short antennae.",
+    "pronunciation": {
+      "syllables": [
+        "loh",
+        "kuhst"
+      ],
+      "stress": 0,
+      "ipa": "ˈloʊ kəst"
+    }
+  },
+  "MACKEREL": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various fishes of the family Scombridae.",
+    "pronunciation": {
+      "syllables": [
+        "ma",
+        "ker",
+        "uhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈmæ kər əl"
+    }
+  },
+  "MAMMOTH": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous extinct elephants widely distributed in the Pleistocene.",
+    "pronunciation": {
+      "syllables": [
+        "ma",
+        "muhth"
+      ],
+      "stress": 0,
+      "ipa": "ˈmæ məθ"
+    }
+  },
+  "MANTIS": {
+    "partOfSpeech": "noun",
+    "definition": "Predacious long-bodied large-eyed insect of warm regions.",
+    "pronunciation": {
+      "syllables": [
+        "man",
+        "tis"
+      ],
+      "stress": 0,
+      "ipa": "ˈmæn tɪs"
+    }
+  },
+  "MOSQUITO": {
+    "partOfSpeech": "noun",
+    "definition": "Two-winged insect whose female has a long proboscis to pierce the skin and suck the blood of humans and animals.",
+    "pronunciation": {
+      "syllables": [
+        "muhs",
+        "kee",
+        "toh"
+      ],
+      "stress": 1,
+      "ipa": "məs ˈki toʊ"
+    }
+  },
+  "MOTH": {
+    "partOfSpeech": "noun",
+    "definition": "Typically crepuscular or nocturnal insect having a stout body and feathery or hairlike antennae.",
+    "pronunciation": {
+      "syllables": [
+        "mawth"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɔθ"
+    }
+  },
+  "NEWT": {
+    "partOfSpeech": "noun",
+    "definition": "Small usually bright-colored semiaquatic salamanders of North America and Europe and northern Asia.",
+    "pronunciation": {
+      "syllables": [
+        "noot"
+      ],
+      "stress": 0,
+      "ipa": "ˈnut"
+    }
+  },
+  "OCTOPUS": {
+    "partOfSpeech": "noun",
+    "definition": "Bottom-living cephalopod having a soft oval body with eight long tentacles.",
+    "pronunciation": {
+      "syllables": [
+        "ahk",
+        "tuh",
+        "poos"
+      ],
+      "stress": 0,
+      "ipa": "ˈɑk tə pʊs"
+    }
+  },
+  "OSTRICH": {
+    "partOfSpeech": "noun",
+    "definition": "Fast-running African flightless bird with two-toed feet.",
+    "pronunciation": {
+      "syllables": [
+        "aws",
+        "trich"
+      ],
+      "stress": 0,
+      "ipa": "ˈɔs trɪtʃ"
+    }
+  },
+  "OTTER": {
+    "partOfSpeech": "noun",
+    "definition": "Freshwater carnivorous mammal having webbed and clawed feet and dark brown fur.",
+    "pronunciation": {
+      "syllables": [
+        "ah",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈɑ tər"
+    }
+  },
+  "OYSTER": {
+    "partOfSpeech": "noun",
+    "definition": "Marine mollusks having a rough irregular shell.",
+    "pronunciation": {
+      "syllables": [
+        "ois",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈɔɪs tər"
+    }
+  },
+  "PANDA": {
+    "partOfSpeech": "noun",
+    "definition": "Large black-and-white herbivorous mammal of bamboo forests of China and Tibet.",
+    "pronunciation": {
+      "syllables": [
+        "pan",
+        "duh"
+      ],
+      "stress": 0,
+      "ipa": "ˈpæn də"
+    }
+  },
+  "PANTHER": {
+    "partOfSpeech": "noun",
+    "definition": "A large spotted feline of tropical America similar to the leopard.",
+    "pronunciation": {
+      "syllables": [
+        "pan",
+        "ther"
+      ],
+      "stress": 0,
+      "ipa": "ˈpæn θər"
+    }
+  },
+  "PARR": {
+    "partOfSpeech": "noun",
+    "definition": "A young salmon up to 2 years old.",
+    "pronunciation": {
+      "syllables": [
+        "pahr"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɑr"
+    }
+  },
+  "PARROT": {
+    "partOfSpeech": "noun",
+    "definition": "Usually brightly colored zygodactyl tropical birds with short hooked beaks and the ability to mimic sounds.",
+    "pronunciation": {
+      "syllables": [
+        "pe",
+        "ruht"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɛ rət"
+    }
+  },
+  "PHEASANT": {
+    "partOfSpeech": "noun",
+    "definition": "Large long-tailed gallinaceous bird native to the Old World but introduced elsewhere.",
+    "pronunciation": {
+      "syllables": [
+        "fe",
+        "zuhnt"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɛ zənt"
+    }
+  },
+  "PUMA": {
+    "partOfSpeech": "noun",
+    "definition": "Large American feline resembling a lion.",
+    "pronunciation": {
+      "syllables": [
+        "poo",
+        "muh"
+      ],
+      "stress": 0,
+      "ipa": "ˈpu mə"
+    }
+  },
+  "QUAIL": {
+    "partOfSpeech": "noun",
+    "definition": "Small gallinaceous game birds.",
+    "pronunciation": {
+      "syllables": [
+        "kweyl"
+      ],
+      "stress": 0,
+      "ipa": "ˈkweɪl"
+    }
+  },
+  "RABBIT": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various burrowing animals of the family Leporidae having long ears and short tails.",
+    "pronunciation": {
+      "syllables": [
+        "ra",
+        "buht"
+      ],
+      "stress": 0,
+      "ipa": "ˈræ bət"
+    }
+  },
+  "RACER": {
+    "partOfSpeech": "noun",
+    "definition": "An animal that races.",
+    "pronunciation": {
+      "syllables": [
+        "rey",
+        "ser"
+      ],
+      "stress": 0,
+      "ipa": "ˈreɪ sər"
+    }
+  },
+  "RAPTOR": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous carnivorous birds that hunt and kill other animals.",
+    "pronunciation": {
+      "syllables": [
+        "rap",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈræp tər"
+    }
+  },
+  "REINDEER": {
+    "partOfSpeech": "noun",
+    "definition": "Arctic deer with large antlers in both sexes.",
+    "pronunciation": {
+      "syllables": [
+        "reyn",
+        "dir"
+      ],
+      "stress": 0,
+      "ipa": "ˈreɪn dɪr"
+    }
+  },
+  "RHEA": {
+    "partOfSpeech": "noun",
+    "definition": "Smaller of two tall fast-running flightless birds similar to ostriches but three-toed.",
+    "pronunciation": {
+      "syllables": [
+        "ree",
+        "uh"
+      ],
+      "stress": 0,
+      "ipa": "ˈri ə"
+    }
+  },
+  "ROACH": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous chiefly nocturnal insects.",
+    "pronunciation": {
+      "syllables": [
+        "rohch"
+      ],
+      "stress": 0,
+      "ipa": "ˈroʊtʃ"
+    }
+  },
+  "ROOSTER": {
+    "partOfSpeech": "noun",
+    "definition": "Adult male chicken.",
+    "pronunciation": {
+      "syllables": [
+        "roos",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈrus tər"
+    }
+  },
+  "RUFF": {
+    "partOfSpeech": "noun",
+    "definition": "Common Eurasian sandpiper.",
+    "pronunciation": {
+      "syllables": [
+        "ruhf"
+      ],
+      "stress": 0,
+      "ipa": "ˈrʌf"
+    }
+  },
+  "SAWYER": {
+    "partOfSpeech": "noun",
+    "definition": "Any of several beetles whose larvae bore holes in dead or dying trees especially conifers.",
+    "pronunciation": {
+      "syllables": [
+        "saw",
+        "yer"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɔ jər"
+    }
+  },
+  "SEAL": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous marine mammals that come on shore to breed.",
+    "pronunciation": {
+      "syllables": [
+        "seel"
+      ],
+      "stress": 0,
+      "ipa": "ˈsil"
+    }
+  },
+  "SERPENT": {
+    "partOfSpeech": "noun",
+    "definition": "Limbless scaly elongate reptile.",
+    "pronunciation": {
+      "syllables": [
+        "sur",
+        "puhnt"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɜr pənt"
+    }
+  },
+  "SHEEP": {
+    "partOfSpeech": "noun",
+    "definition": "Woolly usually horned ruminant mammal related to the goat.",
+    "pronunciation": {
+      "syllables": [
+        "sheep"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃip"
+    }
+  },
+  "SHELLFISH": {
+    "partOfSpeech": "noun",
+    "definition": "Invertebrate having a soft unsegmented body usually enclosed in a shell.",
+    "pronunciation": {
+      "syllables": [
+        "shel",
+        "fish"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃɛl fɪʃ"
+    }
+  },
+  "SHRIMP": {
+    "partOfSpeech": "noun",
+    "definition": "Small slender-bodied chiefly marine decapod crustaceans with a long tail and single pair of pincers.",
+    "pronunciation": {
+      "syllables": [
+        "shrimp"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃrɪmp"
+    }
+  },
+  "SIERRA": {
+    "partOfSpeech": "noun",
+    "definition": "A Spanish mackerel of western North America.",
+    "pronunciation": {
+      "syllables": [
+        "see",
+        "e",
+        "ruh"
+      ],
+      "stress": 1,
+      "ipa": "si ˈɛ rə"
+    }
+  },
+  "SLATER": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various small terrestrial isopods having a flat elliptical segmented body.",
+    "pronunciation": {
+      "syllables": [
+        "sley",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈsleɪ tər"
+    }
+  },
+  "SLEEPER": {
+    "partOfSpeech": "noun",
+    "definition": "Tropical fish that resembles a goby and rests quietly on the bottom in shallow water.",
+    "pronunciation": {
+      "syllables": [
+        "slee",
+        "per"
+      ],
+      "stress": 0,
+      "ipa": "ˈsli pər"
+    }
+  },
+  "SLOTH": {
+    "partOfSpeech": "noun",
+    "definition": "Any of several slow-moving arboreal mammals of South America and Central America.",
+    "pronunciation": {
+      "syllables": [
+        "slohth"
+      ],
+      "stress": 0,
+      "ipa": "ˈsloʊθ"
+    }
+  },
+  "SLUG": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various terrestrial gastropods having an elongated slimy body and no external shell.",
+    "pronunciation": {
+      "syllables": [
+        "sluhg"
+      ],
+      "stress": 0,
+      "ipa": "ˈslʌɡ"
+    }
+  },
+  "SNAIL": {
+    "partOfSpeech": "noun",
+    "definition": "Freshwater or marine or terrestrial gastropod mollusk usually having an external enclosing spiral shell.",
+    "pronunciation": {
+      "syllables": [
+        "sneyl"
+      ],
+      "stress": 0,
+      "ipa": "ˈsneɪl"
+    }
+  },
+  "SNAPPER": {
+    "partOfSpeech": "noun",
+    "definition": "Australian food fish having a pinkish body with blue spots.",
+    "pronunciation": {
+      "syllables": [
+        "sna",
+        "per"
+      ],
+      "stress": 0,
+      "ipa": "ˈsnæ pər"
+    }
+  },
+  "SOLDIER": {
+    "partOfSpeech": "noun",
+    "definition": "A wingless sterile ant or termite having a large head and powerful jaws adapted for defending the colony.",
+    "pronunciation": {
+      "syllables": [
+        "sohl",
+        "jer"
+      ],
+      "stress": 0,
+      "ipa": "ˈsoʊl dʒər"
+    }
+  },
+  "SPARROW": {
+    "partOfSpeech": "noun",
+    "definition": "Any of several small dull-colored singing birds feeding on seeds or insects.",
+    "pronunciation": {
+      "syllables": [
+        "spe",
+        "roh"
+      ],
+      "stress": 0,
+      "ipa": "ˈspɛ roʊ"
+    }
+  },
+  "SPIDER": {
+    "partOfSpeech": "noun",
+    "definition": "Predatory arachnid with eight legs, two poison fangs, two feelers, and usually two silk-spinning organs at the back end of the body.",
+    "pronunciation": {
+      "syllables": [
+        "spahy",
+        "der"
+      ],
+      "stress": 0,
+      "ipa": "ˈspaɪ dər"
+    }
+  },
+  "SPRINGER": {
+    "partOfSpeech": "noun",
+    "definition": "A cow about to give birth.",
+    "pronunciation": {
+      "syllables": [
+        "spri",
+        "nger"
+      ],
+      "stress": 0,
+      "ipa": "ˈsprɪ ŋər"
+    }
+  },
+  "SQUID": {
+    "partOfSpeech": "noun",
+    "definition": "Widely distributed fast-moving ten-armed cephalopod mollusk having a long tapered body with triangular tail fins.",
+    "pronunciation": {
+      "syllables": [
+        "skwid"
+      ],
+      "stress": 0,
+      "ipa": "ˈskwɪd"
+    }
+  },
+  "SQUIRREL": {
+    "partOfSpeech": "noun",
+    "definition": "A kind of arboreal rodent having a long bushy tail.",
+    "pronunciation": {
+      "syllables": [
+        "skwur",
+        "uhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈskwɜr əl"
+    }
+  },
+  "STAG": {
+    "partOfSpeech": "noun",
+    "definition": "A male deer, especially an adult male red deer.",
+    "pronunciation": {
+      "syllables": [
+        "stag"
+      ],
+      "stress": 0,
+      "ipa": "ˈstæɡ"
+    }
+  },
+  "STARFISH": {
+    "partOfSpeech": "noun",
+    "definition": "Echinoderms characterized by five arms extending from a central disk.",
+    "pronunciation": {
+      "syllables": [
+        "stahr",
+        "fish"
+      ],
+      "stress": 0,
+      "ipa": "ˈstɑr fɪʃ"
+    }
+  },
+  "STARLING": {
+    "partOfSpeech": "noun",
+    "definition": "Gregarious birds native to the Old World.",
+    "pronunciation": {
+      "syllables": [
+        "stahr",
+        "ling"
+      ],
+      "stress": 0,
+      "ipa": "ˈstɑr lɪŋ"
+    }
+  },
+  "SUCKER": {
+    "partOfSpeech": "noun",
+    "definition": "Mostly North American freshwater fishes with a thick-lipped mouth for feeding by suction.",
+    "pronunciation": {
+      "syllables": [
+        "suh",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈsʌ kər"
+    }
+  },
+  "SWALLOW": {
+    "partOfSpeech": "noun",
+    "definition": "Small long-winged songbird noted for swift graceful flight and the regularity of its migrations.",
+    "pronunciation": {
+      "syllables": [
+        "swah",
+        "loh"
+      ],
+      "stress": 0,
+      "ipa": "ˈswɑ loʊ"
+    }
+  },
+  "SWIFT": {
+    "partOfSpeech": "noun",
+    "definition": "A small bird that resembles a swallow and is noted for its rapid flight.",
+    "pronunciation": {
+      "syllables": [
+        "swift"
+      ],
+      "stress": 0,
+      "ipa": "ˈswɪft"
+    }
+  },
+  "TIGER": {
+    "partOfSpeech": "noun",
+    "definition": "Large feline of forests in most of Asia having a tawny coat with black stripes.",
+    "pronunciation": {
+      "syllables": [
+        "tahy",
+        "ger"
+      ],
+      "stress": 0,
+      "ipa": "ˈtaɪ ɡər"
+    }
+  },
+  "TINKER": {
+    "partOfSpeech": "noun",
+    "definition": "Small mackerel found nearly worldwide.",
+    "pronunciation": {
+      "syllables": [
+        "ting",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈtɪŋ kər"
+    }
+  },
+  "TOAD": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various tailless stout-bodied amphibians with long hind limbs for leaping.",
+    "pronunciation": {
+      "syllables": [
+        "tohd"
+      ],
+      "stress": 0,
+      "ipa": "ˈtoʊd"
+    }
+  },
+  "TORPEDO": {
+    "partOfSpeech": "noun",
+    "definition": "Any sluggish bottom-dwelling ray of the order Torpediniformes having a rounded body and electric organs on each side of the head capable of emitting strong electric discharges.",
+    "pronunciation": {
+      "syllables": [
+        "tawr",
+        "pee",
+        "doh"
+      ],
+      "stress": 1,
+      "ipa": "tɔr ˈpi doʊ"
+    }
+  },
+  "TROUT": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various game and food fishes of cool fresh waters mostly smaller than typical salmons.",
+    "pronunciation": {
+      "syllables": [
+        "trout"
+      ],
+      "stress": 0,
+      "ipa": "ˈtraʊt"
+    }
+  },
+  "TUNA": {
+    "partOfSpeech": "noun",
+    "definition": "Any very large marine food and game fish of the genus Thunnus.",
+    "pronunciation": {
+      "syllables": [
+        "too",
+        "nuh"
+      ],
+      "stress": 0,
+      "ipa": "ˈtu nə"
+    }
+  },
+  "VIPER": {
+    "partOfSpeech": "noun",
+    "definition": "Venomous Old World snakes characterized by hollow venom-conducting fangs in the upper jaw.",
+    "pronunciation": {
+      "syllables": [
+        "vahy",
+        "per"
+      ],
+      "stress": 0,
+      "ipa": "ˈvaɪ pər"
+    }
+  },
+  "WASP": {
+    "partOfSpeech": "noun",
+    "definition": "Social or solitary hymenopterans typically having a slender body with the abdomen attached by a narrow stalk and having a formidable sting.",
+    "pronunciation": {
+      "syllables": [
+        "wahsp"
+      ],
+      "stress": 0,
+      "ipa": "ˈwɑsp"
+    }
+  },
+  "WEASEL": {
+    "partOfSpeech": "noun",
+    "definition": "Small carnivorous mammal with short legs and elongated body and neck.",
+    "pronunciation": {
+      "syllables": [
+        "wee",
+        "zuhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈwi zəl"
+    }
+  },
+  "WHIFF": {
+    "partOfSpeech": "noun",
+    "definition": "A lefteye flounder found in coastal waters from New England to Brazil.",
+    "pronunciation": {
+      "syllables": [
+        "wif"
+      ],
+      "stress": 0,
+      "ipa": "ˈwɪf"
+    }
+  },
+  "WHISTLER": {
+    "partOfSpeech": "noun",
+    "definition": "Large North American mountain marmot.",
+    "pronunciation": {
+      "syllables": [
+        "wis",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈwɪs lər"
+    }
+  },
+  "WHITING": {
+    "partOfSpeech": "noun",
+    "definition": "A small fish of the genus Sillago.",
+    "pronunciation": {
+      "syllables": [
+        "wahy",
+        "ting"
+      ],
+      "stress": 0,
+      "ipa": "ˈwaɪ tɪŋ"
+    }
+  },
+  "WOLF": {
+    "partOfSpeech": "noun",
+    "definition": "Any of various predatory carnivorous canine mammals of North America and Eurasia that usually hunt in packs.",
+    "pronunciation": {
+      "syllables": [
+        "woolf"
+      ],
+      "stress": 0,
+      "ipa": "ˈwʊlf"
+    }
+  },
+  "WORM": {
+    "partOfSpeech": "noun",
+    "definition": "Any of numerous relatively small elongated soft-bodied animals especially of the phyla Annelida and Chaetognatha and Nematoda and Nemertea and Platyhelminthes.",
+    "pronunciation": {
+      "syllables": [
+        "wurm"
+      ],
+      "stress": 0,
+      "ipa": "ˈwɜrm"
+    }
+  },
+  "ZEBRA": {
+    "partOfSpeech": "noun",
+    "definition": "Any of several fleet black-and-white striped African equines.",
+    "pronunciation": {
+      "syllables": [
+        "zeeb",
+        "ruh"
+      ],
+      "stress": 0,
+      "ipa": "ˈzib rə"
+    }
+  }
+}

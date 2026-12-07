@@ -3,6 +3,11 @@
 import type { Dispatch, ReactNode } from "react";
 import type { Category } from "@/features/categories";
 import { Keyboard } from "@/shared/Keyboard";
+import { useSettings } from "@/shared/useSettings";
+import type { KeyboardMode } from "@/lib/settings";
+
+/** Auto: phones only (hidden from tablet width up). */
+const KEYBOARD_CLASS: Record<KeyboardMode, string> = { auto: "md:hidden", always: "", never: "hidden" };
 import { clockColor, clockInk, formatClock } from "@/lib/timer";
 import { GAME_MS, msLeft, requiredLetter, totalScore, type Action, type GameState } from "./reducer";
 import { CategoryPill, ChainList, Legend } from "./parts";
@@ -15,6 +20,7 @@ type Props = {
 };
 
 export function PlayScreen({ state, dispatch, category }: Props) {
+  const settings = useSettings();
   const left = msLeft(state);
   const secs = left / 1000;
   const color = clockColor(secs);
@@ -141,7 +147,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
         </div>
 
         <Keyboard
-          className="md:hidden"
+          className={KEYBOARD_CLASS[settings.keyboard]}
           passUsed={state.passUsed}
           onLetter={(l) => dispatch({ type: "type", letter: l })}
           onBack={() => dispatch({ type: "back" })}

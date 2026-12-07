@@ -78,3 +78,386 @@ body {
   background: var(--color-ink);
   color: var(--color-paper);
 }
+
+/* ---------- Living backgrounds (shared/Ambient.tsx) ---------- */
+
+/* A star (or stitched star) flares up, then fades. */
+.amb-flare {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: amb-flare 1.7s ease-in-out both;
+}
+@keyframes amb-flare {
+  0% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; transform: scale(1.6); }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+
+/* Shooting star: streaks across and fades. */
+.amb-shoot {
+  animation: amb-shoot 1.3s ease-in both;
+}
+@keyframes amb-shoot {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+
+/* Constellations: stars appear, lines draw between them, the name fades in, then all fade out (8 s). */
+.amb-cstar {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: amb-cstar 8s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-cstar {
+  0% { opacity: 0; transform: scale(0.3); }
+  10% { opacity: 1; transform: scale(1.5); }
+  18% { transform: scale(1); }
+  80% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+.amb-line {
+  stroke-dasharray: 1;
+  animation: amb-line 8s ease-out both;
+}
+@keyframes amb-line {
+  0%, 12% { stroke-dashoffset: 1; opacity: 1; }
+  35% { stroke-dashoffset: 0; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.amb-label {
+  animation: amb-label 8s ease-out both;
+}
+@keyframes amb-label {
+  0%, 30% { opacity: 0; }
+  42%, 80% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* Trees: a constant gentle sway, plus a stronger one when a breeze passes. */
+.amb-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: amb-sway var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+@keyframes amb-sway {
+  from { transform: rotate(-0.6deg); }
+  to { transform: rotate(0.6deg); }
+}
+.amb-gust,
+.amb-gust-far {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: amb-gust 3.4s ease-in-out both;
+  animation-delay: var(--delay);
+}
+.amb-gust-far {
+  animation-name: amb-gust-far;
+}
+/* --amp is the wind strength: 1 for a normal breeze, up to 3.6 after a Legendary word. */
+@keyframes amb-gust {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(calc(2.6deg * var(--amp, 1))); }
+  42% { transform: rotate(calc(-1.2deg * var(--amp, 1))); }
+  62% { transform: rotate(calc(0.9deg * var(--amp, 1))); }
+  82% { transform: rotate(calc(-0.3deg * var(--amp, 1))); }
+}
+@keyframes amb-gust-far {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(calc(1.4deg * var(--amp, 1))); }
+  55% { transform: rotate(calc(-0.6deg * var(--amp, 1))); }
+  80% { transform: rotate(calc(0.3deg * var(--amp, 1))); }
+}
+
+/* Fireflies wander and blink; the wisp bobs. */
+.amb-firefly {
+  animation: amb-firefly var(--d) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+@keyframes amb-firefly {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  30% { opacity: 1; }
+  50% { opacity: 0.35; transform: translate(var(--dx), var(--dy)); }
+  70% { opacity: 1; }
+}
+/* Bats: wings beat from the shoulder, each bat dips and rises on its own. */
+/* A bat's wing seen from the side: sweeps from raised above the body to down below it. */
+.amb-sidewing {
+  transform-origin: 0 0;
+  animation: amb-sidewing var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-sidewing {
+  from { transform: scaleY(1) rotate(0deg); }
+  to { transform: scaleY(-0.9) rotate(-12deg); }
+}
+.amb-batbob {
+  animation: amb-batbob var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-batbob {
+  from { transform: translate(0, -3px); }
+  to { transform: translate(2px, 3px); }
+}
+
+/* The owl: wings beat in flight; eyes blink now and then. */
+.amb-flap {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: amb-flap 0.3s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.7); }
+}
+.amb-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: amb-blink 3.4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  92% { transform: scaleY(0.08); }
+  96% { transform: scaleY(1); }
+}
+
+/* The campfire: flames flicker, the glow breathes, embers float up, a faint smoke trail rises and drifts. */
+.amb-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: amb-flame var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-flame {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(0.94, 1.12) skewX(-4deg); }
+  65% { transform: scale(1.04, 0.92) skewX(3deg); }
+  100% { transform: scale(0.97, 1.06) skewX(-2deg); }
+}
+.amb-fireglow {
+  animation: amb-fireglow 1.6s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-fireglow {
+  0% { opacity: 0.12; }
+  40% { opacity: 0.22; }
+  70% { opacity: 0.15; }
+  100% { opacity: 0.2; }
+}
+.amb-ember {
+  opacity: 0;
+  animation: amb-ember 2.4s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-ember {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -34px); }
+}
+.amb-campsmoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: amb-campsmoke 9s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-campsmoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15% { opacity: 0.14; }
+  100% { opacity: 0; transform: translate(14px, -80px) scale(3); }
+}
+.amb-bob {
+  animation: amb-bob 6s ease-in-out infinite alternate;
+}
+@keyframes amb-bob {
+  to { transform: translateY(-8px); }
+}
+
+/* Aurora ribbons glow brighter and dimmer (no side-to-side movement; the slide below moves them). */
+.amb-ribbon {
+  animation: amb-ribbon var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-ribbon {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+/* The whole aurora glides steadily from right to left across the sky: one ribbon length (480 units) every 2 minutes, looping seamlessly. */
+.amb-slide {
+  animation: amb-slide 120s linear infinite;
+}
+@keyframes amb-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-480px); }
+}
+
+/* Tapestry fabric drifts diagonally from top right to bottom left, one tile (96px) at a time, looping seamlessly. */
+.amb-drift {
+  animation: amb-drift 6s linear infinite;
+}
+@keyframes amb-drift {
+  to { transform: translate(-96px, 96px); }
+}
+
+/* Storybook windows: always lit, with a soft candle flicker. */
+.amb-candle {
+  animation: amb-candle var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+@keyframes amb-candle {
+  0% { opacity: 1; }
+  40% { opacity: 0.82; }
+  55% { opacity: 0.95; }
+  100% { opacity: 0.88; }
+}
+
+/* Faint chimney smoke rising and drifting with the wind. */
+.amb-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: amb-smoke 7.6s ease-out infinite;
+  animation-delay: var(--delay);
+}
+@keyframes amb-smoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15% { opacity: 0.22; }
+  100% { opacity: 0; transform: translate(22px, -95px) scale(2.8); }
+}
+
+/* Night animals: legs swing at the hip and fold at the knee. Each gait has its own stride:
+   how far the legs reach, how long a foot stays on the ground, and how high the leg folds. */
+.amb-hip,
+.amb-knee {
+  transform-origin: 0 0;
+  animation-duration: var(--cycle);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: var(--phase-delay);
+}
+.amb-hip-walk { animation-name: amb-hip-walk; }
+.amb-knee-walk { animation-name: amb-knee-walk; }
+.amb-hip-trot { animation-name: amb-hip-trot; }
+.amb-knee-trot { animation-name: amb-knee-trot; }
+.amb-hip-gallop { animation-name: amb-hip-gallop; }
+.amb-knee-gallop { animation-name: amb-knee-gallop; }
+.amb-hip-hop { animation-name: amb-hip-hop; }
+.amb-knee-hop { animation-name: amb-knee-hop; }
+/* Walk: foot down 60% of the stride, small steps. */
+@keyframes amb-hip-walk { 0%, 100% { transform: rotate(-22deg); } 60% { transform: rotate(20deg); } }
+@keyframes amb-knee-walk { 0%, 58%, 100% { transform: rotate(0); } 78% { transform: rotate(45deg); } }
+/* Trot: foot down half the stride, longer reach, higher fold. */
+@keyframes amb-hip-trot { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(24deg); } }
+@keyframes amb-knee-trot { 0%, 48%, 100% { transform: rotate(0); } 72% { transform: rotate(60deg); } }
+/* Gallop: short contact, legs stretch far forward and back. */
+@keyframes amb-hip-gallop { 0%, 100% { transform: rotate(-38deg); } 40% { transform: rotate(34deg); } }
+@keyframes amb-knee-gallop { 0%, 38%, 100% { transform: rotate(0); } 62% { transform: rotate(75deg); } }
+/* Hop: back legs push off together, front legs land together. */
+@keyframes amb-hip-hop { 0%, 100% { transform: rotate(-30deg); } 45% { transform: rotate(28deg); } }
+@keyframes amb-knee-hop { 0%, 43%, 100% { transform: rotate(0); } 65% { transform: rotate(55deg); } }
+.amb-rock {
+  transform-origin: 0 0;
+  animation: amb-rock var(--rockd) ease-in-out infinite alternate;
+}
+@keyframes amb-rock {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+.amb-gait-bob {
+  animation: amb-gait-bob var(--bobd) ease-in-out infinite alternate;
+}
+@keyframes amb-gait-bob {
+  to { transform: translateY(var(--bob)); }
+}
+.amb-head {
+  transform-origin: 0 0;
+  transition: transform 0.7s ease;
+}
+.amb-grazing .amb-hip,
+.amb-grazing .amb-knee,
+.amb-grazing .amb-rock {
+  animation-play-state: paused;
+}
+.amb-grazing .amb-gait-bob {
+  animation: none;
+}
+.amb-grazing .amb-head {
+  transform: rotate(var(--graze));
+  animation: amb-nibble 0.45s 0.8s ease-in-out infinite alternate;
+}
+@keyframes amb-nibble {
+  from { transform: rotate(var(--graze)); }
+  to { transform: rotate(calc(var(--graze) - 8deg)); }
+}
+
+/* The digging bear: front paws scoop fast; asleep, the belly rises and falls; Zs drift up; dirt flies. */
+.amb-dig {
+  transform-origin: 0 0;
+  animation: amb-dig 0.32s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-dig {
+  from { transform: rotate(-50deg); }
+  to { transform: rotate(30deg); }
+}
+/* Back legs kicking dirt out behind: a quick push back, then recover. */
+.amb-kick {
+  transform-origin: 0 0;
+  animation: amb-kick 0.45s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-kick {
+  0%, 100% { transform: rotate(-10deg); }
+  35% { transform: rotate(55deg); }
+  55% { transform: rotate(40deg); }
+}
+.amb-kickdirt {
+  animation: amb-kickdirt 0.45s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-kickdirt {
+  0% { transform: translate(0, 0); opacity: 0.9; }
+  100% { transform: translate(-16px, -6px); opacity: 0; }
+}
+.amb-breathe {
+  transform-origin: 0 0;
+  animation: amb-breathe 4.2s ease-in-out infinite;
+}
+@keyframes amb-breathe {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(1.08); }
+}
+.amb-z {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: amb-z 4.2s ease-out infinite;
+  animation-delay: var(--delay);
+}
+@keyframes amb-z {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--zx), var(--zy)) scale(1.3); }
+}
+.amb-dirt {
+  animation: amb-dirt 0.7s ease-out infinite;
+  animation-delay: var(--delay);
+}
+@keyframes amb-dirt {
+  0% { transform: translate(0, 0); opacity: 1; }
+  50% { transform: translate(calc(var(--dx) * 0.5), var(--dy)); }
+  100% { transform: translate(var(--dx), 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="amb-"] {
+    animation: none !important;
+  }
+}
