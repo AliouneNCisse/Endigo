@@ -106,7 +106,16 @@ function errorText(reason: Extract<MoveResult, { ok: false }>["reason"], categor
   }
 }
 
-export function createReducer(category: Category) {
+/** Player settings the game rules depend on. */
+export type GameOptions = {
+  autocorrect: boolean;
+  /** Empty the box after a rejected word that has no suggestion. */
+  clearWrong: boolean;
+  revealMs: number;
+};
+const DEFAULT_OPTIONS: GameOptions = { autocorrect: true, clearWrong: false, revealMs: REVEAL_MS };
+
+export function createReducer(category: Category, options: GameOptions = DEFAULT_OPTIONS) {
   const playable = playableWords(category);
   const words = new Set(Object.keys(playable));
   const canonical = (w: string) => canonicalOf(category, w);
@@ -115,7 +124,7 @@ export function createReducer(category: Category) {
     switch (action.type) {
       case "reveal":
         if (state.phase !== "ready") return state;
-        return { ...state, phase: "reveal", revealEndsAt: action.now + REVEAL_MS, now: action.now };
+        return { ...state, phase: "reveal", revealEndsAt: action.now + options.revealMs, now: action.now };
 
       case "start":
         if (state.phase !== "ready" && state.phase !== "reveal") return state;
@@ -170,6 +179,7 @@ export function createReducer(category: Category) {
           if (result.reason === "not-in-category" && category.general?.includes(letter + state.input)) {
             return {
               ...state,
+              input: options.clearWrong ? "" : state.input,
               message: "Be more specific",
               messageKind: "error",
               messageId: state.messageId + 1,
@@ -178,7 +188,7 @@ export function createReducer(category: Category) {
           }
           // Misspelled? Offer the nearest word within 1-2 typos.
           const suggested =
-            result.reason === "not-in-category"
+            options.autocorrect && result.reason === "not-in-category"
               ? nearestWord(letter + state.input, playable, {
                   startsWith: letter,
                   // Skip anything that's the same animal as a word already played.
@@ -189,6 +199,7 @@ export function createReducer(category: Category) {
               : null;
           return {
             ...state,
+            input: options.clearWrong && !suggested ? "" : state.input,
             message: suggested
               ? `Did you mean ${suggested}? Press Enter to use it`
               : errorText(result.reason, category),

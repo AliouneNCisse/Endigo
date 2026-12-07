@@ -184,6 +184,94 @@ body {
   50% { opacity: 0.35; transform: translate(var(--dx), var(--dy)); }
   70% { opacity: 1; }
 }
+/* Bats: wings beat from the shoulder, each bat dips and rises on its own. */
+/* A bat's wing seen from the side: sweeps from raised above the body to down below it. */
+.amb-sidewing {
+  transform-origin: 0 0;
+  animation: amb-sidewing var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-sidewing {
+  from { transform: scaleY(1) rotate(0deg); }
+  to { transform: scaleY(-0.9) rotate(-12deg); }
+}
+.amb-batbob {
+  animation: amb-batbob var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-batbob {
+  from { transform: translate(0, -3px); }
+  to { transform: translate(2px, 3px); }
+}
+
+/* The owl: wings beat in flight; eyes blink now and then. */
+.amb-flap {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: amb-flap 0.3s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.7); }
+}
+.amb-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: amb-blink 3.4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  92% { transform: scaleY(0.08); }
+  96% { transform: scaleY(1); }
+}
+
+/* The campfire: flames flicker, the glow breathes, embers float up, a faint smoke trail rises and drifts. */
+.amb-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: amb-flame var(--d) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-flame {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(0.94, 1.12) skewX(-4deg); }
+  65% { transform: scale(1.04, 0.92) skewX(3deg); }
+  100% { transform: scale(0.97, 1.06) skewX(-2deg); }
+}
+.amb-fireglow {
+  animation: amb-fireglow 1.6s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-fireglow {
+  0% { opacity: 0.12; }
+  40% { opacity: 0.22; }
+  70% { opacity: 0.15; }
+  100% { opacity: 0.2; }
+}
+.amb-ember {
+  opacity: 0;
+  animation: amb-ember 2.4s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-ember {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -34px); }
+}
+.amb-campsmoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: amb-campsmoke 9s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes amb-campsmoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15% { opacity: 0.14; }
+  100% { opacity: 0; transform: translate(14px, -80px) scale(3); }
+}
 .amb-bob {
   animation: amb-bob 6s ease-in-out infinite alternate;
 }
@@ -210,12 +298,12 @@ body {
   to { transform: translateX(-480px); }
 }
 
-/* Tapestry fabric drifts one tile (96px) diagonally, then loops seamlessly. */
+/* Tapestry fabric drifts diagonally from top right to bottom left, one tile (96px) at a time, looping seamlessly. */
 .amb-drift {
-  animation: amb-drift 90s linear infinite;
+  animation: amb-drift 6s linear infinite;
 }
 @keyframes amb-drift {
-  to { transform: translate(96px, 96px); }
+  to { transform: translate(-96px, 96px); }
 }
 
 /* Storybook windows: always lit, with a soft candle flicker. */

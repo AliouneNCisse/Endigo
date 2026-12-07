@@ -86,6 +86,25 @@ describe("game reducer", () => {
     expect(p.endAt).toBe(500 + GAME_MS);
   });
 
+  it("clears a wrong word only when the setting is on and nothing is suggested", () => {
+    const strict = createReducer(category, { autocorrect: true, clearWrong: true, revealMs: REVEAL_MS });
+    const go = (r: typeof reducer, s: GameState, ...as: Action[]) => as.reduce(r, s);
+    const start = run(initialState("FALCON"), { type: "start", now: 0 });
+
+    const nonsense = go(strict, start, ...typeWord("QQQQ"));
+    expect(nonsense.input).toBe("");
+    expect(nonsense.messageKind).toBe("error");
+
+    // A close misspelling still gets its "Did you mean …?" and keeps the letters.
+    const typo = go(strict, start, ...typeWord("ARWAL"));
+    expect(typo.suggestion?.word).toBe("NARWHAL");
+    expect(typo.input).toBe("ARWAL");
+
+    // Off (the default): the wrong word stays so it can be fixed.
+    const kept = run(start, ...typeWord("QQQQ"));
+    expect(kept.input).toBe("QQQQ");
+  });
+
   it("autocorrects: 1st Enter suggests, 2nd fills it in, 3rd submits", () => {
     const start = run(initialState("FALCON"), { type: "start", now: 0 });
     const offered = run(start, ...typeWord("ARWAL"));

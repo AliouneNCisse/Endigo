@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
+import { useSettings } from "./useSettings";
 import type { Tier } from "@/lib/scoring";
 import {
   ANIMALS,
   BEAR_DIG_EVENT,
   BURROW,
   GAITS,
+  CAMPFIRE,
   CHIMNEYS,
   RIDGE,
   WINDOWS,
@@ -18,7 +20,14 @@ import {
   between,
   breezeStrength,
   makeFireflies,
+  makeOwlVisit,
+  makeBatColonyVisit,
+  batColonySeconds,
+  type BatColonyVisit,
+  batFlockSeconds,
+  type BatFlock,
   makeForest,
+  owlTimeline,
   makeShootingStar,
   makeStars,
   crossingFor,
@@ -34,6 +43,7 @@ import {
   type Sky,
   type Tree,
   type AnimalKind,
+  type OwlVisit,
   type Pace,
   type DigPlan,
   type Walker,
@@ -45,7 +55,8 @@ import {
  * and chimney smoke. Each kind of event runs on its own random timer, so two
  * of them only line up by coincidence.
  *
- * Turned off (only the still picture shows) when the device asks for reduced motion.
+ * Turned off (only the still picture shows) when the device asks for reduced motion,
+ * or when the player switches off "Moving background" in Settings.
  */
 /** The player's latest word: `id` changes with every new word. */
 export type WordGust = { id: number; tier: Tier };
@@ -53,7 +64,8 @@ export type WordGust = { id: number; tier: Tier };
 export function Ambient({ id, word }: { id: BackgroundId; word?: WordGust }) {
   const wide = useMedia("(min-width: 768px)");
   const still = useMedia("(prefers-reduced-motion: reduce)");
-  if (still) return null;
+  const { motion } = useSettings();
+  if (still || !motion) return null;
   // Remount when the layout changes so every timer starts fresh.
   return <Scene key={`${id}-${wide}`} id={id} wide={wide} word={word} />;
 }
@@ -71,6 +83,7 @@ function Scene({ id, wide, word }: { id: BackgroundId; wide: boolean; word?: Wor
       {id === "aurora" && <AuroraRibbons size={size} />}
       {id === "tapestry" && <Tapestry size={size} />}
       {sky && <StarrySky id={id} size={size} sky={sky} />}
+      {(id === "fireflies" || id === "storybook" || id === "aurora") && <BatColony size={size} />}
       {id === "fireflies" && <Forest size={size} word={word} />}
       {id === "storybook" && <LitWindows wide={wide} />}
       {id === "storybook" && <ChimneySmoke wide={wide} />}
@@ -169,6 +182,102 @@ function Shooting({ s }: { s: ShootingStar }) {
   );
 }
 
+/* ------------------------------------------------------------------- bats */
+
+/** A bat seen from the side, facing right: a slim body with tail and feet, a small head and pointed ears. */
+const BAT_BODY =
+  "M-2.4 0.2 a2.4 0.75 0 1 0 4.8 0 a2.4 0.75 0 1 0 -4.8 0 Z M1.7 -0.2 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0 Z M2.3 -0.8 L2.15 -1.9 L2.8 -0.9 Z M-2.2 0.5 L-3.4 1.1 L-2.3 0.8 Z";
+/**
+ * One big wing from the side, hinged at the shoulder (0, 0) and raised: the arm runs out to the wrist
+ * (with a little thumb claw), the fingers fan out from there, and the membrane between them dips in
+ * scallops along the edge, like a real bat's.
+ */
+const BAT_WING = "M0 0 L-2.4 -4.6 L-4.6 -7.8 L-5 -8.6 L-4.9 -7.7 L-9.8 -6.4 Q-8.2 -4.8 -9.2 -3 Q-7.4 -2.6 -7.2 -0.8 Q-5 -1.2 -3.2 0.6 Z";
+/** The finger bones showing through the wing. */
+const BAT_BONES = "M-4.6 -7.8 L-9.2 -3 M-4.6 -7.8 L-7.2 -0.8";
+
+/** Every 40–90 s (the first after 10–25 s) a colony of bats circles round: past in front, then back behind, smaller. */
+function BatColony({ size }: { size: Size }) {
+  const visits = useSpawner(
+    [40000, 90000],
+    (v: BatColonyVisit & { startedAt: number }) => batColonySeconds(v) * 1000 + 300,
+    () => ({ ...makeBatColonyVisit(size, Math.random), startedAt: performance.now() }),
+    [10000, 25000]
+  );
+  return (
+    <g>
+      {visits.map(({ key, value }) => (
+        <g key={key}>
+          {/* the smaller, more distant wave is drawn first, behind the main colony */}
+          <Flock flock={{ ...value.back, startedAt: value.startedAt + value.lag * 1000 }} width={size.w} />
+          <Flock flock={{ ...value.main, startedAt: value.startedAt }} width={size.w} />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function Flock({ flock, width }: { flock: BatFlock & { startedAt: number }; width: number }) {
+  const fly = useRef<SVGGElement>(null);
+  const total = batFlockSeconds(flock);
+  const { front, back, dir, spread } = flock;
+  // Off-screen points on each side, far enough out for the whole cloud.
+  const out = (p: { scale: number }) => (spread * p.scale) / 2 + 30;
+  const left = (p: { scale: number }) => -out(p);
+  const right = (p: { scale: number }) => width + out(p);
+  const [f0, f1] = dir === 1 ? [left(front), right(front)] : [right(front), left(front)];
+  const [b0, b1] = dir === 1 ? [right(back), left(back)] : [left(back), right(back)];
+  // One transform for position, size (distance) and facing, so they always move together.
+  const pose = (x: number, y: number, k: number, face: number, opacity: number): Keyframe => ({
+    transform: `translate(${x}px, ${y}px) scale(${face * k}, ${k})`,
+    opacity,
+  });
+  const t1 = front.seconds;
+  const t2 = t1 + flock.turn;
+  useClock(flock.startedAt, total, [
+    [
+      fly,
+      [
+        // near side of the circle: bigger, dipping slightly as it sweeps past
+        [0, pose(f0, front.y0, front.scale, dir, front.opacity)],
+        [t1 * 0.5, pose((f0 + f1) / 2, (front.y0 + front.y1) / 2 + 10 * front.scale, front.scale, dir, front.opacity)],
+        [t1, pose(f1, front.y1, front.scale, dir, front.opacity)],
+        // round the bend off screen, then back along the far side: smaller, higher, fainter, slower
+        [t2, pose(b0, back.y0, back.scale, -dir, back.opacity)],
+        [t2 + back.seconds * 0.5, pose((b0 + b1) / 2, (back.y0 + back.y1) / 2 - 10 * back.scale, back.scale, -dir, back.opacity)],
+        [total, pose(b1, back.y1, back.scale, -dir, back.opacity)],
+      ],
+    ],
+  ]);
+  return (
+    <g ref={fly} style={{ transform: `translate(${f0}px, ${front.y0}px) scale(0)`, opacity: 0 }}>
+      {flock.bats.map((b, i) => (
+        <g key={i} transform={`translate(${b.dx} ${b.dy})`}>
+          {/* each bat dips and rises on its own */}
+          <g className="amb-batbob" style={vars({ "--d": `${b.bob}s`, "--delay": `${b.delay}s` })}>
+            <g transform={`scale(${b.size})`}>
+              {/* far wing (slightly lighter, behind), body, then near wing; both beat from the shoulder */}
+              <g transform="translate(1.6 -0.5)">
+                <g className="amb-sidewing" style={vars({ "--d": `${b.flap}s`, "--delay": `${b.delay - 0.04}s` })}>
+                  <path d={BAT_WING} fill="#1B1650" />
+                  <path d={BAT_BONES} fill="none" stroke="#2A2363" strokeWidth={0.25} />
+                </g>
+              </g>
+              <path d={BAT_BODY} fill="#08061E" />
+              <g transform="translate(1.2 -0.4)">
+                <g className="amb-sidewing" style={vars({ "--d": `${b.flap}s`, "--delay": `${b.delay}s` })}>
+                  <path d={BAT_WING} fill="#08061E" />
+                  <path d={BAT_BONES} fill="none" stroke="#1F1A55" strokeWidth={0.25} />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      ))}
+    </g>
+  );
+}
+
 /* ----------------------------------------------------------------- forest */
 
 function Forest({ size, word }: { size: Size; word?: WordGust }) {
@@ -189,6 +298,17 @@ function Forest({ size, word }: { size: Size; word?: WordGust }) {
   // Every accepted word also sends its own gust: the rarer the word, the harder it blows.
   const wordGust = { key: word?.id ?? 0, strength: word ? WIND[word.tier] : 1 };
   const phone = size.w < 1000;
+  // Every 30–70 s (the first after 8–20 s) an owl flies in, perches on a branch, stares out at you and flies off.
+  const owls = useSpawner(
+    [30000, 70000],
+    (v: Owl | null) => (v ? owlTimeline().end * 1000 + 300 : 0),
+    (): Owl | null => {
+      const v = makeOwlVisit(size, near, Math.random);
+      return v ? { ...v, startedAt: performance.now() } : null;
+    },
+    [8000, 20000]
+  );
+  const owl = owls.find((o) => o.value)?.value ?? null;
 
   return (
     <g>
@@ -200,7 +320,7 @@ function Forest({ size, word }: { size: Size; word?: WordGust }) {
       <rect x={0} y={phone ? 640 : 690} width={size.w} height={size.h} fill="#2A2366" opacity={0.8} />
       <g fill="#110D2C">
         {near.map((t, i) => (
-          <PineTree key={i} t={t} breeze={breeze} wordGust={wordGust} size={size} />
+          <PineTree key={i} t={t} breeze={breeze} wordGust={wordGust} size={size} owl={owl && owl.tree === i ? owl : undefined} />
         ))}
         {phone && (
           <>
@@ -210,6 +330,8 @@ function Forest({ size, word }: { size: Size; word?: WordGust }) {
         )}
         <path d={phone ? "M0 690 Q195 650 390 690 L390 844 L0 844 Z" : "M0 760 Q720 720 1440 760 L1440 900 L0 900 Z"} />
       </g>
+      <Campsite wide={!phone} />
+      {owl && <FlyingOwl key={owl.startedAt} owl={owl} />}
       <g className="amb-bob">
         <circle cx={phone ? 74 : 90} cy={phone ? 402 : 420} r={16} fill="#9FE3FF" opacity={0.3} style={{ filter: "blur(8px)" }} />
         <circle cx={phone ? 74 : 90} cy={phone ? 402 : 420} r={4} fill="#E4F7FF" />
@@ -231,13 +353,226 @@ function Forest({ size, word }: { size: Size; word?: WordGust }) {
 
 type Gust = { key: number; strength: number };
 
-function PineTree({ t, breeze, wordGust, size, far = false }: { t: Tree; breeze: Gust; wordGust: Gust; size: Size; far?: boolean }) {
+type Owl = OwlVisit & { startedAt: number };
+
+const hooText = (s: number) => ({
+  textAnchor: "middle" as const,
+  fontSize: 6 * s,
+  fill: "#D6D3EE",
+  opacity: 0,
+  style: { fontFamily: "var(--font-display)", fontWeight: 700, fontStyle: "italic" as const },
+});
+
+const OWL_FUR = "#14103A";
+const OWL_FACE = "#2C2566";
+const OWL_EYE = "#FFE066";
+const owlGlow = { filter: "drop-shadow(0 -1px 1px rgba(159, 240, 224, 0.5))" };
+const eyeGlow = { filter: "drop-shadow(0 0 2px #FFD24D)" };
+
+/** The owl in flight: wings beating, glowing eye leading. Shown only while flying in or out. */
+function FlyingOwl({ owl }: { owl: Owl }) {
+  const t = owlTimeline();
+  const move = useRef<SVGGElement>(null);
+  const flip = useRef<SVGGElement>(null);
+  const show = useRef<SVGGElement>(null);
+  const at = (x: number, y: number) => ({ transform: `translate(${x}px, ${y}px)` });
+  const [fx, fy] = owl.from;
+  const [tx, ty] = owl.to;
+  const s = owl.scale;
+  // Swoops down past the perch and glides up onto it; leaves with a dip, then climbs away.
+  useClock(owl.startedAt, t.end, [
+    [
+      move,
+      [
+        [0, at(fx, fy)],
+        [t.land * 0.6, at((fx + owl.x) / 2, owl.y + 30 * s)],
+        [t.land, at(owl.x, owl.y)],
+        [t.takeoff, at(owl.x, owl.y)],
+        [t.takeoff + 0.8, at(owl.x - owl.face * 20 * s, owl.y + 16 * s)],
+        [t.end, at(tx, ty)],
+      ],
+    ],
+    // Faces the way it flies: toward the perch coming in, away from it going out.
+    [flip, [[0, { transform: `scaleX(${-owl.face})` }], [t.land, { transform: `scaleX(${-owl.face})` }], [t.land + 0.01, { transform: `scaleX(${owl.face})` }], [t.takeoff, { transform: `scaleX(${-owl.face})` }], [t.end, { transform: `scaleX(${-owl.face})` }]]],
+    [show, showWhen([[0, t.land], [t.takeoff, t.end]], t.end)],
+  ]);
+  return (
+    <g ref={move} style={{ transform: `translate(${fx}px, ${fy}px)` }}>
+      <g transform={`scale(${s})`}>
+        <g ref={flip}>
+          <g ref={show} opacity={0} style={owlGlow}>
+            <path className="amb-flap" d="M-2 -7 C-6 -17 -13 -15 -15 -10 C-10 -10 -5 -8 -1 -6 Z" fill={OWL_FUR} />
+            <ellipse cx={0} cy={-6} rx={6.5} ry={3.6} fill={OWL_FUR} />
+            <circle cx={5.5} cy={-7.5} r={3.2} fill={OWL_FUR} />
+            <path d="M4 -10.2 L4.6 -12.2 L5.8 -10.5 Z" fill={OWL_FUR} />
+            <circle cx={7} cy={-8} r={0.9} fill={OWL_EYE} style={eyeGlow} />
+            <path className="amb-flap" d="M-1 -6.5 C-4 -14 -9 -13 -11 -9.5 C-7 -9 -4 -7.5 0 -5.5 Z" fill={OWL_FACE} style={vars({ "--delay": "-0.11s" })} />
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+}
+
+/**
+ * The owl on its branch: sits side-on, then turns its head to stare straight out of the screen with
+ * two glowing eyes, blinking now and then, says "hoo… hoo", turns back and is gone.
+ */
+function PerchedOwl({ owl }: { owl: Owl }) {
+  const t = owlTimeline();
+  const show = useRef<SVGGElement>(null);
+  const side = useRef<SVGGElement>(null);
+  const front = useRef<SVGGElement>(null);
+  const hoo1 = useRef<SVGTextElement>(null);
+  const hoo2 = useRef<SVGTextElement>(null);
+  const turnHead = (k: number) => ({ transform: `scaleX(${k})` });
+  const hoo = (at: number): [number, Keyframe][] => [
+    [0, { opacity: 0, transform: "translateY(0px)" }],
+    [at, { opacity: 0, transform: "translateY(0px)" }],
+    [at + 0.3, { opacity: 0.9, transform: `translateY(${-4 * owl.scale}px)` }],
+    [at + 1.8, { opacity: 0, transform: `translateY(${-14 * owl.scale}px)` }],
+    [t.end, { opacity: 0, transform: `translateY(${-14 * owl.scale}px)` }],
+  ];
+  useClock(owl.startedAt, t.end, [
+    [show, showWhen([[t.land, t.takeoff]], t.end)],
+    // The head turns: the side view narrows away as the face swings round, and back again at the end.
+    [side, [[0, { ...turnHead(1), opacity: 1 }], [t.turnStart, { ...turnHead(1), opacity: 1 }], [t.turnStart + 0.35, { ...turnHead(0.15), opacity: 0 }], [t.turnBack + 0.35, { ...turnHead(0.15), opacity: 0 }], [t.turnBack + 0.7, { ...turnHead(1), opacity: 1 }], [t.end, { ...turnHead(1), opacity: 1 }]]],
+    [front, [[0, { ...turnHead(0.15), opacity: 0 }], [t.turnStart + 0.35, { ...turnHead(0.15), opacity: 0 }], [t.staring, { ...turnHead(1), opacity: 1 }], [t.turnBack, { ...turnHead(1), opacity: 1 }], [t.turnBack + 0.35, { ...turnHead(0.15), opacity: 0 }], [t.end, { ...turnHead(0.15), opacity: 0 }]]],
+    [hoo1, hoo(t.hoos[0])],
+    [hoo2, hoo(t.hoos[1])],
+  ]);
+  const s = owl.scale;
+  const f = owl.face;
+  const eyes = (cx: number) => (
+    <g className="amb-blink" style={vars({ "--delay": `${-cx}s` })}>
+      <circle cx={cx} cy={-13.4} r={1.45} fill={OWL_EYE} style={eyeGlow} />
+      <circle cx={cx} cy={-13.4} r={0.55} fill="#14103A" />
+    </g>
+  );
+  return (
+    <g ref={show} opacity={0}>
+      <g transform={`translate(${owl.x} ${owl.y}) scale(${f * s} ${s})`} style={owlGlow}>
+        {/* body, folded wing and feet gripping the branch */}
+        <ellipse cx={0} cy={-6} rx={4.6} ry={6.2} fill={OWL_FUR} />
+        <path d="M-3.8 -9 C-6 -6 -5.6 -2 -3 0" fill="none" stroke={OWL_FACE} strokeWidth={0.8} />
+        <path d="M-1.6 0 v1 M1.6 0 v1" stroke="#FFB35C" strokeWidth={0.7} strokeLinecap="round" />
+        {/* side-on head */}
+        <g transform="translate(0.5 -13)">
+          <g ref={side} style={{ transformOrigin: "0 0" }}>
+            <g transform="translate(-0.5 13)">
+              <circle cx={0.5} cy={-13} r={4} fill={OWL_FUR} />
+              <path d="M-1.8 -16.4 L-2.4 -19 L0 -16.8 Z" fill={OWL_FUR} />
+              <path d="M4.2 -13 L5.6 -12.2 L4.2 -11.4 Z" fill="#C9A24D" />
+              {eyes(2.4)}
+            </g>
+          </g>
+        </g>
+        {/* the face, turned to look straight out at you */}
+        <g transform="translate(0 -13)">
+          <g ref={front} opacity={0} style={{ transformOrigin: "0 0" }}>
+            <g transform="translate(0 13)">
+              <circle cx={0} cy={-13} r={4.8} fill={OWL_FUR} />
+              <path d="M-4 -16.8 L-4.8 -20 L-2 -17.6 Z M4 -16.8 L4.8 -20 L2 -17.6 Z" fill={OWL_FUR} />
+              <ellipse cx={-1.9} cy={-13.3} rx={2.2} ry={2.1} fill={OWL_FACE} />
+              <ellipse cx={1.9} cy={-13.3} rx={2.2} ry={2.1} fill={OWL_FACE} />
+              {eyes(-1.9)}
+              {eyes(1.9)}
+              <path d="M-0.7 -11.6 L0.7 -11.6 L0 -10.2 Z" fill="#C9A24D" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <text ref={hoo1} x={owl.x + f * 7 * s} y={owl.y - 18 * s} {...hooText(s)}>
+        hoo
+      </text>
+      <text ref={hoo2} x={owl.x + f * 10 * s} y={owl.y - 20 * s} {...hooText(s)}>
+        hoo
+      </text>
+    </g>
+  );
+}
+
+/**
+ * A little campsite in the clearing: a crackling fire on crossed logs with a warm glow,
+ * logs to sit on around it, a tent nearby lit by the fire, rising embers and a faint smoke trail.
+ */
+function Campsite({ wide }: { wide: boolean }) {
+  const c = CAMPFIRE[wide ? "desktop" : "phone"];
+  const flame = (d: string, color: string, dur: number, delay: number) => (
+    <path className="amb-flame" d={d} fill={color} style={vars({ "--d": `${dur}s`, "--delay": `${delay}s` })} />
+  );
+  const LOG = "#2B1F44";
+  const LIT = "#FFB35C";
+  return (
+    <g transform={`translate(${c.x} ${c.y}) scale(${c.scale})`}>
+      {/* warm light on the ground and in the air */}
+      <ellipse className="amb-fireglow" cx={0} cy={1} rx={46} ry={9} fill="#FFB35C" opacity={0.16} style={{ filter: "blur(4px)" }} />
+      <circle className="amb-fireglow" cx={0} cy={-10} r={30} fill="#FF9F45" opacity={0.2} style={vars({ filter: "blur(9px)", "--delay": "-0.7s" })} />
+
+      {/* the tent, lit on the side facing the fire */}
+      <g>
+        <path d="M44 1 L52 -1 M98 1 L91 -1" stroke="#3A3470" strokeWidth={0.6} />
+        <path d="M52 0 L71 -27 L90 0 Z" fill="#1A1446" />
+        <path d="M71 -27 L64.5 0 L77.5 0 Z" fill="#2E2058" />
+        <path d="M52 0 L71 -27" stroke={LIT} strokeOpacity={0.35} strokeWidth={1} />
+        <path d="M71 -27 L69 -31 M71 -27 L73 -31" stroke="#1A1446" strokeWidth={1.2} strokeLinecap="round" />
+      </g>
+
+      {/* logs to sit on: one behind the fire, one on each side */}
+      <rect x={-11} y={-10} width={22} height={5} rx={2.5} fill={LOG} />
+      <rect x={-46} y={-5} width={22} height={6} rx={3} fill={LOG} />
+      <rect x={24} y={-5} width={20} height={6} rx={3} fill={LOG} />
+      <path d="M-26 -4.6 h2 M24 -4.6 h2 M-9 -9.6 h18" stroke={LIT} strokeOpacity={0.35} strokeWidth={1} strokeLinecap="round" />
+
+      {/* the fire: crossed logs, then three layers of flickering flame */}
+      <path d="M-9 0 L9 -3.5 M-9 -3.5 L9 0" stroke="#3B2A4D" strokeWidth={3} strokeLinecap="round" />
+      <path d="M-6 -1 L6 -2.5" stroke="#FF6A3D" strokeOpacity={0.6} strokeWidth={1} strokeLinecap="round" />
+      {flame("M0 -22 C6 -14 9 -8 7 -3 C5 1 -5 1 -7 -3 C-9 -8 -5 -14 0 -22 Z", "#FF8A3D", 0.9, 0)}
+      {flame("M0 -16 C4 -10 6 -6 4.5 -2.5 C3 0 -3 0 -4.5 -2.5 C-6 -6 -3 -10 0 -16 Z", "#FFC24D", 0.7, -0.3)}
+      {flame("M0 -10 C2.5 -6 3.5 -4 2.5 -2 C1.5 -0.5 -1.5 -0.5 -2.5 -2 C-3.5 -4 -2 -6 0 -10 Z", "#FFF0B3", 0.55, -0.15)}
+
+      {/* embers drifting up, and a faint trail of smoke above */}
+      {[0, 1, 2, 3].map((i) => (
+        <circle
+          key={`e${i}`}
+          className="amb-ember"
+          cx={(i - 1.5) * 2.5}
+          cy={-16}
+          r={0.8}
+          fill="#FFC24D"
+          style={vars({ "--dx": `${(i % 2 ? 1 : -1) * (3 + i)}px`, "--delay": `${-i * 0.6}s` })}
+        />
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle key={`s${i}`} className="amb-campsmoke" cx={0} cy={-24} r={3.5} fill="#B9B3D9" style={vars({ "--delay": `${-i * 1.8}s` })} />
+      ))}
+    </g>
+  );
+}
+
+function PineTree({
+  t,
+  breeze,
+  wordGust,
+  size,
+  far = false,
+  owl,
+}: {
+  t: Tree;
+  breeze: Gust;
+  wordGust: Gust;
+  size: Size;
+  far?: boolean;
+  owl?: Owl;
+}) {
   const shapes = (
     <>
       {t.tiers.map((points, i) => (
         <polygon key={i} points={points} />
       ))}
       <rect x={t.trunk.x} y={t.trunk.y} width={t.trunk.w} height={t.trunk.h} />
+      {/* An owl perched on this tree sways with it. */}
+      {owl && <PerchedOwl key={owl.startedAt} owl={owl} />}
     </>
   );
   return (
@@ -346,7 +681,7 @@ function Tapestry({ size }: { size: Size }) {
           <stop offset="100%" stopColor="#0E0A2A" stopOpacity={0.85} />
         </radialGradient>
       </defs>
-      {/* The fabric drifts slowly; one pattern tile every 90 s, so the loop is seamless. */}
+      {/* The fabric drifts slowly from top right to bottom left; one pattern tile every 6 s, so the loop is seamless. */}
       <g className="amb-drift">
         <rect x={-96} y={-96} width={size.w + 192} height={size.h + 192} fill="url(#amb-folk)" opacity={0.16} />
       </g>
@@ -532,20 +867,27 @@ function WalkingAnimal({ w, scale }: { w: Passer; scale: number }) {
  * [seconds since the bear appeared, CSS]. Steps hold until the next one.
  */
 function useDenTimeline(den: Den, parts: [React.RefObject<SVGElement | null>, [number, Keyframe][]][]) {
-  const total = digTimeline(den).end;
+  useClock(den.startedAt, digTimeline(den).end, parts);
+}
+
+/**
+ * Runs a list of animations on one shared clock that started at `startedAt` and lasts `total` seconds:
+ * each step is [seconds since the start, CSS], held until the next. Remounting picks up where it was.
+ */
+function useClock(startedAt: number, total: number, parts: [React.RefObject<SVGElement | null>, [number, Keyframe][]][]) {
   useEffect(() => {
     const anims = parts.flatMap(([ref, steps]) => {
       const el = ref.current;
       if (!el) return [];
       const frames = steps.map(([t, k]) => ({ ...k, offset: Math.min(1, Math.max(0, t / total)) }));
       const a = el.animate(frames, { duration: total * 1000, fill: "both" });
-      a.currentTime = performance.now() - den.startedAt;
+      a.currentTime = performance.now() - startedAt;
       return [a];
     });
     return () => anims.forEach((a) => a.cancel());
-    // The parts are fixed for a den; it only restarts when the den changes.
+    // The parts are fixed for one run of the clock; it only restarts when the clock does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [den, total]);
+  }, [startedAt, total]);
 }
 
 const STEP = 0.01; // a near-instant switch between two states

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useReducer, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { getCategory } from "@/features/categories";
 import { puzzleNumberFor } from "@/lib/daily";
 import { getDayOffset, subscribeDayOffset } from "@/lib/devDay";
@@ -8,6 +8,9 @@ import { DevTools } from "@/shared/DevTools";
 import { Background } from "@/shared/Background";
 import { backgroundFor, backgroundName } from "@/lib/backgrounds";
 import { createReducer, initialState } from "./reducer";
+import { revealMsFor } from "@/lib/settings";
+import { playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
+import { useSettings } from "@/shared/useSettings";
 import { puzzleFor } from "./puzzles";
 import { Header } from "./parts";
 import { StartScreen } from "./StartScreen";
@@ -49,7 +52,14 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
   const puzzle = useMemo(() => puzzleFor(puzzleNumber), [puzzleNumber]);
   const category = getCategory(puzzle.category);
   const background = backgroundFor(puzzleNumber);
-  const reducer = useMemo(() => createReducer(category), [category]);
+  const settings = useSettings();
+  const reducer = useMemo(
+    () => createReducer(category, {
+        autocorrect: settings.autocorrect,
+        clearWrong: settings.clearWrong,
+        revealMs: revealMsFor(settings) }),
+    [category, settings]
+  );
   const [state, dispatch] = useReducer(reducer, puzzle.start, initialState);
 
   // Clock: tick 10 times a second during the reveal countdown and while playing.
@@ -59,10 +69,30 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
     return () => clearInterval(id);
   }, [state.phase]);
 
+  // Sounds: a chime for each accepted word (richer for rarer words), a "nope" and a buzz for a
+  // word that isn't accepted, and a tick each second in the last 10 seconds.
+  const chainLength = useRef(state.chain.length);
+  useEffect(() => {
+    const last = state.chain[state.chain.length - 1];
+    if (state.chain.length > chainLength.current && last.tier !== "start" && settings.sound) playWordSound(last.tier);
+    chainLength.current = state.chain.length;
+  }, [state.chain, settings.sound]);
+  useEffect(() => {
+    if (state.messageKind !== "error" || !state.message) return;
+    if (settings.sound) playErrorSound();
+    if (settings.vibration) vibrate(60);
+  }, [state.messageId, state.messageKind, state.message, settings.sound, settings.vibration]);
+  const secondsLeft = state.phase === "playing" ? Math.ceil((state.endAt - state.now) / 1000) : null;
+  useEffect(() => {
+    if (secondsLeft !== null && secondsLeft > 0 && secondsLeft <= 10 && settings.sound && settings.tick) playTick();
+  }, [secondsLeft, settings.sound, settings.tick]);
+
   // Physical keyboard (desktop).
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      // Settings (or any other dialog) is open: typing goes there, not into the game.
+      if (document.documentElement.dataset.dialog === "open") return;
       if (state.phase === "ready" || state.phase === "reveal") {
         if (e.key === "Enter") {
           e.preventDefault();

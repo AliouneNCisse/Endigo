@@ -306,6 +306,77 @@ export function makeForest(size: Size): { far: Tree[]; near: Tree[] } {
   return { far, near };
 }
 
+/* ---------- The owl that visits the firefly forest ---------- */
+
+/** Seconds for each part of a visit. */
+export const OWL_SECONDS = { flyIn: 4, settle: 1.8, turn: 0.7, stare: 7, flyOut: 4 };
+
+/** When each part starts, in seconds from the moment the owl appears. */
+export function owlTimeline() {
+  const land = OWL_SECONDS.flyIn;
+  const turnStart = land + OWL_SECONDS.settle;
+  const staring = turnStart + OWL_SECONDS.turn;
+  const turnBack = staring + OWL_SECONDS.stare;
+  const takeoff = turnBack + OWL_SECONDS.turn + 0.4;
+  return { land, turnStart, staring, turnBack, takeoff, end: takeoff + OWL_SECONDS.flyOut, hoos: [staring + 2.2, staring + 4] };
+}
+
+export type OwlVisit = {
+  /** Which of the forest's near trees it lands on. */
+  tree: number;
+  /** Where it perches: on the upper half of the tree, on the side facing the middle of the screen. */
+  x: number;
+  y: number;
+  /** Which way it faces while perched (1 = right, toward the middle). */
+  face: 1 | -1;
+  scale: number;
+  /** Where it flies in from and away to (off screen, up high). */
+  from: [number, number];
+  to: [number, number];
+};
+
+/**
+ * A spot on the tree's outline at `height` (0 = ground, 1 = treetop), on the given side:
+ * the edge of whichever layer of branches reaches out furthest at that height.
+ */
+export function owlPerch(t: Tree, side: 1 | -1, height: number): [number, number] {
+  const w = t.h * 0.42;
+  const y = t.base - t.h * height;
+  let half = 0;
+  for (let k = 0; k < 3; k++) {
+    const apex = t.base - t.h + k * 0.26 * t.h;
+    const bottom = t.base - t.h * (0.5 - k * 0.22);
+    if (y >= apex && y <= bottom) half = Math.max(half, w * (0.5 + k * 0.25) * ((y - apex) / (bottom - apex)));
+  }
+  // Just inside the edge, so its feet are on the branches.
+  return [tenth(t.x + side * half * 0.85), tenth(y)];
+}
+
+export function makeOwlVisit(size: Size, near: Tree[], rand: () => number): OwlVisit | null {
+  const scale = size.w > 1000 ? 1.4 : 1;
+  const spots = near
+    .map((t, i) => {
+      const side: 1 | -1 = t.x < size.w / 2 ? 1 : -1;
+      // Anywhere from halfway up the tree to the very top.
+      const [x, y] = owlPerch(t, side, 0.5 + rand() * 0.47);
+      return { tree: i, x, y, face: side };
+    })
+    .filter((p) => p.x > 20 && p.x < size.w - 20 && p.y > 90);
+  if (spots.length === 0) return null;
+  const spot = spots[Math.floor(rand() * spots.length)];
+  // It arrives from high on the far side and leaves high on its own side.
+  const high = -40 * scale;
+  const from: [number, number] = [spot.face === 1 ? size.w + 40 : -40, high + rand() * 60];
+  const to: [number, number] = [spot.face === 1 ? -40 : size.w + 40, high + rand() * 60];
+  return { ...spot, scale, from, to };
+}
+
+/** The campsite in the middle of the firefly forest: where the fire sits on the ground, and how big it is drawn. */
+export const CAMPFIRE: Record<"phone" | "desktop", { x: number; y: number; scale: number }> = {
+  phone: { x: 195, y: 660, scale: 1 },
+  desktop: { x: 720, y: 742, scale: 1.4 },
+};
+
 export type Firefly = { x: number; y: number; dx: number; dy: number; d: number; delay: number };
 
 export function makeFireflies(size: Size): Firefly[] {
@@ -696,4 +767,90 @@ export function crossingFor(w: Walker, p: DigPlan, elapsed: number): Crossing {
   }
   if (passes >= t.digStart && passes < t.coverEnd) return { mode: "behind" };
   return { mode: "normal" };
+}
+
+/* ---------- A colony of bats that flies round in a circle: past in front, then back behind ---------- */
+
+export type Bat = { dx: number; dy: number; size: number; flap: number; bob: number; delay: number };
+
+/** One crossing of the screen: heights at each end, how long it takes, size (distance) and opacity. */
+export type BatPass = { y0: number; y1: number; seconds: number; scale: number; opacity: number };
+
+/**
+ * The colony loops round in a circle seen from the side: first it sweeps across the near side
+ * of the circle (bigger, lower, quicker), turns off screen, then crosses back the other way along
+ * the far side (smaller, higher, fainter and slower, as things further away look).
+ */
+export type BatFlock = {
+  bats: Bat[];
+  /** 1 = the front pass goes left to right; the back pass returns the other way. */
+  dir: 1 | -1;
+  front: BatPass;
+  back: BatPass;
+  /** Seconds off screen while it turns round. */
+  turn: number;
+  /** How wide the cloud of bats is at scale 1. */
+  spread: number;
+};
+
+/**
+ * The main colony, or (trailing = true) the smaller wave that follows it round:
+ * fewer bats on a wider circle further away, so it always looks more distant.
+ */
+export function makeBatFlock(size: Size, rand: () => number, trailing = false): BatFlock {
+  const wide = size.w > 1000;
+  const count = trailing ? 5 + Math.floor(rand() * 4) : 12 + Math.floor(rand() * 11);
+  const spread = (wide ? 150 : 90) * (trailing ? 0.6 : 1);
+  const bats = Array.from({ length: count }, () => ({
+    dx: tenth((rand() - 0.5) * spread),
+    dy: tenth((rand() - 0.5) * spread * 0.4),
+    size: tenth((wide ? 1.2 : 0.95) * (0.75 + rand() * 0.5)),
+    flap: tenth(0.2 + rand() * 0.1),
+    bob: tenth(1.4 + rand() * 1.6),
+    delay: tenth(-rand() * 3),
+  }));
+  const span = (lo: number, hi: number) => lo + rand() * (hi - lo);
+  // The far side of the circle is higher up the sky than the near side.
+  const frontY = trailing ? (wide ? span(170, 260) : span(200, 280)) : wide ? span(220, 340) : span(250, 350);
+  const backY = frontY - (wide ? span(110, 160) : span(90, 130));
+  const k = trailing ? 0.6 : 1;
+  return {
+    bats,
+    dir: rand() < 0.5 ? 1 : -1,
+    front: {
+      y0: tenth(frontY),
+      y1: tenth(frontY + span(-30, 20)),
+      seconds: tenth((wide ? span(11, 14) : span(7, 9)) / Math.sqrt(k)),
+      scale: tenth(1.5 * k),
+      opacity: trailing ? 0.8 : 1,
+    },
+    back: {
+      y0: tenth(backY),
+      y1: tenth(backY + span(-20, 20)),
+      seconds: tenth((wide ? span(22, 28) : span(14, 18)) / Math.sqrt(k)),
+      scale: tenth(0.6 * k + 0.05),
+      opacity: trailing ? 0.45 : 0.6,
+    },
+    turn: tenth(span(2, 3.5)),
+    spread,
+  };
+}
+
+/** A colony visit: the main flock, plus a smaller, more distant wave following it round a few seconds later. */
+export type BatColonyVisit = { main: BatFlock; back: BatFlock; lag: number };
+
+export function makeBatColonyVisit(size: Size, rand: () => number): BatColonyVisit {
+  const main = makeBatFlock(size, rand);
+  const back = { ...makeBatFlock(size, rand, true), dir: main.dir };
+  return { main, back, lag: tenth(3 + rand() * 4) };
+}
+
+/** Seconds until both waves have gone. */
+export function batColonySeconds(v: BatColonyVisit): number {
+  return Math.max(batFlockSeconds(v.main), v.lag + batFlockSeconds(v.back));
+}
+
+/** Total seconds for the whole loop. */
+export function batFlockSeconds(f: BatFlock): number {
+  return f.front.seconds + f.turn + f.back.seconds;
 }
