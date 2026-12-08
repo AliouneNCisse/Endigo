@@ -461,3 +461,87 @@ body {
     animation: none !important;
   }
 }
+
+/* Wendy, the floating spirit: a gentle bob, and her speech bubble popping in. */
+.wendy-bob {
+  animation: wendy-bob 3.2s ease-in-out infinite;
+}
+@keyframes wendy-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+.wendy-pop {
+  animation: wendy-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transform: translateY(-50%);
+}
+@keyframes wendy-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+/* Her ears flick twice in quick succession now and then, pivoting where they meet the skull. */
+.wendy-ear {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: wendy-ear var(--d, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes wendy-ear {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(16deg);
+  }
+  90% {
+    transform: rotate(-4deg);
+  }
+  92% {
+    transform: rotate(12deg);
+  }
+  95% {
+    transform: rotate(0deg);
+  }
+}
+/* A blink every few seconds, sometimes a double blink. */
+.wendy-blink {
+  transform-box: view-box;
+  transform-origin: 50px 52px;
+  animation: wendy-blink 9s ease-in-out infinite;
+}
+@keyframes wendy-blink {
+  0%,
+  31%,
+  35%,
+  80%,
+  83.5%,
+  85%,
+  88.5%,
+  100% {
+    transform: scaleY(1);
+  }
+  33%,
+  81.8%,
+  86.8% {
+    transform: scaleY(0.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wendy-ear,
+  .wendy-blink,
+  .wendy-bob,
+  .wendy-pop {
+    animation: none;
+  }
+}
