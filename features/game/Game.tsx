@@ -6,6 +6,7 @@ import { puzzleNumberFor } from "@/lib/daily";
 import { getDayOffset, subscribeDayOffset } from "@/lib/devDay";
 import { DevTools } from "@/shared/DevTools";
 import { Background } from "@/shared/Background";
+import { Wendy } from "@/shared/Wendy";
 import { backgroundFor, backgroundName } from "@/lib/backgrounds";
 import { createReducer, initialState } from "./reducer";
 import { revealMsFor } from "@/lib/settings";
@@ -126,6 +127,7 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
     <>
       <Background id={background} word={latestWord} />
       <Header puzzleNumber={puzzleNumber} />
+      <Wendy />
       <DevTools
         puzzleNumber={puzzleNumber}
         categoryName={category.name}
