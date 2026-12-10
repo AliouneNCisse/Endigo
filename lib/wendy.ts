@@ -8,6 +8,19 @@ export type WendySpot = { x: number; y: number };
 
 export const DEFAULT_SPOT: WendySpot = { x: 0.9, y: 0.22 };
 
+/** Wendy's size on screen, in px. */
+export const WENDY_SIZE = 68;
+
+/** Where Wendy's centre actually is on screen (px), kept fully on screen like her CSS does. */
+export function wendyCenter(spot: WendySpot, vw: number, vh: number): { x: number; y: number } {
+  const half = WENDY_SIZE / 2;
+  const clampTo = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+  return {
+    x: clampTo(spot.x * vw, 8 + half, vw - 8 - half),
+    y: clampTo(spot.y * vh, 8 + half, vh - 8 - half),
+  };
+}
+
 const SPOT_KEY = "endigo-wendy-spot";
 const GREETED_KEY = "endigo-wendy-greeted";
 const EVENT = "endigo-wendy-change";

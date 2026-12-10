@@ -1,5 +1,6 @@
 "use client";
 
+import { WendyLight } from "./WendyLight";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
 import { useSettings } from "./useSettings";
@@ -88,6 +89,8 @@ function Scene({ id, wide, word }: { id: BackgroundId; wide: boolean; word?: Wor
       {id === "storybook" && <LitWindows wide={wide} />}
       {id === "storybook" && <ChimneySmoke wide={wide} />}
       {id === "aurora" && <NightWalkers size={size} wide={wide} />}
+      {/* Wendy's faint light, over the scenery only: last, so it lights the trees and ground */}
+      <WendyLight id={id} size={size} />
     </svg>
   );
 }

@@ -52,6 +52,12 @@ export type GameState = {
 export type Action =
   | { type: "reveal"; now: number }
   | { type: "start"; now: number }
+  /** Pick up a round saved before the page was refreshed: the clock restarts with the time that was left. */
+  | {
+      type: "resume";
+      now: number;
+      run: { chain: Entry[]; passUsed: boolean; letterOverride: string | null; msLeft: number };
+    }
   | { type: "tick"; now: number }
   | { type: "type"; letter: string }
   | { type: "back" }
@@ -129,6 +135,21 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
       case "start":
         if (state.phase !== "ready" && state.phase !== "reveal") return state;
         return { ...state, phase: "playing", endAt: action.now + GAME_MS, now: action.now };
+
+      case "resume":
+        if (state.phase !== "ready") return state;
+        return {
+          ...state,
+          phase: "playing",
+          chain: action.run.chain,
+          passUsed: action.run.passUsed,
+          letterOverride: action.run.letterOverride,
+          endAt: action.now + action.run.msLeft,
+          now: action.now,
+          message: "Welcome back! Your clock is running again",
+          messageKind: "info",
+          messageId: state.messageId + 1,
+        };
 
       case "tick":
         if (state.phase === "reveal") {

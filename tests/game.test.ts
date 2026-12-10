@@ -80,6 +80,21 @@ describe("game reducer", () => {
     expect(p.endAt).toBe(REVEAL_MS + GAME_MS);
   });
 
+  it("resumes a saved round with its words, skip and time left", () => {
+    const played = run(started(), ...typeWord("ABBIT"));
+    expect(played.chain).toHaveLength(2);
+    const resumed = run(initialState("TIGER"), {
+      type: "resume",
+      now: 5000,
+      run: { chain: played.chain, passUsed: true, letterOverride: null, msLeft: 42_000 },
+    });
+    expect(resumed.phase).toBe("playing");
+    expect(resumed.chain).toEqual(played.chain);
+    expect(resumed.passUsed).toBe(true);
+    expect(resumed.endAt).toBe(5000 + 42_000);
+    expect(requiredLetter(resumed)).toBe("T");
+  });
+
   it("lets the player skip the countdown", () => {
     const p = run(initialState("TIGER"), { type: "reveal", now: 0 }, { type: "start", now: 500 });
     expect(p.phase).toBe("playing");

@@ -47,9 +47,10 @@ export function ChainList({ chain, vertical = false }: { chain: Entry[]; vertica
   );
 }
 
-export function Legend() {
+/** The rarity key. `column` stacks the five tiers in one column (used beside the rule cards). */
+export function Legend({ column = false }: { column?: boolean }) {
   return (
-    <div className="grid grid-cols-2 gap-2 text-sm text-soft">
+    <div className={`grid gap-2 text-sm text-soft ${column ? "grid-cols-1" : "grid-cols-2"}`}>
       {LEGEND.map(({ tier, swatch }) => (
         <div key={tier} className="flex items-center gap-2">
           <span className={`h-3 w-3 rounded-[3px] ${swatch}`} />
