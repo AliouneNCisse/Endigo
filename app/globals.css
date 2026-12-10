@@ -514,30 +514,64 @@ body {
     transform: rotate(0deg);
   }
 }
-/* A blink every few seconds, sometimes a double blink. */
+/* A blink every couple of seconds, with an occasional double blink. */
 .wendy-blink {
   transform-box: view-box;
   transform-origin: 50px 52px;
-  animation: wendy-blink 9s ease-in-out infinite;
+  animation: wendy-blink 7s ease-in-out infinite;
 }
 @keyframes wendy-blink {
   0%,
-  31%,
-  35%,
-  80%,
-  83.5%,
-  85%,
-  88.5%,
+  10%,
+  14%,
+  40%,
+  44%,
+  70%,
+  73.5%,
+  75%,
+  78.5%,
   100% {
     transform: scaleY(1);
   }
-  33%,
-  81.8%,
-  86.8% {
+  12%,
+  42%,
+  71.8%,
+  76.8% {
     transform: scaleY(0.08);
   }
 }
+/* Wendy's light breathes softly; the shy eyes it finds blink now and then. */
+.wl-glow {
+  animation: wl-glow 4.5s ease-in-out infinite;
+}
+@keyframes wl-glow {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.wl-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wl-eyes 5.5s ease-in-out infinite;
+}
+@keyframes wl-eyes {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.1);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .wl-glow,
+  .wl-eyes,
   .wendy-ear,
   .wendy-blink,
   .wendy-bob,

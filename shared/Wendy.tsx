@@ -1,16 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { DEFAULT_SPOT, getWendySpot, setWendySpot, subscribeWendy, takeFirstGreeting } from "@/lib/wendy";
+import { DEFAULT_SPOT, WENDY_SIZE, getWendySpot, setWendySpot, subscribeWendy, takeFirstGreeting } from "@/lib/wendy";
+import { nextWendyFact } from "@/lib/wendyFacts";
 import { useSettings } from "./useSettings";
 
-/** Wendy's size on screen, in px. */
-const SIZE = 68;
-/** What she says, in order, and for how long (ms). */
-const LINES = [
+const SIZE = WENDY_SIZE;
+type Line = { text: string; ms: number };
+/** Her hello, in order, and how long each line stays up (ms). */
+const GREETING: Line[] = [
   { text: "Welcome to Endigo", ms: 3600 },
   { text: "My name's Wendy", ms: 3600 },
 ];
+/** Every so often (ms) she shares a fact: the first a little after arriving, then at random gaps. */
+const FIRST_FACT: [number, number] = [35_000, 60_000];
+const FACT_GAP: [number, number] = [70_000, 150_000];
+const between = ([lo, hi]: [number, number]) => lo + Math.random() * (hi - lo);
+/** Long enough to read: about 45 ms a character, 3.5 to 9 seconds. */
+const readMs = (text: string) => Math.min(9000, Math.max(3500, 1500 + text.length * 45));
 /** A press that moves less than this (px) is a tap, not a drag. */
 const DRAG_SLOP = 5;
 /** How much of her speed she keeps each 1/60 s after being let go (lower = stops sooner). */
@@ -25,10 +32,10 @@ const MIN_THROW = 0.15;
  * Drag her anywhere (she remembers the spot). She says hello once, the first time,
  * and again whenever she's tapped.
  */
-export function Wendy() {
+export function Wendy({ quiet = false }: { quiet?: boolean }) {
   const spot = useSyncExternalStore(subscribeWendy, getWendySpot, () => DEFAULT_SPOT);
   const { motion } = useSettings();
-  const [line, setLine] = useState<number | null>(null);
+  const [line, setLine] = useState<string | null>(null);
   const timers = useRef<number[]>([]);
   const drag = useRef<{ id: number; x0: number; y0: number; moved: boolean } | null>(null);
   const justDragged = useRef(false);
@@ -43,16 +50,18 @@ export function Wendy() {
   // Stop any glide if she's removed from the page.
   useEffect(() => stopGlide, []);
 
-  const greet = (delay = 0) => {
+  /** Say these lines one after another (replacing anything she was saying). */
+  const speak = (lines: Line[], delay = 0) => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     let at = delay;
-    LINES.forEach((l, i) => {
-      timers.current.push(window.setTimeout(() => setLine(i), at));
+    lines.forEach((l) => {
+      timers.current.push(window.setTimeout(() => setLine(l.text), at));
       at += l.ms;
     });
     timers.current.push(window.setTimeout(() => setLine(null), at));
   };
+  const greet = (delay = 0) => speak(GREETING, delay);
   const greetRef = useRef(greet);
   useEffect(() => {
     greetRef.current = greet;
@@ -64,6 +73,41 @@ export function Wendy() {
     const pending = timers.current;
     return () => pending.forEach(clearTimeout);
   }, []);
+
+  // Now and then: "Did you know…" and a fact. Never while a round is being played (quiet),
+  // and never over the top of something she's already saying.
+  const speaking = useRef(false);
+  useEffect(() => {
+    speaking.current = line !== null;
+  }, [line]);
+  const speakRef = useRef(speak);
+  useEffect(() => {
+    speakRef.current = speak;
+  });
+  useEffect(() => {
+    if (quiet) {
+      // A round just started: stop mid-sentence so she doesn't distract.
+      timers.current.forEach(clearTimeout);
+      timers.current = [];
+      const hush = window.setTimeout(() => setLine(null), 0);
+      return () => clearTimeout(hush);
+    }
+    let id = 0;
+    const plan = (wait: number) => {
+      id = window.setTimeout(() => {
+        if (!speaking.current && document.visibilityState === "visible") {
+          const fact = nextWendyFact();
+          speakRef.current([
+            { text: "Did you know…", ms: 1800 },
+            { text: fact, ms: readMs(fact) },
+          ]);
+        }
+        plan(between(FACT_GAP));
+      }, wait);
+    };
+    plan(between(FIRST_FACT));
+    return () => clearTimeout(id);
+  }, [quiet]);
 
   const moveTo = (clientX: number, clientY: number, save: boolean) =>
     setWendySpot({ x: clientX / window.innerWidth, y: clientY / window.innerHeight }, save);
@@ -182,11 +226,11 @@ export function Wendy() {
       {line !== null && (
         <div
           key={line}
-          className={`wendy-pop pointer-events-none absolute top-1/2 whitespace-nowrap rounded-2xl border border-line bg-surface px-3.5 py-2 font-display text-sm font-bold text-paper shadow-lg ${
+          className={`wendy-pop pointer-events-none absolute top-1/2 w-max max-w-[min(15rem,60vw)] rounded-2xl border border-line bg-surface px-3.5 py-2 font-display text-sm font-bold text-paper shadow-lg ${
             bubbleLeft ? "right-full mr-2" : "left-full ml-2"
           }`}
         >
-          {LINES[line].text}
+          {line}
           <span
             aria-hidden="true"
             className={`absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 border-line bg-surface ${
@@ -196,7 +240,7 @@ export function Wendy() {
         </div>
       )}
       <span className="sr-only" role="status" aria-live="polite">
-        {line !== null ? LINES[line].text : ""}
+        {line ?? ""}
       </span>
       <button
         type="button"

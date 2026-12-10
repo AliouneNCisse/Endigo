@@ -8,7 +8,8 @@ import { DevTools } from "@/shared/DevTools";
 import { Background } from "@/shared/Background";
 import { Wendy } from "@/shared/Wendy";
 import { backgroundFor, backgroundName } from "@/lib/backgrounds";
-import { createReducer, initialState } from "./reducer";
+import { createReducer, initialState, totalScore } from "./reducer";
+import { clearRun, loadRun, saveRun } from "@/lib/savedRun";
 import { revealMsFor } from "@/lib/settings";
 import { playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
 import { useSettings } from "@/shared/useSettings";
@@ -63,6 +64,34 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
   );
   const [state, dispatch] = useReducer(reducer, puzzle.start, initialState);
 
+  // A round left unfinished by a refresh: offered on the start screen as "Continue".
+  const [saved] = useState(() => loadRun(puzzleNumber));
+  const begin = () => {
+    const now = performance.now();
+    if (saved) dispatch({ type: "resume", now, run: saved });
+    else dispatch({ type: "reveal", now });
+  };
+  const beginRef = useRef(begin);
+  useEffect(() => {
+    beginRef.current = begin;
+  });
+
+  // Keep the run saved while playing (every word, the skip, and each second of the clock),
+  // and forget it once the round is over.
+  const msLeftNow = state.phase === "playing" ? Math.max(0, state.endAt - state.now) : 0;
+  const secondSaved = Math.ceil(msLeftNow / 1000);
+  useEffect(() => {
+    if (state.phase === "done") clearRun();
+    if (state.phase !== "playing") return;
+    saveRun({
+      puzzle: puzzleNumber,
+      chain: state.chain,
+      passUsed: state.passUsed,
+      letterOverride: state.letterOverride,
+      msLeft: secondSaved * 1000,
+    });
+  }, [state.phase, state.chain, state.passUsed, state.letterOverride, secondSaved, puzzleNumber]);
+
   // Clock: tick 10 times a second during the reveal countdown and while playing.
   useEffect(() => {
     if (state.phase !== "reveal" && state.phase !== "playing") return;
@@ -97,7 +126,8 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
       if (state.phase === "ready" || state.phase === "reveal") {
         if (e.key === "Enter") {
           e.preventDefault();
-          dispatch({ type: state.phase === "ready" ? "reveal" : "start", now: performance.now() });
+          if (state.phase === "ready") beginRef.current();
+          else dispatch({ type: "start", now: performance.now() });
         }
         return;
       }
@@ -127,7 +157,8 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
     <>
       <Background id={background} word={latestWord} />
       <Header puzzleNumber={puzzleNumber} />
-      <Wendy />
+      {/* Wendy keeps her facts to herself while a round is on */}
+      <Wendy quiet={state.phase === "reveal" || state.phase === "playing"} />
       <DevTools
         puzzleNumber={puzzleNumber}
         categoryName={category.name}
@@ -138,7 +169,17 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
       {state.phase === "ready" && (
         <StartScreen
           puzzleNumber={puzzleNumber}
-          onStart={() => dispatch({ type: "reveal", now: performance.now() })}
+          onStart={begin}
+          campfire={background === "fireflies"}
+          resume={
+            saved
+              ? {
+                  words: saved.chain.length - 1,
+                  score: totalScore(saved.chain),
+                  secondsLeft: Math.ceil(saved.msLeft / 1000),
+                }
+              : undefined
+          }
         />
       )}
       {state.phase === "reveal" && (
