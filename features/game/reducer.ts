@@ -58,6 +58,8 @@ export type Action =
       now: number;
       run: { chain: Entry[]; passUsed: boolean; letterOverride: string | null; msLeft: number };
     }
+  /** Pick up the countdown (before the clock starts) where a refresh left it. */
+  | { type: "resumeReveal"; now: number; msLeft: number }
   | { type: "tick"; now: number }
   | { type: "type"; letter: string }
   | { type: "back" }
@@ -150,6 +152,10 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
           messageKind: "info",
           messageId: state.messageId + 1,
         };
+
+      case "resumeReveal":
+        if (state.phase !== "ready") return state;
+        return { ...state, phase: "reveal", revealEndsAt: action.now + action.msLeft, now: action.now };
 
       case "tick":
         if (state.phase === "reveal") {

@@ -95,6 +95,15 @@ describe("game reducer", () => {
     expect(requiredLetter(resumed)).toBe("T");
   });
 
+  it("picks the countdown up where a refresh left it", () => {
+    const resumed = run(initialState("TIGER"), { type: "resumeReveal", now: 1000, msLeft: 2300 });
+    expect(resumed.phase).toBe("reveal");
+    expect(resumed.revealEndsAt).toBe(3300);
+    const started = run(resumed, { type: "tick", now: 3300 });
+    expect(started.phase).toBe("playing");
+    expect(started.endAt).toBe(3300 + GAME_MS);
+  });
+
   it("lets the player skip the countdown", () => {
     const p = run(initialState("TIGER"), { type: "reveal", now: 0 }, { type: "start", now: 500 });
     expect(p.phase).toBe("playing");

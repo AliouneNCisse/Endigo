@@ -553,6 +553,20 @@ body {
     opacity: 1;
   }
 }
+/* The camper in the tent rocks gently. */
+.wl-rock {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wl-rock 4s ease-in-out infinite alternate;
+}
+@keyframes wl-rock {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
 .wl-eyes {
   transform-box: fill-box;
   transform-origin: center;
@@ -572,10 +586,113 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .wl-glow,
   .wl-eyes,
+  .wl-rock,
   .wendy-ear,
   .wendy-blink,
   .wendy-bob,
   .wendy-pop {
+    animation: none;
+  }
+}
+
+/* Holiday season (shared/Winter.tsx): falling snow, twinkling lights and Santa's sleigh. */
+.wn-fall {
+  animation: wn-fall var(--d) linear var(--delay) infinite;
+}
+@keyframes wn-fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--h));
+  }
+}
+.wn-sway {
+  animation: wn-sway var(--s) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes wn-sway {
+  from {
+    transform: translateX(-9px);
+  }
+  to {
+    transform: translateX(9px);
+  }
+}
+.wn-twinkle {
+  animation: wn-twinkle var(--d, 1.6s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes wn-twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* One crossing of the sleigh, from one side of the screen to the other. */
+.wn-cross {
+  animation: wn-cross var(--d) linear both;
+}
+@keyframes wn-cross {
+  from {
+    transform: translate(var(--x0), var(--y0));
+  }
+  to {
+    transform: translate(var(--x1), var(--y1));
+  }
+}
+/* Santa's sleigh rises and dips in a smooth sine wave; each reindeer bobs a beat after the one ahead. */
+.wn-wave {
+  animation: wn-wave var(--d) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes wn-wave {
+  from {
+    transform: translateY(calc(var(--a) * -1));
+  }
+  to {
+    transform: translateY(var(--a));
+  }
+}
+/* Reindeer legs swing back and forth from the hip as they gallop through the air. */
+.wn-leg {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: wn-leg 0.55s ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes wn-leg {
+  from {
+    transform: rotate(-38deg);
+  }
+  to {
+    transform: rotate(32deg);
+  }
+}
+/* The tapestry's hanging ornaments swing gently from their threads. */
+.wn-swing {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: wn-swing var(--d) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes wn-swing {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.wn-still .wn-twinkle,
+.wn-still .wn-swing {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wn-fall,
+  .wn-sway,
+  .wn-twinkle,
+  .wn-swing,
+  .wn-wave,
+  .wn-leg,
+  .wn-cross {
     animation: none;
   }
 }

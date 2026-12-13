@@ -8,10 +8,17 @@ import type { Entry } from "@/features/game/reducer";
 export type SavedRun = {
   /** Which daily puzzle this run belongs to (a run from another day is ignored). */
   puzzle: number;
+  /**
+   * "reveal": refreshed during the countdown before the clock starts; it picks up again
+   * straight away with the time it had left (it never starts over).
+   * "playing": refreshed mid-round; Continue on the start screen picks it up. (Older saves
+   * without this field were always mid-round.)
+   */
+  phase?: "reveal" | "playing";
   chain: Entry[];
   passUsed: boolean;
   letterOverride: string | null;
-  /** Milliseconds left on the clock when it was saved. */
+  /** Milliseconds left when it was saved: on the round's clock, or on the countdown for "reveal". */
   msLeft: number;
 };
 

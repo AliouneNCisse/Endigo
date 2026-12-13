@@ -1,9 +1,11 @@
 "use client";
 
 import { WendyLight } from "./WendyLight";
+import { Sleigh, SLEIGH } from "./Winter";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
 import { useSettings } from "./useSettings";
+import { playHoo } from "@/lib/sound";
 import type { Tier } from "@/lib/scoring";
 import {
   ANIMALS,
@@ -62,16 +64,16 @@ import {
 /** The player's latest word: `id` changes with every new word. */
 export type WordGust = { id: number; tier: Tier };
 
-export function Ambient({ id, word }: { id: BackgroundId; word?: WordGust }) {
+export function Ambient({ id, word, holiday = false }: { id: BackgroundId; word?: WordGust; holiday?: boolean }) {
   const wide = useMedia("(min-width: 768px)");
   const still = useMedia("(prefers-reduced-motion: reduce)");
   const { motion } = useSettings();
   if (still || !motion) return null;
   // Remount when the layout changes so every timer starts fresh.
-  return <Scene key={`${id}-${wide}`} id={id} wide={wide} word={word} />;
+  return <Scene key={`${id}-${wide}`} id={id} wide={wide} word={word} holiday={holiday} />;
 }
 
-function Scene({ id, wide, word }: { id: BackgroundId; wide: boolean; word?: WordGust }) {
+function Scene({ id, wide, word, holiday }: { id: BackgroundId; wide: boolean; word?: WordGust; holiday: boolean }) {
   const size = wide ? DESKTOP : PHONE;
   const sky = SKIES[id]?.[wide ? "desktop" : "phone"];
 
@@ -83,9 +85,11 @@ function Scene({ id, wide, word }: { id: BackgroundId; wide: boolean; word?: Wor
     >
       {id === "aurora" && <AuroraRibbons size={size} />}
       {id === "tapestry" && <Tapestry size={size} />}
-      {sky && <StarrySky id={id} size={size} sky={sky} />}
+      {sky && <StarrySky id={id} size={size} sky={sky} holiday={holiday} />}
       {(id === "fireflies" || id === "storybook" || id === "aurora") && <BatColony size={size} />}
-      {id === "fireflies" && <Forest size={size} word={word} />}
+      {/* In the holiday season Santa's sleigh flies far off behind the firefly forest's trees */}
+      {holiday && id === "fireflies" && <Sleigh {...SLEIGH.fireflies![wide ? "desktop" : "phone"]} />}
+      {id === "fireflies" && <Forest size={size} word={word} snowy={holiday} />}
       {id === "storybook" && <LitWindows wide={wide} />}
       {id === "storybook" && <ChimneySmoke wide={wide} />}
       {id === "aurora" && <NightWalkers size={size} wide={wide} />}
@@ -97,7 +101,7 @@ function Scene({ id, wide, word }: { id: BackgroundId; wide: boolean; word?: Wor
 
 /* ------------------------------------------------------------------ stars */
 
-function StarrySky({ id, size, sky }: { id: BackgroundId; size: Size; sky: Sky }) {
+function StarrySky({ id, size, sky, holiday }: { id: BackgroundId; size: Size; sky: Sky; holiday: boolean }) {
   const stars = useMemo(() => makeStars(`endigo-stars-${id}-${size.w}`, size, sky), [id, size, sky]);
 
   // A random star flares up every 1.5–4.5 s.
@@ -110,7 +114,7 @@ function StarrySky({ id, size, sky }: { id: BackgroundId; size: Size; sky: Sky }
     [20000, 45000],
     8000,
     () => {
-      const t = nextTemplate(last.current, Math.random);
+      const t = nextTemplate(last.current, Math.random, holiday);
       last.current = t.name;
       return placeConstellation(t, sky, Math.random);
     },
@@ -283,7 +287,7 @@ function Flock({ flock, width }: { flock: BatFlock & { startedAt: number }; widt
 
 /* ----------------------------------------------------------------- forest */
 
-function Forest({ size, word }: { size: Size; word?: WordGust }) {
+function Forest({ size, word, snowy = false }: { size: Size; word?: WordGust; snowy?: boolean }) {
   const { far, near } = useMemo(() => makeForest(size), [size]);
   const flies = useMemo(() => makeFireflies(size), [size]);
   // Every 9–22 s a breeze rolls across from left to right.
@@ -317,13 +321,15 @@ function Forest({ size, word }: { size: Size; word?: WordGust }) {
     <g>
       <g fill="#2A2366" opacity={0.8}>
         {far.map((t, i) => (
-          <PineTree key={i} t={t} breeze={farBreeze} wordGust={wordGust} size={size} far />
+          <PineTree key={i} t={t} breeze={farBreeze} wordGust={wordGust} size={size} far snowy={snowy} />
         ))}
       </g>
       <rect x={0} y={phone ? 640 : 690} width={size.w} height={size.h} fill="#2A2366" opacity={0.8} />
+      {/* holiday season: a dusting of snow along the far forest floor, behind the tall trees */}
+      {snowy && <rect x={0} y={phone ? 639 : 689} width={size.w} height={phone ? 3 : 4} rx={1.5} fill="#C7CFEE" opacity={0.85} />}
       <g fill="#110D2C">
         {near.map((t, i) => (
-          <PineTree key={i} t={t} breeze={breeze} wordGust={wordGust} size={size} owl={owl && owl.tree === i ? owl : undefined} />
+          <PineTree key={i} t={t} breeze={breeze} wordGust={wordGust} size={size} snowy={snowy} owl={owl && owl.tree === i ? owl : undefined} />
         ))}
         {phone && (
           <>
@@ -429,6 +435,18 @@ function PerchedOwl({ owl }: { owl: Owl }) {
   const hoo1 = useRef<SVGTextElement>(null);
   const hoo2 = useRef<SVGTextElement>(null);
   const turnHead = (k: number) => ({ transform: `scaleX(${k})` });
+  // The hoos are heard right as each "hoo" appears (when sound is on).
+  const { sound } = useSettings();
+  useEffect(() => {
+    if (!sound) return;
+    const elapsed = (performance.now() - owl.startedAt) / 1000;
+    const timers = t.hoos
+      .filter((at) => at >= elapsed - 0.1)
+      .map((at) => window.setTimeout(playHoo, Math.max(0, (at - elapsed) * 1000)));
+    return () => timers.forEach(clearTimeout);
+    // the timeline is fixed for this visit
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [owl.startedAt, sound]);
   const hoo = (at: number): [number, Keyframe][] => [
     [0, { opacity: 0, transform: "translateY(0px)" }],
     [at, { opacity: 0, transform: "translateY(0px)" }],
@@ -553,6 +571,25 @@ function Campsite({ wide }: { wide: boolean }) {
   );
 }
 
+/** Snow on one tier of a pine: a soft line along its lower edge, and a cap on the treetop. */
+function TierSnow({ points, h, top }: { points: string; h: number; top: boolean }) {
+  const [[ax, ay], [lx, ly], [rx]] = points.split(" ").map((p) => p.split(",").map(Number));
+  const lift = (ly - ay) * 0.14;
+  return (
+    <g fill="#E9EEFC" stroke="none">
+      <path
+        d={`M${lx + 1} ${ly} Q${ax} ${ly - lift} ${rx - 1} ${ly} Q${ax} ${ly - lift * 0.45} ${lx + 1} ${ly} Z`}
+        stroke="#E9EEFC"
+        strokeWidth={Math.max(1, h * 0.012)}
+        strokeLinejoin="round"
+      />
+      {top && (
+        <path d={`M${ax} ${ay} L${ax + (rx - ax) * 0.2} ${ay + (ly - ay) * 0.2} Q${ax} ${ay + (ly - ay) * 0.26} ${ax - (ax - lx) * 0.2} ${ay + (ly - ay) * 0.2} Z`} />
+      )}
+    </g>
+  );
+}
+
 function PineTree({
   t,
   breeze,
@@ -560,6 +597,7 @@ function PineTree({
   size,
   far = false,
   owl,
+  snowy = false,
 }: {
   t: Tree;
   breeze: Gust;
@@ -567,12 +605,16 @@ function PineTree({
   size: Size;
   far?: boolean;
   owl?: Owl;
+  /** Holiday season: snow lying on each tier (it sways with the tree). */
+  snowy?: boolean;
 }) {
   const shapes = (
     <>
       {t.tiers.map((points, i) => (
         <polygon key={i} points={points} />
       ))}
+      {snowy && t.tiers.map((points, i) => <TierSnow key={`s${i}`} points={points} h={t.h} top={i === 0} />)}
+
       <rect x={t.trunk.x} y={t.trunk.y} width={t.trunk.w} height={t.trunk.h} />
       {/* An owl perched on this tree sways with it. */}
       {owl && <PerchedOwl key={owl.startedAt} owl={owl} />}
