@@ -11,6 +11,7 @@ import { backgroundFor, backgroundName } from "@/lib/backgrounds";
 import { createReducer, initialState, totalScore } from "./reducer";
 import { clearRun, loadRun, saveRun } from "@/lib/savedRun";
 import { revealMsFor } from "@/lib/settings";
+import { getHolidayOverride, holidayFor, subscribeHoliday } from "@/lib/season";
 import { playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
 import { useSettings } from "@/shared/useSettings";
 import { puzzleFor } from "./puzzles";
@@ -54,6 +55,10 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
   const puzzle = useMemo(() => puzzleFor(puzzleNumber), [puzzleNumber]);
   const category = getCategory(puzzle.category);
   const background = backgroundFor(puzzleNumber);
+  // Dec 1 – Jan 6 the maps get snow and decorations (test mode can force it on or off).
+  const holidayOverride = useSyncExternalStore(subscribeHoliday, getHolidayOverride, () => "auto" as const);
+  const [today] = useState(() => new Date(Date.now() + getDayOffset() * 86_400_000));
+  const holiday = holidayFor(today, holidayOverride);
   const settings = useSettings();
   const reducer = useMemo(
     () => createReducer(category, {
@@ -65,10 +70,15 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
   const [state, dispatch] = useReducer(reducer, puzzle.start, initialState);
 
   // A round left unfinished by a refresh: offered on the start screen as "Continue".
+  // A refresh during the countdown picks the countdown up again straight away, where it was.
   const [saved] = useState(() => loadRun(puzzleNumber));
+  const savedRound = saved && saved.phase !== "reveal" ? saved : null;
+  useEffect(() => {
+    if (saved?.phase === "reveal") dispatch({ type: "resumeReveal", now: performance.now(), msLeft: saved.msLeft });
+  }, [saved]);
   const begin = () => {
     const now = performance.now();
-    if (saved) dispatch({ type: "resume", now, run: saved });
+    if (savedRound) dispatch({ type: "resume", now, run: savedRound });
     else dispatch({ type: "reveal", now });
   };
   const beginRef = useRef(begin);
@@ -76,21 +86,27 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
     beginRef.current = begin;
   });
 
-  // Keep the run saved while playing (every word, the skip, and each second of the clock),
-  // and forget it once the round is over.
-  const msLeftNow = state.phase === "playing" ? Math.max(0, state.endAt - state.now) : 0;
-  const secondSaved = Math.ceil(msLeftNow / 1000);
+  // Keep the run saved during the countdown (to the tenth of a second) and while playing
+  // (every word, the skip, and each second of the clock), and forget it once the round is over.
+  const msLeftNow =
+    state.phase === "playing"
+      ? Math.max(0, state.endAt - state.now)
+      : state.phase === "reveal"
+        ? Math.max(0, state.revealEndsAt - state.now)
+        : 0;
+  const savedMs = state.phase === "reveal" ? Math.ceil(msLeftNow / 100) * 100 : Math.ceil(msLeftNow / 1000) * 1000;
   useEffect(() => {
     if (state.phase === "done") clearRun();
-    if (state.phase !== "playing") return;
+    if (state.phase !== "playing" && state.phase !== "reveal") return;
     saveRun({
       puzzle: puzzleNumber,
+      phase: state.phase,
       chain: state.chain,
       passUsed: state.passUsed,
       letterOverride: state.letterOverride,
-      msLeft: secondSaved * 1000,
+      msLeft: savedMs,
     });
-  }, [state.phase, state.chain, state.passUsed, state.letterOverride, secondSaved, puzzleNumber]);
+  }, [state.phase, state.chain, state.passUsed, state.letterOverride, savedMs, puzzleNumber]);
 
   // Clock: tick 10 times a second during the reveal countdown and while playing.
   useEffect(() => {
@@ -155,7 +171,7 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
 
   return (
     <>
-      <Background id={background} word={latestWord} />
+      <Background id={background} word={latestWord} holiday={holiday} />
       <Header puzzleNumber={puzzleNumber} />
       {/* Wendy keeps her facts to herself while a round is on */}
       <Wendy quiet={state.phase === "reveal" || state.phase === "playing"} />
@@ -164,6 +180,7 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
         categoryName={category.name}
         startWord={puzzle.start}
         backgroundName={backgroundName(background)}
+        holiday={holiday}
         puzzleCount={TEST_MODE_RANGE}
       />
       {state.phase === "ready" && (
@@ -172,11 +189,11 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
           onStart={begin}
           campfire={background === "fireflies"}
           resume={
-            saved
+            savedRound
               ? {
-                  words: saved.chain.length - 1,
-                  score: totalScore(saved.chain),
-                  secondsLeft: Math.ceil(saved.msLeft / 1000),
+                  words: savedRound.chain.length - 1,
+                  score: totalScore(savedRound.chain),
+                  secondsLeft: Math.ceil(savedRound.msLeft / 1000),
                 }
               : undefined
           }

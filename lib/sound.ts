@@ -61,3 +61,46 @@ export function playTick(): void {
 export function vibrate(ms: number): void {
   if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(ms);
 }
+
+/**
+ * A soft, breathy owl "hoo": a low, round note that swells in, sags a little in pitch and
+ * fades, with a hint of air on top.
+ */
+export function playHoo(): void {
+  const a = audio();
+  if (!a) return;
+  const start = a.currentTime + 0.02;
+  const length = 0.62;
+  const out = a.createGain();
+  out.gain.setValueAtTime(0.0001, start);
+  out.gain.exponentialRampToValueAtTime(0.11, start + 0.12);
+  out.gain.setValueAtTime(0.11, start + 0.3);
+  out.gain.exponentialRampToValueAtTime(0.0001, start + length);
+  const soften = a.createBiquadFilter();
+  soften.type = "lowpass";
+  soften.frequency.value = 900;
+  soften.connect(out).connect(a.destination);
+  // the hoo itself, with a gentle wobble, and a quieter note an octave down for body
+  [
+    [392, 1],
+    [196, 0.35],
+  ].forEach(([freq, level]) => {
+    const osc = a.createOscillator();
+    const g = a.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq * 0.97, start);
+    osc.frequency.linearRampToValueAtTime(freq, start + 0.1);
+    osc.frequency.linearRampToValueAtTime(freq * 0.9, start + length);
+    const wobble = a.createOscillator();
+    const depth = a.createGain();
+    wobble.frequency.value = 5.5;
+    depth.gain.value = freq * 0.012;
+    wobble.connect(depth).connect(osc.frequency);
+    g.gain.value = level;
+    osc.connect(g).connect(soften);
+    osc.start(start);
+    wobble.start(start);
+    osc.stop(start + length + 0.05);
+    wobble.stop(start + length + 0.05);
+  });
+}

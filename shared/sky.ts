@@ -246,9 +246,45 @@ export function placeConstellation(t: Template, sky: Sky, rand: () => number): P
   };
 }
 
-/** A different constellation from last time. */
-export function nextTemplate(previous: string | null, rand: () => number): Template {
-  const choices = CONSTELLATIONS.filter((c) => c.name !== previous);
+/** Festive constellations that join the sky in the holiday season (Dec 1 – Jan 6). */
+export const HOLIDAY_CONSTELLATIONS: Template[] = [
+  {
+    name: "The Winter Tree",
+    lines: [
+      [[50, 2], [32, 26], [42, 26], [22, 50], [78, 50], [58, 26], [68, 26], [50, 2]],
+      [[45, 50], [45, 64], [55, 64], [55, 50]],
+    ],
+  },
+  {
+    name: "The Reindeer",
+    lines: [
+      [[18, 40], [58, 40], [68, 28], [76, 18]],
+      [[76, 18], [70, 4]],
+      [[76, 18], [90, 8]],
+      [[24, 40], [20, 66]],
+      [[54, 40], [58, 66]],
+      [[18, 40], [10, 32]],
+    ],
+  },
+  { name: "The Sleigh", lines: [[[8, 48], [82, 48], [94, 36]], [[18, 48], [16, 22], [58, 22], [70, 48]]] },
+  { name: "The Snowflake", lines: [[[50, 0], [50, 70]], [[20, 17], [80, 53]], [[20, 53], [80, 17]]] },
+  {
+    name: "The Snowman",
+    lines: [
+      [[50, 2], [60, 8], [60, 18], [50, 24], [40, 18], [40, 8], [50, 2]],
+      [[50, 24], [64, 32], [68, 48], [60, 62], [40, 62], [32, 48], [36, 32], [50, 24]],
+    ],
+  },
+  {
+    name: "The Winter Star",
+    lines: [[[50, 2], [61, 26], [88, 28], [67, 44], [74, 68], [50, 54], [26, 68], [33, 44], [12, 28], [39, 26], [50, 2]]],
+  },
+];
+
+/** A different constellation from last time (in the holiday season, festive ones half the time). */
+export function nextTemplate(previous: string | null, rand: () => number, holiday = false): Template {
+  const pool = holiday && rand() < 0.5 ? HOLIDAY_CONSTELLATIONS : CONSTELLATIONS;
+  const choices = pool.filter((c) => c.name !== previous);
   return choices[Math.floor(rand() * choices.length)];
 }
 

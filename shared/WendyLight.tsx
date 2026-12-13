@@ -3,7 +3,7 @@
 import { useId, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
 import { DEFAULT_SPOT, getWendySpot, subscribeWendy, wendyCenter } from "@/lib/wendy";
-import { RIDGE, makeForest, type Size } from "./sky";
+import { CAMPFIRE, RIDGE, makeForest, type Size } from "./sky";
 
 /** How far Wendy's light reaches on screen (px, radius). */
 const LIGHT_RADIUS = 140;
@@ -108,6 +108,11 @@ function groundShapes(id: BackgroundId, size: Size, uid: string): ReactNode | nu
               instead of stopping at a hard line */}
           <rect x={0} y={phone ? 615 : 660} width={size.w} height={phone ? 60 : 70} fill={`url(#${uid}-floor)`} />
           <rect x={0} y={phone ? 674 : 729} width={size.w} height={size.h} />
+          {/* the tent by the campfire */}
+          <path
+            transform={`translate(${CAMPFIRE[phone ? "phone" : "desktop"].x} ${CAMPFIRE[phone ? "phone" : "desktop"].y}) scale(${CAMPFIRE[phone ? "phone" : "desktop"].scale})`}
+            d="M50 1 L71 -29 L92 1 Z"
+          />
           {phone && (
             <>
               <rect x={-10} y={600} width={135} height={260} />
@@ -145,7 +150,7 @@ function groundShapes(id: BackgroundId, size: Size, uid: string): ReactNode | nu
 
 /* ------------------------------------------------------------ the secrets */
 
-type SecretKind = "hoofprints" | "mushrooms" | "rune" | "eyes" | "crystals" | "spiral" | "x";
+type SecretKind = "hoofprints" | "mushrooms" | "rune" | "eyes" | "crystals" | "spiral" | "x" | "camper";
 type SecretSpot = { kind: SecretKind; x: number; y: number; rot?: number; to?: [number, number] };
 type Placed = { phone: SecretSpot[]; desktop: SecretSpot[] };
 
@@ -153,6 +158,7 @@ type Placed = { phone: SecretSpot[]; desktop: SecretSpot[] };
 const SECRETS: Partial<Record<BackgroundId, Placed>> = {
   fireflies: {
     phone: [
+      { kind: "camper", x: 0, y: 0 },
       { kind: "hoofprints", x: 120, y: 742, to: [292, 776] },
       { kind: "mushrooms", x: 58, y: 712 },
       { kind: "mushrooms", x: 334, y: 716 },
@@ -162,6 +168,7 @@ const SECRETS: Partial<Record<BackgroundId, Placed>> = {
       { kind: "spiral", x: 196, y: 760 },
     ],
     desktop: [
+      { kind: "camper", x: 0, y: 0 },
       { kind: "hoofprints", x: 300, y: 820, to: [600, 862] },
       { kind: "mushrooms", x: 1010, y: 800 },
       { kind: "mushrooms", x: 236, y: 780 },
@@ -233,6 +240,28 @@ const LILAC = "#C4A3FF";
 const ICE = "#9FE3FF";
 
 function Secret({ s, k }: { s: SecretSpot; k: number }) {
+  if (s.kind === "camper") {
+    // Someone sitting inside the tent, their shadow thrown on the canvas by a lamp inside:
+    // knees drawn up, hands around a warm mug, gently rocking. (Drawn in the tent's own
+    // coordinates, the same as the campsite in <Ambient>.)
+    const c = CAMPFIRE[k > 1 ? "desktop" : "phone"];
+    return (
+      <g transform={`translate(${c.x} ${c.y}) scale(${c.scale})`}>
+        <path d="M53 0 L71 -26 L89 0 Z" fill="#FFB45C" opacity={0.32} />
+        <path d="M60 0 L71 -16 L82 0 Z" fill="#FFD27A" opacity={0.18} />
+        <g className="wl-rock" fill="#140C26" opacity={0.85}>
+          {/* head and shoulders, back, knees and feet */}
+          <circle cx={68.5} cy={-15.5} r={2.9} />
+          <path d="M66.2 -12.6 Q63.6 -10.8 63.4 -6 Q63.2 -2 64 0 L77.5 0 Q78.2 -1.4 76.6 -2.2 L74.2 -2.4 Q75.2 -5.8 73.6 -7.6 Q71.6 -8.6 70.2 -7.2 Q71 -10.8 69.6 -12.4 Z" />
+          {/* arms around the knees, holding a mug */}
+          <path d="M68.6 -10.4 Q71.4 -9 73.2 -6.6" fill="none" stroke="#140C26" strokeWidth={1.2} strokeLinecap="round" />
+          <rect x={72.6} y={-8.4} width={1.9} height={2.2} rx={0.4} />
+        </g>
+        {/* a wisp of steam from the mug */}
+        <path className="wl-rock" d="M73.6 -9 q-0.8 -1.4 0 -2.6 q0.8 -1.2 0 -2.4" fill="none" stroke="#FFE9B8" strokeWidth={0.5} opacity={0.5} strokeLinecap="round" />
+      </g>
+    );
+  }
   if (s.kind === "hoofprints" && s.to) {
     // A trail of cloven deer prints, left-right-left, heading from (x, y) to `to`.
     const [x1, y1] = s.to;

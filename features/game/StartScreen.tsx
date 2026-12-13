@@ -1,3 +1,4 @@
+import { WENDY_HOME_ATTR } from "@/lib/wendy";
 import { Legend } from "./parts";
 
 type Props = {
@@ -43,7 +44,16 @@ export function StartScreen({ puzzleNumber, onStart, campfire = false, resume }:
     >
       <p className="text-sm text-muted">Daily Puzzle #{puzzleNumber} · 60 seconds · one try a day</p>
       <h1 className="mt-2 font-display text-3xl font-bold leading-tight md:text-5xl">
-        {resume ? "Your chain is waiting" : "How long can your chain get?"}
+        {/* Wendy starts each visit just right of the "?" (or the end of the title) */}
+        {resume ? (
+          <>
+            Your chain is waitin<span {...{ [WENDY_HOME_ATTR]: "" }}>g</span>
+          </>
+        ) : (
+          <>
+            How long can your chain get<span {...{ [WENDY_HOME_ATTR]: "" }}>?</span>
+          </>
+        )}
       </h1>
       {resume ? (
         <p className="mt-3 max-w-md text-soft">

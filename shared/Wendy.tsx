@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { DEFAULT_SPOT, WENDY_SIZE, getWendySpot, setWendySpot, subscribeWendy, takeFirstGreeting } from "@/lib/wendy";
+import {
+  DEFAULT_SPOT,
+  WENDY_SIZE,
+  getWendySpot,
+  placeWendyAtHome,
+  wendyCenter,
+  setWendySpot,
+  subscribeWendy,
+  wendyAtHome,
+} from "@/lib/wendy";
 import { nextWendyFact } from "@/lib/wendyFacts";
 import { useSettings } from "./useSettings";
 
@@ -67,9 +76,26 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
     greetRef.current = greet;
   });
 
-  // The very first visit: say hello after a moment.
+  // Every time the game loads she starts right beside the "?" of the title. Fonts and layout can
+  // shift for a moment after loading, so she settles again once fonts are ready and when the
+  // window is resized, until the player moves her.
   useEffect(() => {
-    if (takeFirstGreeting()) greetRef.current(1200);
+    placeWendyAtHome();
+    let live = true;
+    document.fonts?.ready.then(() => live && placeWendyAtHome());
+    const settle = window.setTimeout(placeWendyAtHome, 400);
+    const onResize = () => placeWendyAtHome();
+    window.addEventListener("resize", onResize);
+    return () => {
+      live = false;
+      clearTimeout(settle);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  // Every time the game loads (or is refreshed), she says hello again after a moment.
+  useEffect(() => {
+    greetRef.current(1200);
     const pending = timers.current;
     return () => pending.forEach(clearTimeout);
   }, []);
@@ -109,8 +135,8 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
     return () => clearTimeout(id);
   }, [quiet]);
 
-  const moveTo = (clientX: number, clientY: number, save: boolean) =>
-    setWendySpot({ x: clientX / window.innerWidth, y: clientY / window.innerHeight }, save);
+  const moveTo = (clientX: number, clientY: number) =>
+    setWendySpot({ x: clientX / window.innerWidth, y: clientY / window.innerHeight });
 
   /** After a throw she keeps drifting, slowing down, and bounces softly off the screen's edges. */
   const startGlide = (x0: number, y0: number, vx0: number, vy0: number) => {
@@ -140,7 +166,7 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
         vy = -vy * EDGE_BOUNCE;
       }
       const moving = Math.hypot(vx, vy) > 0.02;
-      moveTo(x, y, !moving);
+      moveTo(x, y);
       glide.current = moving ? requestAnimationFrame(step) : null;
     };
     glide.current = requestAnimationFrame(step);
@@ -162,7 +188,7 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
     // Keep only the last ~100 ms of movement: that's the speed she's thrown at.
     trail.current.push({ t: e.timeStamp, x: e.clientX, y: e.clientY });
     while (trail.current.length > 2 && e.timeStamp - trail.current[0].t > 100) trail.current.shift();
-    moveTo(e.clientX, e.clientY, false);
+    moveTo(e.clientX, e.clientY);
   };
   const onPointerUp = (e: PointerEvent<HTMLButtonElement>) => {
     const d = drag.current;
@@ -179,7 +205,7 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
     const calm = !motion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // A pause before letting go (or reduced motion) means she just stays where she's dropped.
     if (calm || e.timeStamp - trail.current[trail.current.length - 1].t > 60 || Math.hypot(vx, vy) < MIN_THROW) {
-      moveTo(e.clientX, e.clientY, true);
+      moveTo(e.clientX, e.clientY);
     } else {
       startGlide(e.clientX, e.clientY, vx, vy);
     }
@@ -218,14 +244,22 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
   const half = SIZE / 2;
   const left = `clamp(8px, calc(${spot.x * 100}vw - ${half}px), calc(100vw - ${SIZE + 8}px))`;
   const top = `clamp(8px, calc(${spot.y * 100}dvh - ${half}px), calc(100dvh - ${SIZE + 8}px))`;
-  // The speech bubble sits on whichever side has more room.
-  const bubbleLeft = spot.x > 0.5;
+  // The speech bubble: at her home spot beside the title's "?" it always opens to her right, so it never covers
+  // the title; once she's been moved it opens on whichever side has more room.
+  const home = wendyAtHome();
+  const bubbleLeft = !home && spot.x > 0.5;
+  // Opening to the right near the screen's edge: wrap the text to fit the room that's left.
+  const roomRight =
+    home && typeof window !== "undefined"
+      ? Math.max(120, window.innerWidth - wendyCenter(spot, window.innerWidth, window.innerHeight).x - half - 16)
+      : null;
 
   return (
     <div className="fixed z-40" style={{ left, top, width: SIZE, height: SIZE }}>
       {line !== null && (
         <div
           key={line}
+          style={roomRight !== null ? { maxWidth: `min(15rem, 60vw, ${roomRight}px)` } : undefined}
           className={`wendy-pop pointer-events-none absolute top-1/2 w-max max-w-[min(15rem,60vw)] rounded-2xl border border-line bg-surface px-3.5 py-2 font-display text-sm font-bold text-paper shadow-lg ${
             bubbleLeft ? "right-full mr-2" : "left-full ml-2"
           }`}
@@ -248,10 +282,7 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={() => {
-          drag.current = null;
-          setWendySpot(getWendySpot());
-        }}
+        onPointerCancel={() => (drag.current = null)}
         onClick={onClick}
         onKeyDown={onKeyDown}
         className="h-full w-full cursor-grab touch-none select-none rounded-full active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
