@@ -5,7 +5,6 @@ import { Sleigh, SLEIGH } from "./Winter";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
 import { useSettings } from "./useSettings";
-import { playHoo } from "@/lib/sound";
 import type { Tier } from "@/lib/scoring";
 import {
   ANIMALS,
@@ -435,18 +434,6 @@ function PerchedOwl({ owl }: { owl: Owl }) {
   const hoo1 = useRef<SVGTextElement>(null);
   const hoo2 = useRef<SVGTextElement>(null);
   const turnHead = (k: number) => ({ transform: `scaleX(${k})` });
-  // The hoos are heard right as each "hoo" appears (when sound is on).
-  const { sound } = useSettings();
-  useEffect(() => {
-    if (!sound) return;
-    const elapsed = (performance.now() - owl.startedAt) / 1000;
-    const timers = t.hoos
-      .filter((at) => at >= elapsed - 0.1)
-      .map((at) => window.setTimeout(playHoo, Math.max(0, (at - elapsed) * 1000)));
-    return () => timers.forEach(clearTimeout);
-    // the timeline is fixed for this visit
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [owl.startedAt, sound]);
   const hoo = (at: number): [number, Keyframe][] => [
     [0, { opacity: 0, transform: "translateY(0px)" }],
     [at, { opacity: 0, transform: "translateY(0px)" }],
@@ -1413,6 +1400,9 @@ function useMedia(query: string): boolean {
   return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }
 
+/** Keys for spawned items, unique across the whole page so a restarted spawner never reuses one. */
+let spawnKey = 0;
+
 /**
  * Makes a new item every so often (a random gap between gap[0] and gap[1] ms)
  * and removes it after `lifeMs`. Items are shown while they exist.
@@ -1435,7 +1425,6 @@ function useSpawner<T>(
 
   useEffect(() => {
     let alive = true;
-    let key = 0;
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const later = (ms: number, run: () => void) => {
       const t = setTimeout(() => {
@@ -1445,7 +1434,7 @@ function useSpawner<T>(
       timers.add(t);
     };
     const spawn = () => {
-      const k = ++key;
+      const k = ++spawnKey;
       const value = makeRef.current();
       setItems((list) => [...list, { key: k, value }]);
       const life = lifeRef.current;
@@ -1456,6 +1445,8 @@ function useSpawner<T>(
     return () => {
       alive = false;
       timers.forEach(clearTimeout);
+      // Their removal timers are gone, so clear them out now rather than leave them stuck.
+      setItems([]);
     };
   }, [g0, g1, f0, f1]);
 

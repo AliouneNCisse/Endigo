@@ -653,33 +653,42 @@ function Snowfall({ size, stitched }: { size: Size; stitched: boolean }) {
 
 /* ----------------------------------------------------------- the sleigh */
 
-/** A map's sleigh route: screen width, heights at the start and end of a crossing, usual size. */
-type SleighPath = { w: number; y0: number; y1: number; k: number; tone: "glow" | "stitch" };
+/** A map's sleigh route: picture size, heights at the start and end of a crossing, usual size. */
+type SleighPath = {
+  w: number;
+  h: number;
+  y0: number;
+  y1: number;
+  k: number;
+  tone: "glow" | "stitch";
+  /** The highest treetop it passes behind: the whole team stays above it, so it never vanishes into trees. */
+  treetops?: number;
+};
 
 /** Where the sleigh usually flies on each map and how big it is (k); each trip varies it (see planTrip). */
 export const SLEIGH: Partial<Record<BackgroundId, { phone: SleighPath; desktop: SleighPath }>> = {
-  // high over the forest, drawn behind the trees, so it slips behind the tall ones at the edges
+  // high over the forest, above even the tallest pines at the edges (it's drawn behind the trees)
   fireflies: {
-    phone: { w: 390, y0: 330, y1: 260, k: 1.2, tone: "glow" },
-    desktop: { w: 1440, y0: 400, y1: 300, k: 1.6, tone: "glow" },
+    phone: { w: 390, h: 844, y0: 265, y1: 220, k: 1.2, tone: "glow", treetops: 313 },
+    desktop: { w: 1440, h: 900, y0: 335, y1: 285, k: 1.6, tone: "glow", treetops: 390 },
   },
-  // high over the hills, up by the moon
+  // over the hills, up by the moon
   storybook: {
-    phone: { w: 390, y0: 120, y1: 70, k: 1.6, tone: "glow" },
-    desktop: { w: 1440, y0: 150, y1: 80, k: 2.3, tone: "glow" },
+    phone: { w: 390, h: 844, y0: 170, y1: 120, k: 1.6, tone: "glow" },
+    desktop: { w: 1440, h: 900, y0: 220, y1: 160, k: 2.3, tone: "glow" },
   },
   aurora: {
-    phone: { w: 390, y0: 170, y1: 100, k: 1.6, tone: "glow" },
-    desktop: { w: 1440, y0: 200, y1: 110, k: 2.3, tone: "glow" },
+    phone: { w: 390, h: 844, y0: 210, y1: 150, k: 1.6, tone: "glow" },
+    desktop: { w: 1440, h: 900, y0: 260, y1: 190, k: 2.3, tone: "glow" },
   },
   constellations: {
-    phone: { w: 390, y0: 170, y1: 90, k: 1.6, tone: "glow" },
-    desktop: { w: 1440, y0: 210, y1: 120, k: 2.3, tone: "glow" },
+    phone: { w: 390, h: 844, y0: 210, y1: 140, k: 1.6, tone: "glow" },
+    desktop: { w: 1440, h: 900, y0: 270, y1: 200, k: 2.3, tone: "glow" },
   },
   // below the garland and its ornaments
   tapestry: {
-    phone: { w: 390, y0: 260, y1: 170, k: 1.7, tone: "stitch" },
-    desktop: { w: 1440, y0: 240, y1: 160, k: 2.4, tone: "stitch" },
+    phone: { w: 390, h: 844, y0: 280, y1: 200, k: 1.7, tone: "stitch" },
+    desktop: { w: 1440, h: 900, y0: 280, y1: 210, k: 2.4, tone: "stitch" },
   },
 };
 
@@ -694,16 +703,34 @@ type Trip = { id: number; dir: 1 | -1; k: number; y0: number; y1: number; second
  * Each trip picks its own direction and how near or far Santa is: closer trips are bigger,
  * a little lower and quicker; farther ones smaller, higher, slower and fainter.
  */
+/**
+ * How much of the picture's top is cut off on this screen. The scenery fills the window and is
+ * pinned to the bottom, so a window wider than the picture's shape loses some of its sky.
+ */
+function hiddenTop(p: SleighPath): number {
+  if (typeof window === "undefined") return 0;
+  const scale = Math.max(window.innerWidth / p.w, window.innerHeight / p.h);
+  return Math.max(0, p.h - window.innerHeight / scale);
+}
+
 function planTrip(id: number, p: SleighPath): Trip {
   const near = 0.6 + Math.random() * 0.9; // 0.6 (far off) … 1.5 (close)
-  const lift = (1 - near) * 70; // far trips fly higher
-  const jitter = (Math.random() - 0.5) * 40;
+  const k = p.k * near;
+  const lift = (1 - near) * 45; // far trips fly a little higher
+  const jitter = (Math.random() - 0.5) * 30;
+  // Keep the whole team on screen: the antlers and Santa's hat reach about 28k above the flight
+  // line once the wave lifts them, so never fly closer than that to the visible top.
+  const lowest = hiddenTop(p) + 28 * k + 14;
+  // ...and above the treetops: the runners and hooves hang about 14k below the flight line.
+  const highest = p.treetops === undefined ? Infinity : p.treetops - 14 * k - 8;
+  // If a very wide, short window leaves no room for both, staying on screen wins.
+  const place = (y: number) => Math.max(lowest, Math.min(highest, y));
   return {
     id,
     dir: Math.random() < 0.5 ? 1 : -1,
-    k: p.k * near,
-    y0: Math.max(20, p.y0 - lift + jitter),
-    y1: Math.max(20, p.y1 - lift + jitter),
+    k,
+    y0: place(p.y0 - lift + jitter),
+    y1: place(p.y1 - lift + jitter),
     seconds: SLEIGH_SECONDS / Math.sqrt(near),
     opacity: near < 0.9 ? 0.65 + (near - 0.6) : 1,
   };

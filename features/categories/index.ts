@@ -2,6 +2,7 @@ import animalsJson from "@/data/categories/animals.json";
 import foodsJson from "@/data/categories/foods.json";
 import countriesJson from "@/data/categories/countries.json";
 import jobsJson from "@/data/categories/jobs.json";
+import mythicalJson from "@/data/categories/mythical.json";
 
 export type Category = {
   /** Display name, e.g. "Animals" */
@@ -23,6 +24,16 @@ export const CATEGORIES: Record<string, Category> = {
   foods: foodsJson as Category,
   countries: countriesJson as Category,
   jobs: jobsJson as Category,
+};
+
+/**
+ * Categories for the multiplayer mode: the daily ones plus Mythical creatures, so a 5-round
+ * match never repeats a category. (Mythical creatures has no daily starting words yet, so
+ * the Daily Challenge keeps to CATEGORIES.)
+ */
+export const MATCH_CATEGORIES: Record<string, Category> = {
+  ...CATEGORIES,
+  mythical: mythicalJson as Category,
 };
 
 export function getCategory(id: string): Category {

@@ -1,4 +1,5 @@
 import { SettingsButtons } from "@/shared/SettingsMenu";
+import { GameModesButton } from "@/shared/GameModes";
 import type { Entry } from "./reducer";
 import { LEGEND, TIER_CHIP, TIER_LABEL } from "./tiers";
 
@@ -9,7 +10,10 @@ export function Header({ puzzleNumber }: { puzzleNumber: number }) {
         <div className="font-display text-xl font-bold tracking-[0.06em] md:text-2xl">
           ENDIGO <span className="font-medium text-muted">#{puzzleNumber}</span>
         </div>
-        <SettingsButtons />
+        <div className="flex items-center gap-2">
+          <GameModesButton />
+          <SettingsButtons />
+        </div>
       </div>
     </header>
   );

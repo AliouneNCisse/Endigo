@@ -1,0 +1,14 @@
+// Cloudflare settings for the multiplayer game server (party/server.ts).
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "endigo-match",
+  "main": "server.ts",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [
+      { "name": "Matchmaker", "class_name": "Matchmaker" },
+      { "name": "MatchRoom", "class_name": "MatchRoom" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Matchmaker", "MatchRoom"] }]
+}
