@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "party:dev": "wrangler dev --config party/wrangler.jsonc",
+    "party:deploy": "wrangler deploy --config party/wrangler.jsonc"
   },
   "dependencies": {
     "next": "16.4.6",

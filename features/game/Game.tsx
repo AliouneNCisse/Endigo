@@ -7,7 +7,7 @@ import { getDayOffset, subscribeDayOffset } from "@/lib/devDay";
 import { DevTools } from "@/shared/DevTools";
 import { Background } from "@/shared/Background";
 import { Wendy } from "@/shared/Wendy";
-import { backgroundFor, backgroundName } from "@/lib/backgrounds";
+import { DAILY_BACKGROUND, backgroundName } from "@/lib/backgrounds";
 import { createReducer, initialState, totalScore } from "./reducer";
 import { clearRun, loadRun, saveRun } from "@/lib/savedRun";
 import { revealMsFor } from "@/lib/settings";
@@ -54,7 +54,7 @@ export default function Game() {
 function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlayAgain: () => void }) {
   const puzzle = useMemo(() => puzzleFor(puzzleNumber), [puzzleNumber]);
   const category = getCategory(puzzle.category);
-  const background = backgroundFor(puzzleNumber);
+  const background = DAILY_BACKGROUND;
   // Dec 1 – Jan 6 the maps get snow and decorations (test mode can force it on or off).
   const holidayOverride = useSyncExternalStore(subscribeHoliday, getHolidayOverride, () => "auto" as const);
   const [today] = useState(() => new Date(Date.now() + getDayOffset() * 86_400_000));

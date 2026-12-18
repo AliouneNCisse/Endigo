@@ -25,8 +25,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-ink font-sans text-paper">{children}</body>
+    // Browser extensions (coupon finders, password managers…) often add their own attributes to
+    // <html> and <body> before the page loads; this stops React warning about changes it didn't make.
+    // It only covers these two tags' own attributes, not anything inside them.
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="flex min-h-full flex-col bg-ink font-sans text-paper" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

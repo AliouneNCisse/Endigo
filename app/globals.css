@@ -696,3 +696,17 @@ body {
     animation: none;
   }
 }
+
+/* Multiplayer: a score pops when it changes. */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+    color: #ffb224;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
