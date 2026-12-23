@@ -1,0 +1,473 @@
+{
+  "BLANKET": {
+    "partOfSpeech": "noun",
+    "definition": "A warm covering for a bed.",
+    "pronunciation": {
+      "syllables": [
+        "blang",
+        "kuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈblæŋ kət"
+    }
+  },
+  "BROOM": {
+    "partOfSpeech": "noun",
+    "definition": "A long-handled brush for sweeping floors.",
+    "pronunciation": {
+      "syllables": [
+        "broom"
+      ],
+      "stress": 0,
+      "ipa": "ˈbrum"
+    }
+  },
+  "BUCKET": {
+    "partOfSpeech": "noun",
+    "definition": "An open container with a handle, used for carrying water.",
+    "pronunciation": {
+      "syllables": [
+        "buh",
+        "kuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈbʌ kət"
+    }
+  },
+  "CARPET": {
+    "partOfSpeech": "noun",
+    "definition": "A thick woven floor covering.",
+    "pronunciation": {
+      "syllables": [
+        "kahr",
+        "puht"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɑr pət"
+    }
+  },
+  "CHAIR": {
+    "partOfSpeech": "noun",
+    "definition": "A seat for one person, with a back and usually four legs.",
+    "pronunciation": {
+      "syllables": [
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃɛr"
+    }
+  },
+  "CHANDELIER": {
+    "partOfSpeech": "noun",
+    "definition": "A grand hanging light with many branches.",
+    "pronunciation": {
+      "syllables": [
+        "shan",
+        "duh",
+        "lir"
+      ],
+      "stress": 2,
+      "ipa": "ʃæn də ˈlɪr"
+    }
+  },
+  "CORKSCREW": {
+    "partOfSpeech": "noun",
+    "definition": "A twisted metal spike for opening wine bottles.",
+    "pronunciation": {
+      "syllables": [
+        "kawrk",
+        "skroo"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɔrk skru"
+    }
+  },
+  "CURTAIN": {
+    "partOfSpeech": "noun",
+    "definition": "A piece of fabric hung across a window.",
+    "pronunciation": {
+      "syllables": [
+        "kur",
+        "tuhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɜr tən"
+    }
+  },
+  "CUSHION": {
+    "partOfSpeech": "noun",
+    "definition": "A soft pad for making a seat more comfortable.",
+    "pronunciation": {
+      "syllables": [
+        "koo",
+        "shuhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈkʊ ʃən"
+    }
+  },
+  "DISHWASHER": {
+    "partOfSpeech": "noun",
+    "definition": "A machine that cleans plates, glasses and cutlery.",
+    "pronunciation": {
+      "syllables": [
+        "dish",
+        "wah",
+        "sher"
+      ],
+      "stress": 0,
+      "ipa": "ˈdɪʃ wɑ ʃər"
+    }
+  },
+  "DOORBELL": {
+    "partOfSpeech": "noun",
+    "definition": "A button visitors press to let you know they're there.",
+    "pronunciation": {
+      "syllables": [
+        "dawr",
+        "bel"
+      ],
+      "stress": 0,
+      "ipa": "ˈdɔr bɛl"
+    }
+  },
+  "DOORMAT": {
+    "partOfSpeech": "noun",
+    "definition": "A rough pad at the entrance for wiping your shoes.",
+    "pronunciation": {
+      "syllables": [
+        "dawr",
+        "mat"
+      ],
+      "stress": 0,
+      "ipa": "ˈdɔr mæt"
+    }
+  },
+  "DRAWER": {
+    "partOfSpeech": "noun",
+    "definition": "A sliding box in a desk or dresser.",
+    "pronunciation": {
+      "syllables": [
+        "drawr"
+      ],
+      "stress": 0,
+      "ipa": "ˈdrɔr"
+    }
+  },
+  "FAUCET": {
+    "partOfSpeech": "noun",
+    "definition": "The fixture you turn to get running water.",
+    "pronunciation": {
+      "syllables": [
+        "faw",
+        "suht"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɔ sət"
+    }
+  },
+  "FREEZER": {
+    "partOfSpeech": "noun",
+    "definition": "A very cold compartment that keeps food frozen.",
+    "pronunciation": {
+      "syllables": [
+        "free",
+        "zer"
+      ],
+      "stress": 0,
+      "ipa": "ˈfri zər"
+    }
+  },
+  "HAMMER": {
+    "partOfSpeech": "noun",
+    "definition": "A tool with a heavy head for driving in nails.",
+    "pronunciation": {
+      "syllables": [
+        "ha",
+        "mer"
+      ],
+      "stress": 0,
+      "ipa": "ˈhæ mər"
+    }
+  },
+  "LADDER": {
+    "partOfSpeech": "noun",
+    "definition": "Two long rails joined by rungs, used for climbing up to high places.",
+    "pronunciation": {
+      "syllables": [
+        "la",
+        "der"
+      ],
+      "stress": 0,
+      "ipa": "ˈlæ dər"
+    }
+  },
+  "LAMP": {
+    "partOfSpeech": "noun",
+    "definition": "A light that stands on a table or the floor.",
+    "pronunciation": {
+      "syllables": [
+        "lamp"
+      ],
+      "stress": 0,
+      "ipa": "ˈlæmp"
+    }
+  },
+  "LANTERN": {
+    "partOfSpeech": "noun",
+    "definition": "A portable light with a protective case.",
+    "pronunciation": {
+      "syllables": [
+        "lan",
+        "tern"
+      ],
+      "stress": 0,
+      "ipa": "ˈlæn tərn"
+    }
+  },
+  "MATTRESS": {
+    "partOfSpeech": "noun",
+    "definition": "The thick, springy pad you sleep on.",
+    "pronunciation": {
+      "syllables": [
+        "ma",
+        "truhs"
+      ],
+      "stress": 0,
+      "ipa": "ˈmæ trəs"
+    }
+  },
+  "MIRROR": {
+    "partOfSpeech": "noun",
+    "definition": "A glass surface that shows your reflection.",
+    "pronunciation": {
+      "syllables": [
+        "mi",
+        "rer"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɪ rər"
+    }
+  },
+  "MOUSETRAP": {
+    "partOfSpeech": "noun",
+    "definition": "A device for catching small, squeaky intruders.",
+    "pronunciation": {
+      "syllables": [
+        "mous",
+        "trap"
+      ],
+      "stress": 0,
+      "ipa": "ˈmaʊs træp"
+    }
+  },
+  "NAPKIN": {
+    "partOfSpeech": "noun",
+    "definition": "A square of cloth or paper for wiping your mouth at meals.",
+    "pronunciation": {
+      "syllables": [
+        "nap",
+        "kin"
+      ],
+      "stress": 0,
+      "ipa": "ˈnæp kɪn"
+    }
+  },
+  "OVEN": {
+    "partOfSpeech": "noun",
+    "definition": "The heated compartment used for baking and roasting.",
+    "pronunciation": {
+      "syllables": [
+        "uh",
+        "vuhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈʌ vən"
+    }
+  },
+  "PILLOW": {
+    "partOfSpeech": "noun",
+    "definition": "A soft cushion that supports your head while you sleep.",
+    "pronunciation": {
+      "syllables": [
+        "pi",
+        "loh"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɪ loʊ"
+    }
+  },
+  "QUILT": {
+    "partOfSpeech": "noun",
+    "definition": "A bed cover made of stitched layers, often in a patchwork pattern.",
+    "pronunciation": {
+      "syllables": [
+        "kwilt"
+      ],
+      "stress": 0,
+      "ipa": "ˈkwɪlt"
+    }
+  },
+  "REFRIGERATOR": {
+    "partOfSpeech": "noun",
+    "definition": "The appliance that keeps food cold and fresh.",
+    "pronunciation": {
+      "syllables": [
+        "ruh",
+        "fri",
+        "jer",
+        "ey",
+        "ter"
+      ],
+      "stress": 1,
+      "ipa": "rə ˈfrɪ dʒər eɪ tər"
+    }
+  },
+  "SCISSORS": {
+    "partOfSpeech": "noun",
+    "definition": "A cutting tool with two pivoting blades and loops for your fingers.",
+    "pronunciation": {
+      "syllables": [
+        "si",
+        "zerz"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɪ zərz"
+    }
+  },
+  "SCREWDRIVER": {
+    "partOfSpeech": "noun",
+    "definition": "A tool for turning screws.",
+    "pronunciation": {
+      "syllables": [
+        "skroo",
+        "drahy",
+        "ver"
+      ],
+      "stress": 0,
+      "ipa": "ˈskru draɪ vər"
+    }
+  },
+  "SHOVEL": {
+    "partOfSpeech": "noun",
+    "definition": "A tool with a broad blade for digging or moving snow.",
+    "pronunciation": {
+      "syllables": [
+        "shuh",
+        "vuhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃʌ vəl"
+    }
+  },
+  "SPOON": {
+    "partOfSpeech": "noun",
+    "definition": "A utensil with a small, shallow bowl on a handle, used for soup.",
+    "pronunciation": {
+      "syllables": [
+        "spoon"
+      ],
+      "stress": 0,
+      "ipa": "ˈspun"
+    }
+  },
+  "TEAPOT": {
+    "partOfSpeech": "noun",
+    "definition": "A container with a spout and handle for brewing a hot drink.",
+    "pronunciation": {
+      "syllables": [
+        "tee",
+        "paht"
+      ],
+      "stress": 0,
+      "ipa": "ˈti pɑt"
+    }
+  },
+  "TELEVISION": {
+    "partOfSpeech": "noun",
+    "definition": "The screen you watch shows and movies on.",
+    "pronunciation": {
+      "syllables": [
+        "te",
+        "luh",
+        "vi",
+        "zhuhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈtɛ lə vɪ ʒən"
+    }
+  },
+  "TOASTER": {
+    "partOfSpeech": "noun",
+    "definition": "An appliance that browns slices of bread.",
+    "pronunciation": {
+      "syllables": [
+        "tohs",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈtoʊs tər"
+    }
+  },
+  "TOOTHBRUSH": {
+    "partOfSpeech": "noun",
+    "definition": "A small bristled tool for cleaning your teeth.",
+    "pronunciation": {
+      "syllables": [
+        "tooth",
+        "bruhsh"
+      ],
+      "stress": 0,
+      "ipa": "ˈtuθ brəʃ"
+    }
+  },
+  "TOWEL": {
+    "partOfSpeech": "noun",
+    "definition": "A piece of absorbent cloth for drying yourself.",
+    "pronunciation": {
+      "syllables": [
+        "tou",
+        "uhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈtaʊ əl"
+    }
+  },
+  "UMBRELLA": {
+    "partOfSpeech": "noun",
+    "definition": "A folding canopy that keeps off the rain.",
+    "pronunciation": {
+      "syllables": [
+        "uhm",
+        "bre",
+        "luh"
+      ],
+      "stress": 1,
+      "ipa": "əm ˈbrɛ lə"
+    }
+  },
+  "WASTEBASKET": {
+    "partOfSpeech": "noun",
+    "definition": "A small bin for paper and other rubbish.",
+    "pronunciation": {
+      "syllables": [
+        "weyst",
+        "bas",
+        "kuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈweɪst bæs kət"
+    }
+  },
+  "WRENCH": {
+    "partOfSpeech": "noun",
+    "definition": "A tool for gripping and turning nuts and bolts.",
+    "pronunciation": {
+      "syllables": [
+        "rench"
+      ],
+      "stress": 0,
+      "ipa": "ˈrɛntʃ"
+    }
+  }
+}

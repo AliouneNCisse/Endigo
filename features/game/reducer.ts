@@ -238,6 +238,15 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
         const score = wordScore(result.word, playable[result.word], category.top);
         const main = canonical(result.word);
         const bonus = TRAP_LETTERS.includes(letter) ? TRAP_BONUS : 0;
+        // Nothing left that starts with the next letter (KIDNEY in Body parts)? A new one, for free.
+        const used = new Set([...state.chain.map((e) => canonical(e.word)), main]);
+        const canStart = (l: string) => [...words].some((w) => w[0] === l && !used.has(canonical(w)));
+        const nextLetter = result.word[result.word.length - 1];
+        const freeLetter = canStart(nextLetter) ? null : (PASS_LETTERS.find(canStart) ?? null);
+        const notes = [
+          bonus ? `Trap escaped! +${bonus}` : null,
+          freeLetter ? `Nothing starts with ${nextLetter}! Free letter: ${freeLetter}` : null,
+        ].filter(Boolean);
         return {
           ...state,
           chain: [
@@ -251,9 +260,9 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
             },
           ],
           input: "",
-          letterOverride: null,
+          letterOverride: freeLetter,
           suggestion: null,
-          message: bonus ? `Trap escaped! +${bonus}` : null,
+          message: notes.length > 0 ? notes.join(" · ") : null,
           messageKind: "info",
           messageId: state.messageId + 1,
         };

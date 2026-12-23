@@ -86,4 +86,20 @@ describe("Round Table game engine", () => {
     expect(seat.name).toMatch(/^Bot\d$/);
     expect(seat.standIn).toBe("Bob");
   });
+
+  it("gives a free new letter in the chain race when nothing can follow a word", () => {
+    vi.useFakeTimers();
+    let view: MatchView | null = null;
+    const game = new MatchEngine([{ id: "me", name: "Me" }, ...makeBots(3, "t")], { state: (v) => (view = v), reject: () => {} });
+    game.chainRound = { categoryId: "body", startWord: "NECK" };
+    game.join("me");
+    while (view!.phase !== "chain") vi.advanceTimersByTime(500);
+    const before = view!.players.find((p) => p.id === "me")!;
+    game.submit("me", "KIDNEY");
+    const after = view!.players.find((p) => p.id === "me")!;
+    expect(view!.chain!.words.me.map((w) => w.word)).toEqual(["KIDNEY"]);
+    expect(view!.letters.me).toMatch(/^[A-XZ]$/);
+    expect(after.score).toBeGreaterThan(before.score);
+    expect(after.skipsUsed).toBe(0);
+  });
 });

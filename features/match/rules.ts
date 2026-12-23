@@ -18,6 +18,9 @@
  * for a new one (for your current phase 1 turn, or your next phase 2 word), and costs points:
  * 100 for the first, 150 for the second, 250 for the third.
  *
+ * Dead ends: if no unused word in the category starts with a player's next chain letter
+ * (KIDNEY in Body parts), they get a new letter for free.
+ *
  * Bots: if a queue hasn't filled after a minute, bots take the empty seats. They're named Bot1,
  * Bot2… and always shown with 🤖, so nobody mistakes them for people.
  */
@@ -164,11 +167,14 @@ export function planRounds(rand: () => number = Math.random): Round[] {
 }
 
 /**
- * Phase 2's category and starting word. Every category was used in phase 1, so it repeats one,
- * but never with a starting word that phase 1 used.
+ * Phase 2's category and starting word: a category phase 1 didn't use (or any, if it used
+ * them all), and never a starting word that phase 1 used.
  */
 export function planChain(rounds: Round[], rand: () => number = Math.random): Round {
-  const categoryId = Object.keys(MATCH_CATEGORIES)[Math.floor(rand() * Object.keys(MATCH_CATEGORIES).length)];
+  const all = Object.keys(MATCH_CATEGORIES);
+  const fresh = all.filter((id) => !rounds.some((r) => r.categoryId === id));
+  const pool = fresh.length > 0 ? fresh : all;
+  const categoryId = pool[Math.floor(rand() * pool.length)];
   const used = new Set(rounds.map((r) => r.startWord));
   for (let tries = 0; tries < 50; tries++) {
     const startWord = startWordFor(MATCH_CATEGORIES[categoryId], rand);
@@ -258,6 +264,13 @@ export function skipLetter(round: Round, used: string[], current: string, rand: 
   const best = Math.max(0, ...counts.values());
   const good = [...counts].filter(([, n]) => n >= Math.min(4, best)).map(([l]) => l);
   return good.length > 0 ? good[Math.floor(rand() * good.length)] : null;
+}
+
+/** Can the chain go on: is there an unused word that starts with this letter? */
+export function hasNextWord(round: Round, used: string[], letter: string): boolean {
+  return Object.keys(playableWords(MATCH_CATEGORIES[round.categoryId])).some(
+    (w) => w[0] === letter && checkEntry(round, w, used, letter, true).ok
+  );
 }
 
 /** How long a bot "thinks" before answering, in ms. */

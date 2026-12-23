@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "words": "node scripts/datamuse.mjs",
     "party:dev": "wrangler dev --config party/wrangler.jsonc",
     "party:deploy": "wrangler deploy --config party/wrangler.jsonc"
   },

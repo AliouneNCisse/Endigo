@@ -3,6 +3,7 @@
 - **Word lists:** candidates from [Wiktionary](https://en.wiktionary.org) topic categories
   (CC BY-SA 4.0). Only plain lists of words are stored, no definitions.
 - **Word frequencies (rarity):** [wordfreq](https://github.com/rspeer/wordfreq) by Robyn Speer (data CC BY-SA 4.0).
+- **New category words and their rarity:** the [Datamuse API](https://www.datamuse.com/api/).
 - **Generated definitions and category checks:** WordNet 3.0, Princeton University.
 
   > WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
@@ -13,4 +14,4 @@
 
 - **Generated pronunciations:** the [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict)
   (Carnegie Mellon University, BSD-style license).
-- Hand-written definitions in `data/puzzles.json` are original.
+- Hand-written definitions in `data/puzzles.json` and `scripts/curated/starters.json` are original.

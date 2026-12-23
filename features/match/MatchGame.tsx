@@ -505,7 +505,7 @@ function Match({
           </span>
           <div className="mt-3 font-display text-4xl font-bold tracking-[0.06em] md:text-5xl">{view.startWord}</div>
           <p className="mt-2 text-soft">
-            Answer with a {view.category.singular} starting with <b className="text-amber">{turnLetter}</b>
+            Answer with {/^[aeiou]/i.test(view.category.singular) ? "an" : "a"} {view.category.singular} starting with <b className="text-amber">{turnLetter}</b>
             {turnSkipped && <span className="ml-1 text-xs text-muted">(skipped)</span>}
           </p>
           {view.phase === "intro" && <p className="mt-3 text-sm text-muted">First turn in {secs}…</p>}
