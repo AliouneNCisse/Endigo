@@ -1,0 +1,411 @@
+{
+  "APRON": {
+    "partOfSpeech": "noun",
+    "definition": "A covering tied over the front of your clothes to keep them clean while cooking.",
+    "pronunciation": {
+      "syllables": [
+        "ey",
+        "pruhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈeɪ prən"
+    }
+  },
+  "BELT": {
+    "partOfSpeech": "noun",
+    "definition": "A strap worn around the waist, often to hold trousers up.",
+    "pronunciation": {
+      "syllables": [
+        "belt"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɛlt"
+    }
+  },
+  "BERET": {
+    "partOfSpeech": "noun",
+    "definition": "A soft, flat, round cap linked with France.",
+    "pronunciation": {
+      "syllables": [
+        "ber",
+        "ey"
+      ],
+      "stress": 1,
+      "ipa": "bər ˈeɪ"
+    }
+  },
+  "BONNET": {
+    "partOfSpeech": "noun",
+    "definition": "A hat that frames the face and ties under the chin.",
+    "pronunciation": {
+      "syllables": [
+        "bah",
+        "nuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈbɑ nət"
+    }
+  },
+  "BOOT": {
+    "partOfSpeech": "noun",
+    "definition": "A sturdy shoe that covers the ankle and sometimes the whole lower leg.",
+    "pronunciation": {
+      "syllables": [
+        "boot"
+      ],
+      "stress": 0,
+      "ipa": "ˈbut"
+    }
+  },
+  "CARDIGAN": {
+    "partOfSpeech": "noun",
+    "definition": "A knitted sweater that opens down the front.",
+    "pronunciation": {
+      "syllables": [
+        "kahr",
+        "di",
+        "guhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɑr dɪ ɡən"
+    }
+  },
+  "CLOAK": {
+    "partOfSpeech": "noun",
+    "definition": "A sleeveless outer garment that hangs from the shoulders.",
+    "pronunciation": {
+      "syllables": [
+        "klohk"
+      ],
+      "stress": 0,
+      "ipa": "ˈkloʊk"
+    }
+  },
+  "COAT": {
+    "partOfSpeech": "noun",
+    "definition": "A warm outer layer with long sleeves, worn outdoors.",
+    "pronunciation": {
+      "syllables": [
+        "koht"
+      ],
+      "stress": 0,
+      "ipa": "ˈkoʊt"
+    }
+  },
+  "GOWN": {
+    "partOfSpeech": "noun",
+    "definition": "A long, elegant dress for formal events.",
+    "pronunciation": {
+      "syllables": [
+        "goun"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡaʊn"
+    }
+  },
+  "HEADBAND": {
+    "partOfSpeech": "noun",
+    "definition": "A strip worn around the head to hold back hair or soak up sweat.",
+    "pronunciation": {
+      "syllables": [
+        "hed",
+        "band"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɛd bænd"
+    }
+  },
+  "HELMET": {
+    "partOfSpeech": "noun",
+    "definition": "A hard covering that protects the head.",
+    "pronunciation": {
+      "syllables": [
+        "hel",
+        "muht"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɛl mət"
+    }
+  },
+  "JACKET": {
+    "partOfSpeech": "noun",
+    "definition": "A short coat, usually with sleeves and a front that opens.",
+    "pronunciation": {
+      "syllables": [
+        "ja",
+        "kuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈdʒæ kət"
+    }
+  },
+  "JEANS": {
+    "partOfSpeech": "noun",
+    "definition": "Tough denim trousers first made for miners and cowboys.",
+    "pronunciation": {
+      "syllables": [
+        "jeenz"
+      ],
+      "stress": 0,
+      "ipa": "ˈdʒinz"
+    }
+  },
+  "KILT": {
+    "partOfSpeech": "noun",
+    "definition": "A knee-length pleated wrap in tartan, traditional in Scotland.",
+    "pronunciation": {
+      "syllables": [
+        "kilt"
+      ],
+      "stress": 0,
+      "ipa": "ˈkɪlt"
+    }
+  },
+  "MITTEN": {
+    "partOfSpeech": "noun",
+    "definition": "A hand warmer with one space for the thumb and one for all four fingers.",
+    "pronunciation": {
+      "syllables": [
+        "mi",
+        "tuhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɪ tən"
+    }
+  },
+  "MOCCASIN": {
+    "partOfSpeech": "noun",
+    "definition": "A soft leather slip-on shoe first made by Native Americans.",
+    "pronunciation": {
+      "syllables": [
+        "mah",
+        "kuh",
+        "sin"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɑ kə sɪn"
+    }
+  },
+  "OVERALLS": {
+    "partOfSpeech": "noun",
+    "definition": "Trousers with a bib and shoulder straps, worn for messy work.",
+    "pronunciation": {
+      "syllables": [
+        "oh",
+        "ver",
+        "awlz"
+      ],
+      "stress": 0,
+      "ipa": "ˈoʊ vər ɔlz"
+    }
+  },
+  "PAJAMAS": {
+    "partOfSpeech": "noun",
+    "definition": "A loose top and bottoms worn for sleeping.",
+    "pronunciation": {
+      "syllables": [
+        "puh",
+        "jah",
+        "muhz"
+      ],
+      "stress": 1,
+      "ipa": "pə ˈdʒɑ məz"
+    }
+  },
+  "RAINCOAT": {
+    "partOfSpeech": "noun",
+    "definition": "A waterproof layer for wet weather.",
+    "pronunciation": {
+      "syllables": [
+        "reyn",
+        "koht"
+      ],
+      "stress": 0,
+      "ipa": "ˈreɪn koʊt"
+    }
+  },
+  "SANDAL": {
+    "partOfSpeech": "noun",
+    "definition": "An open shoe held on with straps, worn in warm weather.",
+    "pronunciation": {
+      "syllables": [
+        "san",
+        "duhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈsæn dəl"
+    }
+  },
+  "SCARF": {
+    "partOfSpeech": "noun",
+    "definition": "A strip of fabric wrapped around the neck for warmth or style.",
+    "pronunciation": {
+      "syllables": [
+        "skahrf"
+      ],
+      "stress": 0,
+      "ipa": "ˈskɑrf"
+    }
+  },
+  "SHAWL": {
+    "partOfSpeech": "noun",
+    "definition": "A large piece of fabric draped over the shoulders.",
+    "pronunciation": {
+      "syllables": [
+        "shawl"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃɔl"
+    }
+  },
+  "SHIRT": {
+    "partOfSpeech": "noun",
+    "definition": "A top with a collar and buttons down the front.",
+    "pronunciation": {
+      "syllables": [
+        "shurt"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃɜrt"
+    }
+  },
+  "SHORTS": {
+    "partOfSpeech": "noun",
+    "definition": "Trousers that end above the knee.",
+    "pronunciation": {
+      "syllables": [
+        "shawrts"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃɔrts"
+    }
+  },
+  "SKIRT": {
+    "partOfSpeech": "noun",
+    "definition": "A garment that hangs from the waist and isn't divided for the legs.",
+    "pronunciation": {
+      "syllables": [
+        "skurt"
+      ],
+      "stress": 0,
+      "ipa": "ˈskɜrt"
+    }
+  },
+  "SOCK": {
+    "partOfSpeech": "noun",
+    "definition": "A soft knitted covering worn inside a shoe.",
+    "pronunciation": {
+      "syllables": [
+        "sahk"
+      ],
+      "stress": 0,
+      "ipa": "ˈsɑk"
+    }
+  },
+  "STOCKING": {
+    "partOfSpeech": "noun",
+    "definition": "A close-fitting covering for the foot and leg, sometimes hung up at Christmas.",
+    "pronunciation": {
+      "syllables": [
+        "stah",
+        "king"
+      ],
+      "stress": 0,
+      "ipa": "ˈstɑ kɪŋ"
+    }
+  },
+  "SUIT": {
+    "partOfSpeech": "noun",
+    "definition": "A matching jacket and trousers or skirt, worn for work or formal events.",
+    "pronunciation": {
+      "syllables": [
+        "soot"
+      ],
+      "stress": 0,
+      "ipa": "ˈsut"
+    }
+  },
+  "SUNGLASSES": {
+    "partOfSpeech": "noun",
+    "definition": "Tinted eyewear that shields your eyes from bright light.",
+    "pronunciation": {
+      "syllables": [
+        "suhn",
+        "gla",
+        "siz"
+      ],
+      "stress": 0,
+      "ipa": "ˈsʌn ɡlæ sɪz"
+    }
+  },
+  "SWEATSHIRT": {
+    "partOfSpeech": "noun",
+    "definition": "A thick, cozy cotton pullover, often worn for exercise.",
+    "pronunciation": {
+      "syllables": [
+        "swet",
+        "shert"
+      ],
+      "stress": 0,
+      "ipa": "ˈswɛt ʃərt"
+    }
+  },
+  "SWIMSUIT": {
+    "partOfSpeech": "noun",
+    "definition": "What you wear to the pool or the beach.",
+    "pronunciation": {
+      "syllables": [
+        "swim",
+        "soot"
+      ],
+      "stress": 0,
+      "ipa": "ˈswɪm sut"
+    }
+  },
+  "TIGHTS": {
+    "partOfSpeech": "noun",
+    "definition": "Thin, stretchy legwear that covers from the waist to the toes.",
+    "pronunciation": {
+      "syllables": [
+        "tahyts"
+      ],
+      "stress": 0,
+      "ipa": "ˈtaɪts"
+    }
+  },
+  "TURBAN": {
+    "partOfSpeech": "noun",
+    "definition": "A long cloth wound around the head.",
+    "pronunciation": {
+      "syllables": [
+        "tur",
+        "buhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈtɜr bən"
+    }
+  },
+  "VEST": {
+    "partOfSpeech": "noun",
+    "definition": "A sleeveless garment worn over a shirt.",
+    "pronunciation": {
+      "syllables": [
+        "vest"
+      ],
+      "stress": 0,
+      "ipa": "ˈvɛst"
+    }
+  },
+  "WRISTWATCH": {
+    "partOfSpeech": "noun",
+    "definition": "A small timepiece strapped to the arm.",
+    "pronunciation": {
+      "syllables": [
+        "rist",
+        "wahch"
+      ],
+      "stress": 0,
+      "ipa": "ˈrɪst wɑtʃ"
+    }
+  }
+}

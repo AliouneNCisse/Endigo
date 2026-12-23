@@ -1,0 +1,448 @@
+{
+  "AIRCRAFT": {
+    "partOfSpeech": "noun",
+    "definition": "Any machine that flies, from gliders to jumbo jets.",
+    "pronunciation": {
+      "syllables": [
+        "er",
+        "kraft"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛr kræft"
+    }
+  },
+  "AIRSHIP": {
+    "partOfSpeech": "noun",
+    "definition": "A huge, lighter-than-air craft that floats and is steered by engines.",
+    "pronunciation": {
+      "syllables": [
+        "er",
+        "ship"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛr ʃɪp"
+    }
+  },
+  "BATTLESHIP": {
+    "partOfSpeech": "noun",
+    "definition": "A massive armored warship with big guns.",
+    "pronunciation": {
+      "syllables": [
+        "ba",
+        "tuhl",
+        "ship"
+      ],
+      "stress": 0,
+      "ipa": "ˈbæ təl ʃɪp"
+    }
+  },
+  "BLIMP": {
+    "partOfSpeech": "noun",
+    "definition": "A soft balloon-like airship, often seen floating above sports events.",
+    "pronunciation": {
+      "syllables": [
+        "blimp"
+      ],
+      "stress": 0,
+      "ipa": "ˈblɪmp"
+    }
+  },
+  "BOAT": {
+    "partOfSpeech": "noun",
+    "definition": "A small craft for traveling on water.",
+    "pronunciation": {
+      "syllables": [
+        "boht"
+      ],
+      "stress": 0,
+      "ipa": "ˈboʊt"
+    }
+  },
+  "BULLDOZER": {
+    "partOfSpeech": "noun",
+    "definition": "A heavy machine with a wide blade for pushing earth and rubble.",
+    "pronunciation": {
+      "syllables": [
+        "bool",
+        "doh",
+        "zer"
+      ],
+      "stress": 0,
+      "ipa": "ˈbʊl doʊ zər"
+    }
+  },
+  "BUS": {
+    "partOfSpeech": "noun",
+    "definition": "A large road vehicle that carries many passengers along a set route.",
+    "pronunciation": {
+      "syllables": [
+        "buhs"
+      ],
+      "stress": 0,
+      "ipa": "ˈbʌs"
+    }
+  },
+  "CAMPER": {
+    "partOfSpeech": "noun",
+    "definition": "A vehicle fitted with beds and a kitchen for holidays on the road.",
+    "pronunciation": {
+      "syllables": [
+        "kam",
+        "per"
+      ],
+      "stress": 0,
+      "ipa": "ˈkæm pər"
+    }
+  },
+  "CHARIOT": {
+    "partOfSpeech": "noun",
+    "definition": "An ancient two-wheeled cart pulled by horses, used in racing and war.",
+    "pronunciation": {
+      "syllables": [
+        "che",
+        "ree",
+        "uht"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃɛ ri ət"
+    }
+  },
+  "FORKLIFT": {
+    "partOfSpeech": "noun",
+    "definition": "A small truck with prongs for lifting heavy loads.",
+    "pronunciation": {
+      "syllables": [
+        "fawrk",
+        "lift"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɔrk lɪft"
+    }
+  },
+  "GLIDER": {
+    "partOfSpeech": "noun",
+    "definition": "A light aircraft with no engine that rides on air currents.",
+    "pronunciation": {
+      "syllables": [
+        "glahy",
+        "der"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡlaɪ dər"
+    }
+  },
+  "GONDOLA": {
+    "partOfSpeech": "noun",
+    "definition": "A long, narrow boat steered through the canals of Venice.",
+    "pronunciation": {
+      "syllables": [
+        "gahn",
+        "duh",
+        "luh"
+      ],
+      "stress": 0,
+      "ipa": "ˈɡɑn də lə"
+    }
+  },
+  "HELICOPTER": {
+    "partOfSpeech": "noun",
+    "definition": "An aircraft lifted by large spinning blades, able to hover in place.",
+    "pronunciation": {
+      "syllables": [
+        "he",
+        "li",
+        "kahp",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɛ lɪ kɑp tər"
+    }
+  },
+  "HOVERCRAFT": {
+    "partOfSpeech": "noun",
+    "definition": "A craft that travels over land or water on a cushion of air.",
+    "pronunciation": {
+      "syllables": [
+        "huh",
+        "ver",
+        "kraft"
+      ],
+      "stress": 0,
+      "ipa": "ˈhʌ vər kræft"
+    }
+  },
+  "ICEBREAKER": {
+    "partOfSpeech": "noun",
+    "definition": "A strong ship built to push through frozen seas.",
+    "pronunciation": {
+      "syllables": [
+        "ahys",
+        "brey",
+        "ker"
+      ],
+      "stress": 0,
+      "ipa": "ˈaɪs breɪ kər"
+    }
+  },
+  "JEEP": {
+    "partOfSpeech": "noun",
+    "definition": "A tough, boxy car built for rough ground.",
+    "pronunciation": {
+      "syllables": [
+        "jeep"
+      ],
+      "stress": 0,
+      "ipa": "ˈdʒip"
+    }
+  },
+  "LIFEBOAT": {
+    "partOfSpeech": "noun",
+    "definition": "A small craft used to rescue people at sea.",
+    "pronunciation": {
+      "syllables": [
+        "lahyf",
+        "boht"
+      ],
+      "stress": 0,
+      "ipa": "ˈlaɪf boʊt"
+    }
+  },
+  "MINIBUS": {
+    "partOfSpeech": "noun",
+    "definition": "A small passenger vehicle with about a dozen seats.",
+    "pronunciation": {
+      "syllables": [
+        "mi",
+        "nee",
+        "buhs"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɪ ni bəs"
+    }
+  },
+  "MONORAIL": {
+    "partOfSpeech": "noun",
+    "definition": "A train that runs along a single track, often high above the ground.",
+    "pronunciation": {
+      "syllables": [
+        "mah",
+        "nuh",
+        "reyl"
+      ],
+      "stress": 0,
+      "ipa": "ˈmɑ nə reɪl"
+    }
+  },
+  "MOPED": {
+    "partOfSpeech": "noun",
+    "definition": "A small, low-powered motorbike.",
+    "pronunciation": {
+      "syllables": [
+        "moh",
+        "ped"
+      ],
+      "stress": 0,
+      "ipa": "ˈmoʊ pɛd"
+    }
+  },
+  "RAFT": {
+    "partOfSpeech": "noun",
+    "definition": "A flat floating platform, often made of logs or rubber.",
+    "pronunciation": {
+      "syllables": [
+        "raft"
+      ],
+      "stress": 0,
+      "ipa": "ˈræft"
+    }
+  },
+  "ROCKET": {
+    "partOfSpeech": "noun",
+    "definition": "A craft that blasts into space by burning fuel.",
+    "pronunciation": {
+      "syllables": [
+        "rah",
+        "kuht"
+      ],
+      "stress": 0,
+      "ipa": "ˈrɑ kət"
+    }
+  },
+  "SAILBOAT": {
+    "partOfSpeech": "noun",
+    "definition": "A craft moved across the water by the wind.",
+    "pronunciation": {
+      "syllables": [
+        "seyl",
+        "boht"
+      ],
+      "stress": 0,
+      "ipa": "ˈseɪl boʊt"
+    }
+  },
+  "SCOOTER": {
+    "partOfSpeech": "noun",
+    "definition": "A light two-wheeler with a flat platform for your feet.",
+    "pronunciation": {
+      "syllables": [
+        "skoo",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈsku tər"
+    }
+  },
+  "SKATEBOARD": {
+    "partOfSpeech": "noun",
+    "definition": "A short deck on four wheels, ridden standing up.",
+    "pronunciation": {
+      "syllables": [
+        "skeyt",
+        "bawrd"
+      ],
+      "stress": 0,
+      "ipa": "ˈskeɪt bɔrd"
+    }
+  },
+  "SLED": {
+    "partOfSpeech": "noun",
+    "definition": "A low platform on runners for sliding over snow.",
+    "pronunciation": {
+      "syllables": [
+        "sled"
+      ],
+      "stress": 0,
+      "ipa": "ˈslɛd"
+    }
+  },
+  "SLEIGH": {
+    "partOfSpeech": "noun",
+    "definition": "A horse-drawn carriage on runners, or Santa's favorite ride.",
+    "pronunciation": {
+      "syllables": [
+        "sley"
+      ],
+      "stress": 0,
+      "ipa": "ˈsleɪ"
+    }
+  },
+  "SPACESHIP": {
+    "partOfSpeech": "noun",
+    "definition": "A craft that carries travelers beyond Earth.",
+    "pronunciation": {
+      "syllables": [
+        "speys",
+        "ship"
+      ],
+      "stress": 0,
+      "ipa": "ˈspeɪs ʃɪp"
+    }
+  },
+  "SPEEDBOAT": {
+    "partOfSpeech": "noun",
+    "definition": "A small, fast craft with a powerful engine.",
+    "pronunciation": {
+      "syllables": [
+        "speed",
+        "boht"
+      ],
+      "stress": 0,
+      "ipa": "ˈspid boʊt"
+    }
+  },
+  "STAGECOACH": {
+    "partOfSpeech": "noun",
+    "definition": "A horse-drawn carriage that once carried mail and passengers in the Old West.",
+    "pronunciation": {
+      "syllables": [
+        "steyj",
+        "kohch"
+      ],
+      "stress": 0,
+      "ipa": "ˈsteɪdʒ koʊtʃ"
+    }
+  },
+  "STROLLER": {
+    "partOfSpeech": "noun",
+    "definition": "A folding seat on wheels for pushing a small child.",
+    "pronunciation": {
+      "syllables": [
+        "stroh",
+        "ler"
+      ],
+      "stress": 0,
+      "ipa": "ˈstroʊ lər"
+    }
+  },
+  "TRACTOR": {
+    "partOfSpeech": "noun",
+    "definition": "A powerful farm machine used for pulling plows and trailers.",
+    "pronunciation": {
+      "syllables": [
+        "trak",
+        "ter"
+      ],
+      "stress": 0,
+      "ipa": "ˈtræk tər"
+    }
+  },
+  "TRAM": {
+    "partOfSpeech": "noun",
+    "definition": "An electric rail car that runs along city streets.",
+    "pronunciation": {
+      "syllables": [
+        "tram"
+      ],
+      "stress": 0,
+      "ipa": "ˈtræm"
+    }
+  },
+  "TUGBOAT": {
+    "partOfSpeech": "noun",
+    "definition": "A small, strong craft that tows large ships into harbor.",
+    "pronunciation": {
+      "syllables": [
+        "tuhg",
+        "boht"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʌɡ boʊt"
+    }
+  },
+  "WHEELBARROW": {
+    "partOfSpeech": "noun",
+    "definition": "A garden cart with one wheel and two handles.",
+    "pronunciation": {
+      "syllables": [
+        "weel",
+        "be",
+        "roh"
+      ],
+      "stress": 0,
+      "ipa": "ˈwil bɛ roʊ"
+    }
+  },
+  "WHEELCHAIR": {
+    "partOfSpeech": "noun",
+    "definition": "A seat on wheels for someone who can't walk or finds it hard.",
+    "pronunciation": {
+      "syllables": [
+        "weel",
+        "cher"
+      ],
+      "stress": 0,
+      "ipa": "ˈwil tʃɛr"
+    }
+  },
+  "YACHT": {
+    "partOfSpeech": "noun",
+    "definition": "A sleek, often luxurious boat used for cruising or racing.",
+    "pronunciation": {
+      "syllables": [
+        "yaht"
+      ],
+      "stress": 0,
+      "ipa": "ˈjɑt"
+    }
+  }
+}

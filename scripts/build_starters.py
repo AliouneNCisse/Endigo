@@ -10,6 +10,9 @@ A word can be a starting word if it:
   - has a WordNet meaning in the category (used as the definition), and
   - is in the CMU Pronouncing Dictionary (used for [tahy-ger] /ˈtaɪ ɡər/).
 
+The categories in scripts/curated/starters.json have hand-written definitions there
+instead of WordNet's, and only those words are used.
+
 Hand-written entries in data/puzzles.json always win over generated ones.
 
 Usage (after build_category.py, from the project folder):
@@ -38,6 +41,22 @@ STARTER_MIN_FREQUENCY = 3.0
 MIN_LENGTH, MAX_LENGTH = 4, 10
 # The starting word's last letter must have at least this many words to continue with.
 MIN_FOLLOW_UPS = 12
+# ...or this many when the starting words were chosen by hand.
+MIN_FOLLOW_UPS_CURATED = 5
+CURATED_STARTERS = ROOT / "scripts" / "curated" / "starters.json"
+# Words the CMU dictionary lists with another meaning's sound first: which of its entries to use.
+CMU_ENTRY = {"BASS": 1}
+# Words it's missing, or has wrong for this meaning (MOPED the vehicle, not "moped around"), split into syllables.
+SOUNDS = {
+    "BERET": "B ER0 - EY1",
+    "CASTANETS": "K AE2 S - T AH0 - N EH1 T S",
+    "FOREARM": "F AO1 R - AA2 R M",
+    "FORKLIFT": "F AO1 R K - L IH2 F T",
+    "MARACAS": "M ER0 - AA1 - K AH0 Z",
+    "MONORAIL": "M AA1 - N AH0 - R EY2 L",
+    "MOPED": "M OW1 - P EH2 D",
+    "VIOLA": "V IY0 - OW1 - L AH0",
+}
 
 # ---------------------------------------------------------------------------
 # Pronunciation: CMU dictionary phones (e.g. T AY1 G ER0) -> [tahy-ger] and /ˈtaɪ ɡər/
@@ -58,6 +77,9 @@ IPA = {
 }
 
 
+BLENDS = {(a, "R") for a in ("P", "B", "T", "D", "K", "G", "F", "TH")} | {(a, "L") for a in ("P", "B", "K", "G", "F")} | {("K", "W")}
+
+
 def syllabify(phones: list[str]) -> list[list[str]]:
     """Split phones into syllables: one vowel each; a lone consonant between vowels starts the next syllable."""
     vowels = [i for i, p in enumerate(phones) if p[-1].isdigit()]
@@ -65,14 +87,20 @@ def syllabify(phones: list[str]) -> list[list[str]]:
         return []
     cuts = []
     for here, nxt in zip(vowels, vowels[1:]):
-        consonants = nxt - here - 1
-        cuts.append(here + 1 if consonants <= 1 else here + 2)
+        # The next syllable takes the last consonant, plus the one before if they blend (TR, FL, KW).
+        cut = max(here + 1, nxt - 1)
+        if cut - 1 > here and (phones[cut - 1], phones[cut]) in BLENDS:
+            cut -= 1
+            # HAM-STRING, CORK-SCREW
+            if cut - 2 > here and phones[cut - 1] == "S" and phones[cut] in ("P", "T", "K"):
+                cut -= 1
+        cuts.append(cut)
     bounds = [0, *cuts, len(phones)]
     return [phones[a:b] for a, b in zip(bounds, bounds[1:])]
 
 
-def pronunciation(phones: list[str]) -> dict | None:
-    syllables = syllabify(phones)
+def pronunciation(phones: list[str], syllables: list[list[str]] | None = None) -> dict | None:
+    syllables = syllables or syllabify(phones)
     if not syllables:
         return None
     stresses = ["".join(ch for ch in "".join(s) if ch.isdigit()) for s in syllables]
@@ -146,6 +174,21 @@ def pick_starters(category: dict, define, pronounce) -> tuple[dict, list[str]]:
     return starters, skipped
 
 
+def curated_starters(category: dict, definitions: dict[str, str], pronounce) -> tuple[dict, list[str]]:
+    """Starting words with hand-written definitions, if they're in the category and lead somewhere."""
+    follow_ups: dict[str, int] = {}
+    for w in [*category["words"], *category.get("aliases", {})]:
+        follow_ups[w[0]] = follow_ups.get(w[0], 0) + 1
+    starters, skipped = {}, []
+    for w, definition in sorted(definitions.items()):
+        sound = pronounce(w)
+        if w not in category["words"] or follow_ups.get(w[-1], 0) < MIN_FOLLOW_UPS_CURATED or not sound:
+            skipped.append(w)
+            continue
+        starters[w] = {"partOfSpeech": "noun", "definition": definition, "pronunciation": sound}
+    return starters, skipped
+
+
 def main() -> int:
     import nltk
 
@@ -154,16 +197,23 @@ def main() -> int:
     from nltk.corpus import cmudict
 
     cmu = cmudict.dict()
-    targets = sys.argv[1:] or [c for c in CONFIG if c not in NOT_PLAYABLE]
+    curated = {k: v for k, v in json.loads(CURATED_STARTERS.read_text()).items() if k != "_note"}
+
+    def pronounce(w: str) -> dict | None:
+        if w in SOUNDS:
+            return pronunciation([], [syl.split() for syl in SOUNDS[w].split(" - ")])
+        return pronunciation(cmu[w.lower()][CMU_ENTRY.get(w, 0)]) if w.lower() in cmu else None
+
+    targets = sys.argv[1:] or [*(c for c in CONFIG if c not in NOT_PLAYABLE), *curated]
     STARTERS.mkdir(parents=True, exist_ok=True)
     REVIEW.mkdir(parents=True, exist_ok=True)
 
     for cat_id in targets:
         category = json.loads((DATA / f"{cat_id}.json").read_text())
-        define = make_definer(CONFIG[cat_id]["wordnet"])
-        starters, skipped = pick_starters(
-            category, define, lambda w: pronunciation(cmu[w.lower()][0]) if w.lower() in cmu else None
-        )
+        if cat_id in curated:
+            starters, skipped = curated_starters(category, curated[cat_id], pronounce)
+        else:
+            starters, skipped = pick_starters(category, make_definer(CONFIG[cat_id]["wordnet"]), pronounce)
         (STARTERS / f"{cat_id}.json").write_text(json.dumps(starters, indent=2, ensure_ascii=False) + "\n")
         lines = [f"{category['name']}: {len(starters)} possible starting words", ""]
         for w, s in starters.items():

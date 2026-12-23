@@ -26,20 +26,12 @@ export type Category = {
   general?: string[];
 };
 
+/** Categories of the Daily Challenge. When each one joins is set in features/game/puzzles.ts. */
 export const CATEGORIES: Record<string, Category> = {
   animals: animalsJson as Category,
   foods: foodsJson as Category,
   countries: countriesJson as Category,
   jobs: jobsJson as Category,
-};
-
-/**
- * Categories for Round Table: the daily ones plus these. The extra ones have no daily starting
- * words yet (those need a definition and pronunciation), so the Daily Challenge keeps to CATEGORIES.
- */
-export const MATCH_CATEGORIES: Record<string, Category> = {
-  ...CATEGORIES,
-  mythical: mythicalJson as Category,
   // From Datamuse (scripts/datamuse.mjs)
   sports: sportsJson as Category,
   instruments: instrumentsJson as Category,
@@ -48,6 +40,15 @@ export const MATCH_CATEGORIES: Record<string, Category> = {
   vehicles: vehiclesJson as Category,
   plants: plantsJson as Category,
   household: householdJson as Category,
+};
+
+/**
+ * Categories for Round Table: the daily ones plus Mythical creatures, which has no daily
+ * starting words yet (those need a definition and pronunciation).
+ */
+export const MATCH_CATEGORIES: Record<string, Category> = {
+  ...CATEGORIES,
+  mythical: mythicalJson as Category,
 };
 
 export function getCategory(id: string): Category {

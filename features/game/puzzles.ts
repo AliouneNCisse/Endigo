@@ -3,6 +3,13 @@ import animalsStarters from "@/data/starters/animals.json";
 import foodsStarters from "@/data/starters/foods.json";
 import countriesStarters from "@/data/starters/countries.json";
 import jobsStarters from "@/data/starters/jobs.json";
+import sportsStarters from "@/data/starters/sports.json";
+import instrumentsStarters from "@/data/starters/instruments.json";
+import clothingStarters from "@/data/starters/clothing.json";
+import bodyStarters from "@/data/starters/body.json";
+import vehiclesStarters from "@/data/starters/vehicles.json";
+import plantsStarters from "@/data/starters/plants.json";
+import householdStarters from "@/data/starters/household.json";
 import { CATEGORIES } from "@/features/categories";
 import { pickWith, seededRandom } from "@/lib/random";
 
@@ -31,6 +38,13 @@ const GENERATED: Record<string, Record<string, StarterInfo>> = {
   foods: foodsStarters as unknown as Record<string, StarterInfo>,
   countries: countriesStarters as unknown as Record<string, StarterInfo>,
   jobs: jobsStarters as unknown as Record<string, StarterInfo>,
+  sports: sportsStarters as unknown as Record<string, StarterInfo>,
+  instruments: instrumentsStarters as unknown as Record<string, StarterInfo>,
+  clothing: clothingStarters as unknown as Record<string, StarterInfo>,
+  body: bodyStarters as unknown as Record<string, StarterInfo>,
+  vehicles: vehiclesStarters as unknown as Record<string, StarterInfo>,
+  plants: plantsStarters as unknown as Record<string, StarterInfo>,
+  household: householdStarters as unknown as Record<string, StarterInfo>,
 };
 
 /** Hand-written starting words (data/puzzles.json). These always win over generated ones. */
@@ -52,13 +66,26 @@ export function starterPool(categoryId: string): Record<string, StarterInfo> {
 }
 
 /**
+ * The first puzzle that can use the seven categories added in December 2026: #33, which goes
+ * live on January 1, 2027 at 22:00 UTC (2 PM Pacific). Earlier puzzles keep picking from the
+ * first four, so no past day's puzzle changes. Never move this to a puzzle that's already live.
+ */
+export const NEW_CATEGORIES_FROM = 33;
+const FIRST_CATEGORIES = ["animals", "foods", "countries", "jobs"];
+
+/** The categories a day's puzzle can come from. */
+export function categoriesFor(puzzleNumber: number): string[] {
+  return puzzleNumber < NEW_CATEGORIES_FROM ? FIRST_CATEGORIES : Object.keys(CATEGORIES);
+}
+
+/**
  * The puzzle for a given day. A random category, then a random starting word
  * from it. "Random" is seeded by the puzzle number, so every player gets the
  * same puzzle that day, and a past day always shows the same puzzle.
  */
 export function puzzleFor(puzzleNumber: number): Puzzle {
   const rand = seededRandom(`endigo-day-${puzzleNumber}`);
-  const categoryIds = Object.keys(CATEGORIES)
+  const categoryIds = categoriesFor(puzzleNumber)
     .filter((id) => Object.keys(starterPool(id)).length > 0)
     .sort();
   const category = pickWith(rand, categoryIds);

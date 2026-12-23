@@ -1,0 +1,427 @@
+{
+  "ANKLE": {
+    "partOfSpeech": "noun",
+    "definition": "The joint that connects the foot to the leg.",
+    "pronunciation": {
+      "syllables": [
+        "ang",
+        "kuhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈæŋ kəl"
+    }
+  },
+  "BICEPS": {
+    "partOfSpeech": "noun",
+    "definition": "The muscle at the front of the upper arm that bulges when you flex.",
+    "pronunciation": {
+      "syllables": [
+        "bahy",
+        "seps"
+      ],
+      "stress": 0,
+      "ipa": "ˈbaɪ sɛps"
+    }
+  },
+  "BRAIN": {
+    "partOfSpeech": "noun",
+    "definition": "The organ inside the skull that controls thought, movement and memory.",
+    "pronunciation": {
+      "syllables": [
+        "breyn"
+      ],
+      "stress": 0,
+      "ipa": "ˈbreɪn"
+    }
+  },
+  "CALF": {
+    "partOfSpeech": "noun",
+    "definition": "The fleshy back of the leg below the knee.",
+    "pronunciation": {
+      "syllables": [
+        "kaf"
+      ],
+      "stress": 0,
+      "ipa": "ˈkæf"
+    }
+  },
+  "CHEST": {
+    "partOfSpeech": "noun",
+    "definition": "The front of the body between the neck and the belly.",
+    "pronunciation": {
+      "syllables": [
+        "chest"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃɛst"
+    }
+  },
+  "CHIN": {
+    "partOfSpeech": "noun",
+    "definition": "The part of the face below the mouth.",
+    "pronunciation": {
+      "syllables": [
+        "chin"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʃɪn"
+    }
+  },
+  "ELBOW": {
+    "partOfSpeech": "noun",
+    "definition": "The joint in the middle of the arm.",
+    "pronunciation": {
+      "syllables": [
+        "el",
+        "boh"
+      ],
+      "stress": 0,
+      "ipa": "ˈɛl boʊ"
+    }
+  },
+  "EYEBROW": {
+    "partOfSpeech": "noun",
+    "definition": "The strip of hair above each eye.",
+    "pronunciation": {
+      "syllables": [
+        "ahy",
+        "brou"
+      ],
+      "stress": 0,
+      "ipa": "ˈaɪ braʊ"
+    }
+  },
+  "EYELASH": {
+    "partOfSpeech": "noun",
+    "definition": "One of the short hairs along the edge of an eyelid.",
+    "pronunciation": {
+      "syllables": [
+        "ahy",
+        "lash"
+      ],
+      "stress": 0,
+      "ipa": "ˈaɪ læʃ"
+    }
+  },
+  "FINGERNAIL": {
+    "partOfSpeech": "noun",
+    "definition": "The hard plate at the tip of each finger.",
+    "pronunciation": {
+      "syllables": [
+        "fing",
+        "ger",
+        "neyl"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɪŋ ɡər neɪl"
+    }
+  },
+  "FOREARM": {
+    "partOfSpeech": "noun",
+    "definition": "The part of the arm between the elbow and the wrist.",
+    "pronunciation": {
+      "syllables": [
+        "fawr",
+        "ahrm"
+      ],
+      "stress": 0,
+      "ipa": "ˈfɔr ɑrm"
+    }
+  },
+  "HAMSTRING": {
+    "partOfSpeech": "noun",
+    "definition": "One of the tendons at the back of the knee and thigh.",
+    "pronunciation": {
+      "syllables": [
+        "ham",
+        "string"
+      ],
+      "stress": 0,
+      "ipa": "ˈhæm strɪŋ"
+    }
+  },
+  "HEART": {
+    "partOfSpeech": "noun",
+    "definition": "The muscle in the chest that pumps blood around the body.",
+    "pronunciation": {
+      "syllables": [
+        "hahrt"
+      ],
+      "stress": 0,
+      "ipa": "ˈhɑrt"
+    }
+  },
+  "KNEE": {
+    "partOfSpeech": "noun",
+    "definition": "The joint in the middle of the leg.",
+    "pronunciation": {
+      "syllables": [
+        "nee"
+      ],
+      "stress": 0,
+      "ipa": "ˈni"
+    }
+  },
+  "KNUCKLE": {
+    "partOfSpeech": "noun",
+    "definition": "A finger joint, easiest to see when you make a fist.",
+    "pronunciation": {
+      "syllables": [
+        "nuh",
+        "kuhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈnʌ kəl"
+    }
+  },
+  "LUNG": {
+    "partOfSpeech": "noun",
+    "definition": "One of the two organs in the chest that take in air.",
+    "pronunciation": {
+      "syllables": [
+        "luhng"
+      ],
+      "stress": 0,
+      "ipa": "ˈlʌŋ"
+    }
+  },
+  "MOUTH": {
+    "partOfSpeech": "noun",
+    "definition": "The opening in the face used for eating and speaking.",
+    "pronunciation": {
+      "syllables": [
+        "mouth"
+      ],
+      "stress": 0,
+      "ipa": "ˈmaʊθ"
+    }
+  },
+  "MUSTACHE": {
+    "partOfSpeech": "noun",
+    "definition": "Hair grown on the upper lip.",
+    "pronunciation": {
+      "syllables": [
+        "muhs",
+        "tash"
+      ],
+      "stress": 0,
+      "ipa": "ˈmʌs tæʃ"
+    }
+  },
+  "NOSE": {
+    "partOfSpeech": "noun",
+    "definition": "The part of the face used for breathing and smelling.",
+    "pronunciation": {
+      "syllables": [
+        "nohz"
+      ],
+      "stress": 0,
+      "ipa": "ˈnoʊz"
+    }
+  },
+  "NOSTRIL": {
+    "partOfSpeech": "noun",
+    "definition": "One of the two openings you breathe through on your face.",
+    "pronunciation": {
+      "syllables": [
+        "nahs",
+        "tril"
+      ],
+      "stress": 0,
+      "ipa": "ˈnɑs trɪl"
+    }
+  },
+  "PALM": {
+    "partOfSpeech": "noun",
+    "definition": "The inside of the hand.",
+    "pronunciation": {
+      "syllables": [
+        "pahm"
+      ],
+      "stress": 0,
+      "ipa": "ˈpɑm"
+    }
+  },
+  "PATELLA": {
+    "partOfSpeech": "noun",
+    "definition": "The small bone that covers the front of the knee.",
+    "pronunciation": {
+      "syllables": [
+        "puh",
+        "te",
+        "luh"
+      ],
+      "stress": 1,
+      "ipa": "pə ˈtɛ lə"
+    }
+  },
+  "RIB": {
+    "partOfSpeech": "noun",
+    "definition": "One of the curved bones that protect the heart and lungs.",
+    "pronunciation": {
+      "syllables": [
+        "rib"
+      ],
+      "stress": 0,
+      "ipa": "ˈrɪb"
+    }
+  },
+  "SCALP": {
+    "partOfSpeech": "noun",
+    "definition": "The skin on top of the head, where hair grows.",
+    "pronunciation": {
+      "syllables": [
+        "skalp"
+      ],
+      "stress": 0,
+      "ipa": "ˈskælp"
+    }
+  },
+  "SHIN": {
+    "partOfSpeech": "noun",
+    "definition": "The front of the leg below the knee.",
+    "pronunciation": {
+      "syllables": [
+        "shin"
+      ],
+      "stress": 0,
+      "ipa": "ˈʃɪn"
+    }
+  },
+  "SKELETON": {
+    "partOfSpeech": "noun",
+    "definition": "The full framework of bones that supports the body.",
+    "pronunciation": {
+      "syllables": [
+        "ske",
+        "luh",
+        "tuhn"
+      ],
+      "stress": 0,
+      "ipa": "ˈskɛ lə tən"
+    }
+  },
+  "SKULL": {
+    "partOfSpeech": "noun",
+    "definition": "The set of bones that forms the head and protects the brain.",
+    "pronunciation": {
+      "syllables": [
+        "skuhl"
+      ],
+      "stress": 0,
+      "ipa": "ˈskʌl"
+    }
+  },
+  "SPINE": {
+    "partOfSpeech": "noun",
+    "definition": "The column of bones running down the back.",
+    "pronunciation": {
+      "syllables": [
+        "spahyn"
+      ],
+      "stress": 0,
+      "ipa": "ˈspaɪn"
+    }
+  },
+  "STOMACH": {
+    "partOfSpeech": "noun",
+    "definition": "The organ where food goes after you swallow it.",
+    "pronunciation": {
+      "syllables": [
+        "stuh",
+        "muhk"
+      ],
+      "stress": 0,
+      "ipa": "ˈstʌ mək"
+    }
+  },
+  "THIGH": {
+    "partOfSpeech": "noun",
+    "definition": "The part of the leg between the hip and the knee.",
+    "pronunciation": {
+      "syllables": [
+        "thahy"
+      ],
+      "stress": 0,
+      "ipa": "ˈθaɪ"
+    }
+  },
+  "THROAT": {
+    "partOfSpeech": "noun",
+    "definition": "The passage at the front of the neck that carries food and air.",
+    "pronunciation": {
+      "syllables": [
+        "throht"
+      ],
+      "stress": 0,
+      "ipa": "ˈθroʊt"
+    }
+  },
+  "THUMB": {
+    "partOfSpeech": "noun",
+    "definition": "The short, thick digit set apart from the four fingers.",
+    "pronunciation": {
+      "syllables": [
+        "thuhm"
+      ],
+      "stress": 0,
+      "ipa": "ˈθʌm"
+    }
+  },
+  "TONGUE": {
+    "partOfSpeech": "noun",
+    "definition": "The muscle in the mouth used for tasting, licking and speaking.",
+    "pronunciation": {
+      "syllables": [
+        "tuhng"
+      ],
+      "stress": 0,
+      "ipa": "ˈtʌŋ"
+    }
+  },
+  "TOOTH": {
+    "partOfSpeech": "noun",
+    "definition": "One of the hard white structures used for biting and chewing.",
+    "pronunciation": {
+      "syllables": [
+        "tooth"
+      ],
+      "stress": 0,
+      "ipa": "ˈtuθ"
+    }
+  },
+  "TRICEPS": {
+    "partOfSpeech": "noun",
+    "definition": "The muscle at the back of the upper arm that straightens it.",
+    "pronunciation": {
+      "syllables": [
+        "trahy",
+        "seps"
+      ],
+      "stress": 0,
+      "ipa": "ˈtraɪ sɛps"
+    }
+  },
+  "WAIST": {
+    "partOfSpeech": "noun",
+    "definition": "The narrow part of the body between the ribs and the hips.",
+    "pronunciation": {
+      "syllables": [
+        "weyst"
+      ],
+      "stress": 0,
+      "ipa": "ˈweɪst"
+    }
+  },
+  "WRIST": {
+    "partOfSpeech": "noun",
+    "definition": "The joint between the hand and the forearm.",
+    "pronunciation": {
+      "syllables": [
+        "rist"
+      ],
+      "stress": 0,
+      "ipa": "ˈrɪst"
+    }
+  }
+}

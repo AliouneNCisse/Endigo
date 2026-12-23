@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { puzzleFor, starterPool } from "../features/game/puzzles";
+import { NEW_CATEGORIES_FROM, categoriesFor, puzzleFor, starterPool } from "../features/game/puzzles";
 import { CATEGORIES } from "../features/categories";
+import { puzzleNumberFor } from "../lib/daily";
 import { seededRandom } from "../lib/random";
 
 const DAYS = Array.from({ length: 400 }, (_, i) => i + 1);
@@ -40,6 +41,32 @@ describe("daily puzzle", () => {
       expect(p.definition.length).toBeGreaterThan(0);
       expect(p.pronunciation.syllables.length).toBeGreaterThan(0);
       expect(p.pronunciation.stress).toBeLessThan(p.pronunciation.syllables.length);
+    }
+  });
+
+  it("keeps the puzzles from before the new categories exactly as they were", () => {
+    expect([23, 24, 28, 32].map((n) => `${puzzleFor(n).category}:${puzzleFor(n).start}`)).toEqual([
+      "countries:PERU",
+      "animals:TIGER",
+      "animals:COUGAR",
+      "foods:SHRIMP",
+    ]);
+    for (let n = 1; n < NEW_CATEGORIES_FROM; n++) expect(categoriesFor(n)).toContain(puzzleFor(n).category);
+    expect(categoriesFor(NEW_CATEGORIES_FROM - 1)).toHaveLength(4);
+    expect(categoriesFor(NEW_CATEGORIES_FROM)).toHaveLength(11);
+    // January 1, 2027, 2 PM Pacific
+    expect(puzzleNumberFor(new Date("2027-01-01T21:59:59Z"))).toBe(NEW_CATEGORIES_FROM - 1);
+    expect(puzzleNumberFor(new Date("2027-01-01T22:00:00Z"))).toBe(NEW_CATEGORIES_FROM);
+  });
+
+  it("has plenty of starting words in every category, none of which is a dead end", () => {
+    for (const id of Object.keys(CATEGORIES)) {
+      const pool = Object.keys(starterPool(id));
+      expect(pool.length, id).toBeGreaterThanOrEqual(10);
+      for (const w of pool) {
+        const next = Object.keys(CATEGORIES[id].words).filter((x) => x[0] === w[w.length - 1] && x !== w);
+        expect(next.length, `${id}: ${w}`).toBeGreaterThanOrEqual(3);
+      }
     }
   });
 

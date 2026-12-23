@@ -66,7 +66,7 @@ export const CATEGORIES = {
     kinds: words("drum guitar horn flute pipe organ piano lute harp bell trumpet clarinet zither fiddle"),
     is: /\b(instruments?|drums?|guitar|lute|zither|flute|horn|trumpet|bells?|cymbals?|bagpipes?|percussion|woodwind)\b/i,
     not: /\b(person|player of|someone|one who|musician|measuring|surgical|writing|scientific)\b/i,
-    general: words("instrument instruments string strings brass percussion woodwind wind keyboard"),
+    general: words("instrument instruments string strings brass percussion woodwind wind"),
     seeds: words(`accordion bagpipes balalaika banjo bass bassoon bongo bugle castanets cello clarinet clavichord cornet cowbell
       cymbal didgeridoo dulcimer euphonium fiddle fife flugelhorn flute glockenspiel gong guitar harmonica harmonium harp
       harpsichord horn kazoo keytar lute lyre mandolin maracas marimba melodica oboe ocarina organ piano piccolo recorder

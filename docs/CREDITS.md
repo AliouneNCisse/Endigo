@@ -14,4 +14,4 @@
 
 - **Generated pronunciations:** the [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict)
   (Carnegie Mellon University, BSD-style license).
-- Hand-written definitions in `data/puzzles.json` are original.
+- Hand-written definitions in `data/puzzles.json` and `scripts/curated/starters.json` are original.

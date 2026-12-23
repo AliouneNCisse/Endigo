@@ -227,9 +227,19 @@ describe.each(Object.entries(CATEGORIES))("category: %s", (_id, cat) => {
     }
   });
 
-  it("every letter a word can end with has words that start with it", () => {
+  it("never leaves a player with a letter nothing starts with", () => {
     const all = [...Object.keys(cat.words), ...Object.keys(cat.aliases ?? {})];
     const starts = new Set(all.map((w) => w[0]));
-    for (const w of all) expect(starts.has(w[w.length - 1])).toBe(true);
+    const play = createReducer(cat);
+    for (const w of all) {
+      let s = play(initialState(`A${w[0]}`), { type: "start", now: 0 });
+      for (const letter of w.slice(1)) s = play(s, { type: "type", letter });
+      s = play(s, { type: "submit" });
+      expect(s.chain.at(-1)?.word, w).toBe(w);
+      expect(starts.has(requiredLetter(s)), w).toBe(true);
+      // The free letter is only for real dead ends, and doesn't use up the skip.
+      expect(s.letterOverride === null, w).toBe(starts.has(w[w.length - 1]));
+      expect(s.passUsed).toBe(false);
+    }
   });
 });
