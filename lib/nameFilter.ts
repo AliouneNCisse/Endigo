@@ -8,12 +8,15 @@
  * Camel case is split ("CumLord"). A few real words that happen to contain a blocked one (Scunthorpe, therapist, shiitake…)
  * are let through on purpose.
  *
+ * The same lists are in supabase/schema.sql, so the database refuses rude usernames too (a test
+ * checks they match).
+ *
  * To block another word: add it to ANYWHERE if it should never appear inside a name, or to
  * WHOLE_WORD if it's only bad as a word on its own (e.g. "ass" but not "Cassandra").
  */
 
 /** Never allowed anywhere in a name, even inside a longer word. */
-const ANYWHERE = [
+export const ANYWHERE = [
   // profanity
   "fuck", "fck", "shit", "cunt", "bitch", "biatch", "bastard", "asshole", "arsehole", "motherf",
   "dickhead", "douche", "wanker", "bollock", "bullshit", "twat",
@@ -31,7 +34,7 @@ const ANYWHERE = [
 ];
 
 /** Only blocked as a word on its own (or as the whole name squashed together). */
-const WHOLE_WORD = [
+export const WHOLE_WORD = [
   "fuk", "fukk", "ass", "arse", "asses", "dick", "dicks", "cock", "cocks", "cum", "tit", "tits", "fag", "fags",
   "hoe", "hoes", "sex", "anal", "semen", "rape", "raped", "raping", "spic", "spick", "coon", "coons", "chink",
   "kike", "dyke", "homo", "jap", "paki", "negro", "slave", "kys", "isis", "kill", "die", "gun", "guns", "bomb",
@@ -39,10 +42,10 @@ const WHOLE_WORD = [
 ];
 
 /** Hate-symbol numbers, checked as typed. */
-const CODES = ["88", "1488"];
+export const CODES = ["88", "1488"];
 
 /** Real words and names that contain a blocked word, which are fine. */
-const ALLOWED = [
+export const ALLOWED = [
   "scunthorpe", "penistone", "shiitake", "matsushita", "therapist", "retardant", "snigger",
   "anusha", "anushka", "manus", "janus", "uranus", "nazir", "nazim",
 ];

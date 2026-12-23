@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { Background } from "@/shared/Background";
+import { AccountButton, SaveNote } from "@/shared/AccountButton";
 import { GameModesButton } from "@/shared/GameModes";
 import { SettingsButtons } from "@/shared/SettingsMenu";
 import { randomMatchBackground } from "@/lib/backgrounds";
@@ -14,6 +15,9 @@ import { AFK_TURNS, MAX_PARTY, ROUNDS, SKIP_COSTS, isBotLikeName, standings, typ
 import type { RoundTable } from "./roundTable";
 import { useLocalMatch } from "./useLocalMatch";
 import { useMatchSocket } from "./useMatchSocket";
+import { matchResult } from "./matchResult";
+import { recordResult } from "@/lib/results";
+import { useAccount } from "@/shared/useAccount";
 
 /**
  * Live online games need the game server (party/README.md). Until it's switched on with
@@ -39,11 +43,13 @@ function Header({ locked }: { locked: boolean }) {
   return (
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
-        <div className="font-display text-xl font-bold tracking-[0.06em] md:text-2xl">
-          ENDIGO <span className="font-medium text-muted">Round Table</span>
+        <div className="font-display text-base min-[380px]:text-xl font-bold tracking-[0.06em] md:text-2xl">
+          <span className="hidden min-[480px]:inline">ENDIGO </span>
+          <span className="font-medium text-muted">Round Table</span>
         </div>
         <div className="flex items-center gap-2">
           <GameModesButton current="mode2" locked={locked} />
+          <AccountButton locked={locked} />
           <SettingsButtons />
         </div>
       </div>
@@ -71,6 +77,12 @@ function Lobby({ me, holiday }: { me: { id: string; name: string }; holiday: boo
   const rt = useMatch(me);
   const { status, view, rejected, offset, party, submit, skip } = rt;
   const nameIssue = isBotLikeName(me.name) ? "That name is saved for bots" : nameProblem(me.name);
+  const account = useAccount();
+  // The game's over: add it to the player's stats (only the first time it's seen).
+  const finished = view?.phase === "done" ? view : null;
+  useEffect(() => {
+    if (finished) recordResult(matchResult(finished, me.id));
+  }, [finished, me.id]);
   const isLeader = !party || party.leaderId === me.id;
   const leaderName = party?.members.find((m) => m.id === party.leaderId)?.name;
   // A fresh random background each time you queue; in a game, the game's own background.
@@ -156,10 +168,12 @@ function Lobby({ me, holiday }: { me: { id: string; name: string }; holiday: boo
                   value={me.name}
                   onChange={(e) => setPlayerName(e.target.value)}
                   maxLength={16}
+                  readOnly={account.status === "in" && account.username !== null}
                   aria-invalid={nameIssue !== null}
                   aria-describedby="name-issue"
                   className={`h-11 rounded-xl border bg-surface px-3 text-base text-paper outline-none ${nameIssue ? "border-[#FF8A8A]" : "border-line focus:border-amber"}`}
                 />
+                {account.status === "in" && account.username && !nameIssue && <span className="text-muted">Your account username</span>}
                 {nameIssue && (
                   <span id="name-issue" className="text-sm text-[#FF8A8A]" role="alert">
                     {nameIssue}
@@ -785,6 +799,9 @@ function Podium({
         <button type="button" onClick={onLeave} className="h-12 rounded-2xl border border-line px-6 font-bold">
           Back to lobby
         </button>
+      </div>
+      <div className="mt-5">
+        <SaveNote />
       </div>
       <EveryonesWords me={me} view={view} ranked={ranked} />
     </main>

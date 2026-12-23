@@ -7,6 +7,7 @@ import { getDayOffset, subscribeDayOffset } from "@/lib/devDay";
 import { DevTools } from "@/shared/DevTools";
 import { Background } from "@/shared/Background";
 import { Wendy } from "@/shared/Wendy";
+import { recordResult } from "@/lib/results";
 import { DAILY_BACKGROUND, backgroundName } from "@/lib/backgrounds";
 import { createReducer, initialState, totalScore } from "./reducer";
 import { clearRun, loadRun, saveRun } from "@/lib/savedRun";
@@ -107,6 +108,19 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
       msLeft: savedMs,
     });
   }, [state.phase, state.chain, state.passUsed, state.letterOverride, savedMs, puzzleNumber]);
+
+  // The round's over: add it to the player's stats. Days reached with the test panel don't count.
+  useEffect(() => {
+    if (state.phase !== "done" || getDayOffset() !== 0) return;
+    recordResult({
+      mode: "daily",
+      gameKey: `daily-${puzzleNumber}`,
+      score: totalScore(state.chain),
+      category: category.name,
+      place: null,
+      words: state.chain.flatMap((e) => (e.tier === "start" ? [] : [{ word: e.word, points: e.points, tier: e.tier }])),
+    });
+  }, [state.phase, state.chain, puzzleNumber, category.name]);
 
   // Clock: tick 10 times a second during the reveal countdown and while playing.
   useEffect(() => {
@@ -212,6 +226,7 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
         <ResultsScreen
           puzzleNumber={puzzleNumber}
           category={category}
+          categoryId={puzzle.category}
           chain={state.chain}
           onPlayAgain={onPlayAgain}
         />

@@ -3,22 +3,26 @@
 import { useState } from "react";
 import type { Category } from "@/features/categories";
 import { formatCountdown, msUntilNextPuzzle, nextPuzzleAt } from "@/lib/daily";
+import { SaveNote } from "@/shared/AccountButton";
 import { useNowSeconds } from "@/shared/useNow";
 import { totalScore, type Entry } from "./reducer";
+import { MerriamWebsterCredit, WordMeaning, useMeanings } from "./WordMeaning";
 import { TIER_EMOJI, TIER_LABEL, TIER_TEXT } from "./tiers";
 
 type Props = {
   puzzleNumber: number;
   category: Category;
+  categoryId: string;
   chain: Entry[];
   onPlayAgain: () => void;
 };
 
 const TIER_RANK: Record<Entry["tier"], number> = { start: -1, common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
 
-export function ResultsScreen({ puzzleNumber, category, chain, onPlayAgain }: Props) {
+export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPlayAgain }: Props) {
   const [copied, setCopied] = useState(false);
   const nowSec = useNowSeconds();
+  const meanings = useMeanings(categoryId);
 
   const words = chain.slice(1);
   const total = totalScore(chain);
@@ -75,18 +79,32 @@ export function ResultsScreen({ puzzleNumber, category, chain, onPlayAgain }: Pr
         ) : (
           <ol className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface px-4">
             {words.map((w) => (
-              <li key={w.word} className="flex items-center justify-between gap-3 py-2.5">
-                <span className={`font-display text-lg font-bold tracking-[0.05em] ${TIER_TEXT[w.tier]}`}>{w.word}</span>
-                <span className="text-sm text-muted">
-                  {w.aliasOf && <span className="text-soft">same as {w.aliasOf} · </span>}
-                  {TIER_LABEL[w.tier]}
-                  {w.bonus > 0 && <span className="text-amber"> · trap +{w.bonus}</span>}
-                  <span className="ml-3 font-semibold text-paper tabular-nums">+{w.points + w.bonus}</span>
-                </span>
+              <li key={w.word}>
+                <button
+                  type="button"
+                  onClick={() => meanings.toggle(w.word)}
+                  aria-expanded={meanings.open === w.word}
+                  aria-controls={`meaning-${w.word}`}
+                  className="group flex min-h-11 w-full items-center justify-between gap-3 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-amber"
+                >
+                  <span
+                    className={`font-display text-lg font-bold tracking-[0.05em] underline decoration-dotted decoration-1 underline-offset-4 group-hover:decoration-solid ${TIER_TEXT[w.tier]}`}
+                  >
+                    {w.word}
+                  </span>
+                  <span className="text-sm text-muted">
+                    {w.aliasOf && <span className="text-soft">same as {w.aliasOf} · </span>}
+                    {TIER_LABEL[w.tier]}
+                    {w.bonus > 0 && <span className="text-amber"> · trap +{w.bonus}</span>}
+                    <span className="ml-3 font-semibold text-paper tabular-nums">+{w.points + w.bonus}</span>
+                  </span>
+                </button>
+                {meanings.open === w.word && <WordMeaning id={`meaning-${w.word}`} lookup={meanings.lookups[w.word]} />}
               </li>
             ))}
           </ol>
         )}
+        {words.length > 0 && <MerriamWebsterCredit />}
         {trapBonus > 0 && <p className="mt-3 text-sm text-soft">Trap bonus total: +{trapBonus}</p>}
       </section>
 
@@ -101,6 +119,7 @@ export function ResultsScreen({ puzzleNumber, category, chain, onPlayAgain }: Pr
         >
           {copied ? "Copied!" : "Share result"}
         </button>
+        <SaveNote />
         <p className="text-center text-sm text-muted">
           Next puzzle in <span className="font-semibold text-paper tabular-nums">{countdown}</span>
           {resetLocal && <span className="block text-xs">New puzzles arrive daily at {resetLocal} your time</span>}
