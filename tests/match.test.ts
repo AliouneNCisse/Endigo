@@ -72,4 +72,23 @@ describe("multiplayer rules", () => {
     expect(isBotLikeName("bot 2")).toBe(true);
     expect(isBotLikeName("Bottle")).toBe(false);
   });
+
+  it("has clean word lists in every category", () => {
+    for (const [id, cat] of Object.entries(MATCH_CATEGORIES)) {
+      expect(Object.keys(cat.words).length, id).toBeGreaterThan(130);
+      for (const w of Object.keys(cat.words)) expect(w).toMatch(/^[A-Z]{3,}$/);
+      for (const g of cat.general ?? []) expect(Object.keys(cat.words)).not.toContain(g);
+      for (const [alias, main] of Object.entries(cat.aliases ?? {})) {
+        expect(Object.keys(cat.words), alias).toContain(main);
+        expect(Object.keys(cat.words)).not.toContain(alias);
+      }
+    }
+  });
+
+  it("uses a category in the chain race that phase 1 didn't", () => {
+    for (let i = 0; i < 50; i++) {
+      const rounds = planRounds();
+      expect(rounds.map((r) => r.categoryId)).not.toContain(planChain(rounds).categoryId);
+    }
+  });
 });

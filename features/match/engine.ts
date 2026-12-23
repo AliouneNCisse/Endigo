@@ -19,6 +19,7 @@ import {
   categoryLabel,
   checkEntry,
   planChain,
+  hasNextWord,
   planRounds,
   skipLetter,
   turnOrder,
@@ -206,6 +207,11 @@ export class MatchEngine {
       this.chainWords[playerId] = [...mine, { word: result.word, points: result.points, tier: result.tier }];
       // The chain carries on from this word's last letter, so a skip's letter is used up.
       this.letters = Object.fromEntries(Object.entries(this.letters).filter(([id]) => id !== playerId));
+      // Nothing left that starts with it? Then nobody could go on, so they get a new letter for free.
+      const used = this.chainWords[playerId].map((w) => w.word);
+      const letter = result.word.slice(-1);
+      const next = hasNextWord(this.chainRound, used, letter) ? null : skipLetter(this.chainRound, used, letter);
+      if (next) this.letters = { ...this.letters, [playerId]: next };
       this.addPoints(playerId, result.points);
       this.emit();
     }
@@ -314,7 +320,7 @@ export class MatchEngine {
     this.botLater(3_000 + Math.random() * 5_000, () => {
       if (this.phase !== "chain" || !this.isBot(id)) return;
       const mine = this.chainWords[id] ?? [];
-      const previous = mine.length > 0 ? mine[mine.length - 1].word : this.chainRound.startWord;
+      const previous = this.letters[id] ?? (mine.length > 0 ? mine[mine.length - 1].word : this.chainRound.startWord);
       const word = botWord(this.chainRound, mine.map((w) => w.word), previous);
       if (word) this.submit(id, word);
       this.botChain(id); // a miss is just a slow moment; try again

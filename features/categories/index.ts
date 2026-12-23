@@ -3,6 +3,13 @@ import foodsJson from "@/data/categories/foods.json";
 import countriesJson from "@/data/categories/countries.json";
 import jobsJson from "@/data/categories/jobs.json";
 import mythicalJson from "@/data/categories/mythical.json";
+import sportsJson from "@/data/categories/sports.json";
+import instrumentsJson from "@/data/categories/instruments.json";
+import clothingJson from "@/data/categories/clothing.json";
+import bodyJson from "@/data/categories/body.json";
+import vehiclesJson from "@/data/categories/vehicles.json";
+import plantsJson from "@/data/categories/plants.json";
+import householdJson from "@/data/categories/household.json";
 
 export type Category = {
   /** Display name, e.g. "Animals" */
@@ -27,13 +34,20 @@ export const CATEGORIES: Record<string, Category> = {
 };
 
 /**
- * Categories for the multiplayer mode: the daily ones plus Mythical creatures, so a 5-round
- * match never repeats a category. (Mythical creatures has no daily starting words yet, so
- * the Daily Challenge keeps to CATEGORIES.)
+ * Categories for Round Table: the daily ones plus these. The extra ones have no daily starting
+ * words yet (those need a definition and pronunciation), so the Daily Challenge keeps to CATEGORIES.
  */
 export const MATCH_CATEGORIES: Record<string, Category> = {
   ...CATEGORIES,
   mythical: mythicalJson as Category,
+  // From Datamuse (scripts/datamuse.mjs)
+  sports: sportsJson as Category,
+  instruments: instrumentsJson as Category,
+  clothing: clothingJson as Category,
+  body: bodyJson as Category,
+  vehicles: vehiclesJson as Category,
+  plants: plantsJson as Category,
+  household: householdJson as Category,
 };
 
 export function getCategory(id: string): Category {
