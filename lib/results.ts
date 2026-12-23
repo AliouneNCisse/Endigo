@@ -8,7 +8,7 @@
 import { client, getAccount } from "./account";
 import type { Tier } from "./scoring";
 
-export type ModeKey = "daily" | "round_table";
+export type ModeKey = "daily" | "infinite" | "round_table";
 export type SavedWord = { word: string; points: number; tier: Tier };
 export type GameResult = {
   mode: ModeKey;

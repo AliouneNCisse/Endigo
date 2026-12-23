@@ -2,7 +2,7 @@
  * The game modes players can choose from in the "Game modes" panel (shared/GameModes.tsx).
  * Add a new mode here; set `available: false` to show it as "Coming soon".
  */
-export type GameModeId = "daily" | "mode2";
+export type GameModeId = "daily" | "infinite" | "mode2";
 
 export type GameMode = {
   id: GameModeId;
@@ -20,6 +20,13 @@ export const GAME_MODES: GameMode[] = [
     description: "One puzzle a day, the same for everyone. 60 seconds to build the longest chain.",
     available: true,
     href: "/",
+  },
+  {
+    id: "infinite",
+    name: "Infinite",
+    description: "The daily's 60-second round, as many times as you like, with a random category every time.",
+    available: true,
+    href: "/infinite",
   },
   {
     // The multiplayer mode.

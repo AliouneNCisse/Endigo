@@ -2,7 +2,8 @@ import { WENDY_HOME_ATTR } from "@/lib/wendy";
 import { Legend } from "./parts";
 
 type Props = {
-  puzzleNumber: number;
+  /** The daily puzzle's number, or null in Infinite. */
+  puzzleNumber: number | null;
   onStart: () => void;
   /**
    * Firefly forest layout, so the campfire stays in view: the rarity key goes in a column
@@ -18,12 +19,12 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 
 const RULES = [
   ["Link up", "Each word starts with the last letter of the one before."],
-  ["Stay on topic", "Every word must fit today's category. Nicknames count, but shorter names score less. No repeats."],
+  ["Stay on topic", "Every word must fit the category. Nicknames count, but shorter names score less. No repeats."],
   ["One skip", "Stuck on a hard letter? Skip it once for −5 seconds. One time use."],
   ["Go rare", "Every word has fixed points: longer and rarer words score more."],
 ];
 
-/** First screen: how to play. Today's category and word stay hidden until Play is pressed. */
+/** First screen: how to play. The category and word stay hidden until Play is pressed. */
 export function StartScreen({ puzzleNumber, onStart, campfire = false, resume }: Props) {
   const rules = (
     <ul className="grid w-full max-w-xl gap-3 text-left sm:grid-cols-2">
@@ -42,7 +43,7 @@ export function StartScreen({ puzzleNumber, onStart, campfire = false, resume }:
         campfire ? "pt-8 pb-4 md:pt-12 md:pb-6" : "py-8 md:py-12"
       }`}
     >
-      <p className="text-sm text-muted">Daily Puzzle #{puzzleNumber} · 60 seconds · one try a day</p>
+      <p className="text-sm text-muted">{puzzleNumber === null ? "Infinite · 60 seconds a round · play as many as you like" : `Daily Puzzle #${puzzleNumber} · 60 seconds · one try a day`}</p>
       <h1 className="mt-2 font-display text-3xl font-bold leading-tight md:text-5xl">
         {/* Wendy starts each visit just right of the "?" (or the end of the title) */}
         {resume ? (
@@ -66,7 +67,9 @@ export function StartScreen({ puzzleNumber, onStart, campfire = false, resume }:
         </p>
       ) : (
         <p className="mt-3 max-w-md text-soft">
-          Today&apos;s category and starting word are revealed when you press Play.
+          {puzzleNumber === null
+            ? "Every round is a random category and starting word, revealed when you press Play."
+            : "Today's category and starting word are revealed when you press Play."}
         </p>
       )}
 

@@ -8,6 +8,7 @@ import { TIER_CHIP } from "@/features/game/tiers";
 
 const MODES: { key: ModeKey; name: string; href: string }[] = [
   { key: "daily", name: "Daily Challenge", href: "/" },
+  { key: "infinite", name: "Infinite", href: "/infinite" },
   { key: "round_table", name: "Round Table", href: "/multiplayer" },
 ];
 

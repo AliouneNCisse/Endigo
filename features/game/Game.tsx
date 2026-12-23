@@ -8,14 +8,14 @@ import { DevTools } from "@/shared/DevTools";
 import { Background } from "@/shared/Background";
 import { Wendy } from "@/shared/Wendy";
 import { recordResult } from "@/lib/results";
-import { DAILY_BACKGROUND, backgroundName } from "@/lib/backgrounds";
+import { DAILY_BACKGROUND, backgroundName, type BackgroundId } from "@/lib/backgrounds";
 import { createReducer, initialState, totalScore } from "./reducer";
-import { clearRun, loadRun, saveRun } from "@/lib/savedRun";
+import { DAILY_RUN, INFINITE_RUN, clearRun, loadRun, saveRun } from "@/lib/savedRun";
 import { revealMsFor } from "@/lib/settings";
 import { getHolidayOverride, holidayFor, subscribeHoliday } from "@/lib/season";
 import { playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
 import { useSettings } from "@/shared/useSettings";
-import { puzzleFor } from "./puzzles";
+import { puzzleFor, type Puzzle } from "./puzzles";
 import { Header } from "./parts";
 import { StartScreen } from "./StartScreen";
 import { RevealScreen } from "./RevealScreen";
@@ -38,24 +38,40 @@ export default function Game() {
     () => 0
   );
   const [round, setRound] = useState(0);
+  const puzzle = useMemo(() => (puzzleNumber === 0 ? null : puzzleFor(puzzleNumber)), [puzzleNumber]);
 
-  if (puzzleNumber === 0) {
+  if (!puzzle) {
     return <div className="flex flex-1 items-center justify-center text-muted">Loading…</div>;
   }
 
   return (
-    <DailyGame
+    <ChainGame
       key={`${puzzleNumber}-${round}`}
+      mode="daily"
       puzzleNumber={puzzleNumber}
+      puzzle={puzzle}
+      background={DAILY_BACKGROUND}
       onPlayAgain={() => setRound((r) => r + 1)}
     />
   );
 }
 
-function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlayAgain: () => void }) {
-  const puzzle = useMemo(() => puzzleFor(puzzleNumber), [puzzleNumber]);
+type ChainGameProps = {
+  puzzle: Puzzle;
+  background: BackgroundId;
+  onPlayAgain: () => void;
+  /** Skip the start screen and go straight to the countdown. */
+  startNow?: boolean;
+} & ({ mode: "daily"; puzzleNumber: number } | { mode: "infinite"; runId: string });
+
+/** One 60-second round, from the start screen to the results. The Daily Challenge and Infinite both use it. */
+export function ChainGame(props: ChainGameProps) {
+  const { mode, puzzle, background, onPlayAgain, startNow = false } = props;
+  /** The daily puzzle's number, or null in Infinite. */
+  const puzzleNumber = props.mode === "daily" ? props.puzzleNumber : null;
+  const runId = props.mode === "daily" ? props.puzzleNumber : props.runId;
+  const slot = mode === "daily" ? DAILY_RUN : INFINITE_RUN;
   const category = getCategory(puzzle.category);
-  const background = DAILY_BACKGROUND;
   // Dec 1 – Jan 6 the maps get snow and decorations (test mode can force it on or off).
   const holidayOverride = useSyncExternalStore(subscribeHoliday, getHolidayOverride, () => "auto" as const);
   const [today] = useState(() => new Date(Date.now() + getDayOffset() * 86_400_000));
@@ -72,11 +88,12 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
 
   // A round left unfinished by a refresh: offered on the start screen as "Continue".
   // A refresh during the countdown picks the countdown up again straight away, where it was.
-  const [saved] = useState(() => loadRun(puzzleNumber));
+  const [saved] = useState(() => loadRun(slot, runId));
   const savedRound = saved && saved.phase !== "reveal" ? saved : null;
   useEffect(() => {
     if (saved?.phase === "reveal") dispatch({ type: "resumeReveal", now: performance.now(), msLeft: saved.msLeft });
-  }, [saved]);
+    else if (startNow && !saved) dispatch({ type: "reveal", now: performance.now() });
+  }, [saved, startNow]);
   const begin = () => {
     const now = performance.now();
     if (savedRound) dispatch({ type: "resume", now, run: savedRound });
@@ -97,30 +114,30 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
         : 0;
   const savedMs = state.phase === "reveal" ? Math.ceil(msLeftNow / 100) * 100 : Math.ceil(msLeftNow / 1000) * 1000;
   useEffect(() => {
-    if (state.phase === "done") clearRun();
+    if (state.phase === "done") clearRun(slot);
     if (state.phase !== "playing" && state.phase !== "reveal") return;
-    saveRun({
-      puzzle: puzzleNumber,
+    saveRun(slot, {
+      puzzle: runId,
       phase: state.phase,
       chain: state.chain,
       passUsed: state.passUsed,
       letterOverride: state.letterOverride,
       msLeft: savedMs,
     });
-  }, [state.phase, state.chain, state.passUsed, state.letterOverride, savedMs, puzzleNumber]);
+  }, [state.phase, state.chain, state.passUsed, state.letterOverride, savedMs, slot, runId]);
 
   // The round's over: add it to the player's stats. Days reached with the test panel don't count.
   useEffect(() => {
-    if (state.phase !== "done" || getDayOffset() !== 0) return;
+    if (state.phase !== "done" || (mode === "daily" && getDayOffset() !== 0)) return;
     recordResult({
-      mode: "daily",
-      gameKey: `daily-${puzzleNumber}`,
+      mode,
+      gameKey: mode === "daily" ? `daily-${runId}` : String(runId),
       score: totalScore(state.chain),
       category: category.name,
       place: null,
       words: state.chain.flatMap((e) => (e.tier === "start" ? [] : [{ word: e.word, points: e.points, tier: e.tier }])),
     });
-  }, [state.phase, state.chain, puzzleNumber, category.name]);
+  }, [state.phase, state.chain, mode, runId, category.name]);
 
   // Clock: tick 10 times a second during the reveal countdown and while playing.
   useEffect(() => {
@@ -189,14 +206,14 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
       <Header puzzleNumber={puzzleNumber} />
       {/* Wendy keeps her facts to herself while a round is on */}
       <Wendy quiet={state.phase === "reveal" || state.phase === "playing"} />
-      <DevTools
+      {puzzleNumber !== null && <DevTools
         puzzleNumber={puzzleNumber}
         categoryName={category.name}
         startWord={puzzle.start}
         backgroundName={backgroundName(background)}
         holiday={holiday}
         puzzleCount={TEST_MODE_RANGE}
-      />
+      />}
       {state.phase === "ready" && (
         <StartScreen
           puzzleNumber={puzzleNumber}
@@ -215,6 +232,7 @@ function DailyGame({ puzzleNumber, onPlayAgain }: { puzzleNumber: number; onPlay
       )}
       {state.phase === "reveal" && (
         <RevealScreen
+          daily={mode === "daily"}
           puzzle={puzzle}
           category={category}
           msUntilStart={state.revealEndsAt - state.now}
