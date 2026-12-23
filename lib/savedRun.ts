@@ -6,8 +6,8 @@
 import type { Entry } from "@/features/game/reducer";
 
 export type SavedRun = {
-  /** Which daily puzzle this run belongs to (a run from another day is ignored). */
-  puzzle: number;
+  /** Which puzzle this run belongs to: the daily's number (a run from another day is ignored), or an Infinite round's id. */
+  puzzle: number | string;
   /**
    * "reveal": refreshed during the countdown before the clock starts; it picks up again
    * straight away with the time it had left (it never starts over).
@@ -22,13 +22,22 @@ export type SavedRun = {
   msLeft: number;
 };
 
-const KEY = "endigo-run";
+/** Each mode keeps its own unfinished run, so playing one doesn't lose the other. */
+export const DAILY_RUN = "endigo-run";
+export const INFINITE_RUN = "endigo-infinite-run";
+export type RunSlot = typeof DAILY_RUN | typeof INFINITE_RUN;
 
-/** Today's unfinished run, or null if there isn't one. */
-export function loadRun(puzzle: number): SavedRun | null {
+/** The unfinished run for this puzzle, or null if there isn't one. */
+export function loadRun(slot: RunSlot, puzzle: SavedRun["puzzle"]): SavedRun | null {
+  const run = loadSavedRun(slot);
+  return run?.puzzle === puzzle ? run : null;
+}
+
+/** Whatever unfinished run this mode has, or null. */
+export function loadSavedRun(slot: RunSlot): SavedRun | null {
   try {
-    const run = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as SavedRun | null;
-    if (!run || run.puzzle !== puzzle || !Array.isArray(run.chain) || run.chain.length === 0) return null;
+    const run = JSON.parse(window.localStorage.getItem(slot) ?? "null") as SavedRun | null;
+    if (!run || !Array.isArray(run.chain) || run.chain.length === 0) return null;
     if (!(run.msLeft > 0)) return null;
     return run;
   } catch {
@@ -36,17 +45,17 @@ export function loadRun(puzzle: number): SavedRun | null {
   }
 }
 
-export function saveRun(run: SavedRun): void {
+export function saveRun(slot: RunSlot, run: SavedRun): void {
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(run));
+    window.localStorage.setItem(slot, JSON.stringify(run));
   } catch {
     // Storage blocked: the run just won't survive a refresh.
   }
 }
 
-export function clearRun(): void {
+export function clearRun(slot: RunSlot): void {
   try {
-    window.localStorage.removeItem(KEY);
+    window.localStorage.removeItem(slot);
   } catch {
     // Nothing to clear.
   }

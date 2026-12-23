@@ -133,7 +133,7 @@ function GameModesDialog({ current, onClose }: { current: GameModeId; onClose: (
                       mode.available ? "bg-amber text-ink" : "bg-key text-muted"
                     }`}
                   >
-                    {mode.id === "daily" ? <CalendarIcon /> : mode.available ? <PeopleIcon /> : <LockIcon />}
+                    {mode.id === "daily" ? <CalendarIcon /> : mode.id === "infinite" ? <InfinityIcon /> : mode.available ? <PeopleIcon /> : <LockIcon />}
                   </span>
                   <span className="flex-1">
                     <span className="flex items-center gap-2">
@@ -162,6 +162,14 @@ function CalendarIcon() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
       <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
+export function InfinityIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 12c-2-3-3.6-4.5-5.5-4.5a4.5 4.5 0 0 0 0 9C8.4 16.5 10 15 12 12s3.6-4.5 5.5-4.5a4.5 4.5 0 0 1 0 9C15.6 16.5 14 15 12 12Z" />
     </svg>
   );
 }

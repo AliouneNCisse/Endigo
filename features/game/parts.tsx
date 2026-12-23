@@ -4,15 +4,25 @@ import { GameModesButton } from "@/shared/GameModes";
 import type { Entry } from "./reducer";
 import { LEGEND, TIER_CHIP, TIER_LABEL } from "./tiers";
 
-export function Header({ puzzleNumber }: { puzzleNumber: number }) {
+/** `puzzleNumber` is the daily's number, or null in Infinite. */
+export function Header({ puzzleNumber }: { puzzleNumber: number | null }) {
   return (
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
         <div className="font-display text-xl font-bold tracking-[0.06em] md:text-2xl">
-          ENDIGO <span className="hidden font-medium text-muted min-[420px]:inline">#{puzzleNumber}</span>
+          {puzzleNumber === null ? (
+            <>
+              <span className="hidden min-[480px]:inline">ENDIGO </span>
+              <span className="font-medium text-muted">Infinite</span>
+            </>
+          ) : (
+            <>
+              ENDIGO <span className="hidden font-medium text-muted min-[420px]:inline">#{puzzleNumber}</span>
+            </>
+          )}
         </div>
         <div className="flex items-center gap-2">
-          <GameModesButton />
+          <GameModesButton current={puzzleNumber === null ? "infinite" : "daily"} />
           <AccountButton />
           <SettingsButtons />
         </div>

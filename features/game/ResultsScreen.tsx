@@ -1,16 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Category } from "@/features/categories";
 import { formatCountdown, msUntilNextPuzzle, nextPuzzleAt } from "@/lib/daily";
 import { SaveNote } from "@/shared/AccountButton";
+import { InfinityIcon } from "@/shared/GameModes";
 import { useNowSeconds } from "@/shared/useNow";
 import { totalScore, type Entry } from "./reducer";
 import { MerriamWebsterCredit, WordMeaning, useMeanings } from "./WordMeaning";
 import { TIER_EMOJI, TIER_LABEL, TIER_TEXT } from "./tiers";
 
 type Props = {
-  puzzleNumber: number;
+  /** The daily puzzle's number, or null in Infinite. */
+  puzzleNumber: number | null;
   category: Category;
   categoryId: string;
   chain: Entry[];
@@ -34,9 +37,9 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPla
   const trapBonus = words.reduce((sum, w) => sum + w.bonus, 0);
 
   const shareText = [
-    `Endigo #${puzzleNumber} · ${category.name} · 60s`,
+    `Endigo ${puzzleNumber === null ? "Infinite" : `#${puzzleNumber}`} · ${category.name} · 60s`,
     words.map((w) => TIER_EMOJI[w.tier]).join("") || "—",
-    `${words.length} words · ${total.toLocaleString()} pts`,
+    `${words.length} ${words.length === 1 ? "word" : "words"} · ${total.toLocaleString()} pts`,
   ].join("\n");
 
   async function share() {
@@ -67,15 +70,31 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPla
           <div className="text-muted md:text-lg">points</div>
         </div>
 
+        {puzzleNumber !== null && (
+          <Link
+            href="/infinite"
+            className="group mt-6 flex min-h-16 items-center gap-3 rounded-2xl border border-amber bg-surface p-3 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-amber md:p-4"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber text-ink">
+              <InfinityIcon />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-lg font-bold leading-tight text-paper">Keep going in Infinite</span>
+              <span className="block text-sm text-soft">A random category every round</span>
+            </span>
+            <span className="shrink-0 rounded-xl bg-amber px-4 py-2 text-sm font-bold text-ink group-hover:brightness-105">Play</span>
+          </Link>
+        )}
+
         <div className="mt-6 grid grid-cols-3 gap-2 md:gap-3">
-          <Stat label="words" value={String(words.length)} />
+          <Stat label={words.length === 1 ? "word" : "words"} value={String(words.length)} />
           <Stat label="longest" value={longest?.word ?? "—"} small />
           <Stat label="rarest" value={rarest?.word ?? "—"} small className={rarest ? TIER_TEXT[rarest.tier] : ""} />
         </div>
 
         <h2 className="mt-8 mb-3 text-xs font-bold uppercase tracking-[0.08em] text-muted">Your words</h2>
         {words.length === 0 ? (
-          <p className="text-soft">No words this time. Tomorrow&apos;s a new chain!</p>
+          <p className="text-soft">No words this time. {puzzleNumber === null ? "The next one's a new chain!" : "Tomorrow's a new chain!"}</p>
         ) : (
           <ol className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface px-4">
             {words.map((w) => (
@@ -109,17 +128,31 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPla
       </section>
 
       <aside className="flex flex-col gap-4">
+        {puzzleNumber === null && (
+          <button
+            type="button"
+            onClick={onPlayAgain}
+            className="h-14 rounded-2xl bg-amber text-lg font-bold text-ink hover:brightness-105"
+          >
+            Next category
+          </button>
+        )}
         <div className="rounded-2xl bg-paper p-4 text-ink">
           <pre className="whitespace-pre-wrap font-sans text-[15px] leading-relaxed">{shareText}</pre>
         </div>
         <button
           type="button"
           onClick={share}
-          className="h-14 rounded-2xl bg-amber text-lg font-bold text-ink hover:brightness-105"
+          className={`h-14 rounded-2xl text-lg font-bold ${
+            puzzleNumber === null
+              ? "border border-line bg-surface text-paper hover:border-amber"
+              : "bg-amber text-ink hover:brightness-105"
+          }`}
         >
           {copied ? "Copied!" : "Share result"}
         </button>
         <SaveNote />
+        {puzzleNumber !== null && (<>
         <p className="text-center text-sm text-muted">
           Next puzzle in <span className="font-semibold text-paper tabular-nums">{countdown}</span>
           {resetLocal && <span className="block text-xs">New puzzles arrive daily at {resetLocal} your time</span>}
@@ -134,6 +167,7 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPla
         >
           Play again (testing only)
         </button>
+        </>)}
       </aside>
     </main>
   );

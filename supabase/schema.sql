@@ -79,7 +79,7 @@ $$;
 create table if not exists public.game_results (
   id bigint generated always as identity primary key,
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  mode text not null check (mode in ('daily', 'round_table')),
+  mode text not null,
   -- Which game it was ("daily-23"), so the same game never counts twice.
   game_key text not null check (length(game_key) between 1 and 200),
   score integer not null check (score between -500 and 50000),
@@ -91,6 +91,10 @@ create table if not exists public.game_results (
   played_at timestamptz not null default now(),
   unique (user_id, mode, game_key)
 );
+
+-- The game modes that keep stats. Add new ones here and run this file again.
+alter table public.game_results drop constraint if exists game_results_mode_check;
+alter table public.game_results add constraint game_results_mode_check check (mode in ('daily', 'infinite', 'round_table'));
 
 alter table public.game_results enable row level security;
 drop policy if exists "Players can see their own games" on public.game_results;
