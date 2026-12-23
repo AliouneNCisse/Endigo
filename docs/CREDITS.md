@@ -15,3 +15,6 @@
 - **Generated pronunciations:** the [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict)
   (Carnegie Mellon University, BSD-style license).
 - Hand-written definitions in `data/puzzles.json` and `scripts/curated/starters.json` are original.
+- **Meanings on the results screen:** looked up live from Merriam-Webster (dictionaryapi.com), never stored.
+  Non-commercial use only; their logo must be shown (`public/merriam-webster.png`).
+- **Accounts:** [Supabase](https://supabase.com); setup in `supabase/README.md`.

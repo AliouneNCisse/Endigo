@@ -26,6 +26,7 @@ export function GameModesButton({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         disabled={locked}
+        aria-label="Game modes"
         title={locked ? "Finish your game to switch modes" : undefined}
         className="flex h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm font-bold text-paper transition-colors hover:border-amber hover:bg-key focus-visible:outline-2 focus-visible:outline-amber disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-transparent"
       >
@@ -35,8 +36,8 @@ export function GameModesButton({
           <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" />
           <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" />
         </svg>
-        {/* short on phones, where the header is narrow */}
-        <span className="sm:hidden">Modes</span>
+        {/* short on phones, where the header is narrow, and just the icon on small ones */}
+        <span className="hidden min-[440px]:inline sm:hidden">Modes</span>
         <span className="hidden sm:inline">Game modes</span>
       </button>
       {open && (
