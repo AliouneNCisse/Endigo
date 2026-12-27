@@ -13,10 +13,15 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["500", "700"],
 });
 
+const title = "Endigo: the daily word chain";
+const description =
+  "Chain words that fit today's category, each starting with the last letter of the one before. Rarer words score more.";
+
 export const metadata: Metadata = {
-  title: "Endigo: the daily word chain",
-  description:
-    "Chain words that fit today's category, each starting with the last letter of the one before. Rarer words score more.",
+  title,
+  description,
+  // What shows when someone shares the link. The picture is app/opengraph-image.png.
+  openGraph: { title, description, siteName: "Endigo", type: "website" },
 };
 
 export const viewport: Viewport = {

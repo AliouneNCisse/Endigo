@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { LobbyMessage, MatchView, Party, ServerMessage } from "./rules";
+import type { ClientMessage, LobbyMessage, MatchView, Party, ServerMessage } from "./rules";
 import type { MatchStatus, RoundTable } from "./roundTable";
 
 export type { MatchStatus } from "./roundTable";
@@ -53,8 +53,13 @@ export function useMatchSocket(me: { id: string; name: string }): RoundTable {
           if (msg.type === "state") {
             setOffset(msg.view.serverNow - Date.now());
             setView(msg.view);
+            // Nothing more to come: don't keep reconnecting to a finished game.
+            if (msg.view.phase === "done") closeRoom();
           } else if (msg.type === "rejected") setRejected({ message: msg.message, at: Date.now() });
-          else if (msg.type === "error") setStatus({ stage: "offline", message: msg.message });
+          else if (msg.type === "error") {
+            closeRoom();
+            setStatus({ stage: "offline", message: msg.message });
+          }
         };
         // Lost connection mid-game: try again in a moment (the game keeps going without them).
         s.onclose = () => {
@@ -91,6 +96,7 @@ export function useMatchSocket(me: { id: string; name: string }): RoundTable {
             needed: m.needed,
             botsAt: m.botsIn === null ? null : Date.now() + m.botsIn,
           });
+        else if (m.type === "unqueued") setStatus((s) => (s.stage === "queue" ? { stage: "idle" } : s));
         else if (m.type === "matched") connectRoom(m.room);
       };
       fresh.onerror = () => setStatus({ stage: "offline", message: "Couldn't reach the game server." });
@@ -117,6 +123,7 @@ export function useMatchSocket(me: { id: string; name: string }): RoundTable {
   const joinParty = useCallback((code: string) => toLobby({ type: "joinParty", code }), [toLobby]);
   const leaveParty = useCallback(() => {
     setParty(null);
+    setStatus((s) => (s.stage === "queue" ? { stage: "idle" } : s));
     closeLobby();
   }, [closeLobby]);
 
@@ -140,20 +147,29 @@ export function useMatchSocket(me: { id: string; name: string }): RoundTable {
     if (!party) closeLobby();
   }, [closeLobby, closeRoom, party]);
 
-  const submit = useCallback((word: string) => room.current?.send(JSON.stringify({ type: "submit", word })), []);
-  const skip = useCallback(() => room.current?.send(JSON.stringify({ type: "skip" })), []);
-  const back = useCallback(() => room.current?.send(JSON.stringify({ type: "back" })), []);
+  /** Send to the game, unless it's reconnecting right now (sending then would crash). */
+  const toRoom = useCallback((msg: ClientMessage) => {
+    if (room.current?.readyState === WebSocket.OPEN) room.current.send(JSON.stringify(msg));
+  }, []);
+  const submit = useCallback((word: string) => toRoom({ type: "submit", word }), [toRoom]);
+  const skip = useCallback(() => toRoom({ type: "skip" }), [toRoom]);
+  const back = useCallback(() => toRoom({ type: "back" }), [toRoom]);
   const abandon = useCallback(() => {
-    room.current?.send(JSON.stringify({ type: "abandon" }));
+    toRoom({ type: "abandon" });
     closeRoom();
     setView(null);
     setStatus({ stage: "idle" });
-  }, [closeRoom]);
+  }, [closeRoom, toRoom]);
 
+  // Going to another page leaves the queue, the party or the game. The page is kept in the
+  // background, so it also has to start fresh, or coming back would show a queue that isn't there.
   useEffect(
     () => () => {
       closeRoom();
       closeLobby();
+      setParty(null);
+      setView(null);
+      setStatus({ stage: "idle" });
     },
     [closeLobby, closeRoom]
   );

@@ -18,6 +18,8 @@ export function GameModesButton({
 }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  // Your party started a game while this was open: it closes, like the button locks.
+  if (locked && open) setOpen(false);
   return (
     <>
       <button

@@ -220,14 +220,21 @@ function Lobby({ me, holiday }: { me: { id: string; name: string }; holiday: boo
                 Finding players… {status.waiting} of {status.needed}
               </p>
               {status.botsAt !== null && <BotCountdown at={status.botsAt} />}
-              {isLeader && (
-                <button type="button" onClick={rt.cancel} className="text-sm text-muted underline-offset-4 hover:underline">
-                  Cancel
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={isLeader ? rt.cancel : rt.leaveParty}
+                className="text-sm text-muted underline-offset-4 hover:underline"
+              >
+                {isLeader ? "Cancel" : "Leave party"}
+              </button>
             </div>
           ) : (
-            <p className="mt-10 text-muted">Joining your game…</p>
+            <div className="mt-10 flex flex-col items-center gap-4">
+              <p className="text-muted">Joining your game…</p>
+              <button type="button" onClick={rt.abandon} className="text-sm text-muted underline-offset-4 hover:underline">
+                Leave
+              </button>
+            </div>
           )}
         </section>
       </main>

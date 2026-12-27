@@ -114,6 +114,8 @@ export type ServerMessage =
   | { type: "partyError"; message: string }
   /** botsIn: ms until bots fill the empty seats. */
   | { type: "queue"; waiting: number; needed: number; botsIn: number | null }
+  /** Out of the queue without a game: the leader cancelled, or someone in the party left. */
+  | { type: "unqueued" }
   | { type: "matched"; room: string }
   | { type: "state"; view: MatchView }
   | { type: "rejected"; message: string }

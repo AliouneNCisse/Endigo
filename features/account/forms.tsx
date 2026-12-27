@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { hasGuestGames } from "@/lib/waitingGames";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { isUsernameFree, logIn, resendConfirmation, sendPasswordReset, setNewPassword, signUp } from "@/lib/account";
 import { MIN_PASSWORD, emailProblem, passwordProblem, usernameProblem } from "@/lib/accountRules";
@@ -160,11 +161,13 @@ export function SignUpForm({ email, setEmail, onLogIn }: EmailProps & { onLogIn:
 function CheckEmail({ email, onLogIn }: { email: string; onLogIn: () => void }) {
   const [again, setAgain] = useState(false);
   const { busy, error, run } = useRequest();
+  const [waiting] = useState(hasGuestGames);
   return (
     <div className="flex flex-col gap-4" role="status">
       <p className="text-lg">
         Check <b className="break-words">{email}</b> and open the link to finish.
       </p>
+      {waiting && <p className="text-sm text-soft">The games you just played are saved for you. They&apos;ll join your stats when you log in on this device.</p>}
       <p className="text-sm text-soft">
         Nothing there? Look in your spam folder, or send it again.
       </p>

@@ -3,7 +3,8 @@ import { describe, it, expect } from "vitest";
 import { ALLOWED, ANYWHERE, CODES, WHOLE_WORD } from "../lib/nameFilter";
 import { friendlyError } from "../lib/account";
 import { emailProblem, passwordProblem, usernameProblem } from "../lib/accountRules";
-import { gamesFor, toStats, type GameResult } from "../lib/results";
+import { toStats, type GameResult } from "../lib/results";
+import { gamesFor, newest } from "../lib/waitingGames";
 import { matchResult } from "../features/match/matchResult";
 import type { MatchView } from "../features/match/rules";
 
@@ -61,6 +62,19 @@ describe("saving games", () => {
     const oldGuest = { owner: null, at: now - 2 * day, result };
     const theirs = { owner: "you", at: now, result };
     expect(gamesFor("me", [mine, guest, oldGuest, theirs], now)).toEqual([mine, guest]);
+    // Made an account after playing, but confirmed the email days later
+    const held = { ...oldGuest, heldFor: "me" };
+    expect(gamesFor("me", [held], now)).toEqual([held]);
+    expect(gamesFor("you", [held], now)).toEqual([]);
+  });
+
+  it("a long run of Infinite never pushes out the daily", () => {
+    const daily = { owner: null, at: 1, result };
+    const infinite = Array.from({ length: 200 }, (_, i) => ({ owner: null, at: 2 + i, result: { ...result, mode: "infinite" as const, gameKey: `i-${i}` } }));
+    const kept = newest([daily, ...infinite]);
+    expect(kept[0]).toBe(daily);
+    expect(kept).toHaveLength(51);
+    expect(kept.at(-1)).toBe(infinite.at(-1));
   });
 
   it("turns a finished Round Table game into one result", () => {
