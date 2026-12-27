@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { NEW_CATEGORIES_FROM, categoriesFor, puzzleFor, starterPool } from "../features/game/puzzles";
+import { NEW_CATEGORIES_FROM, NO_REPEATS_FROM, categoriesFor, puzzleFor } from "../features/game/schedule";
+import { starterPool } from "../features/game/starters";
 import { CATEGORIES } from "../features/categories";
 import { puzzleNumberFor } from "../lib/daily";
 import { seededRandom } from "../lib/random";
@@ -45,11 +46,11 @@ describe("daily puzzle", () => {
   });
 
   it("keeps the puzzles from before the new categories exactly as they were", () => {
-    expect([23, 24, 28, 32].map((n) => `${puzzleFor(n).category}:${puzzleFor(n).start}`)).toEqual([
+    expect([23, 24, 28, 29].map((n) => `${puzzleFor(n).category}:${puzzleFor(n).start}`)).toEqual([
       "countries:PERU",
       "animals:TIGER",
       "animals:COUGAR",
-      "foods:SHRIMP",
+      "foods:COCONUT",
     ]);
     for (let n = 1; n < NEW_CATEGORIES_FROM; n++) expect(categoriesFor(n)).toContain(puzzleFor(n).category);
     expect(categoriesFor(NEW_CATEGORIES_FROM - 1)).toHaveLength(4);
@@ -57,6 +58,21 @@ describe("daily puzzle", () => {
     // January 1, 2027, 2 PM Pacific
     expect(puzzleNumberFor(new Date("2027-01-01T21:59:59Z"))).toBe(NEW_CATEGORIES_FROM - 1);
     expect(puzzleNumberFor(new Date("2027-01-01T22:00:00Z"))).toBe(NEW_CATEGORIES_FROM);
+  });
+
+  it("doesn't bring a word or category back too soon", () => {
+    // December 29, 2026, 2 PM Pacific
+    expect(puzzleNumberFor(new Date("2026-12-29T22:00:00Z"))).toBe(NO_REPEATS_FROM);
+    const days = Array.from({ length: 800 }, (_, i) => puzzleFor(NO_REPEATS_FROM + i));
+    days.forEach((p, i) => {
+      expect(days.slice(Math.max(0, i - 2), i).map((d) => d.category)).not.toContain(p.category);
+      const gap = Object.keys(starterPool(p.category)).length >= 30 ? 90 : 20;
+      expect(days.slice(Math.max(0, i - gap), i).map((d) => `${d.category}:${d.start}`), `day ${i}`).not.toContain(`${p.category}:${p.start}`);
+    });
+  });
+
+  it("copes with a computer whose date is centuries out", () => {
+    expect(puzzleFor(3_000_000).definition.length).toBeGreaterThan(0);
   });
 
   it("has plenty of starting words in every category, none of which is a dead end", () => {

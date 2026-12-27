@@ -10,6 +10,7 @@
  */
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { setPlayerName } from "./player";
+import { holdGuestGames } from "./waitingGames";
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -147,6 +148,7 @@ export async function signUp(username: string, email: string, password: string):
     const { data, error } = await s.auth.signUp({ email, password, options: { data: { username }, emailRedirectTo: accountPage() } });
     // For an email that's already used, Supabase reports no error, just a user with no way to log in.
     taken = !error && data.user?.identities?.length === 0;
+    if (!error && !taken && data.user) holdGuestGames(data.user.id);
     return { error };
   });
   return problem ?? (taken ? EMAIL_TAKEN : null);

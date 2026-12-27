@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { getCategory } from "@/features/categories";
-import { puzzleNumberFor } from "@/lib/daily";
+import { msUntilNextPuzzle, puzzleNumberFor } from "@/lib/daily";
+import { clearDailyDone, loadDailyDone, saveDailyDone } from "@/lib/dailyDone";
 import { getDayOffset, subscribeDayOffset } from "@/lib/devDay";
 import { DevTools } from "@/shared/DevTools";
 import { Background } from "@/shared/Background";
@@ -10,12 +11,13 @@ import { Wendy } from "@/shared/Wendy";
 import { recordResult } from "@/lib/results";
 import { DAILY_BACKGROUND, backgroundName, type BackgroundId } from "@/lib/backgrounds";
 import { createReducer, initialState, totalScore } from "./reducer";
-import { DAILY_RUN, INFINITE_RUN, clearRun, loadRun, saveRun } from "@/lib/savedRun";
+import { DAILY_RUN, INFINITE_RUN, clearRun, loadRun, loadSavedRun, saveRun } from "@/lib/savedRun";
 import { revealMsFor } from "@/lib/settings";
 import { getHolidayOverride, holidayFor, subscribeHoliday } from "@/lib/season";
 import { playComboSound, playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
 import { useSettings } from "@/shared/useSettings";
-import { puzzleFor, type Puzzle } from "./puzzles";
+import type { Puzzle } from "./starters";
+import { usePuzzle } from "./dailyPuzzle";
 import { COMBO_LANDS } from "./comboEffects";
 import { Header } from "./parts";
 import { StartScreen } from "./StartScreen";
@@ -23,27 +25,66 @@ import { RevealScreen } from "./RevealScreen";
 import { PlayScreen } from "./PlayScreen";
 import { ResultsScreen } from "./ResultsScreen";
 
-export type { Puzzle } from "./puzzles";
+export type { Puzzle } from "./starters";
 
 /** Puzzle count used by Test mode's "Random day" (any jump gives a new random puzzle). */
 const TEST_MODE_RANGE = 365;
 
+/** Calls back when the day's puzzle may have changed: at the reset, on coming back to the tab, or in test mode. */
+function subscribeDay(onChange: () => void): () => void {
+  let id = 0;
+  const wait = () => {
+    id = window.setTimeout(() => {
+      onChange();
+      wait();
+    }, msUntilNextPuzzle(new Date()) + 250);
+  };
+  wait();
+  document.addEventListener("visibilitychange", onChange);
+  const stopOffset = subscribeDayOffset(onChange);
+  return () => {
+    clearTimeout(id);
+    document.removeEventListener("visibilitychange", onChange);
+    stopOffset();
+  };
+}
+
+/** A daily still being played when the page was refreshed just after the reset: let it finish. */
+function unfinishedDaily(): number | null {
+  const run = loadSavedRun(DAILY_RUN);
+  return run && typeof run.puzzle === "number" && run.puzzle === puzzleNumberFor(new Date()) - 1 && run.endsAt > Date.now() ? run.puzzle : null;
+}
+
 /**
- * Picks today's puzzle in the browser (0 while rendering on the server).
+ * Picks today's puzzle in the browser (0 while rendering on the server), and moves on to the new
+ * one at the daily reset, but never in the middle of a round: `held` keeps the one being played.
  * In test mode, the day offset lets you jump ahead to other puzzles.
  */
 export default function Game() {
-  const puzzleNumber = useSyncExternalStore(
-    subscribeDayOffset,
+  const live = useSyncExternalStore(
+    subscribeDay,
     () => Math.max(1, puzzleNumberFor(new Date()) + getDayOffset()),
     () => 0
   );
+  const [held, setHeld] = useState(unfinishedDaily);
+  useEffect(() => subscribeDayOffset(() => setHeld(null)), []);
+  const wanted = live === 0 ? 0 : (held ?? live);
   const [round, setRound] = useState(0);
-  const puzzle = useMemo(() => (puzzleNumber === 0 ? null : puzzleFor(puzzleNumber)), [puzzleNumber]);
+  const { daily, failed, retry } = usePuzzle(wanted);
 
-  if (!puzzle) {
-    return <div className="flex flex-1 items-center justify-center text-muted">Loading…</div>;
+  if (!daily) {
+    return failed ? (
+      <main className="flex flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
+        <p className="text-soft">Couldn&apos;t load today&apos;s puzzle. Check your connection.</p>
+        <button type="button" onClick={retry} className="h-14 rounded-2xl bg-amber px-8 text-lg font-bold text-ink hover:brightness-105">
+          Try again
+        </button>
+      </main>
+    ) : (
+      <div className="flex flex-1 items-center justify-center text-muted">Loading…</div>
+    );
   }
+  const { number: puzzleNumber, puzzle } = daily;
 
   return (
     <ChainGame
@@ -52,7 +93,12 @@ export default function Game() {
       puzzleNumber={puzzleNumber}
       puzzle={puzzle}
       background={DAILY_BACKGROUND}
-      onPlayAgain={() => setRound((r) => r + 1)}
+      onStarted={() => setHeld(wanted)}
+      onNewPuzzle={live > wanted ? () => setHeld(null) : undefined}
+      onPlayAgain={() => {
+        clearDailyDone();
+        setRound((r) => r + 1);
+      }}
     />
   );
 }
@@ -63,11 +109,15 @@ type ChainGameProps = {
   onPlayAgain: () => void;
   /** Skip the start screen and go straight to the countdown. */
   startNow?: boolean;
+  /** Play has been pressed. */
+  onStarted?: () => void;
+  /** A newer daily is out: go to it. */
+  onNewPuzzle?: () => void;
 } & ({ mode: "daily"; puzzleNumber: number } | { mode: "infinite"; runId: string });
 
 /** One round, from the start screen to the results: 15 seconds for each word, until they run out. The Daily Challenge and Infinite both use it. */
 export function ChainGame(props: ChainGameProps) {
-  const { mode, puzzle, background, onPlayAgain, startNow = false } = props;
+  const { mode, puzzle, background, onPlayAgain, startNow = false, onStarted, onNewPuzzle } = props;
   /** The daily puzzle's number, or null in Infinite. */
   const puzzleNumber = props.mode === "daily" ? props.puzzleNumber : null;
   const runId = props.mode === "daily" ? props.puzzleNumber : props.runId;
@@ -87,8 +137,11 @@ export function ChainGame(props: ChainGameProps) {
   );
   // A round cut short by a refresh carries on by itself, with the clock where it would have been
   // anyway. If its time ran out meanwhile, it opens on the results.
+  /** Today's daily, if it was already finished before this page opened: one try a day. */
+  const [finished] = useState(() => (puzzleNumber === null ? null : loadDailyDone(puzzleNumber)));
   const [state, dispatch] = useReducer(reducer, null, () => {
     const ready = initialState(puzzle.start);
+    if (finished) return { ...ready, phase: "done" as const, chain: finished.chain, endAt: finished.usedEveryWord ? 1 : 0 };
     const saved = loadRun(slot, runId);
     if (saved) return reducer(ready, { type: "resume", now: Date.now(), run: saved });
     return startNow ? reducer(ready, { type: "reveal", now: Date.now() }) : ready;
@@ -112,9 +165,24 @@ export function ChainGame(props: ChainGameProps) {
     });
   }, [state.phase, state.chain, state.skipsUsed, state.combo, state.letterOverride, endsAt, slot, runId]);
 
+  const started = state.phase === "reveal" || state.phase === "playing";
+  const onStartedRef = useRef(onStarted);
+  useEffect(() => {
+    onStartedRef.current = onStarted;
+  });
+  useEffect(() => {
+    if (started) onStartedRef.current?.();
+  }, [started]);
+
+  // The daily's over: remember it, so it can't be played again today.
+  const usedEveryWord = state.now < state.endAt;
+  useEffect(() => {
+    if (state.phase === "done" && puzzleNumber !== null) saveDailyDone({ puzzle: puzzleNumber, chain: state.chain, usedEveryWord });
+  }, [state.phase, state.chain, puzzleNumber, usedEveryWord]);
+
   // The round's over: add it to the player's stats. Days reached with the test panel don't count.
   useEffect(() => {
-    if (state.phase !== "done" || (mode === "daily" && getDayOffset() !== 0)) return;
+    if (state.phase !== "done" || finished || (mode === "daily" && getDayOffset() !== 0)) return;
     recordResult({
       mode,
       gameKey: mode === "daily" ? `daily-${runId}` : String(runId),
@@ -123,7 +191,7 @@ export function ChainGame(props: ChainGameProps) {
       place: null,
       words: state.chain.flatMap((e) => (e.tier === "start" ? [] : [{ word: e.word, points: e.points, tier: e.tier }])),
     });
-  }, [state.phase, state.chain, mode, runId, category.name]);
+  }, [state.phase, state.chain, mode, runId, category.name, finished]);
 
   // Clock: tick 10 times a second during the reveal countdown and while playing.
   // It reads the real time, so a hidden tab or a sleeping computer doesn't hold it up.
@@ -234,7 +302,8 @@ export function ChainGame(props: ChainGameProps) {
           categoryId={puzzle.category}
           chain={state.chain}
           // Over with time still on the clock: there were no words left to play
-          usedEveryWord={state.now < state.endAt}
+          usedEveryWord={usedEveryWord}
+          onNewPuzzle={onNewPuzzle}
           onPlayAgain={onPlayAgain}
         />
       )}

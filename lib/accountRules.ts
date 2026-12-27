@@ -3,11 +3,16 @@ import { isNameAllowed } from "./nameFilter";
 
 export const MIN_PASSWORD = 8;
 
+/** Names a player could use to pose as the people running the game (also in supabase/schema.sql). */
+const RESERVED = /^(admin|administrator|moderator|mod|staff|support|help|official|owner|system|security|endigo)(team|support|official|admin|staff|mod)?$/;
+export const isReserved = (name: string) => RESERVED.test(name.toLowerCase().replace(/[^a-z]/g, ""));
+
 export function usernameProblem(name: string): string | null {
   if (name.length < 3) return "Use at least 3 characters";
   if (name.length > 16) return "Use 16 characters or fewer";
   if (!/^[A-Za-z0-9_]+$/.test(name)) return "Use only letters, numbers and _";
   if (/^bot_*\d*$/i.test(name)) return "That name is saved for bots";
+  if (isReserved(name)) return "That name is saved for the Endigo team";
   // Underscores count as spaces, so they can't hide a rude word.
   return isNameAllowed(name) && isNameAllowed(name.replace(/_/g, " ")) ? null : "Please choose a different name";
 }

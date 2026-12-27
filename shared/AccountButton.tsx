@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ForgotForm, LogInForm } from "@/features/account/forms";
+import { saveWaiting } from "@/lib/results";
 import { useAccount } from "./useAccount";
 
 /**
@@ -11,9 +12,15 @@ import { useAccount } from "./useAccount";
  * set up.
  */
 export function AccountButton({ locked = false }: { locked?: boolean }) {
-  const { status } = useAccount();
+  const { status, userId } = useAccount();
+  // Logged in, on whichever page: add any games that were waiting for it.
+  useEffect(() => {
+    if (userId) void saveWaiting();
+  }, [userId]);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  // Your party started a game while this was open: it closes, like the button locks.
+  if (locked && open) setOpen(false);
   if (status === "off") return null;
   const look =
     "flex h-11 items-center whitespace-nowrap rounded-xl border border-line px-2.5 text-xs font-bold text-paper transition-colors hover:border-amber hover:bg-key focus-visible:outline-2 focus-visible:outline-amber sm:px-3 sm:text-sm disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-transparent";

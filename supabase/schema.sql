@@ -55,11 +55,22 @@ drop policy if exists "Players can see their own profile" on public.profiles;
 create policy "Players can see their own profile" on public.profiles
   for select to authenticated using ((select auth.uid()) = id);
 
+-- Names a player could use to pose as the people running the game (also in lib/accountRules.ts).
+-- Checked when signing up, so an account that already has one keeps it.
+create or replace function public.username_reserved(name text) returns boolean
+language sql immutable set search_path = '' as $$
+  select regexp_replace(lower(name), '[^a-z]', '', 'g')
+    ~ '^(admin|administrator|moderator|mod|staff|support|help|official|owner|system|security|endigo)(team|support|official|admin|staff|mod)?$';
+$$;
+
 -- Signing up makes the profile in the same step, so an account can't exist without a username,
 -- and two people signing up with the same name at once can't both get it.
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
+  if public.username_reserved(coalesce(new.raw_user_meta_data ->> 'username', '')) then
+    raise exception 'That username is reserved';
+  end if;
   insert into public.profiles (id, username) values (new.id, coalesce(new.raw_user_meta_data ->> 'username', ''));
   return new;
 end;
@@ -72,6 +83,7 @@ create trigger on_auth_user_created after insert on auth.users
 create or replace function public.username_available(name text) returns boolean
 language sql stable security definer set search_path = '' as $$
   select public.username_allowed(name)
+    and not public.username_reserved(name)
     and not exists (select 1 from public.profiles p where lower(p.username) = lower(name));
 $$;
 
@@ -148,7 +160,7 @@ grant select on public.profiles to authenticated;
 grant select on public.game_results to authenticated;
 grant insert (mode, game_key, score, category, place, words) on public.game_results to authenticated;
 
-revoke execute on function public.handle_new_user(), public.username_allowed(text) from public, anon, authenticated;
+revoke execute on function public.handle_new_user(), public.username_allowed(text), public.username_reserved(text) from public, anon, authenticated;
 revoke execute on function public.username_available(text), public.my_stats() from public, anon, authenticated;
 grant execute on function public.username_available(text) to anon, authenticated;
 grant execute on function public.my_stats() to authenticated;

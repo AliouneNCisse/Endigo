@@ -6,8 +6,8 @@ import { Keyboard } from "@/shared/Keyboard";
 import { useSettings } from "@/shared/useSettings";
 import type { KeyboardMode } from "@/lib/settings";
 
-/** Auto: phones only (hidden from tablet width up). */
-const KEYBOARD_CLASS: Record<KeyboardMode, string> = { auto: "md:hidden", always: "", never: "hidden" };
+/** Auto: hidden only on wide screens with a mouse. Tablets and phones, whichever way up, always need it. */
+const KEYBOARD_CLASS: Record<KeyboardMode, string> = { auto: "lg:pointer-fine:hidden", always: "", never: "hidden" };
 import { clockColor, clockInk, formatClock } from "@/lib/timer";
 import { Combo, useComboScene } from "./Combo";
 import { WORD_MS, SKIPS, entryTotal, msLeft, requiredLetter, totalScore, type Action, type GameState } from "./reducer";
@@ -45,11 +45,14 @@ export function PlayScreen({ state, dispatch, category }: Props) {
     );
 
   return (
-    <main className="isolate mx-auto grid w-full overflow-x-clip max-w-6xl flex-1 content-start gap-6 px-4 py-4 md:grid-cols-[250px_minmax(0,1fr)_230px] md:px-8 md:py-10">
+    <main
+      data-playing
+      className="isolate mx-auto grid w-full max-w-6xl flex-1 content-start gap-6 overflow-x-clip px-4 py-4 short:py-2 tiny:py-1! tablet:py-4! sideways:py-1 md:px-8 md:py-10 lg:grid-cols-[250px_minmax(0,1fr)_230px]"
+    >
       {/* The biggest combos send embers up here, behind everything */}
       <div ref={sky} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" />
       {/* Desktop: chain on the left */}
-      <aside className="hidden self-start rounded-2xl border border-line bg-surface p-5 md:block">
+      <aside className="hidden self-start rounded-2xl border border-line bg-surface p-5 lg:block">
         <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-muted">Your chain</h2>
         <LatestInView count={state.chain.length} className="max-h-[60vh]">
           <ChainList chain={state.chain} vertical />
@@ -57,12 +60,12 @@ export function PlayScreen({ state, dispatch, category }: Props) {
       </aside>
 
       {/* Center: timer, letter, input */}
-      <section ref={stage} className="relative isolate flex min-w-0 flex-col items-center gap-4 md:gap-6">
+      <section ref={stage} className="relative isolate flex min-w-0 flex-col items-center gap-4 short:gap-2 tiny:gap-1.5! tablet:gap-3! sideways:gap-1 md:gap-6">
         {/* The combo's fire, sparks and rings, behind the text, timer and buttons */}
         <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <canvas ref={fire} className="absolute" />
         </div>
-        <div className="flex items-center gap-2 text-sm text-muted">
+        <div className="flex items-center gap-2 text-sm text-muted sideways:hidden">
           Category <CategoryPill name={category.name} />
         </div>
 
@@ -95,14 +98,14 @@ export function PlayScreen({ state, dispatch, category }: Props) {
         </div>
 
         {/* Mobile: score + chain */}
-        <div className="flex w-full items-center justify-between text-sm text-muted md:hidden">
+        <div className="flex w-full items-center justify-between text-sm text-muted sideways:hidden lg:hidden">
           <span>
             Score <span className="font-display text-xl font-bold text-paper">{score.toLocaleString()}</span>
           </span>
           <span className="flex items-center gap-1.5">Last word {lastWord}</span>
         </div>
-        <div data-wendy-avoid className="w-full rounded-2xl border border-line bg-surface p-3 md:hidden">
-          <LatestInView count={state.chain.length} className="max-h-[72px]">
+        <div data-wendy-avoid className="w-full rounded-2xl border border-line bg-surface p-3 short:p-1.5 sideways:hidden lg:hidden">
+          <LatestInView count={state.chain.length} className="max-h-[72px] short:max-h-8">
             <ChainList chain={state.chain} />
           </LatestInView>
         </div>
@@ -116,7 +119,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           <div
             ref={letterTile}
             data-wendy-avoid
-            className="col-start-2 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber font-display text-4xl font-bold text-ink md:h-28 md:w-28 md:text-7xl"
+            className="col-start-2 flex h-16 w-16 short:h-14 short:w-14 sideways:h-11 sideways:w-11 sideways:text-2xl items-center justify-center rounded-2xl bg-amber font-display text-4xl font-bold text-ink md:h-28 md:w-28 md:text-7xl"
           >
             {letter}
           </div>
@@ -129,7 +132,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
             aria-label="Your word"
             data-wendy-avoid
             aria-live="polite"
-            className={`flex h-14 min-w-0 flex-1 items-center overflow-hidden rounded-xl border-2 bg-surface px-4 font-display text-2xl font-bold tracking-[0.12em] md:h-16 md:text-3xl ${
+            className={`flex h-14 short:h-12 sideways:h-10 min-w-0 flex-1 items-center overflow-hidden rounded-xl border-2 bg-surface px-4 font-display text-2xl font-bold tracking-[0.12em] md:h-16 md:text-3xl ${
               isError ? "animate-shake border-[#FF8A8A]" : "border-amber"
             }`}
           >
@@ -140,7 +143,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           <button
             type="button"
             onClick={() => dispatch({ type: "submit", now: Date.now() })}
-            className="h-14 rounded-xl bg-paper px-6 font-bold text-ink md:h-16"
+            className="h-14 rounded-xl bg-paper px-6 font-bold text-ink short:h-12 sideways:h-10 md:h-16"
           >
             Enter
           </button>
@@ -161,7 +164,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           )}
         </p>
 
-        <div className="hidden flex-wrap items-start justify-center gap-5 text-xs text-muted md:flex">
+        <div className="hidden flex-wrap items-start justify-center gap-5 text-xs text-muted lg:flex tablet:hidden!">
           <span>Just start typing</span>
           <span><Kbd>Enter</Kbd> submit</span>
           <span><Kbd>Backspace</Kbd> delete</span>
@@ -183,7 +186,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
       </section>
 
       {/* Desktop: score on the right */}
-      <aside className="hidden flex-col gap-4 md:flex">
+      <aside className="hidden flex-col gap-4 lg:flex">
         <div className="rounded-2xl border border-line bg-surface p-5">
           <div className="text-sm text-muted">Score</div>
           <div className="font-display text-5xl font-bold tabular-nums">{score.toLocaleString()}</div>

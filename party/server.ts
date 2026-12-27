@@ -60,7 +60,11 @@ export class Matchmaker extends Server<Env> {
     const url = new URL(ctx.request.url);
     const id = (url.searchParams.get("id") ?? connection.id).slice(0, 64);
     // The same player connecting again (a refresh) replaces their old connection.
-    for (const [cid, m] of this.players) if (m.id === id) this.drop(cid);
+    for (const [cid, m] of [...this.players]) {
+      if (m.id !== id) continue;
+      this.drop(cid);
+      m.connection.close(4000, "Opened somewhere else");
+    }
     this.players.set(connection.id, { id, name: cleanName(url.searchParams.get("name")), connection });
   }
 
@@ -81,6 +85,7 @@ export class Matchmaker extends Server<Env> {
 
     switch (msg.type) {
       case "createParty": {
+        this.unqueue(me.id); // or they could end up at a table twice
         this.leaveParty(me.id);
         const code = await this.claimCode();
         this.parties.set(code, { code, leaderId: me.id, members: [{ id: me.id, name: me.name }] });
@@ -95,6 +100,7 @@ export class Matchmaker extends Server<Env> {
         if (!isPartyCode(code) || !party) return fail("No party with that code.");
         if (party.members.length >= MAX_PARTY) return fail("That party is full (4 players).");
         if (this.queue.some((g) => g.key === code)) return fail("That party is already looking for a game.");
+        this.unqueue(me.id);
         this.leaveParty(me.id);
         party.members.push({ id: me.id, name: me.name });
         this.partyOf.set(me.id, code);
@@ -177,9 +183,12 @@ export class Matchmaker extends Server<Env> {
   /* --- the queue --- */
 
   unqueue(key: string) {
-    const before = this.queue.length;
+    const out = this.queue.filter((g) => g.key === key);
+    if (out.length === 0) return;
     this.queue = this.queue.filter((g) => g.key !== key);
-    if (this.queue.length !== before) this.tellQueue();
+    // The whole party stops looking, not just the one who cancelled or left.
+    for (const m of out.flatMap((g) => g.members)) if (this.players.has(m.connection.id)) send(m.connection, { type: "unqueued" });
+    this.tellQueue();
   }
 
   /** When bots fill the empty seats: a minute after the longest-waiting group joined. */

@@ -10,11 +10,11 @@ type Props = {
   className?: string;
 };
 
-const KEY = "h-12 flex-1 touch-manipulation rounded-md bg-key text-base font-semibold text-paper active:bg-line";
+const KEY = "h-12 short:h-11 tiny:h-10! sideways:h-9 flex-1 touch-manipulation rounded-md bg-key text-base font-semibold text-paper active:bg-line";
 
 export function Keyboard({ onLetter, onBack, onPass, skipsLeft, className = "" }: Props) {
   return (
-    <div role="group" aria-label="Keyboard" className={`flex w-full flex-col gap-1.5 ${className}`}>
+    <div role="group" aria-label="Keyboard" className={`flex w-full max-w-2xl flex-col gap-1.5 tiny:gap-1! sideways:gap-1 ${className}`}>
       {ROWS.map((row, i) => (
         <div key={row} className={`flex gap-1.5 ${i === 1 ? "px-[5%]" : ""}`}>
           {i === 2 && (
@@ -23,7 +23,7 @@ export function Keyboard({ onLetter, onBack, onPass, skipsLeft, className = "" }
               onClick={onPass}
               disabled={skipsLeft === 0}
               aria-label={`Skip this letter, ${skipsLeft} left`}
-              className="h-12 flex-[1.6] touch-manipulation rounded-md border border-amber text-xs font-semibold leading-tight text-amber disabled:opacity-40"
+              className="h-12 short:h-11 tiny:h-10! sideways:h-9 flex-[1.6] touch-manipulation rounded-md border border-amber text-xs font-semibold leading-tight text-amber disabled:opacity-40"
             >
               Skip
               <br />
@@ -40,7 +40,7 @@ export function Keyboard({ onLetter, onBack, onPass, skipsLeft, className = "" }
               type="button"
               aria-label="Delete"
               onClick={onBack}
-              className="flex h-12 flex-[1.6] touch-manipulation items-center justify-center rounded-md bg-key text-paper active:bg-line"
+              className="flex h-12 short:h-11 tiny:h-10! sideways:h-9 flex-[1.6] touch-manipulation items-center justify-center rounded-md bg-key text-paper active:bg-line"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />

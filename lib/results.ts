@@ -2,11 +2,11 @@
  * Saves finished games to the player's account, and reads their stats back.
  *
  * Games wait in this browser until they're safely saved, so losing the connection doesn't lose
- * a score. A game finished while logged out is kept for a day: log in or sign up in that time
- * and it's added to the account.
+ * a score. That includes games finished while logged out (see waitingGames.ts).
  */
 import { client, getAccount } from "./account";
 import type { Tier } from "./scoring";
+import { gamesFor, loadWaiting, sameGame, storeWaiting, type Waiting } from "./waitingGames";
 
 export type ModeKey = "daily" | "infinite" | "round_table";
 export type SavedWord = { word: string; points: number; tier: Tier };
@@ -19,7 +19,6 @@ export type GameResult = {
   place: number | null;
   words: SavedWord[];
 };
-type Waiting = { owner: string | null; at: number; result: GameResult };
 
 export type ModeStats = {
   mode: ModeKey;
@@ -30,40 +29,14 @@ export type ModeStats = {
   bestWords: SavedWord[];
 };
 
-const KEY = "endigo-unsaved-results";
-const GUEST_MS = 24 * 60 * 60 * 1000;
-
-function load(): Waiting[] {
-  try {
-    const list = JSON.parse(window.localStorage.getItem(KEY) ?? "[]") as unknown;
-    return Array.isArray(list) ? (list as Waiting[]) : [];
-  } catch {
-    return [];
-  }
-}
-function store(list: Waiting[]) {
-  try {
-    if (list.length === 0) window.localStorage.removeItem(KEY);
-    else window.localStorage.setItem(KEY, JSON.stringify(list.slice(-20)));
-  } catch {
-    // Storage blocked: this game just won't be saved.
-  }
-}
-const sameGame = (a: Waiting, b: Waiting) => a.owner === b.owner && a.result.gameKey === b.result.gameKey;
-
-/** Which waiting games belong to this player: their own, and recent ones played logged out. */
-export function gamesFor(userId: string, list: Waiting[], now: number): Waiting[] {
-  return list.filter((w) => w.owner === userId || (w.owner === null && now - w.at < GUEST_MS));
-}
-
 /** Call when a game ends. */
 export function recordResult(result: GameResult): void {
   const { status, userId } = getAccount();
   if (status === "off") return;
   const entry: Waiting = { owner: userId, at: Date.now(), result };
-  const list = load();
+  const list = loadWaiting();
   // Only the first try at a game counts.
-  if (!list.some((w) => sameGame(w, entry))) store([...list, entry]);
+  if (!list.some((w) => sameGame(w, entry))) storeWaiting([...list, entry]);
   void saveWaiting();
 }
 
@@ -74,7 +47,7 @@ export function saveWaiting(): Promise<void> {
   saving ??= (async () => {
     const { userId } = getAccount();
     if (!userId) return;
-    for (const w of gamesFor(userId, load(), Date.now())) {
+    for (const w of gamesFor(userId, loadWaiting(), Date.now())) {
       const { mode, gameKey, category, place } = w.result;
       // The most the database takes, far beyond any real chain.
       const score = Math.min(w.result.score, 50_000);
@@ -87,7 +60,7 @@ export function saveWaiting(): Promise<void> {
         );
       // No connection, or the server is having trouble: keep it and try again next time.
       if (error && (!status || status >= 500 || status === 401 || status === 429)) return;
-      store(load().filter((x) => !sameGame(x, w)));
+      storeWaiting(loadWaiting().filter((x) => !sameGame(x, w)));
     }
   })()
     .catch(() => {})

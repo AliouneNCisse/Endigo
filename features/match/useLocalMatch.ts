@@ -180,7 +180,13 @@ export function useLocalMatch(me: { id: string; name: string }): RoundTable {
     window.addEventListener("pagehide", onHide);
     return () => {
       window.removeEventListener("pagehide", onHide);
-      leaveParty();
+      // Going to another page leaves the party, and the game with it. The page is kept in the
+      // background, so go back to the lobby or a frozen game would be waiting on return.
+      if (partyRef.current) {
+        leaveParty();
+        setView(null);
+        setStatus({ stage: "idle" });
+      }
       ch.close();
       channel.current = null;
     };
