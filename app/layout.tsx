@@ -14,7 +14,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Endigo: the 60-second daily word chain",
+  title: "Endigo: the daily word chain",
   description:
     "Chain words that fit today's category, each starting with the last letter of the one before. Rarer words score more.",
 };

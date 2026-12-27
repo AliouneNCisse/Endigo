@@ -1,16 +1,19 @@
 import { describe, it, expect } from "vitest";
+import { litFor, sizeFor } from "../features/game/comboFire";
 import animals from "../data/categories/animals.json";
 import puzzles from "../data/puzzles.json";
-import { CATEGORIES, type Category } from "../features/categories";
+import { CATEGORIES, canonicalOf, playableWords, type Category } from "../features/categories";
 import { wordScore } from "../lib/scoring";
 import {
   createReducer,
   initialState,
+  msLeft,
   requiredLetter,
   totalScore,
-  GAME_MS,
+  WORD_MS,
+  COMBO_START,
+  comboBonus,
   REVEAL_MS,
-  PASS_PENALTY_MS,
   TRAP_BONUS,
   type Action,
   type GameState,
@@ -24,16 +27,17 @@ function run(state: GameState, ...actions: Action[]): GameState {
 }
 
 function typeWord(rest: string): Action[] {
-  return [...rest.split("").map((letter): Action => ({ type: "type", letter })), { type: "submit" }];
+  return [...rest.split("").map((letter): Action => ({ type: "type", letter })), { type: "submit", now: 1000 }];
 }
 
 const started = () => run(initialState("TIGER"), { type: "start", now: 1000 });
 
 describe("game reducer", () => {
-  it("starts a 60-second clock", () => {
+  it("starts a 15-second clock", () => {
+    expect(WORD_MS).toBe(15_000);
     const s = started();
     expect(s.phase).toBe("playing");
-    expect(s.endAt).toBe(1000 + GAME_MS);
+    expect(s.endAt).toBe(1000 + WORD_MS);
     expect(requiredLetter(s)).toBe("R");
   });
 
@@ -45,7 +49,24 @@ describe("game reducer", () => {
     expect(s.chain[1].points).toBe(expected.total);
     expect(s.chain[1].tier).toBe(expected.tier);
     expect(requiredLetter(s)).toBe("T");
-    expect(totalScore(s.chain)).toBe(expected.total);
+    expect(totalScore(s.chain)).toBe(expected.total + COMBO_START);
+  });
+
+  it("starts the clock again after a valid word, but not after a wrong one", () => {
+    const at = (now: number, rest: string): Action[] => [...typeWord(rest).slice(0, -1), { type: "submit", now }];
+    const s = run(started(), ...at(11_000, "ABBIT"));
+    expect(s.endAt).toBe(11_000 + WORD_MS);
+    const wrong = run(s, ...at(20_000, "RUCK"));
+    expect(wrong.messageKind).toBe("error");
+    expect(wrong.endAt).toBe(11_000 + WORD_MS);
+    expect(run(wrong, { type: "tick", now: 11_000 + WORD_MS }).phase).toBe("done");
+  });
+
+  it("doesn't take a word or a skip after the time ran out", () => {
+    const late = run(started(), ...typeWord("ABBIT").slice(0, -1), { type: "submit", now: 1000 + WORD_MS });
+    expect(late.phase).toBe("done");
+    expect(late.chain).toHaveLength(1);
+    expect(run(started(), { type: "pass", now: 1000 + WORD_MS })).toMatchObject({ phase: "done", skipsUsed: 0 });
   });
 
   it("rejects words outside the category with a message", () => {
@@ -60,15 +81,43 @@ describe("game reducer", () => {
     expect(s.chain[1]).toMatchObject({ word: "XERUS", bonus: TRAP_BONUS });
   });
 
-  it("allows one pass, costing 5 seconds", () => {
-    const s1 = run(started(), { type: "pass" });
-    expect(s1.passUsed).toBe(true);
-    expect(s1.endAt).toBe(1000 + GAME_MS - PASS_PENALTY_MS);
-    expect(requiredLetter(s1)).not.toBe("R");
-    const s2 = run(s1, { type: "pass" });
-    expect(s2.endAt).toBe(s1.endAt);
-    expect(requiredLetter(s2)).toBe(requiredLetter(s1));
-    expect(s2.skipDeniedId).toBe(1);
+  it("doubles the bonus for words in a row, until a skip", () => {
+    const one = run(started(), ...typeWord("ABBIT"));
+    expect(one.combo).toBe(1);
+    expect(totalScore(one.chain)).toBe(one.chain[1].points + 10);
+    const wrong = run(one, ...typeWord("ZZZZ"));
+    expect(wrong.combo).toBe(1); // a wrong word doesn't break it
+    const two = run(one, ...typeWord("ERMITE"));
+    expect(two.combo).toBe(2);
+    expect(totalScore(two.chain)).toBe(two.chain[1].points + two.chain[2].points + 10 + 20);
+    const skipped = run(two, { type: "pass", now: 1000 });
+    expect(skipped.combo).toBe(0);
+    expect(totalScore(skipped.chain)).toBe(totalScore(two.chain)); // what's earned stays
+  });
+
+  it("doubles the combo bonus from 10, up to 1,280", () => {
+    expect([0, 1, 2, 3, 4, 7, 8, 9, 60].map(comboBonus)).toEqual([0, COMBO_START, 20, 40, 80, 640, 1280, 1280, 1280]);
+  });
+
+  it("allows 3 skips, each with a new letter and a full clock", () => {
+    let s = started();
+    const letters = [requiredLetter(s)];
+    for (let n = 1; n <= 3; n++) {
+      s = run(s, { type: "pass", now: n * 10_000 });
+      expect(s.skipsUsed).toBe(n);
+      expect(s.endAt).toBe(n * 10_000 + WORD_MS);
+      letters.push(requiredLetter(s));
+    }
+    expect(new Set(letters).size).toBe(4); // never back to a letter you just skipped
+    const denied = run(s, { type: "pass", now: 31_000 });
+    expect(denied).toMatchObject({ endAt: s.endAt, letterOverride: s.letterOverride, skipsUsed: 3, skipDeniedId: 1 });
+  });
+
+  it("carries on from a skip's letter, with the other skips still there", () => {
+    const s = run(started(), { type: "pass", now: 1000 }, ...typeWord("HARK"), { type: "pass", now: 1000 });
+    expect(s.chain.at(-1)?.word).toBe("SHARK");
+    expect(s.skipsUsed).toBe(2);
+    expect(requiredLetter(s)).not.toBe("K");
   });
 
   it("reveals the word first, then starts the clock after the countdown", () => {
@@ -77,37 +126,53 @@ describe("game reducer", () => {
     expect(run(r, { type: "tick", now: REVEAL_MS - 1 }).phase).toBe("reveal");
     const p = run(r, { type: "tick", now: REVEAL_MS });
     expect(p.phase).toBe("playing");
-    expect(p.endAt).toBe(REVEAL_MS + GAME_MS);
+    expect(p.endAt).toBe(REVEAL_MS + WORD_MS);
   });
 
-  it("resumes a saved round with its words, skip and time left", () => {
+  describe("after a refresh", () => {
+    const ready = () => initialState("TIGER");
     const played = run(started(), ...typeWord("ABBIT"));
-    expect(played.chain).toHaveLength(2);
-    const resumed = run(initialState("TIGER"), {
-      type: "resume",
-      now: 5000,
-      run: { chain: played.chain, passUsed: true, letterOverride: null, msLeft: 42_000 },
+    const playing = { phase: "playing", chain: played.chain, skipsUsed: 2, combo: 4, letterOverride: null, endsAt: 50_000 } as const;
+    const countdown = { phase: "reveal", chain: ready().chain, skipsUsed: 0, combo: 0, letterOverride: null, endsAt: 5_000 } as const;
+
+    it("keeps the words and the skips used, and the clock never stopped", () => {
+      const back = run(ready(), { type: "resume", now: 40_000, run: playing });
+      expect(back.phase).toBe("playing");
+      expect(back.chain).toEqual(played.chain);
+      expect(back.skipsUsed).toBe(2);
+      expect(back.combo).toBe(4);
+      expect(back.endAt).toBe(50_000); // the same moment as before
+      expect(msLeft(back)).toBe(10_000);
+      expect(requiredLetter(back)).toBe("T");
     });
-    expect(resumed.phase).toBe("playing");
-    expect(resumed.chain).toEqual(played.chain);
-    expect(resumed.passUsed).toBe(true);
-    expect(resumed.endAt).toBe(5000 + 42_000);
-    expect(requiredLetter(resumed)).toBe("T");
+
+    it("is over if the time ran out meanwhile, with the words kept", () => {
+      const back = run(ready(), { type: "resume", now: 50_000, run: playing });
+      expect(back.phase).toBe("done");
+      expect(back.chain).toEqual(played.chain);
+    });
+
+    it("carries the countdown on too, into the round and out the other side", () => {
+      const at = (now: number) => run(ready(), { type: "resume", now, run: countdown });
+      expect(at(3_000)).toMatchObject({ phase: "reveal", revealEndsAt: 5_000 });
+      expect(at(15_000)).toMatchObject({ phase: "playing", endAt: 5_000 + WORD_MS });
+      expect(at(5_000 + WORD_MS).phase).toBe("done");
+    });
+
+    it("never gives more than a full clock if the computer's time was turned back", () => {
+      expect(msLeft(run(ready(), { type: "resume", now: -10_000_000, run: playing }))).toBe(WORD_MS);
+    });
   });
 
-  it("picks the countdown up where a refresh left it", () => {
-    const resumed = run(initialState("TIGER"), { type: "resumeReveal", now: 1000, msLeft: 2300 });
-    expect(resumed.phase).toBe("reveal");
-    expect(resumed.revealEndsAt).toBe(3300);
-    const started = run(resumed, { type: "tick", now: 3300 });
-    expect(started.phase).toBe("playing");
-    expect(started.endAt).toBe(3300 + GAME_MS);
+  it("doesn't wait for a sleeping computer during the countdown", () => {
+    const r = run(initialState("TIGER"), { type: "reveal", now: 0 });
+    expect(run(r, { type: "tick", now: 10 * 60_000 }).phase).toBe("done");
   });
 
   it("lets the player skip the countdown", () => {
     const p = run(initialState("TIGER"), { type: "reveal", now: 0 }, { type: "start", now: 500 });
     expect(p.phase).toBe("playing");
-    expect(p.endAt).toBe(500 + GAME_MS);
+    expect(p.endAt).toBe(500 + WORD_MS);
   });
 
   it("clears a wrong word only when the setting is on and nothing is suggested", () => {
@@ -136,12 +201,12 @@ describe("game reducer", () => {
     expect(offered.suggestion).toEqual({ word: "NARWHAL", stage: "offered" });
     expect(offered.message).toBe("Did you mean NARWHAL? Press Enter to use it");
 
-    const filled = run(offered, { type: "submit" });
+    const filled = run(offered, { type: "submit", now: 1000 });
     expect(filled.input).toBe("ARWHAL");
     expect(filled.suggestion?.stage).toBe("filled");
     expect(filled.chain).toHaveLength(1);
 
-    const submitted = run(filled, { type: "submit" });
+    const submitted = run(filled, { type: "submit", now: 1000 });
     expect(submitted.chain.map((e) => e.word)).toEqual(["FALCON", "NARWHAL"]);
     expect(submitted.suggestion).toBeNull();
   });
@@ -188,7 +253,7 @@ describe("game reducer", () => {
   });
 
   it("ends when time runs out", () => {
-    const s = run(started(), { type: "tick", now: 1000 + GAME_MS });
+    const s = run(started(), { type: "tick", now: 1000 + WORD_MS });
     expect(s.phase).toBe("done");
   });
 });
@@ -234,12 +299,43 @@ describe.each(Object.entries(CATEGORIES))("category: %s", (_id, cat) => {
     for (const w of all) {
       let s = play(initialState(`A${w[0]}`), { type: "start", now: 0 });
       for (const letter of w.slice(1)) s = play(s, { type: "type", letter });
-      s = play(s, { type: "submit" });
+      s = play(s, { type: "submit", now: 1000 });
       expect(s.chain.at(-1)?.word, w).toBe(w);
       expect(starts.has(requiredLetter(s)), w).toBe(true);
-      // The free letter is only for real dead ends, and doesn't use up the skip.
+      // The free letter is only for real dead ends, and doesn't use up a skip.
       expect(s.letterOverride === null, w).toBe(starts.has(w[w.length - 1]));
-      expect(s.passUsed).toBe(false);
+      expect(s.skipsUsed).toBe(0);
     }
+  });
+});
+
+describe("a very long round", () => {
+  it.each(Object.entries(CATEGORIES))("%s can be played to its very last word, then ends", (_, cat) => {
+    const play = createReducer(cat);
+    const left = new Map<string, string[]>();
+    for (const w of Object.keys(playableWords(cat))) left.set(w[0], [...(left.get(w[0]) ?? []), w]);
+    let s = play(initialState("START"), { type: "start", now: 0 });
+    const canon = (w: string) => canonicalOf(cat, w);
+    while (s.phase === "playing") {
+      const used = new Set(s.chain.map((e) => canon(e.word)));
+      const options = (left.get(requiredLetter(s)) ?? []).filter((w) => !used.has(canon(w)));
+      if (options.length === 0) break;
+      for (const letter of options[0].slice(1)) s = play(s, { type: "type", letter });
+      s = play(s, { type: "submit", now: 1000 });
+    }
+    expect(s.phase).toBe("done");
+    expect(new Set(s.chain.slice(1).map((e) => canon(e.word))).size).toBe(new Set(Object.keys(playableWords(cat)).map(canon)).size);
+  });
+});
+
+describe("combo effects", () => {
+  it("lights the fire gradually from 6 to 9, and stops growing at 15", () => {
+    const lit = [5, 6, 7, 8, 9, 10, 40].map(litFor);
+    expect(lit[0]).toBe(0);
+    for (let i = 1; i <= 4; i++) expect(lit[i]).toBeGreaterThan(lit[i - 1]);
+    expect(lit.slice(4)).toEqual([1, 1, 1]);
+    expect(sizeFor(15)).toBeGreaterThan(sizeFor(12));
+    expect(sizeFor(16)).toBe(sizeFor(15));
+    expect(sizeFor(60)).toBe(sizeFor(15));
   });
 });

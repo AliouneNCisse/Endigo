@@ -1,37 +1,44 @@
+import { WORD_SECONDS } from "@/lib/gameLength";
+import { revealMsFor } from "@/lib/settings";
 import { WENDY_HOME_ATTR } from "@/lib/wendy";
+import { useSettings } from "@/shared/useSettings";
 import { Legend } from "./parts";
+import { COMBO_MAX, SKIPS } from "./reducer";
 
 type Props = {
   /** The daily puzzle's number, or null in Infinite. */
   puzzleNumber: number | null;
   onStart: () => void;
   /**
-   * Firefly forest layout, so the campfire stays in view: the rarity key goes in a column
-   * to the right of the rule cards (on wider screens), and the Play button drops to the
-   * bottom of the screen, below the fire.
+   * Firefly forest layout, so the campfire and the tree's star stay in view: the cards and
+   * rarity key sit side by side near the top, and the Play button is at the bottom, below the fire.
    */
   campfire?: boolean;
-  /** A round that was in progress when the page was refreshed: Play continues it. */
-  resume?: { words: number; score: number; secondsLeft: number };
 };
 
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-
+/** Short on purpose: on the campfire map, taller cards would cover the fire and the star on the tree. */
 const RULES = [
-  ["Link up", "Each word starts with the last letter of the one before."],
-  ["Stay on topic", "Every word must fit the category. Nicknames count, but shorter names score less. No repeats."],
-  ["One skip", "Stuck on a hard letter? Skip it once for −5 seconds. One time use."],
-  ["Go rare", "Every word has fixed points: longer and rarer words score more."],
+  ["Beat the clock", `${WORD_SECONDS} seconds a word. A valid word resets the clock.`],
+  ["Link up", "Start with the last letter. Stay on topic, no repeats."],
+  ["Build a combo", `Words in a row earn points doubling up to +${COMBO_MAX.toLocaleString("en-US")}. You have ${SKIPS} skips for a new letter and a fresh clock, but skipping ends your combo.`],
+  ["Go rare", "Rare, long words score more. Nicknames less."],
 ];
 
 /** First screen: how to play. The category and word stay hidden until Play is pressed. */
-export function StartScreen({ puzzleNumber, onStart, campfire = false, resume }: Props) {
+export function StartScreen({ puzzleNumber, onStart, campfire = false }: Props) {
+  const settings = useSettings();
   const rules = (
-    <ul className="grid w-full max-w-xl gap-3 text-left sm:grid-cols-2">
-      {RULES.map(([title, body]) => (
-        <li key={title} className="rounded-2xl border border-line bg-surface p-4">
+    <ul className="grid w-full max-w-3xl grid-cols-2 gap-2 text-left md:gap-3">
+      {RULES.map(([title, body], i) => (
+        <li key={title} className="rounded-2xl border border-line bg-surface px-3 py-2.5 md:px-4 md:py-3">
           <div className="font-bold">{title}</div>
-          <div className="mt-1 text-sm leading-snug text-soft">{body}</div>
+          <div className="mt-0.5 text-[13px] leading-snug text-soft md:text-sm">{body}</div>
+          {/* Phones: the rarity key fits in the space under "Go rare" */}
+          {campfire && i === RULES.length - 1 && (
+            <div className="mt-2 md:hidden">
+              <Legend column />
+            </div>
+          )}
         </li>
       ))}
     </ul>
@@ -39,47 +46,25 @@ export function StartScreen({ puzzleNumber, onStart, campfire = false, resume }:
 
   return (
     <main
-      className={`mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-5 text-center ${
-        campfire ? "pt-8 pb-4 md:pt-12 md:pb-6" : "py-8 md:py-12"
+      className={`mx-auto flex w-full flex-1 flex-col items-center px-5 text-center ${
+        campfire ? "max-w-5xl pt-6 pb-4 md:pt-10 md:pb-6 md:[@media(max-height:700px)]:pt-3" : "max-w-3xl py-8 md:py-12"
       }`}
     >
-      <p className="text-sm text-muted">{puzzleNumber === null ? "Infinite · 60 seconds a round · play as many as you like" : `Daily Puzzle #${puzzleNumber} · 60 seconds · one try a day`}</p>
+      <p className="text-sm text-muted">{puzzleNumber === null ? `Infinite · ${WORD_SECONDS}s a word · play as many as you like` : `Daily Puzzle #${puzzleNumber} · ${WORD_SECONDS}s a word · one try a day`}</p>
       <h1 className="mt-2 font-display text-3xl font-bold leading-tight md:text-5xl">
         {/* Wendy starts each visit just right of the "?" (or the end of the title) */}
-        {resume ? (
-          <>
-            Your chain is waitin<span {...{ [WENDY_HOME_ATTR]: "" }}>g</span>
-          </>
-        ) : (
-          <>
-            How long can your chain get<span {...{ [WENDY_HOME_ATTR]: "" }}>?</span>
-          </>
-        )}
+        How long can your chain get<span {...{ [WENDY_HOME_ATTR]: "" }}>?</span>
       </h1>
-      {resume ? (
-        <p className="mt-3 max-w-md text-soft">
-          Your round was paused. You have{" "}
-          <span className="font-bold text-paper">
-            {resume.words} {resume.words === 1 ? "word" : "words"}
-          </span>
-          , <span className="font-bold text-paper">{resume.score} points</span> and{" "}
-          <span className="font-bold text-amber">{clock(resume.secondsLeft)}</span> left on the clock.
-        </p>
-      ) : (
-        <p className="mt-3 max-w-md text-soft">
-          {puzzleNumber === null
-            ? "Every round is a random category and starting word, revealed when you press Play."
-            : "Today's category and starting word are revealed when you press Play."}
-        </p>
-      )}
+      <p className={`mt-3 text-soft ${campfire ? "hidden md:block" : "max-w-md"}`}>
+        {puzzleNumber === null
+          ? "Every round is a random category and starting word, revealed when you press Play."
+          : "Today's category and starting word are revealed when you press Play."}
+      </p>
 
       {campfire ? (
-        <div className="mt-6 flex w-full flex-col items-center gap-5 md:flex-row md:items-center md:justify-center md:gap-6">
+        <div className="mt-4 flex w-full items-center justify-center gap-5 md:mt-5">
           {rules}
-          {/* phones: underneath as usual; wider screens: a column to the right of the cards */}
-          <div className="w-full max-w-xs md:hidden">
-            <Legend />
-          </div>
+          {/* wider screens: the rarity key goes to the right of the cards */}
           <div className="hidden shrink-0 rounded-2xl border border-line bg-surface px-4 py-3 text-left md:block">
             <Legend column />
           </div>
@@ -103,12 +88,10 @@ export function StartScreen({ puzzleNumber, onStart, campfire = false, resume }:
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M7 4.5v15l12-7.5z" />
           </svg>
-          {resume ? "Continue" : "Play"}
+          Play
         </button>
         <p className="mt-2 text-xs text-muted">
-          {resume
-            ? "The clock picks up right where you left off"
-            : "You'll get 5 seconds to read the category and word before the clock starts"}
+          You&apos;ll get {revealMsFor(settings) / 1000} seconds to read the category and word. After that the clock never stops, even if you refresh
           <span className="hidden md:inline"> · or press Enter</span>
         </p>
       </div>

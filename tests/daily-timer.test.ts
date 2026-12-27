@@ -24,17 +24,18 @@ describe("daily puzzle", () => {
 
 describe("timer", () => {
   it("goes from light blue to indigo", () => {
-    expect(clockColor(60)).toBe("rgb(168, 220, 255)");
-    expect(clockColor(30)).toBe("rgb(77, 163, 255)");
-    expect(clockColor(3)).toBe("rgb(75, 47, 214)");
+    expect(clockColor(15)).toBe("rgb(168, 220, 255)");
+    expect(clockColor(10)).toBe("rgb(77, 163, 255)");
+    expect(clockColor(1)).toBe("rgb(75, 47, 214)");
   });
 
   it("switches to white digits once the color gets dark", () => {
-    expect(clockInk(40)).toBe("#1B1648");
-    expect(clockInk(10)).toBe("#FFFFFF");
+    expect(clockInk(12)).toBe("#1B1648");
+    expect(clockInk(6)).toBe("#FFFFFF");
   });
 
   it("formats the time left", () => {
+    expect(formatClock(90_000)).toBe("1:30");
     expect(formatClock(60_000)).toBe("1:00");
     expect(formatClock(38_000)).toBe("0:38");
     expect(formatClock(4_500)).toBe("0:05");

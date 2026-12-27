@@ -3,7 +3,7 @@
 Real-time games run on Cloudflare Durable Objects through PartyServer.
 
 - `Matchmaker` (one room, `global`) holds the queue. When 4 players are waiting it makes a game room and tells them where to go.
-- `MatchRoom` (one per game) runs the game: 5 turn-based rounds, then the 60-second chain race, then the podium. It checks every word with the same rules as the Daily Challenge (`features/match/rules.ts`).
+- `MatchRoom` (one per game) runs the game: 5 turn-based rounds, then the 90-second chain race, then the podium. It checks every word with the same rules as the Daily Challenge (`features/match/rules.ts`).
 
 ## Setup (once)
 

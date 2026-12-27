@@ -7,11 +7,12 @@ import { AccountButton, SaveNote } from "@/shared/AccountButton";
 import { GameModesButton } from "@/shared/GameModes";
 import { SettingsButtons } from "@/shared/SettingsMenu";
 import { randomMatchBackground } from "@/lib/backgrounds";
+import { CHAIN_SECONDS } from "@/lib/gameLength";
 import { holidayFor } from "@/lib/season";
 import { getPlayer, setPlayerName, subscribePlayer } from "@/lib/player";
 import { nameProblem } from "@/lib/nameFilter";
 import { TIER_CHIP } from "@/features/game/tiers";
-import { AFK_TURNS, MAX_PARTY, ROUNDS, SKIP_COSTS, isBotLikeName, standings, type MatchView } from "./rules";
+import { AFK_TURNS, CHAIN_MS, MAX_PARTY, ROUNDS, SKIP_COSTS, isBotLikeName, standings, type MatchView } from "./rules";
 import type { RoundTable } from "./roundTable";
 import { useLocalMatch } from "./useLocalMatch";
 import { useMatchSocket } from "./useMatchSocket";
@@ -143,8 +144,8 @@ function Lobby({ me, holiday }: { me: { id: string; name: string }; holiday: boo
                   right: 15 seconds to answer with a word starting with its last letter. No word can be used twice.
                 </li>
                 <li className="rounded-2xl border border-line bg-surface p-4">
-                  <b className="text-paper">Phase 2 · chain race.</b> 10 seconds to read a category and word, then 60 seconds to
-                  build the longest chain you can, all at once.
+                  <b className="text-paper">Phase 2 · chain race.</b> 10 seconds to read a category and word, then {CHAIN_SECONDS} seconds
+                  to build the longest chain you can, all at once.
                 </li>
                 <li className="rounded-2xl border border-line bg-surface p-4">
                   <b className="text-paper">Better words score more.</b> Longer, rarer words earn more points. 3 skips each (−100,
@@ -565,7 +566,7 @@ function Match({
 }
 
 const totalFor = (v: MatchView) =>
-  v.phase === "turn" ? 15_000 : v.phase === "chain" ? 60_000 : v.phase === "chainReveal" ? 10_000 : v.phase === "intro" ? 4_000 : 5_000;
+  v.phase === "turn" ? 15_000 : v.phase === "chain" ? CHAIN_MS : v.phase === "chainReveal" ? 10_000 : v.phase === "intro" ? 4_000 : 5_000;
 
 function ChainPanel({
   view,

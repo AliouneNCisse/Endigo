@@ -9,7 +9,7 @@ import { loadRecent, randomRound, rememberRound, roundFromId, type InfiniteRound
 
 const noop = () => () => {};
 
-/** Endless 60-second rounds, each with a random category and one of the other maps (never the daily's campfire). */
+/** Round after round, each with a random category and one of the other maps (never the daily's campfire). */
 export default function InfiniteGame() {
   // Random picks can only happen in the browser, or the server's page wouldn't match.
   const inBrowser = useSyncExternalStore(noop, () => true, () => false);

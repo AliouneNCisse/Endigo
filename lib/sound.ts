@@ -43,8 +43,9 @@ const CHIMES: Record<Tier, number[]> = {
   legendary: [523, 659, 784, 1047, 1319],
 };
 
-export function playWordSound(tier: Tier): void {
-  CHIMES[tier].forEach((f, i) => note(f, i * 0.075, 0.35, "sine", 0.1));
+/** `soft` keeps it in the background, for when the combo drums play too. */
+export function playWordSound(tier: Tier, soft = false): void {
+  CHIMES[tier].forEach((f, i) => note(f, i * 0.075, 0.35, "sine", soft ? 0.04 : 0.1));
 }
 
 /** A low, soft "nope" when a word isn't accepted. */
@@ -53,9 +54,109 @@ export function playErrorSound(): void {
   note(175, 0.1, 0.18, "triangle", 0.09);
 }
 
-/** The clock ticking in the last 10 seconds. */
+/** The clock ticking in the last 5 seconds. */
 export function playTick(): void {
   note(1100, 0, 0.05, "triangle", 0.05);
+}
+
+/** The notes a combo climbs (C major pentatonic, from C5), one step a word. */
+const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32];
+/** From the 9th word the pitch would get shrill, so it moves between these steps of the scale instead. */
+const AFTER_CLIMB = [8, 10, 9, 11];
+
+/** The drums go through a compressor, so a big hit is punchy without crackling. */
+let drums: GainNode | null = null;
+/** One second of noise, for the snap of a hit. */
+let noise: AudioBuffer | null = null;
+
+function drumKit(a: AudioContext): { out: GainNode; noise: AudioBuffer } {
+  if (!drums) {
+    drums = a.createGain();
+    drums.gain.value = 0.7;
+    drums.connect(a.createDynamicsCompressor()).connect(a.destination);
+  }
+  if (!noise) {
+    noise = a.createBuffer(1, a.sampleRate, a.sampleRate);
+    const samples = noise.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  }
+  return { out: drums, noise };
+}
+
+/**
+ * The nth word in a row without a skip: a drum hit with a chord that climbs and gains layers as
+ * the combo grows. More notes join at 3, 5 and 7, a second hit at 4, a third at 6, a crash at 8,
+ * and it all gets louder and brighter on the way. `delay` (seconds) is when it lands.
+ */
+export function playComboSound(n: number, delay = 0): void {
+  const a = audio();
+  if (!a || n < 1) return;
+  const kit = drumKit(a);
+  const hit = a.currentTime + 0.02 + delay;
+  const power = Math.min(n, 8) / 8;
+  const step = n <= 8 ? n - 1 : AFTER_CLIMB[(n - 9) % AFTER_CLIMB.length];
+
+  /** A hard start and a quick fade. */
+  const fade = (at: number, length: number, volume: number) => {
+    const gain = a.createGain();
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(volume, at + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    gain.connect(kit.out);
+    return gain;
+  };
+  const tone = (freq: number, at: number, length: number, type: OscillatorType, volume: number, slideTo?: number, muffle?: number) => {
+    const osc = a.createOscillator();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, at);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, at + length * 0.7);
+    let end: AudioNode = osc;
+    if (muffle) {
+      const filter = a.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = muffle;
+      end = osc.connect(filter);
+    }
+    end.connect(fade(at, length, volume));
+    osc.start(at);
+    osc.stop(at + length + 0.05);
+  };
+  const snap = (at: number, length: number, volume: number, freq: number, type: BiquadFilterType) => {
+    const source = a.createBufferSource();
+    source.buffer = kit.noise;
+    const filter = a.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.value = freq;
+    source.connect(filter).connect(fade(at, length, volume));
+    // Never quite the same bit of noise twice
+    source.start(at, Math.random() * 0.05, length + 0.05);
+  };
+
+  // The main hit
+  tone(190, hit, 0.32, "sine", 0.4 + 0.35 * power, 42);
+  snap(hit, 0.12, 0.1 + 0.14 * power, 1400, "bandpass");
+  // The chord, opening up as it goes
+  const root = (SCALE[step % 5] / 4) * (step >= 10 ? 2 : 1);
+  const chord = [1, 1.5, ...(n >= 3 ? [2] : []), ...(n >= 5 ? [3] : []), ...(n >= 7 ? [4] : [])];
+  const brightness = 500 + Math.min(n, 12) * 280;
+  for (const m of chord) tone(root * m, hit, 0.45 + 0.4 * power, "sawtooth", 0.075, undefined, brightness);
+  // Extra hits
+  if (n >= 4) tone(150, hit + 0.12, 0.2, "sine", 0.3, 48);
+  if (n >= 6) {
+    tone(150, hit + 0.24, 0.22, "sine", 0.34, 45);
+    snap(hit + 0.24, 0.1, 0.12, 1800, "bandpass");
+  }
+  if (n >= 8) snap(hit, 0.9, 0.09, 5000, "highpass");
+  // A bell on top that climbs the scale
+  const bell = SCALE[step];
+  const bellVolume = 0.05 + 0.07 * power;
+  tone(bell, hit + 0.02, 0.9, "sine", bellVolume);
+  tone(bell * 2, hit + 0.02, 0.5, "sine", bellVolume * 0.35);
+  tone(bell * 2.76, hit + 0.02, 0.25, "sine", bellVolume * 0.18);
+  // Twinkles for the sparks, different every time
+  for (let i = 0; i < Math.min(2 + n, 12); i++) {
+    tone(2600 + Math.random() * 3200, hit + 0.05 + Math.random() * 0.4, 0.05, "sine", 0.012 + 0.014 * power);
+  }
 }
 
 export function vibrate(ms: number): void {

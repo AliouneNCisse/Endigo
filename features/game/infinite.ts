@@ -1,5 +1,5 @@
 /**
- * Infinite: the Daily Challenge's 60-second round, as many times as you like, each with a
+ * Infinite: the Daily Challenge's game, as many times as you like, each with a
  * random category and starting word.
  */
 import { pickWith } from "@/lib/random";

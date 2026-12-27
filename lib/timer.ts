@@ -1,3 +1,5 @@
+import { WORD_SECONDS } from "./gameLength";
+
 type RGB = [number, number, number];
 
 function hex(h: string): RGB {
@@ -12,23 +14,23 @@ function mix(a: string, b: string, k: number): string {
 }
 
 /**
- * Timer color for the seconds left:
- * light blue (60s) -> bright blue (30s) -> royal blue (10s) -> indigo (5s and below).
+ * Timer color for the seconds left on a word:
+ * light blue (full clock) -> bright blue (10s) -> royal blue (5s) -> indigo (2s and below).
  */
 export function clockColor(secondsLeft: number): string {
   const t = secondsLeft;
-  if (t >= 30) return mix("#A8DCFF", "#4DA3FF", (60 - t) / 30);
-  if (t >= 10) return mix("#4DA3FF", "#2F5BEA", (30 - t) / 20);
-  if (t >= 5) return mix("#2F5BEA", "#4B2FD6", (10 - t) / 5);
+  if (t >= 10) return mix("#A8DCFF", "#4DA3FF", (WORD_SECONDS - t) / (WORD_SECONDS - 10));
+  if (t >= 5) return mix("#4DA3FF", "#2F5BEA", (10 - t) / 5);
+  if (t >= 2) return mix("#2F5BEA", "#4B2FD6", (5 - t) / 3);
   return "rgb(75, 47, 214)";
 }
 
 /** Dark digits while the color is light, white once it gets dark. */
 export function clockInk(secondsLeft: number): string {
-  return secondsLeft > 22 ? "#1B1648" : "#FFFFFF";
+  return secondsLeft > 8 ? "#1B1648" : "#FFFFFF";
 }
 
-/** "1:00", "0:38", "0:05" */
+/** "0:15", "0:05" */
 export function formatClock(msLeft: number): string {
   const s = Math.max(0, Math.ceil(msLeft / 1000));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;

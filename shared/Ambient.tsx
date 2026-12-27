@@ -2,7 +2,7 @@
 
 import { WendyLight } from "./WendyLight";
 import { Sleigh, SLEIGH } from "./Winter";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
 import { useSettings } from "./useSettings";
 import type { Tier } from "@/lib/scoring";
@@ -50,6 +50,7 @@ import {
   type DigPlan,
   type Walker,
 } from "./sky";
+import { useMedia } from "./useMedia";
 
 /**
  * The moving layer of the day's background: twinkling stars, shooting stars,
@@ -1386,18 +1387,6 @@ function ChimneySmoke({ wide }: { wide: boolean }) {
 /** Lets inline styles set CSS variables like --delay. */
 function vars(v: Record<string, string>): CSSProperties {
   return v as CSSProperties;
-}
-
-function useMedia(query: string): boolean {
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      const m = window.matchMedia(query);
-      m.addEventListener("change", onChange);
-      return () => m.removeEventListener("change", onChange);
-    },
-    [query]
-  );
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }
 
 /** Keys for spawned items, unique across the whole page so a restarted spawner never reuses one. */

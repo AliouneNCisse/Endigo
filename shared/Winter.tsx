@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
 import { seededRandom } from "@/lib/random";
 import { useSettings } from "./useSettings";
 import { DESKTOP, PHONE, RIDGE, type Size } from "./sky";
+import { useMedia } from "./useMedia";
 
 /**
  * The holiday-season dressing for the maps (Dec 1 – Jan 6; see lib/season.ts), drawn on top of
@@ -915,18 +916,6 @@ function SantaSleigh() {
 }
 
 /* ----------------------------------------------------------------- helpers */
-
-function useMedia(query: string): boolean {
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      const m = window.matchMedia(query);
-      m.addEventListener("change", onChange);
-      return () => m.removeEventListener("change", onChange);
-    },
-    [query]
-  );
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
-}
 
 function hashString(s: string): number {
   let h = 0;

@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { seededRandom } from "../lib/random";
 import { MATCH_CATEGORIES } from "../features/categories";
 import { ROUNDS, botWord, checkEntry, isBotLikeName, makeBots, planChain, planRounds, standings, startWordFor, turnOrder } from "../features/match/rules";
 
@@ -13,6 +14,12 @@ describe("multiplayer rules", () => {
       const chain = planChain(rounds);
       expect(rounds.map((r) => r.startWord)).not.toContain(chain.startWord);
     }
+  });
+
+  it("never starts two rounds with the same word, even one that's in two categories", () => {
+    // This game used to clash
+    const rounds = planRounds(seededRandom("g1292"));
+    expect(new Set(rounds.map((r) => r.startWord)).size).toBe(ROUNDS);
   });
 
   it("picks starting words that leave plenty of answers", () => {

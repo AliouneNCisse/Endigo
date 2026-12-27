@@ -4,13 +4,16 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, 
 import {
   DEFAULT_SPOT,
   WENDY_SIZE,
+  floatWendyTo,
   getWendySpot,
-  placeWendyAtHome,
   wendyCenter,
   setWendySpot,
   subscribeWendy,
   wendyAtHome,
+  wendyHome,
+  wendyPlaced,
 } from "@/lib/wendy";
+import { clearSpot, thingsToAvoid } from "@/lib/wendySpot";
 import { nextWendyFact } from "@/lib/wendyFacts";
 import { useSettings } from "./useSettings";
 
@@ -35,13 +38,18 @@ const GLIDE_FRICTION = 0.93;
 const EDGE_BOUNCE = 0.45;
 /** Throws slower than this (px per ms) just stop where they are let go. */
 const MIN_THROW = 0.15;
+/** How long she takes to float out of the way of text (ms): a little longer for a longer trip. */
+const floatMs = (distance: number) => Math.min(1600, 800 + distance * 1.5);
 
 /**
  * Wendy, a little antlered skull spirit who floats over the game.
  * Drag her anywhere (she remembers the spot). She says hello once, the first time,
  * and again whenever she's tapped.
+ *
+ * `screen` names what the page is showing. Each time it changes, if she's in the way of any
+ * text she floats to the nearest clear spot. In between she stays wherever the player puts her.
  */
-export function Wendy({ quiet = false }: { quiet?: boolean }) {
+export function Wendy({ quiet = false, screen }: { quiet?: boolean; screen: string }) {
   const spot = useSyncExternalStore(subscribeWendy, getWendySpot, () => DEFAULT_SPOT);
   const { motion } = useSettings();
   const [line, setLine] = useState<string | null>(null);
@@ -76,15 +84,53 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
     greetRef.current = greet;
   });
 
-  // Every time the game loads she starts right beside the "?" of the title. Fonts and layout can
-  // shift for a moment after loading, so she settles again once fonts are ready and when the
-  // window is resized, until the player moves her.
+  /** Float to the nearest spot that's clear of text (from home, beside the title's "?", when it's there). */
+  const keepClear = () => {
+    // Being held: the player decides where she goes.
+    if (drag.current?.moved) return;
+    const { innerWidth: vw, innerHeight: vh } = window;
+    const from = wendyCenter(getWendySpot(), vw, vh);
+    const to = clearSpot(wendyHome() ?? from, thingsToAvoid(), vw, vh);
+    const distance = Math.hypot(to.x - from.x, to.y - from.y);
+    if (wendyPlaced() && distance < 1) return;
+    stopGlide();
+    const at = (k: number) =>
+      floatWendyTo({ x: (from.x + (to.x - from.x) * k) / vw, y: (from.y + (to.y - from.y) * k) / vh });
+    const calm = !motion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Her very first spot after the page loads isn't a move.
+    if (calm || !wendyPlaced()) return at(1);
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / floatMs(distance)));
+      // Starts and stops gently.
+      at(t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+      glide.current = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    glide.current = requestAnimationFrame(step);
+  };
+  const keepClearRef = useRef(keepClear);
   useEffect(() => {
-    placeWendyAtHome();
+    keepClearRef.current = keepClear;
+  });
+
+  // Whenever the screen changes, once the new one is laid out.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => keepClearRef.current());
+    return () => cancelAnimationFrame(id);
+  }, [screen]);
+
+  // Fonts and layout can shift for a moment after loading, and turning a phone moves everything.
+  // (Only the width: phones change the height on every scroll, as the address bar hides.)
+  useEffect(() => {
     let live = true;
-    document.fonts?.ready.then(() => live && placeWendyAtHome());
-    const settle = window.setTimeout(placeWendyAtHome, 400);
-    const onResize = () => placeWendyAtHome();
+    document.fonts?.ready.then(() => live && keepClearRef.current());
+    const settle = window.setTimeout(() => keepClearRef.current(), 400);
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      keepClearRef.current();
+    };
     window.addEventListener("resize", onResize);
     return () => {
       live = false;
@@ -244,29 +290,32 @@ export function Wendy({ quiet = false }: { quiet?: boolean }) {
   const half = SIZE / 2;
   const left = `clamp(8px, calc(${spot.x * 100}vw - ${half}px), calc(100vw - ${SIZE + 8}px))`;
   const top = `clamp(8px, calc(${spot.y * 100}dvh - ${half}px), calc(100dvh - ${SIZE + 8}px))`;
-  // The speech bubble: at her home spot beside the title's "?" it always opens to her right, so it never covers
-  // the title; once she's been moved it opens on whichever side has more room.
-  const home = wendyAtHome();
-  const bubbleLeft = !home && spot.x > 0.5;
-  // Opening to the right near the screen's edge: wrap the text to fit the room that's left.
-  const roomRight =
-    home && typeof window !== "undefined"
-      ? Math.max(120, window.innerWidth - wendyCenter(spot, window.innerWidth, window.innerHeight).x - half - 16)
-      : null;
+  // The speech bubble opens to her right, so beside the title it never covers it, unless there's
+  // no room there. Once the player has moved her it opens on whichever side has more room.
+  const inBrowser = typeof window !== "undefined";
+  const center = inBrowser ? wendyCenter(spot, window.innerWidth, window.innerHeight).x : 0;
+  const roomRight = inBrowser ? window.innerWidth - center - half - 16 : 240;
+  const roomLeft = inBrowser ? center - half - 16 : 0;
+  const bubbleLeft = roomRight < roomLeft && (!wendyAtHome() || roomRight < 120);
+  const room = bubbleLeft ? roomLeft : roomRight;
+  // Beside the end of the title with no room to her right: it opens left, just below the title.
+  const drop = bubbleLeft && wendyAtHome() ? (window.innerWidth >= 768 ? 52 : 16) : 0;
 
   return (
     <div className="fixed z-40" style={{ left, top, width: SIZE, height: SIZE }}>
       {line !== null && (
         <div
           key={line}
-          style={roomRight !== null ? { maxWidth: `min(15rem, 60vw, ${roomRight}px)` } : undefined}
-          className={`wendy-pop pointer-events-none absolute top-1/2 w-max max-w-[min(15rem,60vw)] rounded-2xl border border-line bg-surface px-3.5 py-2 font-display text-sm font-bold text-paper shadow-lg ${
+          style={{ maxWidth: `min(15rem, 60vw, ${room}px)`, marginTop: drop }}
+          className={`wendy-pop pointer-events-none absolute top-1/2 w-max rounded-2xl border border-line bg-surface px-3.5 py-2 font-display text-sm font-bold text-paper shadow-lg ${
             bubbleLeft ? "right-full mr-2" : "left-full ml-2"
           }`}
         >
           {line}
           <span
             aria-hidden="true"
+            hidden={drop > 16}
+            style={{ marginTop: -drop * 0.6 }}
             className={`absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 border-line bg-surface ${
               bubbleLeft ? "-right-[6px] border-r border-t" : "-left-[6px] border-b border-l"
             }`}
