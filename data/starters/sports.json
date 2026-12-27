@@ -1,7 +1,7 @@
 {
   "ACROBATICS": {
     "partOfSpeech": "noun",
-    "definition": "Daring feats of tumbling, leaping and balancing.",
+    "definition": "Flips, balances and other daring gymnastic moves.",
     "pronunciation": {
       "syllables": [
         "a",
@@ -15,7 +15,7 @@
   },
   "BILLIARDS": {
     "partOfSpeech": "noun",
-    "definition": "A game of striking balls with a cue on a cloth-covered table.",
+    "definition": "Table game played by striking balls with a long stick called a cue.",
     "pronunciation": {
       "syllables": [
         "bil",
@@ -27,7 +27,7 @@
   },
   "BOWLING": {
     "partOfSpeech": "noun",
-    "definition": "A game of rolling a heavy ball down a lane to knock over pins.",
+    "definition": "Rolling a heavy ball down a lane to knock over ten pins.",
     "pronunciation": {
       "syllables": [
         "boh",
@@ -39,7 +39,7 @@
   },
   "BOXING": {
     "partOfSpeech": "noun",
-    "definition": "A fight between two people wearing padded gloves, held in a roped ring.",
+    "definition": "Fighting with padded gloves, using only the fists.",
     "pronunciation": {
       "syllables": [
         "bahk",
@@ -51,7 +51,7 @@
   },
   "CLIMBING": {
     "partOfSpeech": "noun",
-    "definition": "Scaling rock faces or walls using hands, feet and ropes.",
+    "definition": "Going up rocks, walls or mountains using hands and feet.",
     "pronunciation": {
       "syllables": [
         "klahy",
@@ -63,7 +63,7 @@
   },
   "CRICKET": {
     "partOfSpeech": "noun",
-    "definition": "A bat-and-ball game between two teams of eleven, played around two sets of wooden stumps.",
+    "definition": "Bat-and-ball game with eleven players a side and two wickets.",
     "pronunciation": {
       "syllables": [
         "kri",
@@ -75,7 +75,7 @@
   },
   "CROQUET": {
     "partOfSpeech": "noun",
-    "definition": "A lawn game where players knock balls through hoops with long wooden mallets.",
+    "definition": "Lawn game of hitting balls through hoops with a mallet.",
     "pronunciation": {
       "syllables": [
         "kroh",
@@ -87,7 +87,7 @@
   },
   "CYCLING": {
     "partOfSpeech": "noun",
-    "definition": "Racing or riding on two wheels, on roads, tracks or trails.",
+    "definition": "Riding or racing bicycles.",
     "pronunciation": {
       "syllables": [
         "sahy",
@@ -100,7 +100,7 @@
   },
   "DARTS": {
     "partOfSpeech": "noun",
-    "definition": "A game of throwing small pointed missiles at a round, numbered board.",
+    "definition": "Game of throwing small pointed darts at a round board.",
     "pronunciation": {
       "syllables": [
         "dahrts"
@@ -111,7 +111,7 @@
   },
   "DISCUS": {
     "partOfSpeech": "noun",
-    "definition": "An athletics event where a heavy, flat disk is thrown as far as possible.",
+    "definition": "Throwing a heavy, flat disk as far as possible.",
     "pronunciation": {
       "syllables": [
         "dis",
@@ -123,7 +123,7 @@
   },
   "DIVING": {
     "partOfSpeech": "noun",
-    "definition": "Leaping into a pool from a board or platform, often with twists and flips.",
+    "definition": "Jumping into water, often with flips and twists.",
     "pronunciation": {
       "syllables": [
         "dahy",
@@ -135,7 +135,7 @@
   },
   "FENCING": {
     "partOfSpeech": "noun",
-    "definition": "Fighting with slim swords, scoring by touching an opponent with the blade.",
+    "definition": "Fighting with light swords, scoring points by touching the opponent.",
     "pronunciation": {
       "syllables": [
         "fen",
@@ -147,7 +147,7 @@
   },
   "FISHING": {
     "partOfSpeech": "noun",
-    "definition": "Trying to catch creatures from the water with a rod and line.",
+    "definition": "Catching fish.",
     "pronunciation": {
       "syllables": [
         "fi",
@@ -159,7 +159,7 @@
   },
   "GOLF": {
     "partOfSpeech": "noun",
-    "definition": "A game of hitting a small ball into a series of holes in as few strokes as possible.",
+    "definition": "Game of hitting a small ball into a series of holes in as few strokes as possible.",
     "pronunciation": {
       "syllables": [
         "gahlf"
@@ -170,7 +170,7 @@
   },
   "GYMNASTICS": {
     "partOfSpeech": "noun",
-    "definition": "A sport of flips, balances and routines on the floor, beams, bars and rings.",
+    "definition": "Exercises that show strength, balance and agility.",
     "pronunciation": {
       "syllables": [
         "jim",
@@ -183,7 +183,7 @@
   },
   "HORSESHOES": {
     "partOfSpeech": "noun",
-    "definition": "A game of tossing U-shaped metal pieces at a stake in the ground.",
+    "definition": "Game of throwing horseshoes at a stake in the ground.",
     "pronunciation": {
       "syllables": [
         "hawrs",
@@ -195,7 +195,7 @@
   },
   "HURDLES": {
     "partOfSpeech": "noun",
-    "definition": "A track race where runners leap over a line of barriers.",
+    "definition": "Race in which runners jump over a row of barriers.",
     "pronunciation": {
       "syllables": [
         "hur",
@@ -207,7 +207,7 @@
   },
   "ROWING": {
     "partOfSpeech": "noun",
-    "definition": "Racing narrow boats by pulling on long oars.",
+    "definition": "Moving a boat with oars.",
     "pronunciation": {
       "syllables": [
         "roh",
@@ -219,7 +219,7 @@
   },
   "RUNNING": {
     "partOfSpeech": "noun",
-    "definition": "Racing on foot, from short sprints to marathons.",
+    "definition": "Moving fast on foot, for exercise or in a race.",
     "pronunciation": {
       "syllables": [
         "ruh",
@@ -231,7 +231,7 @@
   },
   "SAILING": {
     "partOfSpeech": "noun",
-    "definition": "Racing boats that are pushed along by the wind.",
+    "definition": "Moving a boat using the wind.",
     "pronunciation": {
       "syllables": [
         "sey",
@@ -243,7 +243,7 @@
   },
   "SKATING": {
     "partOfSpeech": "noun",
-    "definition": "Moving over ice on boots fitted with blades.",
+    "definition": "Gliding on ice skates or roller skates.",
     "pronunciation": {
       "syllables": [
         "skey",
@@ -255,7 +255,7 @@
   },
   "SKIING": {
     "partOfSpeech": "noun",
-    "definition": "Gliding over snow on two long, narrow runners.",
+    "definition": "Gliding over snow on two long, narrow boards.",
     "pronunciation": {
       "syllables": [
         "skee",
@@ -267,7 +267,7 @@
   },
   "SNOOKER": {
     "partOfSpeech": "noun",
-    "definition": "A cue game with fifteen red balls and six colored ones, played on a large table.",
+    "definition": "Cue game with 15 red balls and six of other colors.",
     "pronunciation": {
       "syllables": [
         "snoo",
@@ -279,7 +279,7 @@
   },
   "SOCCER": {
     "partOfSpeech": "noun",
-    "definition": "A team game where players kick a ball into the other side's goal without using their hands.",
+    "definition": "Team game of kicking a round ball into a goal.",
     "pronunciation": {
       "syllables": [
         "sah",
@@ -291,7 +291,7 @@
   },
   "SQUASH": {
     "partOfSpeech": "noun",
-    "definition": "A racket game where two players hit a small rubber ball against the walls of a closed court.",
+    "definition": "Racket game played with a soft ball in a four-walled court.",
     "pronunciation": {
       "syllables": [
         "skwahsh"
@@ -302,7 +302,7 @@
   },
   "SURFING": {
     "partOfSpeech": "noun",
-    "definition": "Riding ocean waves while standing on a long board.",
+    "definition": "Riding waves on a board.",
     "pronunciation": {
       "syllables": [
         "sur",
@@ -314,7 +314,7 @@
   },
   "SWIMMING": {
     "partOfSpeech": "noun",
-    "definition": "Racing through water using strokes such as freestyle and butterfly.",
+    "definition": "Moving through water with the arms and legs.",
     "pronunciation": {
       "syllables": [
         "swi",
@@ -326,7 +326,7 @@
   },
   "TENNIS": {
     "partOfSpeech": "noun",
-    "definition": "A game where players hit a ball over a net with rackets, scoring in points, games and sets.",
+    "definition": "Racket game of hitting a ball over a net on a court.",
     "pronunciation": {
       "syllables": [
         "te",
@@ -338,7 +338,7 @@
   },
   "WRESTLING": {
     "partOfSpeech": "noun",
-    "definition": "A contest where two people grapple and try to pin each other down.",
+    "definition": "Trying to pin an opponent to the ground without striking.",
     "pronunciation": {
       "syllables": [
         "res",
@@ -350,7 +350,7 @@
   },
   "YOGA": {
     "partOfSpeech": "noun",
-    "definition": "A practice of stretches, held poses and controlled breathing.",
+    "definition": "Practice of poses, breathing and focus that began in India.",
     "pronunciation": {
       "syllables": [
         "yoh",

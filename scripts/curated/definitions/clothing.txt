@@ -1,0 +1,120 @@
+ARMBAND: Band worn around the upper arm.
+BACKPACK: Bag with two straps, carried on the back.
+BALLGOWN: Long, formal dress for dances.
+BERMUDAS: Shorts that reach almost to the knee.
+BLOUSON: Loose jacket or top gathered at the waist.
+BODYSUIT: One-piece garment that fits tightly over the body.
+CAPELET: Small cape covering the shoulders.
+CATSUIT: Tight one-piece suit covering the arms and legs.
+CHEONGSAM: Close-fitting Chinese dress with a high collar.
+CORSAGE: Small bunch of flowers worn on a dress or wrist.
+CRAMPON: Metal frame of spikes strapped to a boot for walking on ice.
+CROC: Light foam clog with holes.
+CUMMERBUND: Wide sash worn around the waist with a tuxedo.
+CUTOFFS: Shorts made by cutting the legs off jeans.
+FARTHINGALE: Hoops worn under a skirt in the 1500s to spread it out.
+FASCINATOR: Small, fancy headpiece worn instead of a hat.
+GARTER: Elastic band that holds up a stocking or sock.
+GILET: Light, sleeveless jacket.
+GOGGLES: Close-fitting glasses that protect the eyes.
+GUMBOOT: High rubber boot.
+HAKAMA: Wide, pleated Japanese trousers.
+HARDHAT: Tough helmet worn on building sites.
+HEADBAND: Band worn around the head to hold back hair.
+HEEL: Shoe with a raised back.
+HENNIN: Tall, cone-shaped hat worn by medieval ladies.
+HOODIE: Sweatshirt with a hood.
+KEFFIYEH: Square cotton headscarf worn in the Middle East.
+KITTEL: White robe worn by some Jewish men on special days.
+LEGWARMERS: Footless knitted coverings for the lower legs.
+LOCKET: Small case on a necklace that holds a picture.
+MITT: Glove with one space for the fingers, or a baseball glove.
+MONOCLE: Single eyeglass held in place by the muscles around the eye.
+MUKLUK: Soft, warm Arctic boot.
+OBI: Wide sash worn with a kimono.
+ONESIE: One-piece garment for babies or for lounging.
+OVERSHIRT: Shirt worn on top of another one.
+POLO: Short-sleeved shirt with a collar and a few buttons.
+REDINGOTE: Long, fitted coat of the 1700s and 1800s.
+SARAFAN: Long, sleeveless traditional Russian dress.
+SASH: Strip of cloth worn around the waist or over a shoulder.
+SHAPKA: Round Russian fur hat.
+SHOELACE: Cord that ties a shoe.
+SHRUG: Very short, open cardigan.
+SNOWSHOE: Wide frame strapped to a boot for walking on deep snow.
+SPORRAN: Pouch worn at the front of a kilt.
+STILETTO: Shoe with a high, very thin heel.
+SUNGLASSES: Dark glasses that protect the eyes from the sun.
+TANKTOP: Sleeveless shirt.
+TRACKSUIT: Loose jacket and trousers for sport.
+UNDERSHORTS: Short underpants.
+USHANKA: Russian fur hat with ear flaps.
+WAISTBAND: Strip of cloth at the top of trousers or a skirt.
+WETSUIT: Tight rubber suit that keeps swimmers warm.
+WINGTIP: Dress shoe with a pointed, wing-shaped toe piece.
+WRISTBAND: Band worn around the wrist.
+WRISTWATCH: Watch worn on the wrist.
+YUKATA: Light cotton summer kimono.
+ZUCCHETTO: Small round cap worn by Catholic clergy.
+BIB: Cloth worn under the chin to keep clothes clean while eating.
+CHAPS: Leather leg coverings worn by cowboys over their trousers.
+CLOAK: Loose outer garment without sleeves, fastened at the neck.
+CLOCHE: Close-fitting, bell-shaped hat from the 1920s.
+DUNGAREE: Tough blue cotton cloth used for work clothes.
+DUNGAREES: Work trousers or overalls made of tough cotton.
+FLEECE: Soft, warm jacket or pullover.
+GLOVE: Covering for the hand with a place for each finger.
+HALTER: Top that fastens behind the neck, leaving the back bare.
+HAT: Covering for the head.
+HELMET: Hard hat that protects the head.
+KHAKIS: Light brown cotton trousers.
+KIMONO: Long, wide-sleeved Japanese robe tied with a sash.
+MANTLE: Loose cloak without sleeves.
+TEDDY: One-piece undergarment for women.
+THONG: Flat sandal held on by a strap between the toes.
+TURBAN: Long cloth wound around the head.
+VISOR: Stiff brim that shades the eyes.
+WIMPLE: Cloth covering the head and neck, worn by some nuns.
+HUARACHES: Mexican sandals of woven leather.
+ANKLET: Short sock, or a chain worn around the ankle.
+BLOOMERS: Loose, baggy underpants or trousers once worn by women.
+COWL: Large, loose hood, like a monk's.
+DENIM: Strong cotton cloth used for jeans, or the jeans themselves.
+FLIPPERS: Rubber paddles worn on the feet for swimming.
+FROCK: Dress, or a monk's long robe.
+FUR: Coat or trim made from an animal's pelt.
+GETA: Raised wooden Japanese sandals.
+HOOD: Part of a coat or sweater that covers the head.
+HOSE: Stockings or tights.
+JACKBOOT: Tall, heavy military boot.
+JUMPSUIT: One-piece garment that joins a top and trousers.
+KAFTAN: Long, loose robe from the Middle East.
+KNICKERS: Loose, knee-length trousers, or British women's underpants.
+LEGGINGS: Tight, stretchy trousers.
+LOINCLOTH: Piece of cloth worn around the hips.
+PANTS: Trousers.
+PANAMA: Light straw hat with a brim.
+PATTEN: Raised wooden sole once worn to keep shoes out of the mud.
+PICKELHAUBE: Spiked helmet once worn by German soldiers.
+PUMPS: Women's low-cut shoes, usually with a heel.
+SHOE: Covering for the foot with a stiff sole.
+SHORTS: Trousers that end above the knee.
+SMOCK: Loose shirt or dress worn to protect clothes.
+SPATS: Cloth covers worn over the ankle and top of the shoe.
+SWEATER: Warm knitted top.
+JUMPER: Warm knitted top, or a sleeveless dress.
+TOPPER: Top hat.
+TROUSERS: Garment that covers each leg separately, from waist to ankles.
+WRAP: Shawl or cloth folded around the body.
+BLOUSE: Light shirt for women.
+CAP: Soft hat with a stiff front brim.
+DRESS: One-piece garment with a skirt.
+COIF: Close-fitting cap worn under a veil or helmet.
+BEANIE: Small, snug knitted cap.
+BUSTIER: Close-fitting, strapless top.
+LEOTARD: Stretchy, skin-tight outfit worn by dancers and gymnasts.
+MOCCASIN: Soft leather slip-on shoe first made by Native Americans.
+NECKTIE: Long, thin cloth knotted at the collar of a shirt.
+TIE: Long, thin cloth knotted at the collar of a shirt.
+SUNDRESS: Light, sleeveless summer dress.
+UNITARD: Stretchy, one-piece outfit that covers the body and legs.

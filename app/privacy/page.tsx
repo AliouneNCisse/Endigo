@@ -86,8 +86,7 @@ export default function Privacy() {
             </li>
           </ul>
           <p>
-            When you look up a word, our server asks <b className="text-paper">Merriam-Webster</b> for its meaning. They get the word, not
-            who asked. We don&apos;t share your information with anyone else, unless the law requires it.
+            We don&apos;t share your information with anyone else, unless the law requires it.
           </p>
           <p>These companies may store information in the United States or other countries.</p>
         </Section>

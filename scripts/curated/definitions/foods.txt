@@ -1,0 +1,116 @@
+EMPANADA: Folded pastry filled with meat, cheese or vegetables, popular in Latin America.
+GELATO: Rich, dense Italian ice cream.
+ICING: Sweet, sugary coating for cakes.
+JICAMA: Crisp, juicy Mexican root vegetable.
+KIMCHI: Spicy Korean dish of fermented cabbage.
+QUINOA: Small, protein-rich South American seeds cooked like rice.
+RAMEN: Japanese noodles served in broth.
+UDON: Thick Japanese wheat noodles.
+YUZU: Sour, fragrant Asian citrus fruit.
+BARLEY: Grain used in soups, bread and beer.
+CARAWAY: Seeds with a sharp flavor, used in rye bread.
+CORN: Yellow or white kernels that grow on a cob.
+CORIANDER: Herb and spice also known as cilantro.
+GUMBO: Thick stew from Louisiana, often with okra and shrimp.
+HAGGIS: Scottish dish of minced sheep's organs, oats and spices.
+HOCK: Lower part of a pig's leg, used in soups.
+LEEK: Long, mild vegetable related to the onion.
+MARROW: Soft, rich tissue inside bones, or a large squash.
+MASH: Potatoes boiled and crushed until soft.
+MAYONNAISE: Creamy sauce of egg yolks, oil and vinegar.
+MILT: Soft roe from a male fish.
+PASTRY: Baked dough, or a sweet treat made with it.
+SOYBEAN: Bean used to make tofu, soy sauce and oil.
+SPINACH: Dark green leaves eaten raw or cooked.
+VANILLA: Sweet flavoring from the pods of an orchid.
+TUNA: Large sea fish, often sold in cans.
+WASABI: Hot green paste eaten with sushi.
+STEAMER: Clam that is usually steamed in its shell.
+GINGER: Spicy root used in cooking and baking.
+COLESLAW: Salad of shredded cabbage with dressing.
+ENDIVE: Slightly bitter, leafy salad vegetable.
+SHORTBREAD: Rich, crumbly butter cookie.
+ONION: Round vegetable with layers that can make you cry when cut.
+BASIL: Fragrant green herb used in Italian cooking.
+CEREAL: Grain food often eaten with milk for breakfast.
+FLATBREAD: Thin bread made without yeast.
+CAKE: Sweet baked treat made with flour, eggs and sugar, often iced.
+CANTALOUPE: Round melon with sweet orange flesh.
+CHILI: Spicy stew of beef, beans and hot peppers.
+CHOCOLATE: Sweet brown treat made from cocoa beans.
+CRAYFISH: Small freshwater shellfish cooked like lobster.
+CRISP: Dessert of baked fruit with a crunchy topping, or a thin potato chip.
+DRESSING: Sauce poured over a salad.
+FONDUE: Melted cheese or chocolate for dipping food into.
+FREESTONE: Peach whose stone comes away easily.
+FRITTER: Piece of fruit, meat or vegetable fried in batter.
+JELLY: Clear, wobbly or spreadable sweet made with fruit juice.
+MACE: Spice made from the covering of the nutmeg seed.
+MATZO: Flat, crisp bread eaten at Passover.
+MILK: White drink from cows, goats or sheep.
+NACHOS: Tortilla chips topped with melted cheese and salsa.
+NACHO: Tortilla chip topped with melted cheese and salsa.
+OLIVE: Small, oily green or black fruit.
+PATE: Smooth spread made from liver or meat.
+PESTO: Green Italian sauce of basil, garlic, pine nuts and cheese.
+POTATO: Starchy root vegetable used for fries and chips.
+SPAGHETTI: Long, thin strings of pasta.
+SUB: Long sandwich on a crusty roll.
+SUSHI: Japanese rice rolls or bites, often with raw fish.
+THYME: Small-leaved herb used in soups and stews.
+TRUFFLE: Expensive underground fungus, or a soft chocolate.
+VEGETABLE: Plant, or part of one, eaten as food.
+VEGGIE: Playful word for a vegetable.
+ZEP: Large sandwich on a long roll, short for zeppelin.
+ZUCCHINI: Long green summer squash.
+RICE: Small white or brown grains eaten all over the world.
+EGG: Oval food laid by hens.
+BEAN: Seed of a pod plant, eaten as a vegetable.
+CABBAGE: Round vegetable with thick green or purple leaves.
+CARROT: Long, crunchy orange root vegetable.
+CHESTNUT: Shiny brown nut, often roasted in winter.
+COOKIE: Small, flat, sweet baked treat.
+CRAB: Sweet meat from a shellfish with claws.
+GHERKIN: Small pickled cucumber.
+GRAPE: Small, juicy green or purple fruit that grows in bunches.
+GREENS: Leafy vegetables such as kale or collards.
+HAZELNUT: Small, round, sweet nut used in chocolate spreads.
+JACKFRUIT: Huge tropical fruit, sometimes used in place of meat.
+LETTUCE: Crisp green leaves used in salads.
+LIME: Small, sour green citrus fruit.
+MELON: Large, sweet, juicy fruit with a hard rind.
+MULBERRY: Sweet, dark berry that looks like a blackberry.
+MUSHROOM: Edible fungus with a stem and cap.
+ORANGE: Round, juicy citrus fruit.
+OYSTER: Shellfish often eaten raw.
+PLUM: Round, juicy fruit with smooth purple or yellow skin.
+PRAWN: Shellfish like a large shrimp.
+PUDDING: Soft, creamy dessert.
+PUMPKIN: Large orange squash used in pies and soups.
+SALMON: Pink-fleshed fish, often grilled or smoked.
+SHRIMP: Small, curled pink shellfish.
+TANGERINE: Small, sweet orange that peels easily.
+TURNIP: Round white and purple root vegetable.
+WALNUT: Wrinkled nut with a hard, round shell.
+YAM: Large, starchy root vegetable.
+AVOCADO: Creamy green fruit used to make guacamole.
+BREAD: Food made from baked dough.
+BURGER: Cooked patty served in a bun.
+HAMBURGER: Cooked beef patty served in a bun.
+CARDAMOM: Sweet, fragrant spice from India.
+DUFF: Heavy boiled or steamed pudding with dried fruit.
+DURIAN: Spiky Asian fruit famous for its terrible smell.
+EGGPLANT: Large, shiny purple vegetable.
+ESPRESSO: Small, strong coffee.
+GNOCCHI: Small Italian potato dumplings.
+GRAVY: Sauce made from meat juices.
+JAMBALAYA: Spicy rice dish from Louisiana with meat and shellfish.
+PILAF: Rice cooked in seasoned broth.
+PIZZA: Flat, round dough baked with tomato sauce, cheese and toppings.
+PORTERHOUSE: Large steak with a T-shaped bone.
+SOUP: Liquid food made from meat, fish or vegetables.
+TAMARIND: Sour, sticky brown fruit from a pod.
+TIRAMISU: Italian dessert of coffee-soaked cake and creamy cheese.
+VINEGAR: Sour liquid used for dressings and pickling.
+WATERMELON: Huge green fruit with sweet, watery red flesh.
+BAGEL: Chewy, ring-shaped bread roll, often eaten with cream cheese.

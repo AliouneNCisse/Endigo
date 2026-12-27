@@ -1,0 +1,86 @@
+BEDSHEET: Large piece of cloth for covering a mattress.
+BOOKSTAND: Stand that holds a book open.
+BROOMSTICK: Long handle of a broom.
+CANDLEHOLDER: Holder for a candle.
+COFFEEMAKER: Machine that brews coffee.
+COOKPOT: Deep pot for cooking.
+COOKTOP: Flat stove surface with burners.
+CROCKPOT: Electric pot that cooks food slowly.
+DETERGENT: Powder or liquid for washing clothes or dishes.
+DOORKNOB: Round handle for opening a door.
+DROPLEAF: Table with hinged sides that fold down.
+HAIRDRYER: Machine that blows warm air to dry hair.
+HUMIDIFIER: Machine that adds moisture to the air.
+JERRYCAN: Flat-sided can for carrying water or fuel.
+KEYCHAIN: Ring or chain for holding keys.
+LADDERBACK: Chair with a back like a ladder.
+LUNCHBOX: Box for carrying a packed lunch.
+NIGHTLIGHT: Small, dim light left on at night.
+NIGHTSTAND: Small table beside a bed.
+NIGHTSTOOL: Old-fashioned chair with a chamber pot inside.
+NOTEPAD: Pad of paper for writing notes.
+PLACEMAT: Mat placed under a plate at the table.
+SOAP: Used with water for washing.
+SPONGE: Soft, absorbent pad for washing.
+STEWPOT: Large pot for making stews.
+TRASHCAN: Container for garbage.
+WATERBED: Bed with a mattress filled with water.
+WHITEBOARD: Shiny white board to write on with markers.
+ABACUS: Frame with sliding beads for counting.
+BIDET: Low basin for washing yourself after using the toilet.
+BLINDS: Slatted covers for a window.
+CANISTER: Container with a lid for tea, sugar or flour.
+CHOPSTICKS: Pair of thin sticks used for eating.
+COMMODE: Toilet, or a low chest of drawers.
+COOLER: Insulated box that keeps food and drinks cold.
+COT: Small bed, often one that folds.
+CUSHION: Soft pad for a chair or sofa.
+DUSTER: Cloth or brush for removing dust.
+EGGBEATER: Hand tool for whisking eggs.
+FLATWARE: Knives, forks and spoons.
+FRAME: Border around a picture or mirror.
+GRILL: Metal rack or cooker for grilling food.
+GRINDER: Machine for crushing coffee beans or spices.
+HAMMER: Tool for hitting nails.
+HAMPER: Large basket for laundry or picnics.
+HOSE: Long, bendy tube for watering.
+HUTCH: Cabinet with shelves above for dishes.
+IRON: Heated tool for pressing clothes smooth.
+KETTLE: Pot for boiling water.
+LEVEL: Tool with a bubble that shows if something is straight.
+LINEN: Sheets, tablecloths and towels.
+MIRROR: Glass that shows your reflection.
+MIXER: Kitchen machine for mixing food.
+MUG: Large cup with a handle.
+PLATE: Flat dish for food.
+PLUG: Part that connects a cord to electricity, or stops up a drain.
+RADIO: Device that plays broadcasts.
+RANGE: Kitchen stove with an oven.
+SCOOP: Deep spoon for serving ice cream, flour or sugar.
+SCREEN: Folding panel that divides a room, or mesh over a window.
+SIDEBOARD: Long, low cabinet for dishes in a dining room.
+STAND: Small table or rack that holds something.
+TELEVISION: Device with a screen for watching shows.
+THROW: Light blanket draped over a sofa or bed.
+TOILET: Bathroom fixture that flushes waste away.
+TOOTHBRUSH: Small brush for cleaning teeth.
+WASHER: Machine for washing clothes.
+WICK: String in a candle that burns.
+LIGHTBULB: Glass bulb that glows when electricity passes through it.
+TONGS: Tool with two arms for gripping and lifting things.
+BASTER: Tube with a rubber bulb for pouring juices over roasting meat.
+FURNACE: Machine that heats a building.
+FUTON: Japanese mattress that folds away or into a sofa.
+KEY: Shaped piece of metal that opens a lock.
+LOUNGER: Long chair for lying back on.
+PADLOCK: Lock with a curved bar that can be moved from place to place.
+PERCOLATOR: Pot that makes coffee by bubbling water through the grounds.
+PIANO: Large instrument with black and white keys.
+RADIATOR: Metal heater filled with hot water or steam.
+RECLINER: Armchair that tips back and has a footrest.
+SHUTTER: Wooden or metal cover for a window.
+SWITCH: Button or lever that turns something on or off.
+TABLE: Piece of furniture with a flat top and legs.
+TEACUP: Cup for drinking tea.
+THERMOSTAT: Device that keeps a room at a set temperature.
+WASHSTAND: Table that once held a basin and jug for washing.

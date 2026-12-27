@@ -1,0 +1,136 @@
+AMPHISBAENA: Serpent from Greek legend with a head at each end.
+ANGEL: Heavenly messenger, usually pictured with wings and a halo.
+BAKENEKO: Cat in Japanese folklore that gains magical powers, like walking on two legs.
+BAKU: Creature in Japanese folklore that eats bad dreams.
+BANSHEE: Spirit in Irish legend whose wail warns of a death.
+BASILISK: Legendary serpent that can kill with a single look.
+BEHEMOTH: Enormous, powerful beast described in the Bible.
+BIGFOOT: Large, hairy, ape-like creature said to live in North American forests.
+BOGEYMAN: Imaginary monster used to frighten children into behaving.
+BOGGART: Mischievous household spirit in English folklore.
+BROWNIE: Small, kind spirit in Scottish folklore that does housework at night.
+BUGBEAR: Bear-like goblin once used to scare children.
+BUNYIP: Creature in Aboriginal Australian stories that lurks in swamps and waterholes.
+CENTAUR: Greek creature with a human's upper body and a horse's body and legs.
+CHANGELING: Fairy child secretly left in place of a human one.
+CHERUB: Angel often shown as a chubby child with wings.
+CHIMERA: Fire-breathing Greek monster, part lion, part goat and part snake.
+CHUPACABRA: Creature of Latin American legend said to attack goats and drink their blood.
+COCKATRICE: Two-legged dragon with a rooster's head, hatched from an egg.
+CYCLOPS: Giant from Greek myth with one eye in the middle of its forehead.
+DEMON: Evil spirit.
+DEVIL: The chief spirit of evil, often shown with horns and a tail.
+DJINN: Spirits in Arabian stories that can take many shapes; also called genies.
+DOPPELGANGER: Ghostly double of a living person.
+DRAGON: Giant winged reptile that often breathes fire.
+DRAKE: Small dragon, often one without wings.
+DRAUGR: Undead being in Norse sagas that guards the treasure in its grave.
+DRYAD: Greek nymph who lives in a tree.
+DULLAHAN: Headless rider in Irish folklore who carries his own head.
+DWARF: Short, bearded being who mines and crafts metal in the mountains.
+ELF: Small magical being with pointed ears.
+ENT: Ancient, walking, talking tree from Tolkien's Middle-earth.
+FAIRY: Tiny magical being, usually with wings.
+FAUN: Roman woodland spirit, half human and half goat.
+FIEND: Evil spirit or demon.
+FIREBIRD: Glowing magical bird of Slavic folklore.
+GARUDA: Giant bird-like being in Hindu and Buddhist tradition.
+GENIE: Magical spirit that grants wishes, often from inside a lamp.
+GHOST: Spirit of a dead person that appears to the living.
+GHOUL: Evil creature that haunts graveyards.
+GIANT: Human-like being of enormous size and strength.
+GIANTESS: Female giant.
+GNOME: Small being that lives underground and guards treasure.
+GOBLIN: Small, ugly, mischievous creature.
+GOLEM: Figure of clay brought to life by magic in Jewish legend.
+GORGON: Greek monster with snakes for hair, like Medusa.
+GREMLIN: Small creature blamed for breaking machines.
+GRIFFIN: Beast with an eagle's head and wings and a lion's body.
+HARPY: Greek monster, part woman and part bird.
+HELLHOUND: Ghostly black dog with glowing eyes.
+HIPPOGRIFF: Creature that is half eagle and half horse.
+HOBBIT: Small, home-loving being with hairy feet, invented by J. R. R. Tolkien.
+HOBGOBLIN: Household goblin that plays tricks.
+HULDRA: Beautiful forest spirit in Scandinavian folklore with a cow's tail.
+HYDRA: Many-headed Greek serpent that grew two heads for each one cut off.
+IFRIT: Powerful fire spirit in Arabian stories.
+IMP: Small, mischievous demon.
+INCUBUS: Demon said to visit sleepers and bring nightmares.
+JACKALOPE: Rabbit with antlers, from North American tall tales.
+JIANGSHI: Hopping undead creature of Chinese folklore.
+KAPPA: River creature in Japanese folklore with a dish of water on its head.
+KELPIE: Water spirit in Scottish folklore that takes the shape of a horse.
+KITSUNE: Clever fox spirit in Japanese folklore that can take human form.
+KOBOLD: Household or mine spirit in German folklore.
+KRAKEN: Gigantic sea monster in Nordic legend that pulls ships under.
+LAMASSU: Winged guardian of ancient Assyria with a human head and a bull's body.
+LAMIA: Greek monster, part woman and part serpent.
+LEPRECHAUN: Little Irish shoemaker who hides a pot of gold.
+LEVIATHAN: Huge sea monster described in the Bible.
+LICH: Undead wizard in fantasy stories.
+MANTICORE: Persian beast with a human face, a lion's body and a stinging tail.
+MERMAID: Sea creature with a woman's upper body and a fish's tail.
+MERMAN: Sea creature with a man's upper body and a fish's tail.
+MERROW: Mermaid or merman of Irish folklore.
+MINOTAUR: Greek monster with a bull's head, kept in a maze.
+MOTHMAN: Winged, red-eyed creature said to haunt West Virginia.
+MUMMY: Wrapped, preserved body that comes back to life in stories.
+NAGA: Serpent being in Hindu and Buddhist tradition, often a guardian of water.
+NAIAD: Greek nymph of rivers and springs.
+NEREID: Greek sea nymph, one of fifty sisters.
+NIXIE: Water spirit of Germanic folklore.
+NUCKELAVEE: Skinless, horse-like sea demon of Orkney folklore.
+NYMPH: Greek nature spirit who appears as a young woman.
+OGRE: Ugly, man-eating giant.
+OGRESS: Female ogre.
+ONI: Horned demon of Japanese folklore, usually carrying a club.
+ORC: Brutish warrior creature of fantasy stories.
+OREAD: Greek nymph of the mountains.
+PEGASUS: Winged horse of Greek myth.
+PHANTOM: Ghost or ghostly figure.
+PHOENIX: Bird that burns up and is reborn from its own ashes.
+PIXIE: Tiny, playful fairy of English folklore.
+POLTERGEIST: Noisy ghost that throws and moves things.
+POOKA: Shape-changing Irish spirit that often appears as a dark horse.
+QILIN: Gentle, hoofed Chinese creature that brings good luck.
+RAKSHASA: Shape-changing demon in Hindu stories.
+REDCAP: Murderous goblin of Scottish border castles.
+REVENANT: Someone who has come back from the dead.
+ROC: Bird in Arabian stories so big it could carry off elephants.
+SALAMANDER: Lizard of legend that lives in fire.
+SASQUATCH: Another name for Bigfoot.
+SATYR: Greek woodland spirit with a goat's ears, legs or tail.
+SELKIE: Being in Scottish and Irish stories that is a seal at sea and human on land.
+SERAPH: Angel of the highest rank, with six wings.
+SHAPESHIFTER: Being that can change into other forms.
+SIMURGH: Wise, giant bird of Persian legend.
+SIREN: Greek sea creature whose singing lured sailors onto rocks.
+SKINWALKER: Witch in Navajo tradition who can take the shape of an animal.
+SPECTER: Ghost.
+SPHINX: Creature with a human head and a lion's body, known for its riddle.
+SPRIGGAN: Fairy of Cornish folklore that guards buried treasure.
+SPRITE: Small fairy or elf-like spirit.
+SUCCUBUS: Demon in the shape of a woman who visits sleepers.
+SYLPH: Graceful spirit of the air.
+TENGU: Winged Japanese spirit with a long nose or a beak.
+THUNDERBIRD: Giant bird in Native American stories whose wings make thunder.
+TITAN: One of the giant gods who ruled before Zeus.
+TOMTE: Small, bearded farm spirit of Swedish folklore.
+TRITON: Greek sea god with a fish's tail and a conch-shell horn.
+TROLL: Large or ugly Nordic creature that lives in caves or under bridges.
+UNDINE: Water spirit of European legend.
+UNICORN: Horse with a single spiral horn on its forehead.
+VALKYRIE: Norse warrior maiden who carries fallen heroes to Valhalla.
+VAMPIRE: Undead being that drinks blood and fears sunlight.
+VETALA: Spirit in Hindu stories that lives in bodies of the dead.
+WARG: Huge, fierce wolf of Norse legend and fantasy.
+WENDIGO: Hungry, man-eating spirit in Algonquian stories.
+WEREWOLF: Person who turns into a wolf at the full moon.
+WIGHT: Undead creature in fantasy stories.
+WRAITH: Shadowy ghost.
+WYRM: Old word for a dragon or giant serpent.
+WYVERN: Two-legged, winged dragon with a barbed tail.
+YETI: Hairy, ape-like creature said to live in the Himalayas.
+YOKAI: The many spirits and monsters of Japanese folklore.
+YUREI: Japanese ghosts, often shown in white with long black hair.
+ZOMBIE: Dead body brought back to life without a mind of its own.

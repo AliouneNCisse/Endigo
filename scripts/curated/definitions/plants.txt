@@ -1,0 +1,462 @@
+ALGA: Simple plant-like living thing that grows in water.
+ALLIUM: Plant of the onion family, often with round purple flowers.
+ASTRAGALUS: Large group of plants in the pea family, some used as herbal medicine.
+AUBRIETIA: Low rock-garden plant with purple flowers.
+AZOLLA: Tiny fern that floats on water.
+BEARGRASS: Mountain plant of western North America with tall white flowers.
+BROMELIAD: Tropical plant with stiff leaves, related to the pineapple.
+CEANOTHUS: Shrub with clusters of blue flowers, also called California lilac.
+CEIBA: Giant tropical American tree.
+DATURA: Poisonous plant with large, trumpet-shaped flowers.
+DIANTHUS: Garden flower of the carnation family.
+DIEFFENBACHIA: Houseplant with big, spotted leaves.
+ECHINACEA: Purple daisy-like flower, also called coneflower.
+ELODEA: Underwater plant often used in fish tanks.
+EUPHORBIA: Plant with milky sap; the poinsettia is one.
+FICUS: Fig tree, often kept as a houseplant.
+GERBERA: Large, brightly colored daisy.
+HELIOTROPE: Fragrant purple flower that turns toward the sun.
+HENNA: Shrub whose leaves make a reddish dye.
+HOSTA: Leafy garden plant that likes shade.
+HOUSELEEK: Fleshy plant that grows in rosettes on walls and roofs.
+IMPATIENS: Bright garden flower whose seed pods burst when touched.
+IPECAC: South American plant once used in medicine.
+JARRAH: Australian tree with hard, red wood.
+KELP: Large brown seaweed.
+KNOTWEED: Fast-spreading weed with jointed stems.
+LABURNUM: Small, poisonous tree with hanging yellow flowers.
+LIVERWORT: Small, flat plant like moss that grows in damp places.
+LUNGWORT: Spring flower with spotted leaves.
+MEADOWSWEET: Tall plant of damp meadows with sweet, creamy flowers.
+MISTLETOE: Plant with white berries that grows on trees, hung up at Christmas.
+MOSS: Tiny, soft green plant that grows in damp, shady places.
+PAMPAS: Tall South American grass with feathery white plumes.
+PELARGONIUM: Popular garden flower usually called a geranium.
+PLANE: Tall city tree with peeling bark.
+QUINOA: South American plant grown for its edible seeds.
+RANUNCULUS: Buttercup or a relative of it.
+RUBBER: Tropical tree whose sap is made into rubber.
+SEAGRASS: Grass-like plant that grows on the sea floor.
+SEAWEED: Plant-like growth that lives in the sea.
+SPHAGNUM: Spongy moss that forms peat bogs.
+VIBURNUM: Shrub with clusters of white or pink flowers.
+VINCA: Low, trailing plant with blue flowers, also called periwinkle.
+YUZU: Asian tree with sour, fragrant citrus fruit.
+ANISE: Herb with licorice-flavored seeds.
+APPLE: Tree with round, crisp fruit.
+AVOCADO: Tropical tree with creamy green fruit.
+BARLEY: Grass grown for its grain.
+BEAN: Climbing plant with seeds that grow in pods.
+BOXWOOD: Evergreen shrub often clipped into hedges.
+BREADFRUIT: Pacific tree with large, starchy fruit.
+BUCKEYE: American tree with shiny brown nuts.
+CANE: Tall, stiff grass such as bamboo or sugarcane.
+CAROB: Mediterranean tree whose sweet pods taste like chocolate.
+CASSAVA: Tropical plant grown for its starchy root.
+CHOLLA: Spiny desert cactus with many branches.
+CITRON: Tree with large, thick-skinned fruit like a lemon.
+COCONUT: Tropical palm with large, hard-shelled nuts.
+CROTON: Tropical shrub with brightly colored leaves.
+CURRANT: Shrub with small red, black or white berries.
+CYCAD: Ancient, palm-like plant from the age of the dinosaurs.
+GOURD: Climbing plant with hard-skinned fruit used for bowls.
+GRASS: Common green plant with thin leaves that covers lawns and fields.
+HEATHER: Low shrub with purple flowers that covers moors.
+HUCKLEBERRY: American shrub with dark blue berries.
+KALE: Cabbage plant with curly leaves.
+LEMON: Tree with sour yellow fruit.
+LOTUS: Water plant with large pink or white flowers.
+MANDRAKE: Plant with a forked root that legend says screams when pulled up.
+NUTMEG: Tropical tree whose seed is a spice.
+OAK: Large tree that grows from an acorn.
+PARSNIP: Plant grown for its long, sweet, white root.
+PEACH: Tree with soft, fuzzy, juicy fruit.
+PEAR: Tree with sweet, bell-shaped fruit.
+PEPPER: Plant with hot or sweet pods, or a vine with spicy berries.
+PEYOTE: Small, round, spineless cactus from Mexico.
+PHILODENDRON: Climbing houseplant with glossy leaves.
+POPLAR: Tall, slim, fast-growing tree.
+RADISH: Plant with a small, crunchy, peppery root.
+RASPBERRY: Prickly bush with soft red berries.
+ROSEMARY: Shrub with fragrant, needle-like leaves used in cooking.
+SANDALWOOD: Asian tree with sweet-smelling wood.
+SESAME: Plant grown for its small, oily seeds.
+SLOE: Thorny bush with small, sour, blue-black fruit.
+SOYBEAN: Bean plant used to make tofu and oil.
+STRAWBERRY: Low plant with sweet red fruit.
+SUGARCANE: Tall grass whose sweet juice is made into sugar.
+SUMAC: Shrub with red leaves in fall and red berries.
+TOMATO: Plant with juicy red fruit.
+WATERMELON: Vine with huge, juicy fruit.
+YAM: Tropical vine with a starchy root.
+YEW: Dark evergreen tree with red berries, often found in churchyards.
+JUTE: Tall tropical plant whose fibers make rope and sacks.
+SEQUOIA: Giant evergreen tree of California, among the biggest in the world.
+ABSINTHE: Bitter, silvery herb, also called wormwood.
+ACACIA: Tropical tree with small yellow flowers and often thorns.
+ACANTHUS: Plant with large, spiny leaves copied in Greek columns.
+ACONITE: Very poisonous plant with hood-shaped purple flowers.
+AGAPANTHUS: Tall African plant with round blue flower heads.
+AGAVE: Desert plant with thick, spiky leaves, used to make tequila.
+ALDER: Tree that grows near water.
+ALEXANDERS: European herb once eaten like celery.
+ALFALFA: Plant grown to feed farm animals.
+ALMOND: Tree with pink blossom, grown for its nuts.
+ALOE: Fleshy plant whose gel soothes skin.
+AMARANTH: Plant with drooping red flowers and edible seeds.
+AMARYLLIS: Large, trumpet-shaped flower grown from a bulb.
+ANEMONE: Spring flower with a dark center.
+ANGELICA: Tall, sweet-smelling herb whose stems are candied.
+ARALIA: Large-leaved shrub often grown as a houseplant.
+ARAUCARIA: Tall evergreen, such as the monkey puzzle tree.
+ARBUTUS: Evergreen tree with red, strawberry-like fruit.
+ARNICA: Yellow mountain flower used in creams for bruises.
+ARTICHOKE: Tall, thistle-like plant with edible flower buds.
+ARUGULA: Peppery green leaf used in salads.
+ARUM: Plant with one large, hood-shaped petal.
+ASH: Tall tree with winged seeds and strong wood.
+ASPARAGUS: Plant whose young green shoots are eaten.
+ASPEN: Tree whose leaves tremble in the slightest breeze.
+ASPHODEL: Tall white flower linked to the underworld in Greek myth.
+ASPIDISTRA: Very tough houseplant with long, dark leaves.
+ASTER: Daisy-like flower that blooms in fall.
+ASTILBE: Garden plant with feathery pink or white flowers.
+AZALEA: Shrub covered in bright flowers in spring.
+BALSA: Tropical tree with very light wood.
+BALSAM: Tree or plant with sweet-smelling sap.
+BANANA: Tropical plant with long yellow fruit.
+BANYAN: Indian fig tree whose branches send down roots.
+BAOBAB: African tree with an enormously thick trunk.
+BARBERRY: Thorny shrub with sour red berries.
+BASSWOOD: American linden tree.
+BAY: Tree whose leaves flavor soups and stews.
+BAYBERRY: Shrub with waxy berries used for candles.
+BEECH: Tall tree with smooth gray bark.
+BEET: Plant with a round, dark red root.
+BEGONIA: Garden plant with bright, waxy flowers.
+BELLADONNA: Poisonous plant, also called deadly nightshade.
+BELLFLOWER: Plant with blue, bell-shaped flowers.
+BERGAMOT: Citrus tree whose oil flavors Earl Grey tea.
+BETEL: Asian vine whose leaves are chewed.
+BILBERRY: Wild bush with small, dark blue berries.
+BINDWEED: Climbing weed with white, trumpet-shaped flowers.
+BLACKBERRY: Prickly bush with dark, juicy berries.
+BLUEBELL: Woodland flower with blue bells that blooms in spring.
+BLUEBERRY: Bush with small, sweet blue berries.
+BLUEGRASS: Lawn grass that Kentucky is famous for.
+BLUESTEM: Tall American prairie grass.
+BONSAI: Tiny tree grown in a pot, a Japanese art.
+BORAGE: Herb with star-shaped blue flowers.
+BOUGAINVILLEA: Tropical climber with brilliant pink or purple bracts.
+BRACKEN: Tall fern that covers hillsides.
+BRAMBLE: Prickly bush, such as the blackberry.
+BRIAR: Wild, thorny rose bush.
+BROCCOLI: Plant with thick green, edible flower heads.
+BROOM: Shrub with bright yellow flowers.
+BRYONY: Climbing hedge plant with poisonous berries.
+BUCKTHORN: Thorny shrub with dark berries.
+BUCKWHEAT: Plant whose seeds are ground into flour.
+BUDDLEIA: Shrub with long purple flowers that butterflies love.
+BULRUSH: Tall marsh plant.
+BURDOCK: Weed with prickly burrs that stick to clothes.
+BUTTERCUP: Small, shiny yellow wildflower.
+BUTTERNUT: American walnut tree with oily nuts.
+CABBAGE: Vegetable with a round head of thick leaves.
+CACAO: Tropical tree whose beans make chocolate.
+CALABASH: Vine or tree with hard fruit used for bowls.
+CALENDULA: Orange garden flower, also called pot marigold.
+CALLA: Elegant white lily from South Africa.
+CAMAS: American plant with blue flowers and edible bulbs.
+CAMELLIA: Evergreen shrub with rose-like flowers.
+CAMPANULA: Garden plant with bell-shaped flowers.
+CANDYTUFT: Low garden plant with white or pink flowers.
+CANNA: Tropical plant with big leaves and bright flowers.
+CAPER: Mediterranean bush whose pickled buds are eaten.
+CARDAMOM: Indian plant with fragrant seeds used as a spice.
+CARDOON: Tall relative of the artichoke with edible stalks.
+CARNATION: Frilly, sweet-smelling flower.
+CARROT: Plant with a long, crunchy orange root.
+CASSIA: Tropical tree with yellow flowers.
+CASUARINA: Australian tree with thin, drooping branches.
+CATALPA: Tree with heart-shaped leaves and long pods.
+CATNIP: Minty herb that makes cats excited.
+CATTAIL: Tall marsh plant with brown, sausage-shaped heads.
+CAULIFLOWER: Vegetable with a large, white head.
+CELANDINE: Small yellow spring flower.
+CELERY: Plant with crunchy, edible stalks.
+CHAMOMILE: Daisy-like herb used for calming tea.
+CHERRY: Tree with pink blossom and small red fruit.
+CHERVIL: Delicate herb that tastes slightly of licorice.
+CHESTNUT: Tree with shiny brown nuts in spiky cases.
+CHICKPEA: Bean-like plant whose seeds make hummus.
+CHICKWEED: Common weed with tiny white flowers.
+CHICORY: Blue-flowered plant whose root is used like coffee.
+CHIVES: Herb with thin leaves that taste of onion.
+CHRYSANTHEMUM: Showy fall flower with many petals.
+CILANTRO: Fresh green herb used in Mexican and Asian cooking.
+CINCHONA: Tree whose bark gives quinine, a malaria medicine.
+CLEMATIS: Climbing plant with large, star-like flowers.
+COCA: South American shrub whose leaves are chewed or brewed as tea.
+COCKLEBUR: Weed with prickly burrs.
+COFFEE: Tropical shrub whose roasted beans make a popular drink.
+COLEUS: Plant grown for its brightly patterned leaves.
+COLUMBINE: Garden flower with petals like little spurs.
+COMFREY: Hairy-leaved herb once used to treat injuries.
+CONEFLOWER: Daisy-like flower with a raised, cone-shaped center.
+CONIFER: Tree with needles and cones, such as a pine.
+CORN: Tall plant with yellow kernels on cobs.
+CORNEL: Shrub or small tree of the dogwood family.
+CORNFLOWER: Bright blue wildflower.
+COTONEASTER: Garden shrub with red berries.
+COTTON: Plant with fluffy white fibers used to make cloth.
+COTTONWOOD: American poplar with fluffy seeds.
+COWPEA: Plant grown for black-eyed peas.
+COWSLIP: Yellow spring wildflower.
+CRABGRASS: Creeping lawn weed.
+CRANBERRY: Low bush with sour red berries.
+CRESS: Small plant with peppery leaves.
+CROCUS: Small cup-shaped flower, one of the first in spring.
+CROWFOOT: Wildflower of the buttercup family.
+CUCUMBER: Vine with long, cool green fruit.
+CUMIN: Plant whose seeds are a warm, earthy spice.
+CYCLAMEN: Low plant with upswept pink or white petals.
+DAHLIA: Large, colorful garden flower from Mexico.
+DAISY: Simple flower with white petals and a yellow center.
+DANDELION: Yellow weed whose seeds blow away like tiny parachutes.
+DARNEL: Weedy grass that grows among wheat.
+DAYLILY: Garden plant whose flowers each last one day.
+DELPHINIUM: Tall garden plant with spikes of blue flowers.
+DEODAR: Large Himalayan cedar with drooping branches.
+DIGITALIS: Foxglove, a tall plant used to make heart medicine.
+DOCK: Broad-leaved weed said to soothe nettle stings.
+DODDER: Leafless vine that lives off other plants.
+DOGWOOD: Small tree with white or pink spring flowers.
+DUCKWEED: Tiny floating plant that covers ponds.
+EBONY: Tree with very hard, black wood.
+EDELWEISS: Small, white, woolly flower of the Alps.
+EGGPLANT: Plant with large, shiny purple fruit.
+EGLANTINE: Wild rose with sweet-smelling leaves.
+ELDER: Shrub with white flowers and dark berries.
+ELDERBERRY: Shrub with small purple-black berries used in syrup.
+ELM: Tall shade tree with jagged leaves.
+EUCALYPTUS: Tall Australian tree whose leaves koalas eat.
+EVERLASTING: Flower that keeps its shape and color when dried.
+FENNEL: Feathery plant that tastes of licorice.
+FERN: Leafy green plant without flowers.
+FESCUE: Grass used for lawns and grazing.
+FEVERFEW: Daisy-like herb once used for headaches.
+FILBERT: Hazelnut tree.
+FIR: Evergreen tree often used at Christmas.
+FLAX: Blue-flowered plant used to make linen.
+FORSYTHIA: Shrub covered in yellow flowers in early spring.
+FOXGLOVE: Tall, poisonous plant with thimble-shaped flowers.
+FOXTAIL: Grass with bushy, tail-like heads.
+FRANGIPANI: Tropical tree with very fragrant flowers.
+FREESIA: Sweet-smelling flower from South Africa.
+FRITILLARY: Spring flower with drooping, checkered bells.
+FUCHSIA: Shrub with hanging pink and purple flowers.
+FURZE: Spiny shrub with yellow flowers, also called gorse.
+GARDENIA: Shrub with creamy white, fragrant flowers.
+GARLIC: Plant whose strong-tasting bulb is used in cooking.
+GENTIAN: Mountain plant with deep blue flowers.
+GERANIUM: Popular garden plant with red, pink or white flowers.
+GINGER: Tropical plant with a spicy root.
+GINKGO: Ancient Chinese tree with fan-shaped leaves.
+GINSENG: Plant whose root is used as a tonic.
+GLADIOLUS: Tall flower with a spike of large blooms.
+GOLDENROD: Tall plant with golden flowers in late summer.
+GOLDENSEAL: American woodland herb with a yellow root.
+GOOSEBERRY: Spiny bush with sour green berries.
+GORSE: Spiny shrub with yellow flowers.
+GRAPE: Vine with bunches of small, juicy fruit.
+GRAPEVINE: Climbing plant that grapes grow on.
+GREASEWOOD: Low, spiny shrub of the American West.
+GROUNDNUT: Peanut, or an American vine with edible roots.
+HACKBERRY: Tree with small, dark, sweet berries.
+HAREBELL: Delicate blue, bell-shaped wildflower.
+HAWTHORN: Thorny shrub with white blossom and red berries.
+HAZEL: Small tree that hazelnuts grow on.
+HEATH: Low evergreen shrub that grows on open land.
+HELLEBORE: Winter flower also called the Christmas rose.
+HEMLOCK: Very poisonous plant with white flowers, or an evergreen tree.
+HEMP: Tall plant whose fibers make rope and cloth.
+HENBANE: Poisonous, bad-smelling plant.
+HIBISCUS: Tropical shrub with large, bright flowers.
+HICKORY: American tree with very hard wood.
+HOLLY: Evergreen tree with prickly leaves and red berries.
+HOLLYHOCK: Very tall garden plant with large flowers.
+HONEYSUCKLE: Climbing plant with sweet-smelling flowers.
+HOPS: Climbing plant whose flowers flavor beer.
+HORNBEAM: Tree with very hard, pale wood.
+HORSERADISH: Plant with a hot-tasting white root.
+HORSETAIL: Ancient plant with jointed, brush-like stems.
+HYDRANGEA: Shrub with big, round heads of blue or pink flowers.
+INDIGO: Plant used to make deep blue dye.
+IRONWOOD: Tree with extremely hard, heavy wood.
+IVY: Evergreen plant that climbs walls and trees.
+JACARANDA: Tropical tree with clouds of purple flowers.
+JAPONICA: Shrub from Japan with red or pink flowers.
+JONQUIL: Small, fragrant yellow daffodil.
+KAPOK: Huge tropical tree whose pods hold fluffy fibers.
+KAURI: Giant evergreen tree of New Zealand.
+KNAPWEED: Purple, thistle-like wildflower.
+KUDZU: Very fast-growing vine from Asia.
+LANTANA: Shrub with clusters of tiny, multicolored flowers.
+LARCH: Conifer that loses its needles in winter.
+LARKSPUR: Garden plant with tall spikes of flowers.
+LAUREL: Evergreen whose leaves crowned winners in ancient Greece.
+LEEK: Plant with a long, white, onion-flavored stem.
+LENTIL: Plant grown for its small, flat, edible seeds.
+LETTUCE: Leafy green plant used in salads.
+LIANA: Woody jungle vine.
+LICHEN: Crusty growth on rocks and trees, part fungus and part alga.
+LILY: Tall plant with large, trumpet-shaped flowers.
+LIME: Tree with small, sour green fruit.
+LINDEN: Tree with heart-shaped leaves and fragrant flowers.
+LOBELIA: Low garden plant with small blue flowers.
+LOCUST: Thorny tree with hanging white flowers.
+LOOSESTRIFE: Tall waterside plant with purple flowers.
+LUPINE: Garden plant with tall, colorful flower spikes.
+MACADAMIA: Australian tree with round, creamy nuts.
+MAHOGANY: Tropical tree with hard, reddish-brown wood.
+MAIDENHAIR: Delicate fern with thin black stems.
+MALLOW: Plant with pink or purple flowers.
+MANGO: Tropical tree with sweet, juicy orange fruit.
+MANGROVE: Tree with tangled roots that grows in salty water.
+MANZANITA: Western American shrub with smooth red bark.
+MARJORAM: Sweet herb related to oregano.
+MELON: Vine with large, sweet, juicy fruit.
+MESQUITE: Spiny desert tree whose wood flavors barbecue.
+MIGNONETTE: Garden plant with small, very fragrant flowers.
+MILKWEED: Plant with milky sap that monarch caterpillars eat.
+MILLET: Grass grown for its tiny, edible seeds.
+MIMOSA: Tree with fluffy yellow flowers.
+MONKSHOOD: Poisonous plant with blue, hood-shaped flowers.
+MUGWORT: Tall, bitter herb with silvery leaves.
+MULBERRY: Tree whose leaves feed silkworms.
+MULLEIN: Tall plant with woolly leaves and yellow flowers.
+MUSTARD: Yellow-flowered plant with hot-tasting seeds.
+MYRTLE: Evergreen shrub with fragrant white flowers.
+NARCISSUS: Spring flower of the daffodil family.
+NASTURTIUM: Bright orange or yellow flower with round, edible leaves.
+NEEM: Indian tree used in soaps and medicines.
+NETTLE: Weed whose leaves sting.
+NIGHTSHADE: Plant with dark, often poisonous berries.
+OAT: Cereal plant whose grain makes porridge.
+OLIVE: Mediterranean tree with small, oily fruit.
+ONION: Plant with a round, layered, strong-tasting bulb.
+ORANGE: Tree with round, juicy orange fruit.
+OREGANO: Herb used on pizza.
+ORRIS: Iris whose root is used in perfume.
+OSIER: Willow whose thin branches make baskets.
+OXALIS: Small plant with clover-like leaves.
+PANSY: Garden flower whose petals look like a face.
+PASSIONFLOWER: Climbing vine with strange, showy flowers.
+PEA: Climbing plant with round green seeds in pods.
+PEANUT: Plant whose nuts grow underground.
+PENNYROYAL: Strong-smelling plant of the mint family.
+PEONY: Large, round, fragrant garden flower.
+PERIWINKLE: Trailing plant with blue-violet flowers.
+PERSIMMON: Tree with sweet, orange, tomato-like fruit.
+PHLOX: Garden plant with clusters of bright flowers.
+PIMPERNEL: Small red flower that closes in bad weather.
+PINE: Evergreen tree with needles and cones.
+PINK: Small, frilly garden flower like a carnation.
+PLANTAIN: Common weed with flat leaves, or a kind of banana plant.
+PLUM: Tree with juicy purple or yellow fruit.
+POKEWEED: Tall American weed with poisonous purple berries.
+POPPY: Flower with thin, papery, often red petals.
+POTATO: Plant grown for its starchy underground tubers.
+PRIMROSE: Pale yellow spring flower.
+PRIVET: Shrub often used for hedges.
+PROTEA: Large, cone-shaped South African flower.
+PUMPKIN: Vine with big orange fruit carved at Halloween.
+PURSLANE: Low, fleshy plant sometimes eaten in salads.
+RAGWEED: Weed whose pollen causes hay fever.
+RAGWORT: Yellow wildflower that is poisonous to horses.
+RAMIE: Asian plant whose fibers make cloth.
+RAPESEED: Bright yellow crop grown for its oil.
+REED: Tall grass that grows in shallow water.
+RHODODENDRON: Large evergreen shrub with big clusters of flowers.
+RHUBARB: Plant with sour red stalks used in pies.
+RICE: Grass grown in flooded fields for its grain.
+RUE: Bitter herb with blue-green leaves.
+RUSH: Tall, thin plant that grows in wet places.
+RYE: Grass grown for its grain, used in dark bread.
+RYEGRASS: Grass grown for lawns and animal feed.
+SAFFRON: Purple crocus that gives the world's most expensive spice.
+SAGEBRUSH: Silvery shrub of the American West.
+SAGUARO: Giant desert cactus with upturned arms.
+SALVIA: Plant of the sage family with bright flowers.
+SARSAPARILLA: Tropical vine whose root once flavored soft drinks.
+SASSAFRAS: American tree whose bark once flavored root beer.
+SAXIFRAGE: Small plant that grows between rocks.
+SEDGE: Grass-like plant of marshes.
+SEDUM: Fleshy-leaved plant that grows in dry places.
+SENNA: Plant used in medicine to help digestion.
+SHAMROCK: Three-leaved plant, the symbol of Ireland.
+SISAL: Mexican plant whose fibers make rope.
+SNAPDRAGON: Flower whose blooms open and close like a mouth.
+SNOWDROP: Small white flower that blooms in late winter.
+SORGHUM: Tall grass grown for grain and syrup.
+SORREL: Plant with sour, edible leaves.
+SPEARMINT: Common mint used in gum and sauces.
+SPEEDWELL: Small plant with bright blue flowers.
+SPIDERWORT: Plant with three-petaled blue or purple flowers.
+SPURGE: Plant with milky, irritating sap.
+SQUASH: Vine with large, edible fruit such as pumpkins.
+SWEETBRIER: Wild rose with fragrant leaves.
+SYCAMORE: Tall tree with broad leaves and spinning seeds.
+TAMARACK: North American larch tree.
+TAMARISK: Feathery shrub that grows near the sea and in deserts.
+TARO: Tropical plant with a starchy root and huge leaves.
+TEA: Asian shrub whose leaves make the drink.
+TEASEL: Tall plant with prickly, brush-like heads.
+THYME: Small, fragrant herb used in cooking.
+TOADFLAX: Wildflower like a small yellow snapdragon.
+TOBACCO: Tall plant whose dried leaves are used in cigarettes.
+TREFOIL: Small plant with leaves in threes, like clover.
+TRILLIUM: Woodland flower with three petals and three leaves.
+TUMBLEWEED: Dry desert plant that breaks off and rolls in the wind.
+TUPELO: American swamp tree known for its honey.
+VALERIAN: Herb whose root is used to help sleep.
+VERBENA: Garden plant with clusters of small, bright flowers.
+VERVAIN: Wild herb once thought to be magical.
+VETCH: Climbing wildflower of the pea family.
+WATERCRESS: Peppery green plant that grows in streams.
+WATTLE: Australian acacia with fluffy golden flowers.
+WINTERGREEN: Low evergreen plant with a minty smell.
+WISTERIA: Climbing plant with long, hanging purple flowers.
+WOAD: Plant once used to make blue dye.
+WOODBINE: Climbing vine, such as wild honeysuckle.
+WORMWOOD: Very bitter, silvery herb.
+XERANTHEMUM: Everlasting flower with dry, papery petals.
+YARROW: Wildflower with flat heads of tiny white flowers.
+YUCCA: Desert plant with sword-shaped leaves and white flowers.
+ZEBRAWOOD: Tropical tree with striped wood.
+ZINNIA: Bright, long-lasting garden flower from Mexico.
+ZUCCHINI: Squash plant with long green fruit.
+CHICKPEA: Bean-like plant whose seeds make hummus.
+CASHEW: Tropical tree with curved, edible nuts.
+OKRA: Plant with long, ridged green pods.
+SPINACH: Plant with dark green, edible leaves.
+TOMATO: Plant with juicy red fruit.
+JACKFRUIT: Tropical Asian tree with enormous fruit.
+TAMARIND: Tropical tree with sour, brown pods.
+TANSY: Herb with yellow, button-like flowers.
+TEAK: Tall Asian tree with strong, weatherproof wood.
+FENUGREEK: Herb whose seeds are used in curry.
+HYSSOP: Minty herb with blue flowers.
+LEMONGRASS: Tall grass with a lemon taste used in Asian cooking.
+LICORICE: Plant whose sweet root flavors black candy.
+PAPAYA: Tropical tree with large, sweet orange fruit.
+PEPPERMINT: Strong, cool-tasting mint.
+PINEAPPLE: Tropical plant with a large, spiky, sweet fruit.
+POINSETTIA: Plant with bright red leaves, popular at Christmas.
+POMEGRANATE: Small tree whose red fruit is full of juicy seeds.
+PONDEROSA: Very tall pine of western North America.
+REDBUD: Small tree covered in pink flowers in spring.
+SAFFLOWER: Thistle-like plant grown for its oil.
+TUBEROSE: Mexican plant with very fragrant white flowers.
+TURMERIC: Asian plant whose root makes a bright yellow spice.
+WOLFSBANE: Very poisonous plant linked to werewolf legends.

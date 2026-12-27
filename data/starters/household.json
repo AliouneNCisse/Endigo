@@ -96,7 +96,7 @@
   },
   "CUSHION": {
     "partOfSpeech": "noun",
-    "definition": "A soft pad for making a seat more comfortable.",
+    "definition": "Soft pad for a chair or sofa.",
     "pronunciation": {
       "syllables": [
         "koo",
@@ -180,7 +180,7 @@
   },
   "HAMMER": {
     "partOfSpeech": "noun",
-    "definition": "A tool with a heavy head for driving in nails.",
+    "definition": "Tool for hitting nails.",
     "pronunciation": {
       "syllables": [
         "ha",
@@ -239,7 +239,7 @@
   },
   "MIRROR": {
     "partOfSpeech": "noun",
-    "definition": "A glass surface that shows your reflection.",
+    "definition": "Glass that shows your reflection.",
     "pronunciation": {
       "syllables": [
         "mi",
@@ -385,7 +385,7 @@
   },
   "TELEVISION": {
     "partOfSpeech": "noun",
-    "definition": "The screen you watch shows and movies on.",
+    "definition": "Device with a screen for watching shows.",
     "pronunciation": {
       "syllables": [
         "te",
@@ -411,7 +411,7 @@
   },
   "TOOTHBRUSH": {
     "partOfSpeech": "noun",
-    "definition": "A small bristled tool for cleaning your teeth.",
+    "definition": "Small brush for cleaning teeth.",
     "pronunciation": {
       "syllables": [
         "tooth",

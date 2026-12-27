@@ -1,0 +1,98 @@
+AIRBOAT: Flat boat pushed by a big fan, used in swamps.
+BACKHOE: Digging machine with a bucket on a long arm at the back.
+BOBCAT: Small, nimble loader used on building sites.
+CABLECAR: Cabin that travels along a moving cable.
+CAMPERVAN: Van fitted out for living and sleeping in.
+CARAVEL: Small, fast sailing ship used by early explorers.
+CRANE: Tall machine that lifts and moves heavy loads.
+CROSSOVER: Car that mixes features of an SUV and an ordinary car.
+DIGGER: Machine with a large bucket for digging.
+DIRTBIKE: Light motorcycle for riding off road.
+DRAGSTER: Long, very fast car built for short, straight races.
+DUMPTRUCK: Truck whose back tips up to empty its load.
+EXCAVATOR: Large digging machine that turns on tracks.
+FLOAT: Decorated platform that rides in a parade.
+GRADER: Machine with a long blade for leveling roads.
+GUNSHIP: Armed military helicopter or aircraft.
+HARVESTER: Farm machine that gathers crops.
+HOVERBOARD: Two-wheeled electric board ridden standing up.
+KNARR: Viking cargo ship.
+LONGSHIP: Long, narrow Viking ship with oars and a sail.
+LOWBOY: Low trailer for carrying tall, heavy loads.
+LOWRIDER: Car changed so that it sits very close to the ground.
+MICROLIGHT: Tiny, very light aircraft.
+MONORAIL: Train that runs on a single rail.
+MOWER: Machine for cutting grass.
+ORBITER: Spacecraft that circles a planet or moon.
+OUTRIGGER: Boat with a side float that keeps it steady.
+PADDLEBOAT: Boat moved by a large paddle wheel or by pedals.
+PARAGLIDER: Soft, wide wing that a person glides under.
+PEDALO: Small pleasure boat moved by pedals.
+PLOW: Machine or vehicle that turns soil or pushes away snow.
+PROBE: Unmanned spacecraft sent to explore.
+QUAD: Four-wheeled motorcycle for rough ground.
+QUADRICYCLE: Pedal vehicle with four wheels.
+RAFT: Flat floating platform.
+RIVERBOAT: Large boat for traveling on rivers.
+ROLLERCOASTER: Fairground ride with cars on a steep, twisting track.
+ROVER: Vehicle that explores the surface of the Moon or a planet.
+SEGWAY: Two-wheeled electric vehicle you ride standing up and steer by leaning.
+SHALLOP: Light, open boat of the 1600s.
+SNOWCAT: Tracked vehicle for traveling over snow.
+SUBWAY: City railway that runs underground.
+TRICAR: Early car with three wheels.
+ULTRALIGHT: Very small, light aircraft for one or two people.
+UMIAK: Large, open Inuit boat made of skins.
+UTE: Australian pickup truck.
+VICTORIA: Elegant, open horse-drawn carriage.
+WHEELCHAIR: Chair with wheels for someone who has difficulty walking.
+XEBEC: Fast Mediterranean ship with three masts, once used by pirates.
+CARAVAN: Home on wheels towed behind a car.
+CARRIAGE: Horse-drawn vehicle with four wheels.
+CATAMARAN: Boat with two side-by-side hulls.
+COACH: Large bus for long trips, or an old horse-drawn carriage.
+CORVETTE: Small, fast warship.
+DOGCART: Light, two-wheeled horse cart.
+KAYAK: Small, covered boat moved with a two-bladed paddle.
+SCOOTER: Light motorcycle, or a board with two wheels and a handle.
+SCULL: Light, narrow racing boat rowed with two oars.
+SPACESHIP: Vehicle for traveling through space.
+STARSHIP: Large spaceship for traveling between the stars.
+SUBMERSIBLE: Small vessel that dives deep underwater.
+SUBMARINE: Ship that can travel underwater.
+TUMBREL: Two-wheeled cart, used in the French Revolution to carry prisoners.
+BARROW: Small cart pushed by hand.
+MINICAB: British taxi that must be booked ahead.
+MOPED: Small, low-powered motorcycle.
+WHERRY: Light rowing boat for carrying passengers.
+BOBSLED: Long racing sled that slides down an icy track.
+CRUISER: Large, fast warship, or a police car.
+CUTTER: Small, fast sailing boat or coast guard ship.
+GIG: Light, two-wheeled horse carriage.
+HYDROPLANE: Light, fast motorboat that skims over the water.
+ICEBOAT: Sailing craft on runners that glides over ice.
+LORRY: British word for a truck.
+CABRIOLET: Car with a folding roof, or a light horse carriage.
+CHAISE: Light, open horse carriage for two.
+FLATBED: Truck with an open, flat back.
+JUNK: Chinese sailing ship with wide, stiff sails.
+LINER: Large passenger ship.
+PHAETON: Light, open carriage or early open car.
+ZEPPELIN: Huge, rigid airship filled with gas.
+SCOW: Flat-bottomed boat with square ends.
+SKIFF: Small, light boat for rowing or sailing.
+VELOCIPEDE: Early bicycle with pedals on the front wheel.
+WAGON: Four-wheeled cart pulled by horses or by hand.
+BRIGANTINE: Two-masted sailing ship.
+DINGHY: Small open boat, sometimes blown up with air.
+DORY: Small, flat-bottomed fishing boat.
+FERRY: Boat that carries people and cars across water.
+GALLEY: Long ship rowed with many oars.
+HANSOM: Two-wheeled horse cab with the driver sitting high behind.
+HYDROFOIL: Boat that rises above the water on wing-like fins.
+LANDAU: Four-wheeled horse carriage with a folding top.
+LIGHTSHIP: Anchored ship with a bright light that warns other ships.
+LOCOMOTIVE: Engine that pulls a train.
+ROWBOAT: Small boat moved with oars.
+SHUTTLE: Bus, train or spacecraft that goes back and forth.
+TAXI: Car with a driver you pay to take you somewhere.
