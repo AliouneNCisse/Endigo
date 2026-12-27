@@ -3,12 +3,34 @@
  * The clock never stops: what's saved is the time it runs out, so refreshing, closing the page
  * or leaving it for a while gives no extra time to think.
  */
-import type { ResumableRun } from "@/features/game/reducer";
+import { SKIPS, type Entry, type ResumableRun } from "@/features/game/reducer";
 
 export type SavedRun = ResumableRun & {
   /** Which puzzle this run belongs to: the daily's number (a run from another day is ignored), or an Infinite round's id. */
   puzzle: number | string;
 };
+
+const TIERS = new Set<unknown>(["start", "common", "uncommon", "rare", "epic", "legendary"]);
+
+/** Is this really a chain of words? What's in the browser can be old, damaged or edited. */
+export function isChain(chain: unknown): chain is Entry[] {
+  return (
+    Array.isArray(chain) &&
+    chain.length > 0 &&
+    chain.every((e: Partial<Entry> | null) => {
+      if (typeof e !== "object" || e === null) return false;
+      const { word, points, bonus, tier, combo } = e;
+      return (
+        typeof word === "string" &&
+        /^[A-Z]+$/.test(word) &&
+        Number.isFinite(points) &&
+        Number.isFinite(bonus) &&
+        TIERS.has(tier) &&
+        (combo === undefined || Number.isInteger(combo))
+      );
+    })
+  );
+}
 
 /** Each mode keeps its own unfinished run, so playing one doesn't lose the other. */
 export const DAILY_RUN = "endigo-run";
@@ -25,10 +47,15 @@ export function loadRun(slot: RunSlot, puzzle: SavedRun["puzzle"]): SavedRun | n
 export function loadSavedRun(slot: RunSlot): SavedRun | null {
   try {
     const run = JSON.parse(window.localStorage.getItem(slot) ?? "null") as SavedRun | null;
-    if (!run || !Array.isArray(run.chain) || run.chain.length === 0) return null;
+    if (!run || !isChain(run.chain)) return null;
     if (!Number.isFinite(run.endsAt) || (run.phase !== "reveal" && run.phase !== "playing")) return null;
-    const count = (n: unknown) => (typeof n === "number" && Number.isInteger(n) ? n : 0);
-    return { ...run, skipsUsed: count(run.skipsUsed), combo: count(run.combo) };
+    const count = (n: unknown, most: number) => (typeof n === "number" && Number.isInteger(n) ? Math.min(most, Math.max(0, n)) : 0);
+    return {
+      ...run,
+      skipsUsed: count(run.skipsUsed, SKIPS),
+      combo: count(run.combo, run.chain.length - 1),
+      letterOverride: /^[A-Z]$/.test(String(run.letterOverride)) ? run.letterOverride : null,
+    };
   } catch {
     return null;
   }

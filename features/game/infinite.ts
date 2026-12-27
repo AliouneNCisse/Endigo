@@ -4,7 +4,7 @@
  */
 import { pickWith } from "@/lib/random";
 import { CATEGORIES } from "@/features/categories";
-import { puzzleFor, starterPool, type Puzzle } from "./puzzles";
+import { starterPool, type Puzzle } from "./starters";
 
 /** Every category with starting words. New ones can be played here before they join the daily. */
 const categoryIds = Object.keys(CATEGORIES).filter((id) => Object.keys(starterPool(id)).length > 0);
@@ -20,14 +20,14 @@ const nameOf = (p: Puzzle) => `${p.category}:${p.start}`;
 
 /**
  * A random round. Never the category you just had, nor a starting word from the last few rounds,
- * nor today's daily puzzle (that would be practice for the real thing).
+ * nor today's daily puzzle, if this browser has it (that would be practice for the real thing).
  * `recent` is a list of "category:WORD", newest last.
  */
-export function randomRound(recent: string[], todaysPuzzle: number, rand: () => number = Math.random): InfiniteRound {
+export function randomRound(recent: string[], todaysPuzzle: Puzzle | null, rand: () => number = Math.random): InfiniteRound {
   const lastCategory = recent.at(-1)?.split(":")[0];
   const category = pickWith(rand, categoryIds.filter((id) => id !== lastCategory));
   const pool = starterPool(category);
-  const avoid = new Set([...recent, nameOf(puzzleFor(todaysPuzzle))]);
+  const avoid = new Set([...recent, ...(todaysPuzzle ? [nameOf(todaysPuzzle)] : [])]);
   const words = Object.keys(pool);
   const fresh = words.filter((w) => !avoid.has(`${category}:${w}`));
   const start = pickWith(rand, fresh.length > 0 ? fresh : words);

@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { randomMatchBackground, type BackgroundId } from "@/lib/backgrounds";
 import { puzzleNumberFor } from "@/lib/daily";
 import { INFINITE_RUN, loadSavedRun } from "@/lib/savedRun";
+import { savedPuzzle } from "./dailyPuzzle";
 import { ChainGame } from "./Game";
 import { loadRecent, randomRound, rememberRound, roundFromId, type InfiniteRound } from "./infinite";
 
@@ -21,14 +22,14 @@ type Now = { round: InfiniteRound; background: BackgroundId; first: boolean };
 function Rounds() {
   const [now, setNow] = useState<Now>(() => ({
     // A round cut short by a refresh comes back; otherwise a new one.
-    round: roundFromId(loadSavedRun(INFINITE_RUN)?.puzzle) ?? randomRound(loadRecent(), puzzleNumberFor(new Date())),
+    round: roundFromId(loadSavedRun(INFINITE_RUN)?.puzzle) ?? randomRound(loadRecent(), savedPuzzle(puzzleNumberFor(new Date()))),
     background: randomMatchBackground(),
     first: true,
   }));
   const next = () => {
     rememberRound(now.round);
     setNow({
-      round: randomRound(loadRecent(), puzzleNumberFor(new Date())),
+      round: randomRound(loadRecent(), savedPuzzle(puzzleNumberFor(new Date()))),
       background: randomMatchBackground(Math.random, now.background),
       first: false,
     });

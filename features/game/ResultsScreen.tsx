@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Category } from "@/features/categories";
 import { formatCountdown, msUntilNextPuzzle, nextPuzzleAt } from "@/lib/daily";
+import { devToolsEnabled } from "@/lib/devDay";
 import { SaveNote } from "@/shared/AccountButton";
 import { InfinityIcon } from "@/shared/GameModes";
 import { useNowSeconds } from "@/shared/useNow";
@@ -19,12 +20,14 @@ type Props = {
   chain: Entry[];
   /** The player ran out of words, not time. */
   usedEveryWord: boolean;
+  /** The next daily came out while this page was open: go to it. */
+  onNewPuzzle?: () => void;
   onPlayAgain: () => void;
 };
 
 const TIER_RANK: Record<Entry["tier"], number> = { start: -1, common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
 
-export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedEveryWord, onPlayAgain }: Props) {
+export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedEveryWord, onNewPuzzle, onPlayAgain }: Props) {
   const [copied, setCopied] = useState(false);
   const nowSec = useNowSeconds();
   const meanings = useMeanings(categoryId);
@@ -170,13 +173,24 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedE
         </button>
         <SaveNote />
         {puzzleNumber !== null && (<>
+        {onNewPuzzle ? (
+          <button
+            type="button"
+            onClick={onNewPuzzle}
+            className="h-14 rounded-2xl border border-amber bg-surface text-lg font-bold text-amber hover:brightness-110"
+          >
+            Play the new puzzle
+          </button>
+        ) : (
         <p className="text-center text-sm text-muted">
           Next puzzle in <span className="font-semibold text-paper tabular-nums">{countdown}</span>
           {resetLocal && <span className="block text-xs">New puzzles arrive daily at {resetLocal} your time</span>}
         </p>
+        )}
         <div className="rounded-2xl border border-line bg-surface p-4 text-sm text-soft">
           Coming soon: see how you compare with everyone who played today, and search all of today&apos;s words.
         </div>
+        {devToolsEnabled() && (
         <button
           type="button"
           onClick={onPlayAgain}
@@ -184,6 +198,7 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedE
         >
           Play again (testing only)
         </button>
+        )}
         </>)}
       </aside>
     </main>

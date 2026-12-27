@@ -27,6 +27,34 @@ async function lookUp(reference: "collegiate" | "thesaurus", word: string, key: 
   }
 }
 
+/**
+ * Only the game's own pages may ask, and only so often, so nobody can use up the day's lookups.
+ * The count is per server, so it slows a script down rather than stopping it: for a hard limit,
+ * add a rate limit rule for /api/define in Vercel's Firewall.
+ */
+const PER_MINUTE = 20;
+const recent = new Map<string, number[]>();
+
+function tooMany(ip: string): boolean {
+  const now = Date.now();
+  if (recent.size > 5000) recent.clear();
+  const times = (recent.get(ip) ?? []).filter((t) => now - t < 60_000);
+  if (times.length >= PER_MINUTE) return true;
+  recent.set(ip, [...times, now]);
+  return false;
+}
+
+/** Browsers say where a request came from (older Safari only in the Referer). Other sites can't fake it. */
+function fromTheGame(request: NextRequest): boolean {
+  const site = request.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
+  try {
+    return new URL(request.headers.get("referer") ?? "").host === request.headers.get("host");
+  } catch {
+    return false;
+  }
+}
+
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function GET(request: NextRequest) {
@@ -34,6 +62,11 @@ export async function GET(request: NextRequest) {
   const word = (request.nextUrl.searchParams.get("word") ?? "").toUpperCase();
   const category = Object.hasOwn(MATCH_CATEGORIES, categoryId) ? MATCH_CATEGORIES[categoryId] : null;
   if (!category || !Object.hasOwn(playableWords(category), word)) return reply({ error: "Not a word in the game" }, 404);
+
+  if (!fromTheGame(request)) return reply({ error: "Only for the game" }, 403);
+  if (tooMany(request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown")) {
+    return reply({ error: "That's a lot of words at once. Wait a minute" }, 429);
+  }
 
   const key = process.env.MW_KEY;
   if (!key) return reply({ error: "Definitions aren't set up yet" }, 503);

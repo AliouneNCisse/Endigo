@@ -35,7 +35,7 @@ describe("definitions", () => {
 });
 
 describe("GET /api/define", () => {
-  const ask = (q: string) => GET(new NextRequest(`http://localhost/api/define?${q}`));
+  const ask = (q: string, headers: Record<string, string> = {}) => GET(new NextRequest(`http://localhost/api/define?${q}`, { headers: { "sec-fetch-site": "same-origin", ...headers } }));
   const answer = (body: unknown) => Promise.resolve(new Response(typeof body === "string" ? body : JSON.stringify(body)));
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -51,6 +51,19 @@ describe("GET /api/define", () => {
       expect((await ask(q)).status).toBe(404);
     }
     expect(fetched).not.toHaveBeenCalled();
+  });
+
+  it("won't let other sites or a script use up the day's lookups", async () => {
+    vi.stubEnv("MW_KEY", "k");
+    const fetched = vi.fn(() => answer([entry("tiger", ["a large Asian cat"])]));
+    vi.stubGlobal("fetch", fetched);
+    expect((await ask("category=animals&word=TIGER", { "sec-fetch-site": "cross-site" })).status).toBe(403);
+    expect((await GET(new NextRequest("http://localhost/api/define?category=animals&word=TIGER"))).status).toBe(403);
+    expect(fetched).not.toHaveBeenCalled();
+    const statuses = [];
+    for (let i = 0; i < 25; i++) statuses.push((await ask("category=animals&word=TIGER", { "x-forwarded-for": "1.2.3.4" })).status);
+    expect(statuses.slice(0, 20)).toEqual(Array(20).fill(200));
+    expect(statuses.slice(20)).toEqual(Array(5).fill(429));
   });
 
   it("asks each reference with its own key and still answers without the thesaurus", async () => {

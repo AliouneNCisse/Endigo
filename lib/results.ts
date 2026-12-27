@@ -36,7 +36,7 @@ const GUEST_MS = 24 * 60 * 60 * 1000;
 function load(): Waiting[] {
   try {
     const list = JSON.parse(window.localStorage.getItem(KEY) ?? "[]") as unknown;
-    return Array.isArray(list) ? (list as Waiting[]) : [];
+    return Array.isArray(list) ? (list as (Waiting | null)[]).filter((w): w is Waiting => typeof w?.result?.gameKey === "string" && Array.isArray(w.result.words)) : [];
   } catch {
     return [];
   }

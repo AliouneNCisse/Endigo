@@ -26,7 +26,7 @@ export type Category = {
   general?: string[];
 };
 
-/** Categories of the Daily Challenge. When each one joins is set in features/game/puzzles.ts. */
+/** Categories of the Daily Challenge. When each one joins is set in features/game/schedule.ts. */
 export const CATEGORIES: Record<string, Category> = {
   animals: animalsJson as Category,
   foods: foodsJson as Category,

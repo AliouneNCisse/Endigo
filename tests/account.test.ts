@@ -26,7 +26,7 @@ describe("sign-up rules", () => {
 
   it("checks usernames", () => {
     for (const n of ["Wendy", "abc", "Word_Wizard_99", "Cassandra"]) expect(usernameProblem(n), n).toBeNull();
-    for (const n of ["ab", "x".repeat(17), "has space", "dash-ed", "émile", "Bot2", "bot_2", "sh1t", "f_u_c_k", ""]) expect(usernameProblem(n), n).not.toBeNull();
+    for (const n of ["ab", "x".repeat(17), "has space", "dash-ed", "émile", "Bot2", "bot_2", "sh1t", "f_u_c_k", "", "Admin", "endigo_team", "Support1"]) expect(usernameProblem(n), n).not.toBeNull();
   });
 
   it("keeps the database's list of rude words the same as the website's", () => {
