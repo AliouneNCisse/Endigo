@@ -118,7 +118,7 @@ function SettingsDialog({ settings, onClose }: { settings: Settings; onClose: ()
             <Toggle label="Sound effects" checked={settings.sound} onChange={(v) => setSetting("sound", v)} />
             <Toggle
               label="Clock ticking"
-              hint="In the last 10 seconds"
+              hint="In the last 5 seconds"
               checked={settings.tick}
               disabled={!settings.sound}
               onChange={(v) => setSetting("tick", v)}

@@ -291,7 +291,7 @@ export class MatchEngine {
     this.later(ROUND_END_MS, () => (this.round < ROUNDS ? this.startRound(this.round + 1) : this.startChain()));
   }
 
-  /** Phase 2: a 10-second look at the category and word, then 60 seconds of chaining. */
+  /** Phase 2: a 10-second look at the category and word, then 90 seconds of chaining. */
   private startChain() {
     this.phase = "chainReveal";
     this.round = ROUNDS + 1;

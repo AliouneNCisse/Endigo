@@ -1,23 +1,46 @@
+import { WORD_SECONDS } from "@/lib/gameLength";
 import { validateMove, type MoveResult } from "@/lib/validate";
 import { wordScore, type Tier } from "@/lib/scoring";
 import { nearestWord } from "@/lib/suggest";
 import { canonicalOf, playableWords, type Category } from "@/features/categories";
 
-export const GAME_MS = 60_000;
+/**
+ * The clock is for one word, not the whole round: a valid word or a skip starts it again, and
+ * the round lasts until it runs out.
+ */
+export const WORD_MS = WORD_SECONDS * 1000;
 /** Time to read the category and starting word before the clock starts. */
 export const REVEAL_MS = 5_000;
-export const PASS_PENALTY_MS = 5_000;
+/** Skips in each round. Each one gives a new letter and a full clock. */
+export const SKIPS = 3;
 export const TRAP_LETTERS = ["X", "Q", "Z", "J"];
 export const TRAP_BONUS = 40;
+/** Combo: the bonus for the first word, which doubles with every word in a row without a skip. */
+export const COMBO_START = 10;
+/**
+ * The doubling stops here (the 8th word in a row). A round can go on for as long as the player
+ * keeps finding words, and without a limit the 30th would be worth 5 billion points.
+ */
+export const COMBO_MAX = 1_280;
+
+/** Bonus for the nth word in a row: 10, 20, 40, 80… */
+export function comboBonus(n: number): number {
+  return n < 1 ? 0 : Math.min(COMBO_START * 2 ** (n - 1), COMBO_MAX);
+}
 const MAX_LETTERS = 15;
 /** Letters a pass can jump to, friendliest first. */
 const PASS_LETTERS = "STCPBRMLDGHAEFKW".split("");
+/** After a dead end any letter will do, so the round only ends early when no words are left at all. */
+const FREE_LETTERS = [...PASS_LETTERS, ..."NOIVUYJZQX"];
 
 export type Entry = {
   word: string;
   points: number;
   tier: Tier | "start";
+  /** Trap letter bonus. */
   bonus: number;
+  /** Which word in a row this was without a skip (1 = the first). Its bonus is comboBonus(combo). */
+  combo?: number;
   /** Set when the player typed a nickname, e.g. RHINO -> "RHINOCEROS". */
   aliasOf?: string;
 };
@@ -34,8 +57,10 @@ export type GameState = {
   /** Increments on every new message so the UI can replay its animation. */
   messageId: number;
   letterOverride: string | null;
-  passUsed: boolean;
-  /** Increments each time the player tries to skip after already using it. */
+  skipsUsed: number;
+  /** Words in a row since the start or the last skip. A wrong word doesn't break it. */
+  combo: number;
+  /** Increments each time the player tries to skip after running out. */
   skipDeniedId: number;
   /**
    * Autocorrect for misspelled words:
@@ -43,28 +68,38 @@ export type GameState = {
    * "filled"  = X is now in the box (Enter submits it).
    */
   suggestion: { word: string; stage: "offered" | "filled" } | null;
-  /** When the reveal countdown ends and the clock starts. */
+  /**
+   * Times are real clock times (Date.now()), so they mean the same after a refresh or after the
+   * computer has been asleep. revealEndsAt: the countdown ends and the clock starts.
+   */
   revealEndsAt: number;
   endAt: number;
   now: number;
 };
 
+/** What's needed to pick a round up again. `endsAt` is when its countdown or clock runs out. */
+export type ResumableRun = {
+  phase: "reveal" | "playing";
+  chain: Entry[];
+  skipsUsed: number;
+  combo: number;
+  letterOverride: string | null;
+  endsAt: number;
+};
+
 export type Action =
   | { type: "reveal"; now: number }
   | { type: "start"; now: number }
-  /** Pick up a round saved before the page was refreshed: the clock restarts with the time that was left. */
-  | {
-      type: "resume";
-      now: number;
-      run: { chain: Entry[]; passUsed: boolean; letterOverride: string | null; msLeft: number };
-    }
-  /** Pick up the countdown (before the clock starts) where a refresh left it. */
-  | { type: "resumeReveal"; now: number; msLeft: number }
+  /**
+   * Pick up a round after a refresh. Time never stops: it carries on as if the page had stayed
+   * open, so it may have moved from the countdown to playing, or be over.
+   */
+  | { type: "resume"; now: number; run: ResumableRun }
   | { type: "tick"; now: number }
   | { type: "type"; letter: string }
   | { type: "back" }
-  | { type: "submit" }
-  | { type: "pass" };
+  | { type: "submit"; now: number }
+  | { type: "pass"; now: number };
 
 export function initialState(startWord: string): GameState {
   return {
@@ -75,7 +110,8 @@ export function initialState(startWord: string): GameState {
     messageKind: "info",
     messageId: 0,
     letterOverride: null,
-    passUsed: false,
+    skipsUsed: 0,
+    combo: 0,
     skipDeniedId: 0,
     suggestion: null,
     revealEndsAt: 0,
@@ -90,12 +126,27 @@ export function requiredLetter(state: GameState): string {
   return last[last.length - 1];
 }
 
+/** Everything a word earned: its points, the trap bonus and the combo bonus. */
+export function entryTotal(e: Entry): number {
+  return e.points + e.bonus + comboBonus(e.combo ?? 0);
+}
+
 export function totalScore(chain: Entry[]): number {
-  return chain.reduce((sum, e) => sum + e.points + e.bonus, 0);
+  return chain.reduce((sum, e) => sum + entryTotal(e), 0);
+}
+
+/** Move the round on to `now`: the countdown gives way to the clock, and the clock runs out. */
+function passTime(state: GameState, now: number): GameState {
+  let next = state;
+  if (next.phase === "reveal" && now >= next.revealEndsAt) {
+    next = { ...next, phase: "playing", endAt: next.revealEndsAt + WORD_MS };
+  }
+  if (next.phase === "playing" && now >= next.endAt) next = { ...next, phase: "done" };
+  return next.phase === "ready" || state.phase === "done" ? state : { ...next, now };
 }
 
 export function msLeft(state: GameState): number {
-  if (state.phase === "ready" || state.phase === "reveal") return GAME_MS;
+  if (state.phase === "ready" || state.phase === "reveal") return WORD_MS;
   return Math.max(0, state.endAt - state.now);
 }
 
@@ -136,35 +187,30 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
 
       case "start":
         if (state.phase !== "ready" && state.phase !== "reveal") return state;
-        return { ...state, phase: "playing", endAt: action.now + GAME_MS, now: action.now };
+        return { ...state, phase: "playing", endAt: action.now + WORD_MS, now: action.now };
 
-      case "resume":
+      case "resume": {
         if (state.phase !== "ready") return state;
-        return {
-          ...state,
-          phase: "playing",
-          chain: action.run.chain,
-          passUsed: action.run.passUsed,
-          letterOverride: action.run.letterOverride,
-          endAt: action.now + action.run.msLeft,
-          now: action.now,
-          message: "Welcome back! Your clock is running again",
-          messageKind: "info",
-          messageId: state.messageId + 1,
-        };
-
-      case "resumeReveal":
-        if (state.phase !== "ready") return state;
-        return { ...state, phase: "reveal", revealEndsAt: action.now + action.msLeft, now: action.now };
+        const { phase, chain, skipsUsed, combo, letterOverride, endsAt } = action.run;
+        const back = { ...state, phase, chain, skipsUsed, combo, letterOverride, now: action.now };
+        // Never more than a full countdown or clock, in case the computer's time was changed.
+        if (phase === "reveal") {
+          return passTime({ ...back, revealEndsAt: Math.min(endsAt, action.now + options.revealMs) }, action.now);
+        }
+        return passTime(
+          {
+            ...back,
+            endAt: Math.min(endsAt, action.now + WORD_MS),
+            message: "Welcome back! The clock kept running",
+            messageKind: "info",
+            messageId: state.messageId + 1,
+          },
+          action.now
+        );
+      }
 
       case "tick":
-        if (state.phase === "reveal") {
-          if (action.now < state.revealEndsAt) return { ...state, now: action.now };
-          return { ...state, phase: "playing", endAt: state.revealEndsAt + GAME_MS, now: action.now };
-        }
-        if (state.phase !== "playing") return state;
-        if (action.now >= state.endAt) return { ...state, now: action.now, phase: "done" };
-        return { ...state, now: action.now };
+        return passTime(state, action.now);
 
       case "type": {
         if (state.phase !== "playing") return state;
@@ -178,6 +224,8 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
         return { ...state, input: state.input.slice(0, -1), message: null, suggestion: null };
 
       case "submit": {
+        // Too late, even if the clock hasn't ticked since the time ran out.
+        state = passTime(state, action.now);
         if (state.phase !== "playing") return state;
         const letter = requiredLetter(state);
 
@@ -242,13 +290,18 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
         const used = new Set([...state.chain.map((e) => canonical(e.word)), main]);
         const canStart = (l: string) => [...words].some((w) => w[0] === l && !used.has(canonical(w)));
         const nextLetter = result.word[result.word.length - 1];
-        const freeLetter = canStart(nextLetter) ? null : (PASS_LETTERS.find(canStart) ?? null);
+        const freeLetter = canStart(nextLetter) ? null : (FREE_LETTERS.find(canStart) ?? null);
         const notes = [
           bonus ? `Trap escaped! +${bonus}` : null,
           freeLetter ? `Nothing starts with ${nextLetter}! Free letter: ${freeLetter}` : null,
         ].filter(Boolean);
+        const outOfWords = !freeLetter && !canStart(nextLetter);
         return {
           ...state,
+          // Every word in the category used: nothing left to play.
+          phase: outOfWords ? "done" : "playing",
+          endAt: action.now + WORD_MS,
+          combo: state.combo + 1,
           chain: [
             ...state.chain,
             {
@@ -256,6 +309,7 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
               points: score.total,
               tier: score.tier,
               bonus,
+              combo: state.combo + 1,
               ...(main !== result.word ? { aliasOf: main } : {}),
             },
           ],
@@ -269,22 +323,30 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
       }
 
       case "pass": {
+        state = passTime(state, action.now);
         if (state.phase !== "playing") return state;
-        if (state.passUsed) return { ...state, skipDeniedId: state.skipDeniedId + 1 };
+        if (state.skipsUsed >= SKIPS) return { ...state, skipDeniedId: state.skipDeniedId + 1 };
         const current = requiredLetter(state);
-        const used = new Set(state.chain.map((e) => e.word));
+        const used = new Set(state.chain.map((e) => canonical(e.word)));
+        // Skipping again carries on down the list, so you don't get back a letter you just skipped.
+        const from = state.letterOverride ? PASS_LETTERS.indexOf(state.letterOverride) + 1 : 0;
+        const lastWord = state.chain[state.chain.length - 1].word;
         const next =
-          PASS_LETTERS.find(
-            (l) => l !== current && [...words].some((w) => w[0] === l && !used.has(w))
+          [...PASS_LETTERS.slice(from), ...PASS_LETTERS.slice(0, from)].find(
+            (l) =>
+              l !== current &&
+              l !== lastWord[lastWord.length - 1] &&
+              [...words].some((w) => w[0] === l && !used.has(canonical(w)))
           ) ?? current;
         return {
           ...state,
-          passUsed: true,
-          endAt: state.endAt - PASS_PENALTY_MS,
+          skipsUsed: state.skipsUsed + 1,
+          combo: 0,
+          endAt: action.now + WORD_MS,
           letterOverride: next,
           input: "",
           suggestion: null,
-          message: `Skipped: now starts with ${next} (−5s)`,
+          message: `Skipped: now starts with ${next}${state.combo > 0 ? ". Combo over!" : ""}`,
           messageKind: "info",
           messageId: state.messageId + 1,
         };

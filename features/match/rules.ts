@@ -10,8 +10,8 @@
  * rarer) words score more, with the same points as the Daily Challenge.
  *
  * Phase 2: one round for everyone at once. A 10-second countdown shows a category and a
- * starting word, then every player builds their own chain for 60 seconds, like the Daily
- * Challenge (each word starts with the last letter of their previous one). Its points add to
+ * starting word, then every player builds their own chain for 90 seconds, like the Daily
+ * Challenge but with one clock for the whole race (each word starts with the last letter of their previous one). Its points add to
  * the phase 1 total, and at the end the players stand on podiums by total score.
  *
  * Skips: each player has 3 for the whole game. A skip swaps the letter you have to start with
@@ -26,6 +26,7 @@
  */
 import { MATCH_CATEGORIES, canonicalOf, playableWords, type Category } from "@/features/categories";
 import type { BackgroundId } from "@/lib/backgrounds";
+import { CHAIN_SECONDS } from "@/lib/gameLength";
 import { wordScore, type Tier } from "@/lib/scoring";
 import { normalize, validateMove } from "@/lib/validate";
 
@@ -38,7 +39,7 @@ export const INTRO_MS = 4_000;
 export const ROUND_END_MS = 5_000;
 /** Phase 2: the countdown showing the category and starting word, then the chain itself. */
 export const CHAIN_REVEAL_MS = 10_000;
-export const CHAIN_MS = 60_000;
+export const CHAIN_MS = CHAIN_SECONDS * 1000;
 /** How long a queue waits for real players before bots fill the empty seats. */
 export const BOT_FILL_MS = 60_000;
 /** Most players in a party (a full table). */
@@ -160,10 +161,25 @@ export function startWordFor(category: Category, rand: () => number): string {
   return main[0];
 }
 
-/** The 5 rounds: 5 different categories, each with its own starting word. */
+/** A starting word for this category that hasn't been used (DRESSER is both a job and furniture). */
+function unusedStart(categoryId: string, used: Set<string>, rand: () => number): string {
+  const category = MATCH_CATEGORIES[categoryId];
+  for (let tries = 0; tries < 50; tries++) {
+    const word = startWordFor(category, rand);
+    if (!used.has(word)) return word;
+  }
+  return Object.keys(category.words).find((w) => !used.has(w))!;
+}
+
+/** The 5 rounds: 5 different categories and 5 different starting words. */
 export function planRounds(rand: () => number = Math.random): Round[] {
   const ids = shuffle(Object.keys(MATCH_CATEGORIES), rand).slice(0, ROUNDS);
-  return ids.map((categoryId) => ({ categoryId, startWord: startWordFor(MATCH_CATEGORIES[categoryId], rand) }));
+  const used = new Set<string>();
+  return ids.map((categoryId) => {
+    const startWord = unusedStart(categoryId, used, rand);
+    used.add(startWord);
+    return { categoryId, startWord };
+  });
 }
 
 /**
@@ -175,13 +191,7 @@ export function planChain(rounds: Round[], rand: () => number = Math.random): Ro
   const fresh = all.filter((id) => !rounds.some((r) => r.categoryId === id));
   const pool = fresh.length > 0 ? fresh : all;
   const categoryId = pool[Math.floor(rand() * pool.length)];
-  const used = new Set(rounds.map((r) => r.startWord));
-  for (let tries = 0; tries < 50; tries++) {
-    const startWord = startWordFor(MATCH_CATEGORIES[categoryId], rand);
-    if (!used.has(startWord)) return { categoryId, startWord };
-  }
-  const fallback = Object.keys(MATCH_CATEGORIES[categoryId].words).find((w) => !used.has(w))!;
-  return { categoryId, startWord: fallback };
+  return { categoryId, startWord: unusedStart(categoryId, new Set(rounds.map((r) => r.startWord)), rand) };
 }
 
 /** Who goes in which order in a round (0-based): left to right, starting one seat further right each round. */

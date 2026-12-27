@@ -7,7 +7,7 @@ import { formatCountdown, msUntilNextPuzzle, nextPuzzleAt } from "@/lib/daily";
 import { SaveNote } from "@/shared/AccountButton";
 import { InfinityIcon } from "@/shared/GameModes";
 import { useNowSeconds } from "@/shared/useNow";
-import { totalScore, type Entry } from "./reducer";
+import { comboBonus, entryTotal, totalScore, type Entry } from "./reducer";
 import { MerriamWebsterCredit, WordMeaning, useMeanings } from "./WordMeaning";
 import { TIER_EMOJI, TIER_LABEL, TIER_TEXT } from "./tiers";
 
@@ -17,12 +17,14 @@ type Props = {
   category: Category;
   categoryId: string;
   chain: Entry[];
+  /** The player ran out of words, not time. */
+  usedEveryWord: boolean;
   onPlayAgain: () => void;
 };
 
 const TIER_RANK: Record<Entry["tier"], number> = { start: -1, common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
 
-export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPlayAgain }: Props) {
+export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedEveryWord, onPlayAgain }: Props) {
   const [copied, setCopied] = useState(false);
   const nowSec = useNowSeconds();
   const meanings = useMeanings(categoryId);
@@ -34,12 +36,14 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPla
     (a, w) => (!a || TIER_RANK[w.tier] > TIER_RANK[a.tier] || (w.tier === a.tier && w.points > a.points) ? w : a),
     null
   );
+  const bestCombo = Math.max(0, ...words.map((w) => w.combo ?? 0));
+  const comboTotal = words.reduce((sum, w) => sum + comboBonus(w.combo ?? 0), 0);
   const trapBonus = words.reduce((sum, w) => sum + w.bonus, 0);
 
   const shareText = [
-    `Endigo ${puzzleNumber === null ? "Infinite" : `#${puzzleNumber}`} · ${category.name} · 60s`,
+    `Endigo ${puzzleNumber === null ? "Infinite" : `#${puzzleNumber}`} · ${category.name}`,
     words.map((w) => TIER_EMOJI[w.tier]).join("") || "—",
-    `${words.length} ${words.length === 1 ? "word" : "words"} · ${total.toLocaleString()} pts`,
+    `${words.length} ${words.length === 1 ? "word" : "words"} · ${total.toLocaleString()} pts${bestCombo > 1 ? ` · ${bestCombo} combo` : ""}`,
   ].join("\n");
 
   async function share() {
@@ -64,7 +68,7 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPla
   return (
     <main className="mx-auto grid w-full max-w-6xl flex-1 content-start gap-8 px-5 py-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:px-8 md:py-12">
       <section className="min-w-0">
-        <div className="text-sm font-semibold uppercase tracking-[0.1em] text-amber">Time!</div>
+        <div className="text-sm font-semibold uppercase tracking-[0.1em] text-amber">{usedEveryWord ? "You used every word!" : "Time's up!"}</div>
         <div className="flex flex-wrap items-baseline gap-4">
           <div className="font-display text-7xl font-bold leading-none tabular-nums md:text-8xl">{total.toLocaleString()}</div>
           <div className="text-muted md:text-lg">points</div>
@@ -111,11 +115,19 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPla
                   >
                     {w.word}
                   </span>
-                  <span className="text-sm text-muted">
-                    {w.aliasOf && <span className="text-soft">same as {w.aliasOf} · </span>}
-                    {TIER_LABEL[w.tier]}
-                    {w.bonus > 0 && <span className="text-amber"> · trap +{w.bonus}</span>}
-                    <span className="ml-3 font-semibold text-paper tabular-nums">+{w.points + w.bonus}</span>
+                  <span className="flex min-w-0 items-center gap-3 text-right text-sm text-muted">
+                    <span>
+                      {w.aliasOf && <span className="text-soft">same as {w.aliasOf} · </span>}
+                      {TIER_LABEL[w.tier]}
+                      {w.bonus > 0 && <>{" "}<span className="whitespace-nowrap text-amber">· trap +{w.bonus}</span></>}
+                      {comboBonus(w.combo ?? 0) > 0 && (
+                        <>
+                          {" "}
+                          <span className="whitespace-nowrap text-amber">· combo +{comboBonus(w.combo ?? 0).toLocaleString()}</span>
+                        </>
+                      )}
+                    </span>
+                    <span className="min-w-12 shrink-0 font-semibold text-paper tabular-nums">+{entryTotal(w).toLocaleString()}</span>
                   </span>
                 </button>
                 {meanings.open === w.word && <WordMeaning id={`meaning-${w.word}`} lookup={meanings.lookups[w.word]} />}
@@ -124,6 +136,11 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, onPla
           </ol>
         )}
         {words.length > 0 && <MerriamWebsterCredit />}
+        {comboTotal > 0 && (
+          <p className="mt-3 text-sm text-soft">
+            Best combo: {bestCombo} {bestCombo === 1 ? "word" : "words"} · Combo bonus total: +{comboTotal.toLocaleString()}
+          </p>
+        )}
         {trapBonus > 0 && <p className="mt-3 text-sm text-soft">Trap bonus total: +{trapBonus}</p>}
       </section>
 

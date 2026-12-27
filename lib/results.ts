@@ -75,7 +75,10 @@ export function saveWaiting(): Promise<void> {
     const { userId } = getAccount();
     if (!userId) return;
     for (const w of gamesFor(userId, load(), Date.now())) {
-      const { mode, gameKey, score, category, place, words } = w.result;
+      const { mode, gameKey, category, place } = w.result;
+      // The most the database takes, far beyond any real chain.
+      const score = Math.min(w.result.score, 50_000);
+      const words = w.result.words.slice(0, 200);
       const { error, status } = await (await client())
         .from("game_results")
         .upsert(

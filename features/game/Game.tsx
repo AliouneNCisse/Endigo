@@ -13,9 +13,10 @@ import { createReducer, initialState, totalScore } from "./reducer";
 import { DAILY_RUN, INFINITE_RUN, clearRun, loadRun, saveRun } from "@/lib/savedRun";
 import { revealMsFor } from "@/lib/settings";
 import { getHolidayOverride, holidayFor, subscribeHoliday } from "@/lib/season";
-import { playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
+import { playComboSound, playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
 import { useSettings } from "@/shared/useSettings";
 import { puzzleFor, type Puzzle } from "./puzzles";
+import { COMBO_LANDS } from "./comboEffects";
 import { Header } from "./parts";
 import { StartScreen } from "./StartScreen";
 import { RevealScreen } from "./RevealScreen";
@@ -64,7 +65,7 @@ type ChainGameProps = {
   startNow?: boolean;
 } & ({ mode: "daily"; puzzleNumber: number } | { mode: "infinite"; runId: string });
 
-/** One 60-second round, from the start screen to the results. The Daily Challenge and Infinite both use it. */
+/** One round, from the start screen to the results: 15 seconds for each word, until they run out. The Daily Challenge and Infinite both use it. */
 export function ChainGame(props: ChainGameProps) {
   const { mode, puzzle, background, onPlayAgain, startNow = false } = props;
   /** The daily puzzle's number, or null in Infinite. */
@@ -84,35 +85,19 @@ export function ChainGame(props: ChainGameProps) {
         revealMs: revealMsFor(settings) }),
     [category, settings]
   );
-  const [state, dispatch] = useReducer(reducer, puzzle.start, initialState);
-
-  // A round left unfinished by a refresh: offered on the start screen as "Continue".
-  // A refresh during the countdown picks the countdown up again straight away, where it was.
-  const [saved] = useState(() => loadRun(slot, runId));
-  const savedRound = saved && saved.phase !== "reveal" ? saved : null;
-  useEffect(() => {
-    if (saved?.phase === "reveal") dispatch({ type: "resumeReveal", now: performance.now(), msLeft: saved.msLeft });
-    else if (startNow && !saved) dispatch({ type: "reveal", now: performance.now() });
-  }, [saved, startNow]);
-  const begin = () => {
-    const now = performance.now();
-    if (savedRound) dispatch({ type: "resume", now, run: savedRound });
-    else dispatch({ type: "reveal", now });
-  };
-  const beginRef = useRef(begin);
-  useEffect(() => {
-    beginRef.current = begin;
+  // A round cut short by a refresh carries on by itself, with the clock where it would have been
+  // anyway. If its time ran out meanwhile, it opens on the results.
+  const [state, dispatch] = useReducer(reducer, null, () => {
+    const ready = initialState(puzzle.start);
+    const saved = loadRun(slot, runId);
+    if (saved) return reducer(ready, { type: "resume", now: Date.now(), run: saved });
+    return startNow ? reducer(ready, { type: "reveal", now: Date.now() }) : ready;
   });
+  const begin = () => dispatch({ type: "reveal", now: Date.now() });
 
-  // Keep the run saved during the countdown (to the tenth of a second) and while playing
-  // (every word, the skip, and each second of the clock), and forget it once the round is over.
-  const msLeftNow =
-    state.phase === "playing"
-      ? Math.max(0, state.endAt - state.now)
-      : state.phase === "reveal"
-        ? Math.max(0, state.revealEndsAt - state.now)
-        : 0;
-  const savedMs = state.phase === "reveal" ? Math.ceil(msLeftNow / 100) * 100 : Math.ceil(msLeftNow / 1000) * 1000;
+  // Keep the run saved during the countdown and while playing (every word and skip, and when
+  // the time runs out), and forget it once the round is over.
+  const endsAt = state.phase === "reveal" ? state.revealEndsAt : state.endAt;
   useEffect(() => {
     if (state.phase === "done") clearRun(slot);
     if (state.phase !== "playing" && state.phase !== "reveal") return;
@@ -120,11 +105,12 @@ export function ChainGame(props: ChainGameProps) {
       puzzle: runId,
       phase: state.phase,
       chain: state.chain,
-      passUsed: state.passUsed,
+      skipsUsed: state.skipsUsed,
+      combo: state.combo,
       letterOverride: state.letterOverride,
-      msLeft: savedMs,
+      endsAt,
     });
-  }, [state.phase, state.chain, state.passUsed, state.letterOverride, savedMs, slot, runId]);
+  }, [state.phase, state.chain, state.skipsUsed, state.combo, state.letterOverride, endsAt, slot, runId]);
 
   // The round's over: add it to the player's stats. Days reached with the test panel don't count.
   useEffect(() => {
@@ -140,20 +126,26 @@ export function ChainGame(props: ChainGameProps) {
   }, [state.phase, state.chain, mode, runId, category.name]);
 
   // Clock: tick 10 times a second during the reveal countdown and while playing.
+  // It reads the real time, so a hidden tab or a sleeping computer doesn't hold it up.
   useEffect(() => {
     if (state.phase !== "reveal" && state.phase !== "playing") return;
-    const id = setInterval(() => dispatch({ type: "tick", now: performance.now() }), 100);
+    const id = setInterval(() => dispatch({ type: "tick", now: Date.now() }), 100);
     return () => clearInterval(id);
   }, [state.phase]);
 
-  // Sounds: a chime for each accepted word (richer for rarer words), a "nope" and a buzz for a
-  // word that isn't accepted, and a tick each second in the last 10 seconds.
+  // Sounds: a chime for each accepted word (richer for rarer words) under the combo's drums, a "nope" and a buzz for a
+  // word that isn't accepted, and a tick each second in the last 5 seconds.
   const chainLength = useRef(state.chain.length);
   useEffect(() => {
     const last = state.chain[state.chain.length - 1];
-    if (state.chain.length > chainLength.current && last.tier !== "start" && settings.sound) playWordSound(last.tier);
+    if (state.chain.length > chainLength.current && last.tier !== "start" && settings.sound) {
+      playWordSound(last.tier, true);
+      // The drums land with the combo counter's stamp (or right away when it isn't animated).
+      const still = !settings.motion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      playComboSound(last.combo ?? 1, still ? 0 : COMBO_LANDS);
+    }
     chainLength.current = state.chain.length;
-  }, [state.chain, settings.sound]);
+  }, [state.chain, settings.sound, settings.motion]);
   useEffect(() => {
     if (state.messageKind !== "error" || !state.message) return;
     if (settings.sound) playErrorSound();
@@ -161,7 +153,7 @@ export function ChainGame(props: ChainGameProps) {
   }, [state.messageId, state.messageKind, state.message, settings.sound, settings.vibration]);
   const secondsLeft = state.phase === "playing" ? Math.ceil((state.endAt - state.now) / 1000) : null;
   useEffect(() => {
-    if (secondsLeft !== null && secondsLeft > 0 && secondsLeft <= 10 && settings.sound && settings.tick) playTick();
+    if (secondsLeft !== null && secondsLeft > 0 && secondsLeft <= 5 && settings.sound && settings.tick) playTick();
   }, [secondsLeft, settings.sound, settings.tick]);
 
   // Physical keyboard (desktop).
@@ -173,21 +165,21 @@ export function ChainGame(props: ChainGameProps) {
       if (state.phase === "ready" || state.phase === "reveal") {
         if (e.key === "Enter") {
           e.preventDefault();
-          if (state.phase === "ready") beginRef.current();
-          else dispatch({ type: "start", now: performance.now() });
+          if (state.phase === "ready") dispatch({ type: "reveal", now: Date.now() });
+          else dispatch({ type: "start", now: Date.now() });
         }
         return;
       }
       if (state.phase !== "playing") return;
       if (e.key === "Enter") {
         e.preventDefault();
-        dispatch({ type: "submit" });
+        dispatch({ type: "submit", now: Date.now() });
       } else if (e.key === "Backspace") {
         e.preventDefault();
         dispatch({ type: "back" });
       } else if (e.key === "Tab") {
         e.preventDefault();
-        dispatch({ type: "pass" });
+        dispatch({ type: "pass", now: Date.now() });
       } else if (/^[a-zA-Z]$/.test(e.key)) {
         dispatch({ type: "type", letter: e.key });
       }
@@ -205,7 +197,11 @@ export function ChainGame(props: ChainGameProps) {
       <Background id={background} word={latestWord} holiday={holiday} />
       <Header puzzleNumber={puzzleNumber} />
       {/* Wendy keeps her facts to herself while a round is on */}
-      <Wendy quiet={state.phase === "reveal" || state.phase === "playing"} />
+      <Wendy
+        quiet={state.phase === "reveal" || state.phase === "playing"}
+        // Every word and skip changes the text too: a new letter, a longer chain
+        screen={`${state.phase}-${state.chain.length}-${state.skipsUsed}`}
+      />
       {puzzleNumber !== null && <DevTools
         puzzleNumber={puzzleNumber}
         categoryName={category.name}
@@ -219,15 +215,6 @@ export function ChainGame(props: ChainGameProps) {
           puzzleNumber={puzzleNumber}
           onStart={begin}
           campfire={background === "fireflies"}
-          resume={
-            savedRound
-              ? {
-                  words: savedRound.chain.length - 1,
-                  score: totalScore(savedRound.chain),
-                  secondsLeft: Math.ceil(savedRound.msLeft / 1000),
-                }
-              : undefined
-          }
         />
       )}
       {state.phase === "reveal" && (
@@ -236,7 +223,7 @@ export function ChainGame(props: ChainGameProps) {
           puzzle={puzzle}
           category={category}
           msUntilStart={state.revealEndsAt - state.now}
-          onGo={() => dispatch({ type: "start", now: performance.now() })}
+          onGo={() => dispatch({ type: "start", now: Date.now() })}
         />
       )}
       {state.phase === "playing" && <PlayScreen state={state} dispatch={dispatch} category={category} />}
@@ -246,6 +233,8 @@ export function ChainGame(props: ChainGameProps) {
           category={category}
           categoryId={puzzle.category}
           chain={state.chain}
+          // Over with time still on the clock: there were no words left to play
+          usedEveryWord={state.now < state.endAt}
           onPlayAgain={onPlayAgain}
         />
       )}

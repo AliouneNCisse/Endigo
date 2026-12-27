@@ -16,7 +16,7 @@ export type Settings = {
   keyboard: KeyboardMode;
   /** All game sounds (the speaker button in the header). */
   sound: boolean;
-  /** A soft tick each second in the last 10 seconds. */
+  /** A soft tick each second in the last 5 seconds. */
   tick: boolean;
   /** A short buzz on phones when a word isn't accepted. */
   vibration: boolean;

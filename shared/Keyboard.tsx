@@ -6,13 +6,13 @@ type Props = {
   onLetter: (letter: string) => void;
   onBack: () => void;
   onPass: () => void;
-  passUsed: boolean;
+  skipsLeft: number;
   className?: string;
 };
 
 const KEY = "h-12 flex-1 touch-manipulation rounded-md bg-key text-base font-semibold text-paper active:bg-line";
 
-export function Keyboard({ onLetter, onBack, onPass, passUsed, className = "" }: Props) {
+export function Keyboard({ onLetter, onBack, onPass, skipsLeft, className = "" }: Props) {
   return (
     <div role="group" aria-label="Keyboard" className={`flex w-full flex-col gap-1.5 ${className}`}>
       {ROWS.map((row, i) => (
@@ -21,12 +21,13 @@ export function Keyboard({ onLetter, onBack, onPass, passUsed, className = "" }:
             <button
               type="button"
               onClick={onPass}
-              disabled={passUsed}
+              disabled={skipsLeft === 0}
+              aria-label={`Skip this letter, ${skipsLeft} left`}
               className="h-12 flex-[1.6] touch-manipulation rounded-md border border-amber text-xs font-semibold leading-tight text-amber disabled:opacity-40"
             >
               Skip
               <br />
-              −5s
+              {skipsLeft} left
             </button>
           )}
           {row.split("").map((letter) => (

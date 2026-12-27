@@ -1,7 +1,7 @@
 import { SettingsButtons } from "@/shared/SettingsMenu";
 import { AccountButton } from "@/shared/AccountButton";
 import { GameModesButton } from "@/shared/GameModes";
-import type { Entry } from "./reducer";
+import { entryTotal, type Entry } from "./reducer";
 import { LEGEND, TIER_CHIP, TIER_LABEL } from "./tiers";
 
 /** `puzzleNumber` is the daily's number, or null in Infinite. */
@@ -54,7 +54,7 @@ export function ChainList({ chain, vertical = false }: { chain: Entry[]; vertica
           {e.word}
           {vertical && (
             <span className="font-sans text-xs font-semibold tracking-normal">
-              {e.tier === "start" ? "start" : `+${e.points + e.bonus}`}
+              {e.tier === "start" ? "start" : `+${entryTotal(e).toLocaleString()}`}
             </span>
           )}
         </li>
@@ -66,7 +66,7 @@ export function ChainList({ chain, vertical = false }: { chain: Entry[]; vertica
 /** The rarity key. `column` stacks the five tiers in one column (used beside the rule cards). */
 export function Legend({ column = false }: { column?: boolean }) {
   return (
-    <div className={`grid gap-2 text-sm text-soft ${column ? "grid-cols-1" : "grid-cols-2"}`}>
+    <div className={`grid text-soft ${column ? "grid-cols-1 gap-1 text-xs md:gap-2 md:text-sm" : "grid-cols-2 gap-2 text-sm"}`}>
       {LEGEND.map(({ tier, swatch }) => (
         <div key={tier} className="flex items-center gap-2">
           <span className={`h-3 w-3 rounded-[3px] ${swatch}`} />

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, ReactNode } from "react";
+import { useEffect, useRef, type Dispatch, type ReactNode } from "react";
 import type { Category } from "@/features/categories";
 import { Keyboard } from "@/shared/Keyboard";
 import { useSettings } from "@/shared/useSettings";
@@ -9,7 +9,8 @@ import type { KeyboardMode } from "@/lib/settings";
 /** Auto: phones only (hidden from tablet width up). */
 const KEYBOARD_CLASS: Record<KeyboardMode, string> = { auto: "md:hidden", always: "", never: "hidden" };
 import { clockColor, clockInk, formatClock } from "@/lib/timer";
-import { GAME_MS, msLeft, requiredLetter, totalScore, type Action, type GameState } from "./reducer";
+import { Combo, useComboScene } from "./Combo";
+import { WORD_MS, SKIPS, entryTotal, msLeft, requiredLetter, totalScore, type Action, type GameState } from "./reducer";
 import { CategoryPill, ChainList, Legend } from "./parts";
 import { TIER_TEXT } from "./tiers";
 
@@ -26,9 +27,11 @@ export function PlayScreen({ state, dispatch, category }: Props) {
   const color = clockColor(secs);
   const ink = clockInk(secs);
   const wholeSecs = Math.ceil(secs);
-  /** Last 10 seconds: red digits and a pulse every second. */
-  const finalSeconds = state.phase === "playing" && wholeSecs <= 10 && wholeSecs > 0;
+  /** Last 5 seconds: red digits and a pulse every second. */
+  const finalSeconds = state.phase === "playing" && wholeSecs <= 5 && wholeSecs > 0;
   const letter = requiredLetter(state);
+  const { sky, stage, layer, fire, letter: letterTile, counter } = useComboScene(state.combo);
+  const skipsLeft = SKIPS - state.skipsUsed;
   const score = totalScore(state.chain);
   const last = state.chain[state.chain.length - 1];
   const words = state.chain.length - 1;
@@ -38,19 +41,27 @@ export function PlayScreen({ state, dispatch, category }: Props) {
     last.tier === "start" ? (
       <span className="text-muted">—</span>
     ) : (
-      <span className={`font-display text-lg font-bold ${TIER_TEXT[last.tier]}`}>+{last.points + last.bonus}</span>
+      <span className={`font-display text-lg font-bold ${TIER_TEXT[last.tier]}`}>+{entryTotal(last).toLocaleString()}</span>
     );
 
   return (
-    <main className="mx-auto grid w-full max-w-6xl flex-1 content-start gap-6 px-4 py-4 md:grid-cols-[250px_minmax(0,1fr)_230px] md:px-8 md:py-10">
+    <main className="isolate mx-auto grid w-full overflow-x-clip max-w-6xl flex-1 content-start gap-6 px-4 py-4 md:grid-cols-[250px_minmax(0,1fr)_230px] md:px-8 md:py-10">
+      {/* The biggest combos send embers up here, behind everything */}
+      <div ref={sky} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" />
       {/* Desktop: chain on the left */}
-      <aside className="hidden rounded-2xl border border-line bg-surface p-5 md:block">
+      <aside className="hidden self-start rounded-2xl border border-line bg-surface p-5 md:block">
         <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-muted">Your chain</h2>
-        <ChainList chain={state.chain} vertical />
+        <LatestInView count={state.chain.length} className="max-h-[60vh]">
+          <ChainList chain={state.chain} vertical />
+        </LatestInView>
       </aside>
 
       {/* Center: timer, letter, input */}
-      <section className="flex min-w-0 flex-col items-center gap-4 md:gap-6">
+      <section ref={stage} className="relative isolate flex min-w-0 flex-col items-center gap-4 md:gap-6">
+        {/* The combo's fire, sparks and rings, behind the text, timer and buttons */}
+        <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <canvas ref={fire} className="absolute" />
+        </div>
         <div className="flex items-center gap-2 text-sm text-muted">
           Category <CategoryPill name={category.name} />
         </div>
@@ -58,15 +69,16 @@ export function PlayScreen({ state, dispatch, category }: Props) {
         <div className="flex w-full items-center gap-3">
           <div
             role="progressbar"
-            aria-label="Time left"
+            aria-label="Time left for this word"
             aria-valuemin={0}
-            aria-valuemax={60}
+            aria-valuemax={WORD_MS / 1000}
             aria-valuenow={Math.ceil(secs)}
             className="h-3 flex-1 overflow-hidden rounded-full bg-line md:h-4"
           >
-            <div className="h-full rounded-full" style={{ width: `${(left / GAME_MS) * 100}%`, background: color }} />
+            <div className="h-full rounded-full" style={{ width: `${(left / WORD_MS) * 100}%`, background: color }} />
           </div>
           <div
+            data-wendy-avoid
             key={finalSeconds ? `t-${wholeSecs}` : "t"}
             className={`min-w-16 rounded-xl px-3 py-1 text-center font-display text-2xl font-bold tabular-nums md:min-w-28 md:text-4xl ${
               finalSeconds ? "motion-safe:animate-clock-pulse" : ""
@@ -89,19 +101,33 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           </span>
           <span className="flex items-center gap-1.5">Last word {lastWord}</span>
         </div>
-        <div className="w-full rounded-2xl border border-line bg-surface p-3 md:hidden">
-          <ChainList chain={state.chain} />
+        <div data-wendy-avoid className="w-full rounded-2xl border border-line bg-surface p-3 md:hidden">
+          <LatestInView count={state.chain.length} className="max-h-[72px]">
+            <ChainList chain={state.chain} />
+          </LatestInView>
         </div>
 
-        <p className="text-sm text-muted">Next {category.singular} starts with</p>
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber font-display text-4xl font-bold text-ink md:h-28 md:w-28 md:text-7xl">
-          {letter}
+        {/* Brighter with a dark edge once the combo's flames reach it */}
+        <p className={`text-sm ${state.combo >= 8 ? "font-semibold text-paper [text-shadow:0_0_3px_#1b1648,0_0_3px_#1b1648,0_0_8px_#1b1648]" : "text-muted"}`}>
+          Next {category.singular} starts with
+        </p>
+        {/* The letter stays in the middle, with the combo to its right */}
+        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 md:gap-5">
+          <div
+            ref={letterTile}
+            data-wendy-avoid
+            className="col-start-2 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber font-display text-4xl font-bold text-ink md:h-28 md:w-28 md:text-7xl"
+          >
+            {letter}
+          </div>
+          <Combo ref={counter} count={state.combo} />
         </div>
 
         <div className="flex w-full max-w-xl gap-3">
           <div
             key={isError ? `err-${state.messageId}` : "input"}
             aria-label="Your word"
+            data-wendy-avoid
             aria-live="polite"
             className={`flex h-14 min-w-0 flex-1 items-center overflow-hidden rounded-xl border-2 bg-surface px-4 font-display text-2xl font-bold tracking-[0.12em] md:h-16 md:text-3xl ${
               isError ? "animate-shake border-[#FF8A8A]" : "border-amber"
@@ -113,7 +139,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           </div>
           <button
             type="button"
-            onClick={() => dispatch({ type: "submit" })}
+            onClick={() => dispatch({ type: "submit", now: Date.now() })}
             className="h-14 rounded-xl bg-paper px-6 font-bold text-ink md:h-16"
           >
             Enter
@@ -122,6 +148,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
 
         <p
           role="status"
+          data-wendy-avoid
           className={`min-h-5 text-sm font-semibold ${isError ? "text-[#FF8A8A]" : "text-amber"}`}
         >
           {state.suggestion?.stage === "offered" ? (
@@ -139,19 +166,19 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           <span><Kbd>Enter</Kbd> submit</span>
           <span><Kbd>Backspace</Kbd> delete</span>
           <span className="flex flex-col items-center">
-            <span><Kbd>Tab</Kbd> skip (−5s)</span>
+            <span><Kbd>Tab</Kbd> skip</span>
             <span className="mt-1.5 text-[11px] font-semibold text-[#FF8A8A]">
-              <SkipNote passUsed={state.passUsed} deniedId={state.skipDeniedId} />
+              <SkipNote left={skipsLeft} deniedId={state.skipDeniedId} />
             </span>
           </span>
         </div>
 
         <Keyboard
           className={KEYBOARD_CLASS[settings.keyboard]}
-          passUsed={state.passUsed}
+          skipsLeft={skipsLeft}
           onLetter={(l) => dispatch({ type: "type", letter: l })}
           onBack={() => dispatch({ type: "back" })}
-          onPass={() => dispatch({ type: "pass" })}
+          onPass={() => dispatch({ type: "pass", now: Date.now() })}
         />
       </section>
 
@@ -166,16 +193,16 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           </div>
           <button
             type="button"
-            onClick={() => dispatch({ type: "pass" })}
-            aria-disabled={state.passUsed}
+            onClick={() => dispatch({ type: "pass", now: Date.now() })}
+            aria-disabled={skipsLeft === 0}
             className={`mt-4 w-full rounded-xl border border-amber py-2 text-sm font-semibold text-amber ${
-              state.passUsed ? "cursor-not-allowed opacity-40" : ""
+              skipsLeft === 0 ? "cursor-not-allowed opacity-40" : ""
             }`}
           >
-            {state.passUsed ? "Skip used" : "Skip (−5s)"}
+            {skipsLeft === 0 ? "No skips left" : "Skip"}
           </button>
           <p className="mt-1.5 text-center text-xs font-semibold text-[#FF8A8A]">
-            <SkipNote passUsed={state.passUsed} deniedId={state.skipDeniedId} />
+            <SkipNote left={skipsLeft} deniedId={state.skipDeniedId} />
           </p>
         </div>
         <div className="rounded-2xl border border-line bg-surface p-5">
@@ -187,6 +214,19 @@ export function PlayScreen({ state, dispatch, category }: Props) {
   );
 }
 
+/** Chains can get long, so they scroll in their own box (keeping the letter and keyboard in place), with the newest word showing. */
+function LatestInView({ count, className, children }: { count: number; className: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (box.current) box.current.scrollTop = box.current.scrollHeight;
+  }, [count]);
+  return (
+    <div ref={box} className={`overflow-y-auto ${className}`}>
+      {children}
+    </div>
+  );
+}
+
 function Kbd({ children }: { children: ReactNode }) {
   return (
     <kbd className="rounded-md border border-[#443C8A] bg-key px-1.5 py-0.5 font-sans text-xs font-semibold text-paper">
@@ -195,15 +235,15 @@ function Kbd({ children }: { children: ReactNode }) {
   );
 }
 
-/** "One time use", or "Already used" that grows and shakes on every extra skip attempt. */
-function SkipNote({ passUsed, deniedId }: { passUsed: boolean; deniedId: number }) {
-  if (!passUsed) return <>One time use</>;
+/** "2 of 3 left", or "All used" that grows and shakes on every extra skip attempt. */
+function SkipNote({ left, deniedId }: { left: number; deniedId: number }) {
+  if (left > 0) return <>{`${left} of ${SKIPS} left`}</>;
   return (
     <span
       key={deniedId}
       className={`inline-block ${deniedId > 0 ? "motion-safe:animate-nudge" : ""}`}
     >
-      Already used
+      All used
     </span>
   );
 }
