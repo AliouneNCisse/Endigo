@@ -4,7 +4,7 @@ import Link from "next/link";
 import { hasGuestGames } from "@/lib/waitingGames";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { isUsernameFree, logIn, resendConfirmation, sendPasswordReset, setNewPassword, signUp } from "@/lib/account";
-import { MIN_PASSWORD, emailProblem, passwordProblem, usernameProblem } from "@/lib/accountRules";
+import { MIN_PASSWORD, oldEnough, emailProblem, passwordProblem, usernameProblem } from "@/lib/accountRules";
 import { Field, PasswordField, SubmitButton, TextButton } from "./fields";
 
 type EmailProps = { email: string; setEmail: (email: string) => void };
@@ -71,7 +71,95 @@ export function LogInForm({ email, setEmail, onForgot, onSignUp }: LogInProps) {
   );
 }
 
-export function SignUpForm({ email, setEmail, onLogIn }: EmailProps & { onLogIn: () => void }) {
+const TOO_YOUNG_KEY = "endigo-no-account-yet";
+/** Only for this visit, and only yes or no: the date itself is never kept or sent. */
+const wasTooYoung = () => {
+  try {
+    return window.sessionStorage.getItem(TOO_YOUNG_KEY) !== null;
+  } catch {
+    return false;
+  }
+};
+
+/** Signing up starts with a birthday, before anything else is asked. */
+export function SignUpForm(props: EmailProps & { onLogIn: () => void }) {
+  const [age, setAge] = useState<"ask" | "fine" | "young">(() => (wasTooYoung() ? "young" : "ask"));
+  if (age === "fine") return <SignUpDetails {...props} />;
+  if (age === "young") {
+    return (
+      <div className="flex flex-col gap-4" role="status">
+        <p className="text-lg">You can&apos;t make an account yet, but you can play every game without one.</p>
+        <Link href="/" className="flex h-13 items-center justify-center rounded-2xl bg-amber text-lg font-bold text-ink hover:brightness-105">
+          Play
+        </Link>
+      </div>
+    );
+  }
+  return (
+    <BirthdayForm
+      onAnswer={(fine) => {
+        setAge(fine ? "fine" : "young");
+        if (fine) return;
+        try {
+          window.sessionStorage.setItem(TOO_YOUNG_KEY, "1");
+        } catch {
+          // Storage blocked: this page still remembers.
+        }
+      }}
+    />
+  );
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** Doesn't say which answer is needed, so nobody is nudged into making one up. */
+function BirthdayForm({ onAnswer }: { onAnswer: (fine: boolean) => void }) {
+  const [month, setMonth] = useState("");
+  const [year, setYear] = useState("");
+  const [tried, setTried] = useState(false);
+  const [thisYear] = useState(() => new Date().getFullYear());
+  const missing = !month || !year;
+  const box = "h-12 w-full rounded-xl border border-line bg-ink px-3 text-base text-paper outline-none focus:border-amber";
+  return (
+    <form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        setTried(true);
+        if (!missing) onAnswer(oldEnough(Number(year), Number(month), new Date()));
+      }}
+      className="flex flex-col gap-4"
+    >
+      <fieldset className="flex flex-col gap-1.5">
+        <legend className="mb-1.5 text-sm font-semibold text-soft">When were you born?</legend>
+        <div className="grid grid-cols-2 gap-2">
+          <select aria-label="Month" value={month} onChange={(e) => setMonth(e.target.value)} className={box}>
+            <option value="">Month</option>
+            {MONTHS.map((m, i) => (
+              <option key={m} value={i + 1}>
+                {m}
+              </option>
+            ))}
+          </select>
+          <select aria-label="Year" value={year} onChange={(e) => setYear(e.target.value)} className={box}>
+            <option value="">Year</option>
+            {Array.from({ length: 111 }, (_, i) => thisYear - i).map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
+        </div>
+        <p role={tried && missing ? "alert" : undefined} className={`text-sm ${tried && missing ? "text-[#FF8A8A]" : "text-muted"}`}>
+          {tried && missing ? "Choose a month and a year" : "We check this once and don't keep it"}
+        </p>
+      </fieldset>
+      <SubmitButton busy={false}>Continue</SubmitButton>
+    </form>
+  );
+}
+
+function SignUpDetails({ email, setEmail, onLogIn }: EmailProps & { onLogIn: () => void }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
@@ -153,6 +241,12 @@ export function SignUpForm({ email, setEmail, onLogIn }: EmailProps & { onLogIn:
         hint={again && password === again ? <span className="text-[#6EE7B7]">The passwords match</span> : null}
       />
       <FormError error={error} />
+      <p className="text-sm text-muted">
+        Your email is only used for your account.{" "}
+        <Link href="/privacy" className="text-soft underline underline-offset-2 hover:text-paper">
+          Privacy policy
+        </Link>
+      </p>
       <SubmitButton busy={busy}>Create account</SubmitButton>
     </form>
   );

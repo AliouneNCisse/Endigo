@@ -45,3 +45,17 @@ export function passwordProblem(password: string): string | null {
   if (new TextEncoder().encode(password).length > 72) return "That password is too long";
   return null;
 }
+
+/* ------------------------------------------------------------------------ age */
+
+/** Younger players can play everything, but can't make an account (see app/privacy/page.tsx). */
+export const MIN_AGE = 13;
+
+/**
+ * Old enough for an account? With only the month and year, someone whose birthday is this month
+ * might still be 12, so they wait until the month is over.
+ */
+export function oldEnough(birthYear: number, birthMonth: number, now: Date): boolean {
+  const months = (now.getFullYear() - birthYear) * 12 + (now.getMonth() + 1 - birthMonth);
+  return months > MIN_AGE * 12;
+}

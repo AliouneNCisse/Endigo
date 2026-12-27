@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { ALLOWED, ANYWHERE, CODES, WHOLE_WORD } from "../lib/nameFilter";
 import { friendlyError } from "../lib/account";
-import { emailProblem, passwordProblem, usernameProblem } from "../lib/accountRules";
+import { emailProblem, passwordProblem, usernameProblem, oldEnough } from "../lib/accountRules";
 import { toStats, type GameResult } from "../lib/results";
 import { gamesFor, newest } from "../lib/waitingGames";
 import { matchResult } from "../features/match/matchResult";
@@ -97,5 +97,17 @@ describe("saving games", () => {
     expect(toStats([{ mode: "daily", games: "2", average: "401", wins: 0, best_run: null, best_words: null }])).toEqual([
       { mode: "daily", games: 2, average: 401, wins: 0, best: null, bestWords: [] },
     ]);
+  });
+});
+
+describe("the age check", () => {
+  it("needs a 13th birthday that's certainly passed", () => {
+    const now = new Date(2026, 11, 26);
+    expect(oldEnough(2013, 11, now)).toBe(true);
+    expect(oldEnough(2013, 12, now)).toBe(false); // could still be 12
+    expect(oldEnough(2014, 1, now)).toBe(false);
+    expect(oldEnough(1980, 6, now)).toBe(true);
+    expect(oldEnough(2026, 12, now)).toBe(false);
+    expect(oldEnough(2013, 12, new Date(2027, 0, 1))).toBe(true);
   });
 });

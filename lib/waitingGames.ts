@@ -63,5 +63,10 @@ export function holdGuestGames(userId: string): void {
   storeWaiting(loadWaiting().map((w) => (recentGuest(w, now) ? { ...w, heldFor: userId } : w)));
 }
 
+/** The account was deleted: so are its games that were still waiting. */
+export function forgetGames(userId: string): void {
+  storeWaiting(loadWaiting().filter((w) => w.owner !== userId && w.heldFor !== userId));
+}
+
 /** Are there games that a new account would get? */
 export const hasGuestGames = () => loadWaiting().some((w) => recentGuest(w, Date.now()));

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { logOut } from "@/lib/account";
+import { DeleteAccount } from "./DeleteAccount";
 import { loadStats, type ModeKey, type ModeStats } from "@/lib/results";
 import { TIER_CHIP } from "@/features/game/tiers";
 
@@ -59,6 +60,8 @@ export function Profile({ username, email }: { username: string | null; email: s
           ))}
         </div>
       )}
+
+      <DeleteAccount />
     </div>
   );
 }

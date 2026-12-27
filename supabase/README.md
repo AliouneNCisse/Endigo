@@ -33,6 +33,10 @@ For everyone else's confirmation and reset emails, connect a mail service under
 
 ## Good to know
 
+- Players can delete their account from the account page (`delete_my_account()` in `schema.sql`). If someone
+  asks by email instead: **Authentication -> Users**, find their email, **Delete user**. Their games go too.
+- New accounts are for players of 13 and over. The age is checked in the browser and never saved.
+- `app/privacy/page.tsx` has to match what the game really does. Update it when that changes.
 - One account per email, and one per username (capitals don't matter). The database enforces both.
 - The browser sends the scores, so a determined player could fake their own stats. That's fine for
   personal stats, but a public leaderboard would need the server to check each game first.
