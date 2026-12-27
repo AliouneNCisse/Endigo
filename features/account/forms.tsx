@@ -4,7 +4,7 @@ import Link from "next/link";
 import { hasGuestGames } from "@/lib/waitingGames";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { isUsernameFree, logIn, resendConfirmation, sendPasswordReset, setNewPassword, signUp } from "@/lib/account";
-import { MIN_PASSWORD, oldEnough, emailProblem, passwordProblem, usernameProblem } from "@/lib/accountRules";
+import { MIN_PASSWORD, oldEnough, realBirthday, emailProblem, passwordProblem, usernameProblem } from "@/lib/accountRules";
 import { Field, PasswordField, SubmitButton, TextButton } from "./fields";
 
 type EmailProps = { email: string; setEmail: (email: string) => void };
@@ -115,29 +115,41 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 /** Doesn't say which answer is needed, so nobody is nudged into making one up. */
 function BirthdayForm({ onAnswer }: { onAnswer: (fine: boolean) => void }) {
   const [month, setMonth] = useState("");
+  const [day, setDay] = useState("");
   const [year, setYear] = useState("");
-  const [tried, setTried] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
   const [thisYear] = useState(() => new Date().getFullYear());
-  const missing = !month || !year;
+  const missing = !month || !day || !year;
+  const born = [Number(year), Number(month), Number(day)] as const;
   const box = "h-12 w-full rounded-xl border border-line bg-ink px-3 text-base text-paper outline-none focus:border-amber";
   return (
     <form
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        setTried(true);
-        if (!missing) onAnswer(oldEnough(Number(year), Number(month), new Date()));
+        const now = new Date();
+        if (missing) return setProblem("Choose a month, a day and a year");
+        if (!realBirthday(...born, now)) return setProblem("That date doesn't exist. Check the day");
+        onAnswer(oldEnough(...born, now));
       }}
       className="flex flex-col gap-4"
     >
       <fieldset className="flex flex-col gap-1.5">
         <legend className="mb-1.5 text-sm font-semibold text-soft">When were you born?</legend>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-[1.4fr_1fr_1.1fr] gap-2">
           <select aria-label="Month" value={month} onChange={(e) => setMonth(e.target.value)} className={box}>
             <option value="">Month</option>
             {MONTHS.map((m, i) => (
               <option key={m} value={i + 1}>
                 {m}
+              </option>
+            ))}
+          </select>
+          <select aria-label="Day" value={day} onChange={(e) => setDay(e.target.value)} className={box}>
+            <option value="">Day</option>
+            {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+              <option key={d} value={d}>
+                {d}
               </option>
             ))}
           </select>
@@ -150,8 +162,8 @@ function BirthdayForm({ onAnswer }: { onAnswer: (fine: boolean) => void }) {
             ))}
           </select>
         </div>
-        <p role={tried && missing ? "alert" : undefined} className={`text-sm ${tried && missing ? "text-[#FF8A8A]" : "text-muted"}`}>
-          {tried && missing ? "Choose a month and a year" : "We check this once and don't keep it"}
+        <p role={problem ? "alert" : undefined} className={`text-sm ${problem ? "text-[#FF8A8A]" : "text-muted"}`}>
+          {problem ?? "We check this once and don't keep it"}
         </p>
       </fieldset>
       <SubmitButton busy={false}>Continue</SubmitButton>

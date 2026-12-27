@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { memo, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import {
   DEFAULT_SPOT,
   WENDY_SIZE,
@@ -49,7 +49,7 @@ const floatMs = (distance: number) => Math.min(1600, 800 + distance * 1.5);
  * `screen` names what the page is showing. Each time it changes, if she's in the way of any
  * text she floats to the nearest clear spot. In between she stays wherever the player puts her.
  */
-export function Wendy({ quiet = false, screen }: { quiet?: boolean; screen: string }) {
+export const Wendy = memo(function Wendy({ quiet = false, screen }: { quiet?: boolean; screen: string }) {
   const spot = useSyncExternalStore(subscribeWendy, getWendySpot, () => DEFAULT_SPOT);
   const { motion } = useSettings();
   const [line, setLine] = useState<string | null>(null);
@@ -302,7 +302,7 @@ export function Wendy({ quiet = false, screen }: { quiet?: boolean; screen: stri
   const drop = bubbleLeft && wendyAtHome() ? (window.innerWidth >= 768 ? 52 : 16) : 0;
 
   return (
-    <div className="fixed z-40" style={{ left, top, width: SIZE, height: SIZE }}>
+    <div className="fixed left-0 top-0 z-40 will-change-transform" style={{ translate: `${left} ${top}`, width: SIZE, height: SIZE }}>
       {line !== null && (
         <div
           key={line}
@@ -342,7 +342,7 @@ export function Wendy({ quiet = false, screen }: { quiet?: boolean; screen: stri
       </button>
     </div>
   );
-}
+});
 
 const OUTLINE = "#0E0B2E";
 const ANTLER_LEFT =
