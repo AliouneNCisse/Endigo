@@ -257,8 +257,11 @@ export function ChainGame(props: ChainGameProps) {
   }, [state.phase]);
 
   // The latest accepted word (not the starting word) makes the trees sway; rarer words blow harder.
-  const last = state.chain[state.chain.length - 1];
-  const latestWord = last.tier === "start" ? undefined : { id: state.chain.length, tier: last.tier };
+  // (The same object until the next word, so the clock's ticks don't redraw the scenery.)
+  const latestWord = useMemo(() => {
+    const last = state.chain[state.chain.length - 1];
+    return last.tier === "start" ? undefined : { id: state.chain.length, tier: last.tier };
+  }, [state.chain]);
 
   return (
     <>

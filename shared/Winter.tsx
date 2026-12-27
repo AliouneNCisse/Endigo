@@ -38,14 +38,13 @@ export function Winter({ id }: { id: BackgroundId }) {
       aria-hidden="true"
       viewBox={`0 0 ${size.w} ${size.h}`}
       preserveAspectRatio="xMidYMax slice"
-      className={`absolute inset-0 h-full w-full ${alive ? "" : "wn-still"}`}
+      className={`absolute inset-0 h-full w-full will-change-transform ${alive ? "" : "wn-still"}`}
     >
       {id === "fireflies" && <FirefliesWinter wide={wide} />}
       {id === "storybook" && <StorybookWinter wide={wide} />}
       {id === "aurora" && <AuroraWinter wide={wide} />}
       {id === "constellations" && <ConstellationsWinter wide={wide} />}
       {id === "tapestry" && <TapestryWinter wide={wide} size={size} alive={alive} />}
-      {alive && <Snowfall size={size} stitched={id === "tapestry"} />}
       {/* (on the Firefly forest the sleigh flies behind the trees, so <Ambient> draws it there) */}
       {alive && id !== "fireflies" && <Sleigh {...SLEIGH[id]![wide ? "desktop" : "phone"]} />}
     </svg>
@@ -612,43 +611,60 @@ function starPath(cx: number, cy: number, r: number): string {
 
 /* -------------------------------------------------------------- snowfall */
 
-/** Gentle snow falling down the whole screen, each flake swaying on its own (embroidered crosses on the tapestry). */
-function Snowfall({ size, stitched }: { size: Size; stitched: boolean }) {
-  const flakes = useMemo(() => {
-    const rand = seededRandom(`endigo-snow-${size.w}`);
-    const n = size.w > 1000 ? (stitched ? 60 : 110) : stitched ? 26 : 48;
-    return Array.from({ length: n }, () => {
-      const d = (stitched ? 16 : 9) + rand() * 9;
-      return {
-        x: Math.round(rand() * size.w),
-        r: 0.7 + rand() * 1.5,
-        d,
-        s: 2.4 + rand() * 2.2,
-        delay: -rand() * d,
-        o: 0.45 + rand() * 0.5,
-      };
+/** How far one step of a snow layer falls (px) before it starts over: the pattern's height. */
+const SNOW_TILE = 420;
+/** Far, middle and near flakes: the nearer, the bigger and faster. */
+const SNOW_LAYERS = [
+  { r: [0.7, 1.1], o: [0.4, 0.7], seconds: 8.4, sway: 4.6, w: 1 },
+  { r: [1, 1.6], o: [0.5, 0.85], seconds: 6.2, sway: 3.7, w: 0.87 },
+  { r: [1.5, 2.2], o: [0.6, 0.95], seconds: 4.6, sway: 2.9, w: 1.13 },
+] as const;
+
+/**
+ * Falling snow: three see-through layers with a repeating pattern of flakes, each sliding down
+ * and starting over without a seam (embroidered crosses on the tapestry). The graphics chip moves them, so it costs almost nothing
+ * (a moving shape for every flake was the biggest reason the game was slow on phones).
+ */
+export function Snowfall({ stitched }: { stitched: boolean }) {
+  const wide = useMedia("(min-width: 768px)");
+  const still = useMedia("(prefers-reduced-motion: reduce)");
+  const { motion } = useSettings();
+  const layers = useMemo(() => {
+    const rand = seededRandom(`endigo-snow-${wide}-${stitched}`);
+    const between = ([a, b]: readonly [number, number]) => a + rand() * (b - a);
+    return SNOW_LAYERS.map((l) => {
+      const w = Math.round((wide ? 760 : 390) * l.w);
+      const n = Math.round((wide ? 10 : 8) * (stitched ? 0.55 : 1));
+      const flakes = Array.from({ length: n }, () => {
+        // Kept off the pattern's edges, so no flake is cut in half
+        const x = (4 + rand() * (w - 8)).toFixed(1);
+        const y = (4 + rand() * (SNOW_TILE - 8)).toFixed(1);
+        const o = between(l.o).toFixed(2);
+        return stitched
+          ? `<path d="M${x} ${y}m-2-2l4 4m0-4l-4 4" stroke="${STITCH}" stroke-width=".9" stroke-linecap="round" opacity="${o}"/>`
+          : `<circle cx="${x}" cy="${y}" r="${between(l.r).toFixed(2)}" fill="#F4F7FF" opacity="${o}"/>`;
+      });
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${SNOW_TILE}">${flakes.join("")}</svg>`;
+      return { ...l, picture: `url("data:image/svg+xml,${encodeURIComponent(svg)}")` };
     });
-  }, [size.w, stitched]);
+  }, [wide, stitched]);
+  if (still || !motion) return null;
   return (
-    <g pointerEvents="none">
-      {flakes.map((f, i) => (
-        <g key={i} className="wn-fall" style={vars({ "--d": `${f.d}s`, "--delay": `${f.delay}s`, "--h": `${size.h + 40}px` })}>
-          <g className="wn-sway" style={vars({ "--s": `${f.s}s`, "--delay": `${f.delay}s` })}>
-            {stitched ? (
-              <path
-                d={`M${f.x - 2} -22 l4 4 m0 -4 l-4 4`}
-                stroke={STITCH}
-                strokeWidth={0.9}
-                strokeLinecap="round"
-                opacity={f.o * 0.7}
-              />
-            ) : (
-              <circle cx={f.x} cy={-20} r={f.r} fill="#F4F7FF" opacity={f.o} />
-            )}
-          </g>
-        </g>
+    <div className="absolute inset-0 overflow-hidden">
+      {layers.map((l, i) => (
+        <div key={i} className="wn-sway absolute -inset-x-3 inset-y-0" style={vars({ "--s": `${l.sway}s`, "--delay": `${-i * 1.3}s` })}>
+          <div
+            className="wn-fall absolute inset-x-0"
+            style={{
+              ...vars({ "--d": `${stitched ? l.seconds * 1.6 : l.seconds}s`, "--delay": `${-i * 1.7}s`, "--h": `${SNOW_TILE}px` }),
+              top: -SNOW_TILE,
+              bottom: 0,
+              backgroundImage: l.picture,
+            }}
+          />
+        </div>
       ))}
-    </g>
+    </div>
   );
 }
 

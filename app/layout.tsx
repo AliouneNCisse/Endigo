@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { WakeSound } from "@/shared/WakeSound";
 import "./globals.css";
 
 const inter = Inter({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col bg-ink font-sans text-paper" suppressHydrationWarning>
         {children}
+        <WakeSound />
       </body>
     </html>
   );

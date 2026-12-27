@@ -116,6 +116,11 @@ body {
 
 /* ---------- Living backgrounds (shared/Ambient.tsx) ---------- */
 
+/* Motion switched off: everything is still there, standing still. */
+.amb-frozen * {
+  animation: none !important;
+}
+
 /* A star (or stitched star) flares up, then fades. */
 .amb-flare {
   transform-box: fill-box;
@@ -316,6 +321,7 @@ body {
 
 /* Aurora ribbons glow brighter and dimmer (no side-to-side movement; the slide below moves them). */
 .amb-ribbon {
+  will-change: opacity;
   animation: amb-ribbon var(--d) ease-in-out infinite alternate;
   animation-delay: var(--delay, 0s);
 }
@@ -326,11 +332,12 @@ body {
 
 /* The whole aurora glides steadily from right to left across the sky: one ribbon length (480 units) every 2 minutes, looping seamlessly. */
 .amb-slide {
+  will-change: transform;
   animation: amb-slide 120s linear infinite;
 }
 @keyframes amb-slide {
   from { transform: translateX(0); }
-  to { transform: translateX(-480px); }
+  to { transform: translateX(var(--slide)); }
 }
 
 /* Tapestry fabric drifts diagonally from top right to bottom left, one tile (96px) at a time, looping seamlessly. */
@@ -579,6 +586,11 @@ body {
 .wl-glow {
   animation: wl-glow 4.5s ease-in-out infinite;
 }
+.wl-calm .wl-glow,
+.wl-calm .wl-eyes,
+.wl-calm .wl-rock {
+  animation: none;
+}
 @keyframes wl-glow {
   0%,
   100% {
@@ -632,6 +644,7 @@ body {
 
 /* Holiday season (shared/Winter.tsx): falling snow, twinkling lights and Santa's sleigh. */
 .wn-fall {
+  will-change: transform;
   animation: wn-fall var(--d) linear var(--delay) infinite;
 }
 @keyframes wn-fall {
@@ -643,6 +656,7 @@ body {
   }
 }
 .wn-sway {
+  will-change: transform;
   animation: wn-sway var(--s) ease-in-out var(--delay) infinite alternate;
 }
 @keyframes wn-sway {

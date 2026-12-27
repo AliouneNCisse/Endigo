@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { SettingsButtons } from "@/shared/SettingsMenu";
 import { AccountButton } from "@/shared/AccountButton";
 import { GameModesButton } from "@/shared/GameModes";
@@ -5,7 +6,8 @@ import { entryTotal, type Entry } from "./reducer";
 import { LEGEND, TIER_CHIP, TIER_LABEL } from "./tiers";
 
 /** `puzzleNumber` is the daily's number, or null in Infinite. */
-export function Header({ puzzleNumber }: { puzzleNumber: number | null }) {
+/** Remembered (memo), so the clock's ticks don't draw it again. */
+export const Header = memo(function Header({ puzzleNumber }: { puzzleNumber: number | null }) {
   return (
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
@@ -29,7 +31,7 @@ export function Header({ puzzleNumber }: { puzzleNumber: number | null }) {
       </div>
     </header>
   );
-}
+});
 
 export function CategoryPill({ name, large = false }: { name: string; large?: boolean }) {
   return (

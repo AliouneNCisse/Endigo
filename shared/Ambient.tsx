@@ -1,8 +1,7 @@
 "use client";
 
-import { WendyLight } from "./WendyLight";
 import { Sleigh, SLEIGH } from "./Winter";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
 import { useSettings } from "./useSettings";
 import type { Tier } from "@/lib/scoring";
@@ -58,8 +57,8 @@ import { useMedia } from "./useMedia";
  * and chimney smoke. Each kind of event runs on its own random timer, so two
  * of them only line up by coincidence.
  *
- * Turned off (only the still picture shows) when the device asks for reduced motion,
- * or when the player switches off "Moving background" in Settings.
+ * When the device asks for reduced motion, or the player switches off "Moving background" in
+ * Settings, the same trees, stars and campfire are there but stand still, and nothing passes by.
  */
 /** The player's latest word: `id` changes with every new word. */
 export type WordGust = { id: number; tier: Tier };
@@ -68,12 +67,20 @@ export function Ambient({ id, word, holiday = false }: { id: BackgroundId; word?
   const wide = useMedia("(min-width: 768px)");
   const still = useMedia("(prefers-reduced-motion: reduce)");
   const { motion } = useSettings();
-  if (still || !motion) return null;
+  const frozen = still || !motion;
   // Remount when the layout changes so every timer starts fresh.
-  return <Scene key={`${id}-${wide}`} id={id} wide={wide} word={word} holiday={holiday} />;
+  return (
+    <Frozen value={frozen}>
+      <Scene key={`${id}-${wide}`} id={id} wide={wide} word={frozen ? undefined : word} holiday={holiday} />
+    </Frozen>
+  );
 }
 
+/** True when the scenery should stand still. */
+const Frozen = createContext(false);
+
 function Scene({ id, wide, word, holiday }: { id: BackgroundId; wide: boolean; word?: WordGust; holiday: boolean }) {
+  const frozen = useContext(Frozen);
   const size = wide ? DESKTOP : PHONE;
   const sky = SKIES[id]?.[wide ? "desktop" : "phone"];
 
@@ -81,9 +88,8 @@ function Scene({ id, wide, word, holiday }: { id: BackgroundId; wide: boolean; w
     <svg
       viewBox={`0 0 ${size.w} ${size.h}`}
       preserveAspectRatio="xMidYMax slice"
-      className="absolute inset-0 h-full w-full"
+      className={`absolute inset-0 h-full w-full will-change-transform ${frozen ? "amb-frozen" : ""}`}
     >
-      {id === "aurora" && <AuroraRibbons size={size} />}
       {id === "tapestry" && <Tapestry size={size} />}
       {sky && <StarrySky id={id} size={size} sky={sky} holiday={holiday} />}
       {(id === "fireflies" || id === "storybook" || id === "aurora") && <BatColony size={size} />}
@@ -93,8 +99,6 @@ function Scene({ id, wide, word, holiday }: { id: BackgroundId; wide: boolean; w
       {id === "storybook" && <LitWindows wide={wide} />}
       {id === "storybook" && <ChimneySmoke wide={wide} />}
       {id === "aurora" && <NightWalkers size={size} wide={wide} />}
-      {/* Wendy's faint light, over the scenery only: last, so it lights the trees and ground */}
-      <WendyLight id={id} size={size} />
     </svg>
   );
 }
@@ -341,22 +345,34 @@ function Forest({ size, word, snowy = false }: { size: Size; word?: WordGust; sn
       </g>
       <Campsite wide={!phone} />
       {owl && <FlyingOwl key={owl.startedAt} owl={owl} />}
+      <Glow id="amb-wisp" color="#9FE3FF" />
       <g className="amb-bob">
-        <circle cx={phone ? 74 : 90} cy={phone ? 402 : 420} r={16} fill="#9FE3FF" opacity={0.3} style={{ filter: "blur(8px)" }} />
+        <circle cx={phone ? 74 : 90} cy={phone ? 402 : 420} r={30} fill="url(#amb-wisp)" opacity={0.34} />
         <circle cx={phone ? 74 : 90} cy={phone ? 402 : 420} r={4} fill="#E4F7FF" />
       </g>
+      <Glow id="amb-fly" color="#FFC24D" />
       {flies.map((f, i) => (
-        <circle
-          key={i}
-          className="amb-firefly"
-          cx={f.x}
-          cy={f.y}
-          r={1.8}
-          fill="#FFC24D"
-          style={vars({ "--dx": `${f.dx}px`, "--dy": `${f.dy}px`, "--d": `${f.d}s`, "--delay": `${f.delay}s`, filter: "drop-shadow(0 0 3px #FFC24D)" })}
-        />
+        <g key={i} className="amb-firefly" style={vars({ "--dx": `${f.dx}px`, "--dy": `${f.dy}px`, "--d": `${f.d}s`, "--delay": `${f.delay}s` })}>
+          <circle cx={f.x} cy={f.y} r={7} fill="url(#amb-fly)" opacity={0.6} />
+          <circle cx={f.x} cy={f.y} r={1.8} fill="#FFC24D" />
+        </g>
       ))}
     </g>
+  );
+}
+
+/**
+ * A soft round light. A gradient, not a blur: anything blurred is worked out again every time the
+ * scenery is drawn, which is slow on phones.
+ */
+function Glow({ id, color }: { id: string; color: string }) {
+  return (
+    <radialGradient id={id}>
+      <stop offset="0%" stopColor={color} stopOpacity={1} />
+      <stop offset="35%" stopColor={color} stopOpacity={0.62} />
+      <stop offset="70%" stopColor={color} stopOpacity={0.16} />
+      <stop offset="100%" stopColor={color} stopOpacity={0} />
+    </radialGradient>
   );
 }
 
@@ -515,8 +531,10 @@ function Campsite({ wide }: { wide: boolean }) {
   return (
     <g transform={`translate(${c.x} ${c.y}) scale(${c.scale})`}>
       {/* warm light on the ground and in the air */}
-      <ellipse className="amb-fireglow" cx={0} cy={1} rx={46} ry={9} fill="#FFB35C" opacity={0.16} style={{ filter: "blur(4px)" }} />
-      <circle className="amb-fireglow" cx={0} cy={-10} r={30} fill="#FF9F45" opacity={0.2} style={vars({ filter: "blur(9px)", "--delay": "-0.7s" })} />
+      <Glow id="amb-ground-glow" color="#FFB35C" />
+      <Glow id="amb-air-glow" color="#FF9F45" />
+      <ellipse className="amb-fireglow" cx={0} cy={1} rx={58} ry={17} fill="url(#amb-ground-glow)" opacity={0.16} />
+      <circle className="amb-fireglow" cx={0} cy={-10} r={48} fill="url(#amb-air-glow)" opacity={0.2} style={vars({ "--delay": "-0.7s" })} />
 
       {/* the tent, lit on the side facing the fire */}
       <g>
@@ -640,50 +658,73 @@ const RIBBON_A = "M-40 150 C 60 70, 140 230, 230 140 S 380 90, 440 170 L 440 230
 const RIBBON_SPAN = 480;
 const RIBBON_B = "M-40 300 C 80 240, 170 360, 260 290 S 400 260, 440 320 L 440 360 C 380 310, 300 360, 250 340 S 80 290, -40 350 Z";
 
-function AuroraRibbons({ size }: { size: Size }) {
+/**
+ * The aurora: two blurred ribbons, each drawn once on a layer of its own that the graphics chip
+ * slides and fades. (Blurring them again as they moved was too slow for phones.) It goes behind
+ * the rest of the scenery.
+ */
+export function AuroraRibbons() {
+  const wide = useMedia("(min-width: 768px)");
+  const still = useMedia("(prefers-reduced-motion: reduce)");
+  const { motion } = useSettings();
+  const viewport = useSyncExternalStore(onResize, readViewport, () => "0x0");
+  const [vw, vh] = viewport.split("x").map(Number);
+  if (!vw || !vh) return null;
+  const size = wide ? DESKTOP : PHONE;
+  // The scenery covers the screen from the bottom middle (xMidYMax slice); this lines up with it.
+  const scale = Math.max(vw / size.w, vh / size.h);
+  const kx = (size.w / 390) * scale;
+  const height = 420 * scale;
+  const ribbons = [
+    // Different lengths (17 s and 23 s) so the two ribbons glow out of step.
+    { d: RIBBON_A, seconds: 17, delay: 0, colors: [["#3FE0C5", 0], ["#3FE0C5", 0.8], ["#7C8CFF", 0.7], ["#B07CFF", 0]] as const, stops: [0, 35, 70, 100] },
+    { d: RIBBON_B, seconds: 23, delay: -6, colors: [["#B07CFF", 0], ["#B07CFF", 0.7], ["#5FD0FF", 0]] as const, stops: [0, 50, 100] },
+  ];
   return (
-    <g>
-      <defs>
-        <linearGradient id="amb-ribbon-a" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#3FE0C5" stopOpacity={0} />
-          <stop offset="35%" stopColor="#3FE0C5" stopOpacity={0.8} />
-          <stop offset="70%" stopColor="#7C8CFF" stopOpacity={0.7} />
-          <stop offset="100%" stopColor="#B07CFF" stopOpacity={0} />
-        </linearGradient>
-        <linearGradient id="amb-ribbon-b" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#B07CFF" stopOpacity={0} />
-          <stop offset="50%" stopColor="#B07CFF" stopOpacity={0.7} />
-          <stop offset="100%" stopColor="#5FD0FF" stopOpacity={0} />
-        </linearGradient>
-        <filter id="amb-blur" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation={14} />
-        </filter>
-      </defs>
-      <g transform={`scale(${size.w / 390} 1)`}>
-        {/* Two copies side by side slide slowly right to left and loop, so the aurora drifts across the sky. */}
-        <g className="amb-slide">
-          {[0, RIBBON_SPAN].map((x) => (
-            <g key={x} transform={`translate(${x} 0)`}>
-              <g filter="url(#amb-blur)" opacity={0.55}>
-                {/* Different lengths (17 s and 23 s) so the two ribbons glow out of step. */}
-                <path className="amb-ribbon" style={vars({ "--d": "17s" })} d={RIBBON_A} fill="url(#amb-ribbon-a)" />
-                <path className="amb-ribbon" style={vars({ "--d": "23s", "--delay": "-6s" })} d={RIBBON_B} fill="url(#amb-ribbon-b)" />
-              </g>
-              <path
-                className="amb-ribbon"
-                style={vars({ "--d": "17s" })}
-                d="M10 170 C 110 110, 170 250, 260 160 S 370 130, 390 170"
-                fill="none"
-                stroke="#9FF0E0"
-                strokeOpacity={0.18}
-              />
-            </g>
-          ))}
-        </g>
-      </g>
-    </g>
+    <div className={`absolute inset-0 overflow-hidden ${still || !motion ? "amb-frozen" : ""}`}>
+      {ribbons.map((r, i) => (
+        <div key={i} className="amb-ribbon absolute inset-0" style={vars({ "--d": `${r.seconds}s`, "--delay": `${r.delay}s` })}>
+          {/* Two copies side by side slide slowly right to left and loop, so the aurora drifts across the sky. */}
+          <div
+            className="amb-slide absolute"
+            style={{
+              ...vars({ "--slide": `${-RIBBON_SPAN * kx}px` }),
+              left: (vw - size.w * scale) / 2 - 40 * kx,
+              top: vh - size.h * scale,
+              width: (RIBBON_SPAN * 2 + 40) * kx,
+              height,
+            }}
+          >
+            <svg viewBox={`-40 0 ${RIBBON_SPAN * 2 + 40} 420`} preserveAspectRatio="none" className="h-full w-full">
+              <defs>
+                <linearGradient id={`amb-ribbon-${i}`} x1="0" y1="0" x2="1" y2="0">
+                  {r.colors.map(([color, opacity], k) => (
+                    <stop key={k} offset={`${r.stops[k]}%`} stopColor={color} stopOpacity={opacity} />
+                  ))}
+                </linearGradient>
+                <filter id={`amb-blur-${i}`} x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation={14} />
+                </filter>
+              </defs>
+              {[0, RIBBON_SPAN].map((x) => (
+                <g key={x} transform={`translate(${x} 0)`}>
+                  <path d={r.d} fill={`url(#amb-ribbon-${i})`} filter={`url(#amb-blur-${i})`} opacity={0.55} />
+                  {i === 0 && <path d="M10 170 C 110 110, 170 250, 260 160 S 370 130, 390 170" fill="none" stroke="#9FF0E0" strokeOpacity={0.18} />}
+                </g>
+              ))}
+            </svg>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
+
+function onResize(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
+const readViewport = () => `${window.innerWidth}x${window.innerHeight}`;
 
 /* --------------------------------------------------------------- tapestry */
 
@@ -1353,9 +1394,10 @@ function Tuft({ x, h }: { x: number; h: number }) {
 function LitWindows({ wide }: { wide: boolean }) {
   return (
     <g>
+      <Glow id="amb-window" color="#FFC86B" />
       {WINDOWS[wide ? "desktop" : "phone"].map(([x, y, w, h], i) => (
         <g key={i} className="amb-candle" style={vars({ "--d": `${2.6 + (i % 3) * 0.7}s`, "--delay": `${-i * 0.9}s` })}>
-          <circle cx={x + w / 2} cy={y + h / 2} r={wide ? 9 : 7} fill="#FFC86B" opacity={0.28} style={{ filter: "blur(3px)" }} />
+          <circle cx={x + w / 2} cy={y + h / 2} r={wide ? 15 : 12} fill="url(#amb-window)" opacity={0.4} />
           <rect x={x} y={y} width={w} height={h} rx={1} fill="#FFE2A0" />
         </g>
       ))}
@@ -1411,8 +1453,10 @@ function useSpawner<T>(
   });
   const [g0, g1] = gap;
   const [f0, f1] = firstGap;
+  const frozen = useContext(Frozen);
 
   useEffect(() => {
+    if (frozen) return;
     let alive = true;
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const later = (ms: number, run: () => void) => {
@@ -1437,7 +1481,7 @@ function useSpawner<T>(
       // Their removal timers are gone, so clear them out now rather than leave them stuck.
       setItems([]);
     };
-  }, [g0, g1, f0, f1]);
+  }, [g0, g1, f0, f1, frozen]);
 
   return items;
 }

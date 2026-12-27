@@ -54,7 +54,8 @@ export function playComboEffects(combo: number, { layer, sky, stage, counter, le
   const scale = c.h / 54;
 
   // Sparks, from the counter's edge
-  const sparks = 8 + n * 2;
+  const light = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+  const sparks = Math.round((8 + n * 2) * (light ? 0.6 : 1));
   for (let i = 0; i < sparks; i++) {
     const angle = (i / sparks) * Math.PI * 2 + Math.random() * 0.3;
     const reach = between(16, 30 + n * 6) * scale;
@@ -126,7 +127,7 @@ export function playComboEffects(combo: number, { layer, sky, stage, counter, le
 
   if (n >= EMBERS_FROM) {
     const { innerWidth: w, innerHeight: h } = window;
-    for (let i = 0; i < 32; i++) {
+    for (let i = 0; i < (light ? 16 : 32); i++) {
       const size = between(4, 10);
       fly(
         sky,

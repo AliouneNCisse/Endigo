@@ -1,9 +1,12 @@
 "use client";
 
-import { useId, useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { memo, useEffect, useId, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
-import { DEFAULT_SPOT, getWendySpot, subscribeWendy, wendyCenter } from "@/lib/wendy";
-import { CAMPFIRE, RIDGE, makeForest, type Size } from "./sky";
+import { DEFAULT_SPOT, getWendySpot, subscribeWendy, wendyCenter, type WendySpot } from "@/lib/wendy";
+import { CAMPFIRE, DESKTOP, PHONE, RIDGE, makeForest, type Size } from "./sky";
+import { useMedia } from "./useMedia";
+import { useSettings } from "./useSettings";
+import { LIGHT_DEVICE } from "./useSteppedScenery";
 
 /** How far Wendy's light reaches on screen (px, radius). */
 const LIGHT_RADIUS = 140;
@@ -14,10 +17,36 @@ const LIGHT_RADIUS = 140;
  * little hidden things painted into the scene: hoofprints, glowing mushrooms, a carved rune,
  * shy eyes, crystals, an old spiral fossil, an X marking a secret spot.
  *
- * Drawn inside the background's SVG (same viewBox), on top of the moving scenery.
+ * Its own layer on top of the moving scenery, with the same viewBox. The masks that keep it on
+ * the scenery are slow to draw, so on phones it goes dark while she moves and comes back, without
+ * its gentle breathing, once she's there.
  */
-export function WendyLight({ id, size }: { id: BackgroundId; size: Size }) {
+export function WendyGlow({ id }: { id: BackgroundId }) {
+  const wide = useMedia("(min-width: 768px)");
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const light = useMedia(LIGHT_DEVICE);
+  const { motion } = useSettings();
   const spot = useSyncExternalStore(subscribeWendy, getWendySpot, () => DEFAULT_SPOT);
+  const [rested, setRested] = useState(spot);
+  useEffect(() => {
+    const timer = setTimeout(() => setRested(spot), 180);
+    return () => clearTimeout(timer);
+  }, [spot]);
+  if (reduced || !motion) return null;
+  const size = wide ? DESKTOP : PHONE;
+  return (
+    <svg
+      viewBox={`0 0 ${size.w} ${size.h}`}
+      preserveAspectRatio="xMidYMax slice"
+      className={`absolute inset-0 h-full w-full transition-opacity duration-300 will-change-[opacity] ${light ? "wl-calm" : ""}`}
+      style={{ opacity: light && rested !== spot ? 0 : 1 }}
+    >
+      <WendyLight id={id} size={size} spot={light ? rested : spot} />
+    </svg>
+  );
+}
+
+const WendyLight = memo(function WendyLight({ id, size, spot }: { id: BackgroundId; size: Size; spot: WendySpot }) {
   const viewport = useSyncExternalStore(subscribeResize, readViewport, () => "0x0");
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const ground = useMemo(() => groundShapes(id, size, uid), [id, size, uid]);
@@ -74,7 +103,7 @@ export function WendyLight({ id, size }: { id: BackgroundId; size: Size }) {
       </g>
     </g>
   );
-}
+});
 
 /* ---------------------------------------------------------------- viewport */
 

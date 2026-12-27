@@ -135,6 +135,10 @@ export function friendlyError(error: { code?: string; message?: string; status?:
   }
   // The database refused the new profile: usually someone took the username a moment ago.
   if (/database error saving new user/i.test(error.message ?? "")) return "That username isn't available. Pick another";
+  // Supabase couldn't hand the email to the mail service (its SMTP settings, or the day's limit).
+  if (/sending .*(email|mail)/i.test(error.message ?? "")) return "We couldn't send the confirmation email. Please try again later";
+  // It answered, so it isn't the player's connection.
+  if (error.status) return "Something went wrong on our side. Please try again in a moment";
   return "Something went wrong. Check your connection and try again";
 }
 

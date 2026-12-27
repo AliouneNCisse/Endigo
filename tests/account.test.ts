@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { ALLOWED, ANYWHERE, CODES, WHOLE_WORD } from "../lib/nameFilter";
 import { friendlyError } from "../lib/account";
-import { emailProblem, passwordProblem, usernameProblem, oldEnough } from "../lib/accountRules";
+import { emailProblem, passwordProblem, usernameProblem, oldEnough, realBirthday } from "../lib/accountRules";
 import { toStats, type GameResult } from "../lib/results";
 import { gamesFor, newest } from "../lib/waitingGames";
 import { matchResult } from "../features/match/matchResult";
@@ -101,13 +101,30 @@ describe("saving games", () => {
 });
 
 describe("the age check", () => {
-  it("needs a 13th birthday that's certainly passed", () => {
+  it("lets players in from their 13th birthday", () => {
+    const now = new Date(2026, 11, 26, 9);
+    expect(oldEnough(2013, 12, 26, now)).toBe(true); // today
+    expect(oldEnough(2013, 12, 27, now)).toBe(false); // tomorrow
+    expect(oldEnough(1980, 6, 1, now)).toBe(true);
+    expect(oldEnough(2026, 12, 1, now)).toBe(false);
+    // Born on February 29: 13 on March 1 in a year without one
+    expect(oldEnough(2012, 2, 29, new Date(2025, 1, 28, 12))).toBe(false);
+    expect(oldEnough(2012, 2, 29, new Date(2025, 2, 1))).toBe(true);
+  });
+
+  it("only takes dates that exist", () => {
     const now = new Date(2026, 11, 26);
-    expect(oldEnough(2013, 11, now)).toBe(true);
-    expect(oldEnough(2013, 12, now)).toBe(false); // could still be 12
-    expect(oldEnough(2014, 1, now)).toBe(false);
-    expect(oldEnough(1980, 6, now)).toBe(true);
-    expect(oldEnough(2026, 12, now)).toBe(false);
-    expect(oldEnough(2013, 12, new Date(2027, 0, 1))).toBe(true);
+    expect(realBirthday(2012, 2, 29, now)).toBe(true);
+    expect(realBirthday(2013, 2, 29, now)).toBe(false);
+    expect(realBirthday(2000, 4, 31, now)).toBe(false);
+    expect(realBirthday(2026, 12, 27, now)).toBe(false);
+  });
+});
+
+describe("sign-up problems", () => {
+  it("only blames the connection when nothing answered", () => {
+    expect(friendlyError({ code: "unexpected_failure", status: 500, message: "Error sending confirmation email" })).toMatch(/couldn't send the confirmation email/);
+    expect(friendlyError({ status: 500, message: "boom" })).toMatch(/on our side/);
+    expect(friendlyError({})).toMatch(/connection/);
   });
 });

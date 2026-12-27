@@ -102,7 +102,7 @@ export default function Privacy() {
 
         <Section title="Children">
           <p>
-            You must be {MIN_AGE} or older to make an account. We ask for your birth month and year when you sign up, check it in your
+            You must be {MIN_AGE} or older to make an account. We ask for your date of birth when you sign up, check it in your
             browser, and don&apos;t keep it. If you&apos;re too young, your browser only remembers that until you close the page. Younger
             players can play without an account.
           </p>

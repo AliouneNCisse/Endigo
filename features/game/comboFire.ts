@@ -10,6 +10,9 @@ export const litFor = (combo: number) => LIT[Math.min(4, Math.max(0, combo - 5))
 /** How tall it burns, from 9 words on. */
 export const sizeFor = (combo: number) => 0.18 + Math.max(0, Math.min(combo, COMBO_FULL) - 9) * 0.0745;
 
+/** Phones draw the fire 30 times a second and a little softer: it looks the same at that size, for a quarter of the work. */
+const LIGHT = "(max-width: 767px), (pointer: coarse)";
+
 /** The counter's height (px) the fire was drawn for; it's scaled to match the real one. */
 const DRAWN_FOR = 54;
 /** Room around the counter for the flames, in the fire's own units. */
@@ -97,8 +100,13 @@ export function startComboFire(canvas: HTMLCanvasElement): ComboFire | null {
   let frame = 0;
   let last = 0;
   const born = performance.now();
+  const light = window.matchMedia(LIGHT).matches;
 
   const draw = (now: number) => {
+    if (light && now - last < 30) {
+      frame = requestAnimationFrame(draw);
+      return;
+    }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const wantLit = litFor(target);
@@ -129,7 +137,7 @@ export function startComboFire(canvas: HTMLCanvasElement): ComboFire | null {
         const w = box.w / scale;
         const wide = w + SIDE * 2;
         const tall = DRAWN_FOR + ABOVE + BELOW;
-        const sharpness = Math.min(1.5, window.devicePixelRatio || 1) * scale;
+        const sharpness = Math.min(light ? 1 : 1.5, window.devicePixelRatio || 1) * scale;
         canvas.style.left = `${box.x - SIDE * scale}px`;
         canvas.style.top = `${box.y - ABOVE * scale}px`;
         canvas.style.width = `${wide * scale}px`;

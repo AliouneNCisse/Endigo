@@ -3,6 +3,7 @@
  * Callers check the player's sound settings before playing.
  */
 import type { Tier } from "@/lib/scoring";
+import { getSettings } from "@/lib/settings";
 
 let ctx: AudioContext | null = null;
 
@@ -13,8 +14,30 @@ function audio(): AudioContext | null {
     if (!Ctor) return null;
     ctx = new Ctor();
   }
-  if (ctx.state === "suspended") void ctx.resume();
+  // iPhones also say "interrupted", after a call or when the game was in the background.
+  if (ctx.state !== "running" && ctx.state !== "closed") ctx.resume().catch(() => {});
   return ctx;
+}
+
+/**
+ * Phones only let a page make sound once it has started during a tap, and the game's sounds play
+ * a moment after one, so iPhones kept them all silent. This starts the sound during the first
+ * tap or key press, and again whenever the phone has stopped it. Returns a function to stop.
+ */
+export function wakeSoundOnTap(): () => void {
+  const wake = () => {
+    if (!getSettings().sound || ctx?.state === "running") return;
+    const a = audio();
+    if (!a) return;
+    // Playing something, even silence, is what unlocks it on iPhones.
+    const silence = a.createBufferSource();
+    silence.buffer = a.createBuffer(1, 1, a.sampleRate);
+    silence.connect(a.destination);
+    silence.start();
+  };
+  const events = ["touchend", "click", "keydown"] as const;
+  events.forEach((e) => document.addEventListener(e, wake, { capture: true, passive: true }));
+  return () => events.forEach((e) => document.removeEventListener(e, wake, { capture: true }));
 }
 
 /** One soft note: a quick rise, then a gentle fade. */

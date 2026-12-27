@@ -51,11 +51,13 @@ export function passwordProblem(password: string): string | null {
 /** Younger players can play everything, but can't make an account (see app/privacy/page.tsx). */
 export const MIN_AGE = 13;
 
-/**
- * Old enough for an account? With only the month and year, someone whose birthday is this month
- * might still be 12, so they wait until the month is over.
- */
-export function oldEnough(birthYear: number, birthMonth: number, now: Date): boolean {
-  const months = (now.getFullYear() - birthYear) * 12 + (now.getMonth() + 1 - birthMonth);
-  return months > MIN_AGE * 12;
+/** Is this a real date that has already happened? (Not February 30, and not next week.) */
+export function realBirthday(year: number, month: number, day: number, now: Date): boolean {
+  const born = new Date(year, month - 1, day);
+  return born.getFullYear() === year && born.getMonth() === month - 1 && born.getDate() === day && born <= now;
+}
+
+/** Old enough for an account? From the morning of their 13th birthday. */
+export function oldEnough(year: number, month: number, day: number, now: Date): boolean {
+  return new Date(year + MIN_AGE, month - 1, day) <= now;
 }
