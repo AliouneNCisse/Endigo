@@ -205,6 +205,9 @@ function Lobby({ me, holiday }: { me: { id: string; name: string }; holiday: boo
               <Link href="/" className="mt-3 text-sm text-muted underline-offset-4 hover:underline">
                 Back to the Daily Challenge
               </Link>
+              <Link href="/privacy" className="mt-1 px-3 py-1 text-xs text-muted underline-offset-4 hover:underline">
+                Privacy
+              </Link>
             </>
           ) : status.stage === "queue" ? (
             <div className="mt-10 flex flex-col items-center gap-4">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WORD_SECONDS } from "@/lib/gameLength";
 import { revealMsFor } from "@/lib/settings";
 import { WENDY_HOME_ATTR } from "@/lib/wendy";
@@ -93,6 +94,10 @@ export function StartScreen({ puzzleNumber, onStart, campfire = false }: Props) 
         <p className="mt-2 text-xs text-muted">
           You&apos;ll get {revealMsFor(settings) / 1000} seconds to read the category and word. After that the clock never stops, even if you refresh
           <span className="hidden md:inline"> · or press Enter</span>
+          {" · "}
+          <Link href="/privacy" className="underline underline-offset-4 hover:text-paper">
+            Privacy
+          </Link>
         </p>
       </div>
     </main>

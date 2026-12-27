@@ -59,6 +59,16 @@ export function setPlayerName(name: string): void {
   window.dispatchEvent(new Event(EVENT));
 }
 
+/** Back to a guest name, on this device too. */
+export function forgetPlayerName(): void {
+  setPlayerName(guestName());
+  try {
+    window.localStorage.removeItem(NAME_KEY);
+  } catch {
+    // Storage blocked: it was never kept.
+  }
+}
+
 export function subscribePlayer(onChange: () => void): () => void {
   window.addEventListener(EVENT, onChange);
   return () => window.removeEventListener(EVENT, onChange);

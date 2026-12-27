@@ -154,6 +154,19 @@ language sql stable security invoker set search_path = '' as $$
   group by g.mode;
 $$;
 
+-- ---------------------------------------------------------- deleting an account
+-- A player can delete their own account and nobody else's: it takes no name or id, only whoever
+-- is logged in. Their profile and saved games go with it (on delete cascade).
+create or replace function public.delete_my_account() returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Not logged in';
+  end if;
+  delete from auth.users where id = (select auth.uid());
+end;
+$$;
+
 -- ------------------------------------------------------------- who may do what
 revoke all on public.profiles, public.game_results from anon, authenticated;
 grant select on public.profiles to authenticated;
@@ -161,6 +174,6 @@ grant select on public.game_results to authenticated;
 grant insert (mode, game_key, score, category, place, words) on public.game_results to authenticated;
 
 revoke execute on function public.handle_new_user(), public.username_allowed(text), public.username_reserved(text) from public, anon, authenticated;
-revoke execute on function public.username_available(text), public.my_stats() from public, anon, authenticated;
+revoke execute on function public.username_available(text), public.my_stats(), public.delete_my_account() from public, anon, authenticated;
 grant execute on function public.username_available(text) to anon, authenticated;
-grant execute on function public.my_stats() to authenticated;
+grant execute on function public.my_stats(), public.delete_my_account() to authenticated;

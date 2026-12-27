@@ -9,8 +9,9 @@
  * game works as before.
  */
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { setPlayerName } from "./player";
-import { holdGuestGames } from "./waitingGames";
+import { SUPPORT_EMAIL } from "./contact";
+import { forgetPlayerName, setPlayerName } from "./player";
+import { forgetGames, holdGuestGames } from "./waitingGames";
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -25,9 +26,11 @@ export type Account = {
   recovering: boolean;
   /** The email link that was opened didn't work (too old, or already used). */
   linkProblem: boolean;
+  /** Their account was deleted a moment ago. */
+  deleted: boolean;
 };
 
-const LOGGED_OUT: Account = { status: "out", userId: null, email: null, username: null, recovering: false, linkProblem: false };
+const LOGGED_OUT: Account = { status: "out", userId: null, email: null, username: null, recovering: false, linkProblem: false, deleted: false };
 const OFF: Account = { ...LOGGED_OUT, status: "off" };
 export const LOADING: Account = { ...LOGGED_OUT, status: "loading" };
 
@@ -69,6 +72,7 @@ export function client(): Promise<SupabaseClient> {
         username: same ? account.username : nameIn(session.user),
         recovering,
         linkProblem: false,
+        deleted: false,
       });
       // Supabase asks not to call it again from inside this callback, so wait a beat.
       if (!same) setTimeout(() => void loadUsername(supabase, session.user), 0);
@@ -123,6 +127,8 @@ export function friendlyError(error: { code?: string; message?: string; status?:
     case "over_email_send_rate_limit":
     case "over_request_rate_limit":
       return "Too many tries. Wait a few minutes and try again";
+    case "PGRST202": // the database doesn't have delete_my_account yet
+      return `That didn't work. Write to ${SUPPORT_EMAIL} and we'll delete it for you`;
     case "session_not_found":
     case "session_expired":
       return "That took too long. Ask for a new reset email";
@@ -161,6 +167,24 @@ export const logIn = (email: string, password: string): Result => attempt((s) =>
 
 /** Logs out on this device only. */
 export const logOut = (): Result => attempt((s) => s.auth.signOut({ scope: "local" }));
+
+/**
+ * Deletes the account, its username and every saved game, for good. Asks for the password again,
+ * in case someone else is using a device that was left logged in.
+ */
+export async function deleteAccount(password: string): Result {
+  const { email, userId } = account;
+  if (!email || !userId) return friendlyError({});
+  const wrong = await logIn(email, password);
+  if (wrong) return wrong === friendlyError({ code: "invalid_credentials" }) ? "That's not your password" : wrong;
+  const problem = await attempt((s) => s.rpc("delete_my_account").then(({ error }) => ({ error })) as Promise<{ error: { code?: string; message?: string } | null }>);
+  if (problem) return problem;
+  forgetGames(userId);
+  forgetPlayerName();
+  await logOut();
+  update({ ...LOGGED_OUT, deleted: true });
+  return null;
+}
 
 export const sendPasswordReset = (email: string): Result =>
   attempt((s) => s.auth.resetPasswordForEmail(email, { redirectTo: accountPage() }));

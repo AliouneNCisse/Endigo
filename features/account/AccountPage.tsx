@@ -7,6 +7,7 @@ import { Background } from "@/shared/Background";
 import { SettingsButtons } from "@/shared/SettingsMenu";
 import { useAccount } from "@/shared/useAccount";
 import { DAILY_BACKGROUND } from "@/lib/backgrounds";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 import { holidayFor } from "@/lib/season";
 import { ForgotForm, LogInForm, NewPasswordForm, SignUpForm } from "./forms";
 import { Profile } from "./Profile";
@@ -49,14 +50,23 @@ export default function AccountPage() {
         ) : account.status === "in" ? (
           <Profile username={account.username} email={account.email} />
         ) : (
-          <LoggedOut linkProblem={account.linkProblem} />
+          <LoggedOut linkProblem={account.linkProblem} deleted={account.deleted} />
         )}
+        <p className="mt-auto pt-10 text-center text-sm text-muted">
+          <Link href="/privacy" className="underline-offset-4 hover:text-paper hover:underline">
+            Privacy policy
+          </Link>
+          {" · "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="underline-offset-4 hover:text-paper hover:underline">
+            {SUPPORT_EMAIL}
+          </a>
+        </p>
       </main>
     </>
   );
 }
 
-function LoggedOut({ linkProblem }: { linkProblem: boolean }) {
+function LoggedOut({ linkProblem, deleted }: { linkProblem: boolean; deleted: boolean }) {
   // /account?view=signup opens on the sign-up form.
   const asked = useSearchParams().get("view");
   const [view, setView] = useState<"login" | "signup" | "forgot">(asked === "signup" ? "signup" : "login");
@@ -68,6 +78,11 @@ function LoggedOut({ linkProblem }: { linkProblem: boolean }) {
       {linkProblem && (
         <p role="alert" className="rounded-xl border border-[#FF8A8A]/60 px-4 py-3 text-sm text-[#FFB3B3]">
           That email link is too old or was already used. Log in, or ask for a new one.
+        </p>
+      )}
+      {deleted && (
+        <p role="status" className="rounded-xl border border-line px-4 py-3 text-sm text-soft">
+          Your account and everything saved with it have been deleted.
         </p>
       )}
       {view !== "forgot" && (
