@@ -30,4 +30,5 @@ npm run party:deploy
 ```
 
 Wrangler prints the address, like `endigo-match.<your-account>.workers.dev`. In Vercel, add the environment variable
-`NEXT_PUBLIC_PARTY_HOST` = that host (no `https://`), then redeploy the site.
+`NEXT_PUBLIC_PARTY_HOST` = that host (no `https://`) and `NEXT_PUBLIC_ROUND_TABLE_LIVE` = `1`, then redeploy the site.
+Without the second one, Round Table stays in practice mode against bots.
