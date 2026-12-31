@@ -1,0 +1,202 @@
+ACCORDION: Box squeezed in and out to push air past reeds, with keys or buttons.
+ALPHORN: Very long wooden horn played in the Alps.
+ANGKLUNG: Indonesian instrument of bamboo tubes that ring when shaken.
+ARMONICA: Set of spinning glass bowls played with wet fingers, invented by Benjamin Franklin.
+AULOS: Double pipe with reeds from ancient Greece.
+AUTOHARP: Zither with bars that press the strings to make chords.
+BAGLAMA: Long-necked lute from Turkey.
+BAGPIPES: Pipes sounded by squeezing air from a bag, famous in Scotland.
+BALAFON: West African xylophone with gourds beneath the bars.
+BALALAIKA: Russian string instrument with a triangular body.
+BANDONEON: Square concertina used to play tango.
+BANDURA: Ukrainian instrument with many strings, between a lute and a zither.
+BANDURRIA: Small Spanish instrument like a mandolin.
+BANJO: String instrument with a round, drum-like body.
+BANJOLELE: Small banjo tuned like a ukulele.
+BANSURI: Bamboo flute from India.
+BARBAT: Ancient Persian lute.
+BARYTON: Old bowed instrument with extra strings that hum along.
+BASS: The largest, deepest string instrument, or a deep-sounding guitar.
+BASSOON: Long, deep woodwind instrument with a double reed.
+BATA: Double-headed drum of the Yoruba people of West Africa.
+BELL: Hollow metal cup that rings when struck.
+BERIMBAU: Brazilian bow with one string and a gourd, played for capoeira.
+BIWA: Short-necked Japanese lute.
+BODHRAN: Irish frame drum played with a short stick.
+BOMBARDE: Loud double-reed pipe from Brittany.
+BONGO: One of a pair of small joined drums played with the hands.
+BOUZOUKI: Long-necked Greek string instrument.
+BUGLE: Simple brass horn used for army signals.
+BULLROARER: Flat piece of wood that roars when whirled on a cord.
+CABASA: Shaker with loops of steel beads around a cylinder.
+CAJON: Wooden box that the player sits on and drums with the hands.
+CALLIOPE: Loud organ of steam whistles, heard at fairs and on riverboats.
+CARILLON: Set of large bells in a tower, played from a keyboard.
+CARNYX: Tall war trumpet of the ancient Celts with an animal's head.
+CASTANETS: Pair of small shells clicked together in the hand by Spanish dancers.
+CAVAQUINHO: Small four-stringed guitar from Portugal and Brazil.
+CELESTA: Small keyboard whose hammers strike metal plates to make bell-like notes.
+CELLO: Large string instrument held between the knees and played with a bow.
+CHALUMEAU: Early woodwind that led to the clarinet.
+CHARANGO: Small guitar from the Andes, once made from an armadillo shell.
+CHIME: Set of tuned bells or metal tubes.
+CIMBALOM: Large Hungarian dulcimer struck with small hammers.
+CITHARA: Large lyre played by musicians in ancient Greece.
+CITTERN: Flat-backed string instrument of the Renaissance.
+CLARINET: Woodwind instrument with a single reed.
+CLARION: Old trumpet with a high, clear sound.
+CLAVES: Pair of short wooden sticks struck together in Latin music.
+CLAVICHORD: Small, quiet keyboard instrument from before the piano.
+CLAVIER: Any stringed keyboard instrument, such as a harpsichord.
+CLAVINET: Electric keyboard with a funky, guitar-like sound.
+CONCERTINA: Small six-sided squeezebox with buttons at both ends.
+CONGA: Tall, narrow Cuban drum played with the hands.
+CONTRABASS: Another name for the double bass.
+CONTRABASSOON: Extra-large bassoon that plays the orchestra's lowest notes.
+CORNAMUSE: Old reed pipe or bagpipe.
+CORNET: Brass instrument like a short, mellow trumpet.
+CORNETT: Curved wooden horn with finger holes from the Renaissance.
+COWBELL: Metal bell without a clapper, struck with a stick.
+CRUMHORN: Renaissance reed pipe shaped like a walking stick.
+CUATRO: Small guitar from Venezuela and Puerto Rico.
+CUICA: Brazilian drum that squeaks when a stick inside it is rubbed.
+CYMBAL: Round metal plate that crashes when struck.
+DARBUKA: Goblet-shaped hand drum of the Middle East.
+DHOL: Large double-headed drum from India.
+DIDGERIDOO: Long wooden wind instrument of Aboriginal Australians that makes a low drone.
+DIZI: Chinese bamboo flute with a buzzing sound.
+DJEMBE: Goblet-shaped West African drum played with the hands.
+DOBRO: Guitar with a metal cone inside that makes it louder.
+DRUM: Hollow instrument with a stretched skin, played by hitting it.
+DUDUK: Armenian double-reed pipe with a soft, sad sound.
+DULCIAN: Renaissance ancestor of the bassoon.
+DULCIMER: Flat instrument with strings that are struck or plucked.
+DUTAR: Two-stringed, long-necked lute from Central Asia.
+EKTARA: One-stringed instrument from South Asia.
+ERHU: Chinese fiddle with two strings.
+ESRAJ: Bowed string instrument from India.
+EUPHONIUM: Brass instrument like a small tuba with a warm sound.
+FIDDLE: Another name for a violin, especially in folk music.
+FIFE: Small, high flute played in marching bands.
+FLAGEOLET: Small flute blown from the end, like a recorder.
+FLUGELHORN: Brass instrument like a trumpet with a softer sound.
+FLUTE: Wind instrument held sideways and played by blowing across a hole.
+FORTEPIANO: The early piano that Mozart played.
+GITTERN: Small medieval instrument, an ancestor of the guitar.
+GLOCKENSPIEL: Set of metal bars struck with small mallets.
+GONG: Large metal disk that booms when struck.
+GUIRO: Notched gourd scraped with a stick in Latin music.
+GUITAR: String instrument, usually with six strings, that is strummed or plucked.
+GUITARRON: Very large, deep guitar used in mariachi bands.
+GUQIN: Ancient Chinese zither with seven strings.
+GUZHENG: Large Chinese zither with movable bridges.
+HANDBELL: Small bell with a handle, rung by hand.
+HARMONICA: Small instrument played by blowing in and out through its holes.
+HARMONIUM: Small organ pumped with the feet or hand.
+HARP: Tall instrument with many strings, plucked with the fingers.
+HARPSICHORD: Keyboard instrument that plucks its strings, popular before the piano.
+HECKELPHONE: Deep-sounding relative of the oboe.
+HELICON: Tuba that wraps around the player's body.
+HORN: Wind instrument made of coiled tube, or once of an animal's horn.
+KALIMBA: African instrument of metal strips plucked with the thumbs.
+KANTELE: Finnish zither.
+KAZOO: Small tube that buzzes when you hum into it.
+KEYBOARD: Electronic instrument with keys like a piano's.
+KEYTAR: Keyboard worn on a strap and held like a guitar.
+KORA: West African harp-lute with 21 strings, made from a large gourd.
+KOTO: Long Japanese zither with 13 strings.
+LUTE: Pear-shaped string instrument popular in the Renaissance.
+LYRA: Small bowed instrument from Greece.
+LYRE: Small U-shaped harp from ancient Greece.
+MANDOCELLO: Large, deep mandolin.
+MANDOLA: Mandolin with a lower sound.
+MANDOLIN: Small instrument with pairs of strings, played with a pick.
+MARACAS: Pair of rattles filled with beans or beads.
+MARIMBA: Large wooden xylophone with tubes under the bars.
+MBIRA: Instrument from Zimbabwe with metal strips plucked by the thumbs.
+MELLOPHONE: Brass instrument that plays the horn part in marching bands.
+MELLOTRON: Keyboard from the 1960s that plays recorded tapes.
+MELODEON: Small accordion or reed organ.
+MELODICA: Small keyboard that you blow into.
+MRIDANGAM: Double-headed drum from South India.
+NAGARA: Drum from Azerbaijan, played with the hands or sticks.
+NEY: Ancient end-blown flute of the Middle East.
+NYCKELHARPA: Swedish fiddle with keys.
+OBOE: Slim woodwind instrument with a double reed.
+OCARINA: Small egg-shaped wind instrument with finger holes.
+OPHICLEIDE: Large brass instrument with keys that came before the tuba.
+ORGAN: Large keyboard instrument that sounds air through pipes.
+OUD: Pear-shaped lute of the Middle East.
+PANDEIRO: Brazilian tambourine.
+PANPIPES: Row of joined pipes of different lengths, blown across the top.
+PENNYWHISTLE: Cheap, simple metal flute with six holes.
+PIANO: Large keyboard instrument whose hammers strike strings.
+PIANOLA: Piano that plays itself from a paper roll.
+PICCOLO: Half-size flute, the highest instrument in the orchestra.
+PIPA: Pear-shaped Chinese lute with four strings.
+PSALTERY: Medieval instrument with strings plucked over a flat board.
+PUNGI: Gourd pipe played by snake charmers.
+QANUN: Large zither of the Middle East.
+QUENA: Flute from the Andes.
+RATTLE: Hollow object with loose bits inside that sound when shaken.
+REBAB: Bowed string instrument from the Middle East, one of the oldest.
+REBEC: Medieval bowed instrument, an ancestor of the violin.
+RECORDER: Simple wooden or plastic flute that many children learn first.
+SACKBUT: Early trombone.
+SANTOOR: Hammered dulcimer from Kashmir.
+SARANGI: Bowed instrument from India said to sound like a voice.
+SAROD: Deep-sounding lute from North India.
+SAXHORN: One of a family of brass band instruments invented by Adolphe Sax.
+SAXOPHONE: Curved brass instrument with a single reed, common in jazz.
+SERPENT: Old bass wind instrument shaped like a snake.
+SHAKER: Container of beads or seeds shaken in rhythm.
+SHAKUHACHI: Japanese bamboo flute once played by monks.
+SHAMISEN: Japanese instrument with three strings, played with a large pick.
+SHAWM: Loud medieval ancestor of the oboe.
+SHEHNAI: Indian double-reed pipe played at weddings.
+SHENG: Chinese mouth organ made of upright bamboo pipes.
+SHOFAR: Ram's horn blown on Jewish holidays.
+SITAR: Long-necked Indian instrument with many humming strings.
+SNARE: Drum with wires underneath that make a sharp rattle.
+SOUSAPHONE: Large tuba for marching bands that wraps around the player.
+SPINET: Small harpsichord or upright piano.
+SPOONS: Pair of ordinary spoons clicked together in rhythm.
+STEELPAN: Tuned drum from Trinidad, first made from oil barrels.
+SUONA: Loud Chinese horn with a double reed.
+SURDO: Big, deep drum that keeps the beat in samba.
+SYNTHESIZER: Electronic instrument that can create almost any sound.
+TABLA: Pair of small hand drums from India.
+TABOR: Small drum played with one hand while the other plays a pipe.
+TAIKO: Large Japanese drum.
+TAMBOUR: Drum.
+TAMBOURINE: Small frame drum with jingling metal disks.
+TAMBURA: Long-necked string instrument that plays a steady drone in Indian music.
+THEORBO: Very long-necked bass lute.
+THEREMIN: Electronic instrument played without touching it, by moving the hands in the air.
+TIMBALES: Pair of shallow metal drums used in Latin music.
+TIMBREL: Ancient tambourine.
+TIMPANI: Large, tuned kettledrums used in orchestras.
+TOMTOM: Medium-sized drum in a drum kit.
+TRIANGLE: Bent metal rod that rings when struck.
+TROMBONE: Brass instrument with a long slide to change notes.
+TRUMPET: Bright-sounding brass instrument with three valves.
+TUBA: The largest and lowest brass instrument.
+UKULELE: Small four-stringed guitar from Hawaii.
+VEENA: Large, ancient string instrument from South India.
+VIBRAPHONE: Metal-barred instrument whose notes shimmer with an electric motor.
+VIBRASLAP: Bent rod with a box of rattling pins, struck for a buzzing sound.
+VIELLE: Medieval fiddle.
+VIHUELA: Spanish guitar-like instrument of the 1500s, or a small mariachi guitar.
+VIOL: Bowed instrument with frets, held between the knees.
+VIOLA: String instrument slightly larger and deeper than a violin.
+VIOLIN: Small string instrument held under the chin and played with a bow.
+VIOLONE: Large bass viol, an ancestor of the double bass.
+VIRGINAL: Small, box-shaped harpsichord.
+VUVUZELA: Loud plastic horn blown by South African soccer fans.
+WASHBOARD: Ridged board for scrubbing clothes, scraped to make rhythm.
+WHISTLE: Small tube that makes a high, clear sound when blown.
+WOODBLOCK: Hollow block of wood struck with a stick.
+XYLOPHONE: Row of wooden bars struck with mallets.
+XYLORIMBA: Instrument that joins the ranges of the xylophone and marimba.
+ZITHER: Flat box with many strings, laid down and plucked.
+ZURNA: Loud double-reed horn from Turkey and nearby countries.

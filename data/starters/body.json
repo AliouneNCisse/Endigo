@@ -25,7 +25,7 @@
   },
   "BRAIN": {
     "partOfSpeech": "noun",
-    "definition": "The organ inside the skull that controls thought, movement and memory.",
+    "definition": "Organ in the head that controls the body and thinks.",
     "pronunciation": {
       "syllables": [
         "breyn"
@@ -36,7 +36,7 @@
   },
   "CALF": {
     "partOfSpeech": "noun",
-    "definition": "The fleshy back of the leg below the knee.",
+    "definition": "Muscle at the back of the lower leg.",
     "pronunciation": {
       "syllables": [
         "kaf"
@@ -130,7 +130,7 @@
   },
   "HAMSTRING": {
     "partOfSpeech": "noun",
-    "definition": "One of the tendons at the back of the knee and thigh.",
+    "definition": "Tendon or muscle at the back of the thigh.",
     "pronunciation": {
       "syllables": [
         "ham",
@@ -187,7 +187,7 @@
   },
   "MOUTH": {
     "partOfSpeech": "noun",
-    "definition": "The opening in the face used for eating and speaking.",
+    "definition": "Opening in the face used for eating and speaking.",
     "pronunciation": {
       "syllables": [
         "mouth"
@@ -348,7 +348,7 @@
   },
   "THROAT": {
     "partOfSpeech": "noun",
-    "definition": "The passage at the front of the neck that carries food and air.",
+    "definition": "Front of the neck, or the passage inside it.",
     "pronunciation": {
       "syllables": [
         "throht"
@@ -359,7 +359,7 @@
   },
   "THUMB": {
     "partOfSpeech": "noun",
-    "definition": "The short, thick digit set apart from the four fingers.",
+    "definition": "Short, thick first finger of the hand.",
     "pronunciation": {
       "syllables": [
         "thuhm"
@@ -370,7 +370,7 @@
   },
   "TONGUE": {
     "partOfSpeech": "noun",
-    "definition": "The muscle in the mouth used for tasting, licking and speaking.",
+    "definition": "Muscle in the mouth used for tasting, licking and talking.",
     "pronunciation": {
       "syllables": [
         "tuhng"

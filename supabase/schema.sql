@@ -84,7 +84,29 @@ create or replace function public.username_available(name text) returns boolean
 language sql stable security definer set search_path = '' as $$
   select public.username_allowed(name)
     and not public.username_reserved(name)
-    and not exists (select 1 from public.profiles p where lower(p.username) = lower(name));
+    -- Your own name counts as free, so you can change its capitals.
+    and not exists (
+      select 1 from public.profiles p
+      where lower(p.username) = lower(name) and p.id is distinct from (select auth.uid())
+    );
+$$;
+
+-- A logged-in player gives themselves a new username. The rules above still apply: the unique
+-- index refuses a name someone has, even if two players ask for it at the same moment.
+create or replace function public.change_username(new_name text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Not logged in';
+  end if;
+  if new_name is null or public.username_reserved(new_name) then
+    raise exception 'That username is reserved' using errcode = 'check_violation';
+  end if;
+  update public.profiles set username = new_name where id = (select auth.uid());
+  update auth.users
+    set raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb) || jsonb_build_object('username', new_name)
+    where id = (select auth.uid());
+end;
 $$;
 
 -- ------------------------------------------------------------- finished games
@@ -174,6 +196,6 @@ grant select on public.game_results to authenticated;
 grant insert (mode, game_key, score, category, place, words) on public.game_results to authenticated;
 
 revoke execute on function public.handle_new_user(), public.username_allowed(text), public.username_reserved(text) from public, anon, authenticated;
-revoke execute on function public.username_available(text), public.my_stats(), public.delete_my_account() from public, anon, authenticated;
+revoke execute on function public.username_available(text), public.my_stats(), public.delete_my_account(), public.change_username(text) from public, anon, authenticated;
 grant execute on function public.username_available(text) to anon, authenticated;
-grant execute on function public.my_stats(), public.delete_my_account() to authenticated;
+grant execute on function public.my_stats(), public.delete_my_account(), public.change_username(text) to authenticated;

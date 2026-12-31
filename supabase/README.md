@@ -35,6 +35,8 @@ For everyone else's confirmation and reset emails, connect a mail service under
 
 - Players can delete their account from the account page (`delete_my_account()` in `schema.sql`). If someone
   asks by email instead: **Authentication -> Users**, find their email, **Delete user**. Their games go too.
+- "Forgot your username?" emails the **Magic Link** template (Authentication -> Emails). It logs the player in, shows
+  their username and lets them pick a free one (`change_username()` in `schema.sql`).
 - New accounts are for players of 13 and over. The age is checked in the browser and never saved.
 - `app/privacy/page.tsx` has to match what the game really does. Update it when that changes.
 - One account per email, and one per username (capitals don't matter). The database enforces both.

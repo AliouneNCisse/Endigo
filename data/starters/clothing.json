@@ -72,7 +72,7 @@
   },
   "CLOAK": {
     "partOfSpeech": "noun",
-    "definition": "A sleeveless outer garment that hangs from the shoulders.",
+    "definition": "Loose outer garment without sleeves, fastened at the neck.",
     "pronunciation": {
       "syllables": [
         "klohk"
@@ -105,7 +105,7 @@
   },
   "HEADBAND": {
     "partOfSpeech": "noun",
-    "definition": "A strip worn around the head to hold back hair or soak up sweat.",
+    "definition": "Band worn around the head to hold back hair.",
     "pronunciation": {
       "syllables": [
         "hed",
@@ -117,7 +117,7 @@
   },
   "HELMET": {
     "partOfSpeech": "noun",
-    "definition": "A hard covering that protects the head.",
+    "definition": "Hard hat that protects the head.",
     "pronunciation": {
       "syllables": [
         "hel",
@@ -175,7 +175,7 @@
   },
   "MOCCASIN": {
     "partOfSpeech": "noun",
-    "definition": "A soft leather slip-on shoe first made by Native Americans.",
+    "definition": "Soft leather slip-on shoe first made by Native Americans.",
     "pronunciation": {
       "syllables": [
         "mah",
@@ -327,7 +327,7 @@
   },
   "SUNGLASSES": {
     "partOfSpeech": "noun",
-    "definition": "Tinted eyewear that shields your eyes from bright light.",
+    "definition": "Dark glasses that protect the eyes from the sun.",
     "pronunciation": {
       "syllables": [
         "suhn",
@@ -375,7 +375,7 @@
   },
   "TURBAN": {
     "partOfSpeech": "noun",
-    "definition": "A long cloth wound around the head.",
+    "definition": "Long cloth wound around the head.",
     "pronunciation": {
       "syllables": [
         "tur",
@@ -398,7 +398,7 @@
   },
   "WRISTWATCH": {
     "partOfSpeech": "noun",
-    "definition": "A small timepiece strapped to the arm.",
+    "definition": "Watch worn on the wrist.",
     "pronunciation": {
       "syllables": [
         "rist",

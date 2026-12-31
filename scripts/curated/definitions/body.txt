@@ -1,0 +1,157 @@
+AXON: Long thread of a nerve cell that carries signals away from it.
+BELLYBUTTON: Small hollow in the middle of the belly, where the cord was before birth.
+CAROTID: Either of two large arteries in the neck that carry blood to the head.
+CROWN: Top of the head, or the part of a tooth you can see.
+DERMIS: Thick inner layer of the skin.
+DIMPLE: Small natural hollow in the cheek or chin.
+EPIDERMIS: Outer layer of the skin.
+FINGERTIP: Very end of a finger.
+FRECKLE: Small brown spot on the skin.
+HAIRLINE: Edge where the hair begins on the forehead.
+JAWLINE: Outline of the lower jaw.
+MOLE: Small dark spot on the skin.
+NAPE: Back of the neck.
+NAVEL: Another name for the bellybutton.
+NEURON: Nerve cell that carries signals through the body.
+PALATE: Roof of the mouth.
+PAROTID: Large gland near the ear that makes saliva.
+PATE: Top of the head.
+PEC: Chest muscle, short for pectoral.
+PINEAL: Tiny gland in the brain that helps control sleep.
+PUPIL: Black opening in the middle of the eye that lets in light.
+UMBILICUS: Medical name for the bellybutton.
+XIPHOID: Small, pointed bottom end of the breastbone.
+ANVIL: Small bone in the middle ear, between the hammer and the stirrup.
+APPENDIX: Small, finger-shaped tube attached to the large intestine.
+ATRIUM: Either of the two upper chambers of the heart.
+AURICLE: Outer part of the ear.
+BACKBONE: Column of small bones down the middle of the back.
+BEAK: Hard, pointed mouth of a bird.
+BLADDER: Bag inside the body that holds urine.
+BRAIN: Organ in the head that controls the body and thinks.
+BUTTOCK: Either of the two rounded parts you sit on.
+CALF: Muscle at the back of the lower leg.
+CALLUS: Patch of hard, thick skin.
+CARTILAGE: Tough, bendy tissue found in the ears, nose and joints.
+CONCHA: Hollow part of the outer ear, shaped like a shell.
+FANG: Long, sharp tooth.
+FOLLICLE: Tiny hole in the skin that a hair grows from.
+GROIN: Area where the thighs meet the belly.
+GUT: Stomach and intestines.
+HAMMER: Small bone in the middle ear, attached to the eardrum.
+HAMSTRING: Tendon or muscle at the back of the thigh.
+HIPPOCAMPUS: Part of the brain that helps make memories.
+HYPOTHALAMUS: Part of the brain that controls temperature, hunger and sleep.
+LARYNX: Voice box in the throat.
+LYMPH: Clear fluid that helps the body fight illness.
+MEDULLA: Lowest part of the brain, which controls breathing and heartbeat.
+MOUTH: Opening in the face used for eating and speaking.
+PHARYNX: Part of the throat behind the nose and mouth.
+PLACENTA: Organ that feeds a baby before it is born.
+PROBOSCIS: Long, bendy snout, like an elephant's trunk.
+PERINEUM: Area at the very bottom of the trunk, between the legs.
+RETINA: Layer at the back of the eye that senses light.
+STIRRUP: Smallest bone in the body, in the middle ear.
+THALAMUS: Part of the brain that passes on signals from the senses.
+THROAT: Front of the neck, or the passage inside it.
+THUMB: Short, thick first finger of the hand.
+TONGUE: Muscle in the mouth used for tasting, licking and talking.
+URETHRA: Tube that carries urine out of the body.
+VENTRICLE: Either of the two lower chambers of the heart.
+WISHBONE: Forked bone at the front of a bird's breast.
+NOGGIN: Playful word for the head.
+ABDOMEN: Part of the body between the chest and the hips.
+ADRENAL: Gland above each kidney that makes adrenaline.
+ARM: Part of the body between the shoulder and the hand.
+AORTA: The body's largest artery, which carries blood from the heart.
+BACK: Rear part of the body, from neck to waist.
+BACKSIDE: The part of the body you sit on.
+BELLY: Front of the body below the chest.
+BICUSPID: Tooth with two points.
+BOTTOM: The part of the body you sit on.
+BUTT: The part of the body you sit on.
+BOSOM: The chest.
+BOWEL: Long tube that food passes through after the stomach.
+CANINE: Pointed tooth near the front of the mouth.
+CAPILLARY: Tiniest kind of blood vessel.
+CARPAL: One of the eight small bones in the wrist.
+CARPUS: The wrist.
+CEREBELLUM: Part of the brain that controls balance and movement.
+CEREBRUM: Largest part of the brain, used for thinking.
+CERVIX: Narrow lower end of the womb.
+COLON: Main part of the large intestine.
+CORNEA: Clear front layer of the eye.
+DENTIN: Hard layer of a tooth beneath the enamel.
+DIAPHRAGM: Muscle under the lungs that helps you breathe.
+EPIGLOTTIS: Flap that covers the windpipe when you swallow.
+ESOPHAGUS: Tube that carries food from the throat to the stomach.
+EXTREMITY: Hand or foot.
+EYETOOTH: Pointed upper tooth below the eye.
+FACE: Front of the head, with the eyes, nose and mouth.
+FINGER: One of the five parts at the end of the hand.
+FLESH: Soft part of the body between the skin and bones.
+FONTANELLE: Soft spot on a baby's skull.
+FOOT: Part of the leg you stand on.
+FOREHEAD: Part of the face above the eyes.
+GANGLION: Bundle of nerve cells.
+GASTROCNEMIUS: The large calf muscle.
+GILL: Part of a fish used for breathing underwater.
+GUM: Firm pink flesh around the teeth.
+HAIR: Fine threads that grow from the skin.
+HAND: End of the arm, with four fingers and a thumb.
+HEAD: Top part of the body, with the brain and face.
+HINDQUARTERS: Back end of a four-legged animal.
+HORN: Hard, pointed growth on an animal's head.
+INTESTINE: Long, coiled tube that digests food.
+IRIS: Colored part of the eye.
+JAW: Bones that hold the teeth.
+JOWL: Loose flesh along the lower jaw.
+LAP: Top of the thighs when you sit down.
+LEG: Part of the body used for standing and walking.
+LENS: Clear part of the eye that focuses light.
+LIP: Soft edge of the mouth.
+LIVER: Large organ that cleans the blood.
+MANDIBLE: Lower jaw.
+MARROW: Soft tissue inside bones that makes blood cells.
+MAXILLA: Upper jaw.
+METATARSUS: Middle part of the foot.
+MUZZLE: Nose and mouth of an animal.
+NAIL: Hard covering at the end of a finger or toe.
+NECK: Part of the body that joins the head to the shoulders.
+OVARY: Organ in females that makes eggs.
+PANCREAS: Organ that helps digest food and control blood sugar.
+PARATHYROID: One of four tiny glands in the neck.
+PINNA: Outer part of the ear.
+PITUITARY: Tiny gland at the base of the brain that controls growth.
+POSTERIOR: The part of the body you sit on.
+PROSTATE: Small gland found in males.
+SINUS: Hollow space in the bones of the face.
+TARSUS: Bones of the ankle and heel.
+THYROID: Gland in the neck that controls how the body uses energy.
+THYMUS: Gland in the chest that helps fight disease.
+TOE: One of the five parts at the end of the foot.
+TONSIL: One of two lumps at the back of the throat.
+TORSO: Body without the head, arms and legs.
+TRUNK: Body without the head, arms and legs, or an elephant's nose.
+UTERUS: Organ in females where a baby grows.
+UVULA: Small piece of flesh that hangs at the back of the throat.
+WING: Part of a bird or insect used for flying.
+SHANK: Lower part of the leg.
+SKIN: Outer covering of the body.
+TEMPLE: Flat area on each side of the forehead.
+PELVIS: Ring of bones that joins the spine to the legs.
+RECTUS: Straight muscle, such as the one down the front of the belly.
+TENTACLE: Long, bendy arm of an animal such as an octopus.
+ACETABULUM: Cup-shaped socket in the hip that holds the thighbone.
+COCHLEA: Snail-shaped part of the inner ear used for hearing.
+DELTOID: Triangular muscle that covers the shoulder.
+FASCIA: Thin tissue that wraps around muscles.
+KIDNEY: One of two bean-shaped organs that clean the blood.
+LIGAMENT: Strong band that joins bones together.
+PERITONEUM: Thin lining of the belly.
+SARTORIUS: The longest muscle in the body, across the front of the thigh.
+SCLERA: White part of the eye.
+TAIL: Part at the back end of an animal that it can often wag or swing.
+TRACHEA: Windpipe, the tube that carries air to the lungs.
+TRAPEZIUS: Large muscle across the upper back and shoulders.
+VOMER: Thin bone that divides the inside of the nose.

@@ -3,6 +3,8 @@
  * Read them in components with `useSettings()` (shared/useSettings.ts).
  */
 
+import type { TrackId } from "./music";
+
 export type KeyboardMode = "auto" | "always" | "never";
 
 export type Settings = {
@@ -14,8 +16,13 @@ export type Settings = {
   longReveal: boolean;
   /** On-screen keyboard: auto = phones only. */
   keyboard: KeyboardMode;
-  /** All game sounds (the speaker button in the header). */
+  /** Everything you can hear, music too (the speaker button in the header). */
   sound: boolean;
+  /** Background music. */
+  music: boolean;
+  musicTrack: TrackId;
+  /** 0 to 100. */
+  musicVolume: number;
   /** A soft tick each second in the last 5 seconds. */
   tick: boolean;
   /** A short buzz on phones when a word isn't accepted. */
@@ -30,6 +37,9 @@ export const DEFAULT_SETTINGS: Settings = {
   longReveal: false,
   keyboard: "auto",
   sound: true,
+  music: true,
+  musicTrack: "campfire",
+  musicVolume: 50,
   tick: true,
   vibration: true,
   motion: true,

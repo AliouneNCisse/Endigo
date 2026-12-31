@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { musicFor, musicProgress, playTrack, TRACKS, type TrackId } from "@/lib/music";
 import { setSetting, type KeyboardMode, type Settings } from "@/lib/settings";
 import { useSettings } from "./useSettings";
 
@@ -114,8 +115,13 @@ function SettingsDialog({ settings, onClose }: { settings: Settings; onClose: ()
             />
           </Section>
 
-          <Section title="Sound">
-            <Toggle label="Sound effects" checked={settings.sound} onChange={(v) => setSetting("sound", v)} />
+          <Section title="Audio">
+            <Toggle
+              label="Sound"
+              hint="Everything, like the speaker button"
+              checked={settings.sound}
+              onChange={(v) => setSetting("sound", v)}
+            />
             <Toggle
               label="Clock ticking"
               hint="In the last 5 seconds"
@@ -129,6 +135,14 @@ function SettingsDialog({ settings, onClose }: { settings: Settings; onClose: ()
               checked={settings.vibration}
               onChange={(v) => setSetting("vibration", v)}
             />
+            <Toggle label="Music" checked={settings.music} disabled={!settings.sound} onChange={(v) => setSetting("music", v)} />
+            <Slider
+              label="Music volume"
+              value={settings.musicVolume}
+              disabled={!settings.sound || !settings.music}
+              onChange={(v) => setSetting("musicVolume", v)}
+            />
+            <TrackList settings={settings} />
           </Section>
 
           <Section title="Display">
@@ -203,6 +217,94 @@ function Toggle({
           />
         </span>
       </button>
+    </div>
+  );
+}
+
+const TRACK_IDS = Object.keys(TRACKS) as TrackId[];
+
+/** Bars for each track's row, from how loud it is along the way. */
+const WAVES: Record<TrackId, number[]> = {
+  campfire: [41, 87, 72, 74, 36, 66, 72, 66, 47, 38, 73, 62, 45, 40, 66, 65, 61, 51, 50, 65, 100, 45, 53, 85, 82, 58, 51, 54, 64, 69, 38, 35, 44, 64, 78, 62],
+  starlight: [50, 72, 81, 89, 48, 50, 63, 81, 65, 42, 64, 67, 71, 55, 45, 65, 79, 58, 39, 67, 77, 80, 45, 57, 99, 72, 54, 66, 100, 68, 68, 62, 45, 51, 64, 67],
+  lullaby: [66, 63, 54, 77, 74, 53, 78, 100, 69, 80, 72, 53, 62, 57, 38, 83, 81, 56, 65, 70, 76, 73, 50, 37, 78, 78, 58, 53, 33, 77, 67, 87, 64, 82, 46, 33],
+  forest: [47, 68, 80, 67, 49, 95, 85, 96, 80, 86, 100, 52, 68, 87, 75, 55, 67, 64, 69, 87, 74, 74, 88, 69, 74, 53, 44, 70, 60, 73, 45, 58, 80, 75, 58, 55],
+  hearth: [74, 69, 60, 64, 59, 55, 79, 60, 55, 61, 57, 66, 54, 78, 70, 61, 45, 38, 62, 73, 59, 82, 66, 58, 68, 61, 55, 78, 64, 91, 55, 100, 64, 57, 38, 32],
+  mist: [36, 67, 62, 56, 72, 100, 78, 77, 41, 67, 86, 91, 80, 54, 55, 75, 75, 73, 45, 61, 58, 71, 72, 84, 81, 69, 45, 71, 75, 67, 66, 56, 70, 65, 66, 48],
+};
+
+/** Every track, to listen to and switch between. The one you play stays on as the game's music. */
+function TrackList({ settings }: { settings: Settings }) {
+  const on = musicFor(settings)?.track ?? null;
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    if (!on) return;
+    const id = setInterval(() => {
+      const now = musicProgress();
+      setProgress(now?.track === on ? now.at : 0);
+    }, 250);
+    return () => clearInterval(id);
+  }, [on]);
+  return (["Night", "Folklore"] as const).map((group) => (
+    <div key={group} role="group" aria-label={`${group} music`} className="pt-3 pb-1">
+      <div className="text-sm font-semibold text-paper">{group}</div>
+      {TRACK_IDS.filter((t) => TRACKS[t].group === group).map((t) => {
+        const playing = on === t;
+        return (
+          <button
+            key={t}
+            type="button"
+            aria-label={`${playing ? "Pause" : "Play"} ${TRACKS[t].name}`}
+            onClick={() => (playing ? setSetting("music", false) : playTrack(t))}
+            className="flex w-full items-center gap-3 rounded-xl px-1 py-2 text-left hover:bg-key focus-visible:outline-2 focus-visible:outline-amber"
+          >
+            <span className={`flex size-11 shrink-0 items-center justify-center rounded-full ${playing ? "bg-amber text-ink" : "bg-key text-paper"}`}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={playing ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4v16l13-8z"} />
+              </svg>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-paper">{TRACKS[t].name}</span>
+              <span className="block text-xs text-muted">{TRACKS[t].about}</span>
+            </span>
+            <span className="flex h-7 w-24 shrink-0 items-center gap-px" aria-hidden="true">
+              {WAVES[t].map((h, i) => (
+                <span
+                  key={i}
+                  style={{ height: `${h}%` }}
+                  className={`flex-1 rounded-full ${playing && progress * WAVES[t].length > i ? "bg-amber" : "bg-[#6D62BD]"}`}
+                />
+              ))}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  ));
+}
+
+/** A 0 to 100 slider. */
+function Slider({ label, value, disabled, onChange }: { label: string; value: number; disabled: boolean; onChange: (value: number) => void }) {
+  const id = useId();
+  return (
+    <div className={`flex items-center justify-between gap-4 py-2 ${disabled ? "opacity-50" : ""}`}>
+      <label htmlFor={id} className="shrink-0 text-sm font-semibold text-paper">
+        {label}
+      </label>
+      <div className="flex min-w-0 items-center gap-3">
+        <input
+          id={id}
+          type="range"
+          min={0}
+          max={100}
+          step={5}
+          value={value}
+          disabled={disabled}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="h-11 w-36 min-w-0 accent-amber focus-visible:outline-2 focus-visible:outline-amber"
+        />
+        <span className="w-10 text-right text-sm text-soft tabular-nums">{value}%</span>
+      </div>
     </div>
   );
 }

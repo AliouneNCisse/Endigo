@@ -222,7 +222,7 @@
   },
   "MONORAIL": {
     "partOfSpeech": "noun",
-    "definition": "A train that runs along a single track, often high above the ground.",
+    "definition": "Train that runs on a single rail.",
     "pronunciation": {
       "syllables": [
         "mah",
@@ -235,7 +235,7 @@
   },
   "MOPED": {
     "partOfSpeech": "noun",
-    "definition": "A small, low-powered motorbike.",
+    "definition": "Small, low-powered motorcycle.",
     "pronunciation": {
       "syllables": [
         "moh",
@@ -247,7 +247,7 @@
   },
   "RAFT": {
     "partOfSpeech": "noun",
-    "definition": "A flat floating platform, often made of logs or rubber.",
+    "definition": "Flat floating platform.",
     "pronunciation": {
       "syllables": [
         "raft"
@@ -282,7 +282,7 @@
   },
   "SCOOTER": {
     "partOfSpeech": "noun",
-    "definition": "A light two-wheeler with a flat platform for your feet.",
+    "definition": "Light motorcycle, or a board with two wheels and a handle.",
     "pronunciation": {
       "syllables": [
         "skoo",
@@ -328,7 +328,7 @@
   },
   "SPACESHIP": {
     "partOfSpeech": "noun",
-    "definition": "A craft that carries travelers beyond Earth.",
+    "definition": "Vehicle for traveling through space.",
     "pronunciation": {
       "syllables": [
         "speys",
@@ -424,7 +424,7 @@
   },
   "WHEELCHAIR": {
     "partOfSpeech": "noun",
-    "definition": "A seat on wheels for someone who can't walk or finds it hard.",
+    "definition": "Chair with wheels for someone who has difficulty walking.",
     "pronunciation": {
       "syllables": [
         "weel",

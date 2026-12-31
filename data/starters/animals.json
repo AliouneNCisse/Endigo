@@ -15,7 +15,7 @@
   },
   "ARGUS": {
     "partOfSpeech": "noun",
-    "definition": "Large brilliantly patterned East Indian pheasant.",
+    "definition": "Large Asian pheasant with eye-like spots on its feathers.",
     "pronunciation": {
       "syllables": [
         "ahr",
@@ -39,7 +39,7 @@
   },
   "BASS": {
     "partOfSpeech": "noun",
-    "definition": "Nontechnical name for any of numerous edible marine and freshwater spiny-finned fishes.",
+    "definition": "Popular spiny-finned fish found in lakes and seas.",
     "pronunciation": {
       "syllables": [
         "bas"
@@ -73,7 +73,7 @@
   },
   "BOAR": {
     "partOfSpeech": "noun",
-    "definition": "Old World wild swine having a narrow body and prominent tusks from which most domestic swine come.",
+    "definition": "Wild pig with tusks, or a male pig.",
     "pronunciation": {
       "syllables": [
         "bawr"
@@ -95,7 +95,7 @@
   },
   "BUFFALO": {
     "partOfSpeech": "noun",
-    "definition": "Large shaggy-haired brown bison of North American plains.",
+    "definition": "Large, horned wild ox.",
     "pronunciation": {
       "syllables": [
         "buh",
@@ -108,7 +108,7 @@
   },
   "BULL": {
     "partOfSpeech": "noun",
-    "definition": "Uncastrated adult male of domestic cattle.",
+    "definition": "Adult male of cattle.",
     "pronunciation": {
       "syllables": [
         "bool"
@@ -156,7 +156,7 @@
   },
   "CHAR": {
     "partOfSpeech": "noun",
-    "definition": "Any of several small trout-like fish of the genus Salvelinus.",
+    "definition": "Fish of cold waters, related to trout.",
     "pronunciation": {
       "syllables": [
         "chahr"
@@ -202,7 +202,7 @@
   },
   "COCKROACH": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous chiefly nocturnal insects.",
+    "definition": "Flat brown insect that runs fast and hides in kitchens.",
     "pronunciation": {
       "syllables": [
         "kahk",
@@ -226,7 +226,7 @@
   },
   "CRAB": {
     "partOfSpeech": "noun",
-    "definition": "Decapod having eyes on short stalks and a broad flattened carapace with a small abdomen folded under the thorax and pincers.",
+    "definition": "Sea animal with a hard shell and two claws.",
     "pronunciation": {
       "syllables": [
         "krab"
@@ -260,7 +260,7 @@
   },
   "CUCKOO": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous European and North American birds having pointed wings and a long tail.",
+    "definition": "Bird whose call sounds like its name and which lays eggs in other birds' nests.",
     "pronunciation": {
       "syllables": [
         "kuh",
@@ -272,7 +272,7 @@
   },
   "DEER": {
     "partOfSpeech": "noun",
-    "definition": "Distinguished from Bovidae by the male's having solid deciduous antlers.",
+    "definition": "Hoofed animal whose males grow antlers.",
     "pronunciation": {
       "syllables": [
         "dir"
@@ -283,7 +283,7 @@
   },
   "DINOSAUR": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous extinct terrestrial reptiles of the Mesozoic era.",
+    "definition": "Extinct reptile that ruled the Earth millions of years ago.",
     "pronunciation": {
       "syllables": [
         "dahy",
@@ -296,7 +296,7 @@
   },
   "DIVER": {
     "partOfSpeech": "noun",
-    "definition": "Large somewhat primitive fish-eating diving bird of the northern hemisphere having webbed feet placed far back.",
+    "definition": "Water bird that dives deep for fish.",
     "pronunciation": {
       "syllables": [
         "dahy",
@@ -308,7 +308,7 @@
   },
   "ELEPHANT": {
     "partOfSpeech": "noun",
-    "definition": "Five-toed pachyderm.",
+    "definition": "The largest land animal, with a trunk and tusks.",
     "pronunciation": {
       "syllables": [
         "e",
@@ -321,7 +321,7 @@
   },
   "EMPEROR": {
     "partOfSpeech": "noun",
-    "definition": "Large moth of temperate forests of Eurasia having heavily scaled transparent wings.",
+    "definition": "The largest penguin, which lives in Antarctica.",
     "pronunciation": {
       "syllables": [
         "em",
@@ -346,7 +346,7 @@
   },
   "FINCH": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous small songbirds with short stout bills adapted for crushing seeds.",
+    "definition": "Small songbird with a short, strong beak for cracking seeds.",
     "pronunciation": {
       "syllables": [
         "finch"
@@ -404,7 +404,7 @@
   },
   "FROG": {
     "partOfSpeech": "noun",
-    "definition": "Any of various tailless stout-bodied amphibians with long hind limbs for leaping.",
+    "definition": "Small, jumping animal with smooth skin that lives near water.",
     "pronunciation": {
       "syllables": [
         "frahg"
@@ -415,7 +415,7 @@
   },
   "GOAT": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous agile ruminants related to sheep but having a beard and straight horns.",
+    "definition": "Farm animal with horns and a beard.",
     "pronunciation": {
       "syllables": [
         "goht"
@@ -559,7 +559,7 @@
   },
   "JELLYFISH": {
     "partOfSpeech": "noun",
-    "definition": "Large siphonophore having a bladderlike float and stinging tentacles.",
+    "definition": "Soft, umbrella-shaped sea animal with stinging tentacles.",
     "pronunciation": {
       "syllables": [
         "je",
@@ -572,7 +572,7 @@
   },
   "KANGAROO": {
     "partOfSpeech": "noun",
-    "definition": "Any of several herbivorous leaping marsupials of Australia and New Guinea having large powerful hind legs and a long thick tail.",
+    "definition": "Australian animal that hops and carries its baby in a pouch.",
     "pronunciation": {
       "syllables": [
         "kang",
@@ -585,7 +585,7 @@
   },
   "KOALA": {
     "partOfSpeech": "noun",
-    "definition": "Sluggish tailless Australian arboreal marsupial with grey furry ears and coat.",
+    "definition": "Furry Australian marsupial that lives in eucalyptus trees.",
     "pronunciation": {
       "syllables": [
         "koh",
@@ -632,7 +632,7 @@
   },
   "LIZA": {
     "partOfSpeech": "noun",
-    "definition": "Similar to the striped mullet and takes its place in the Caribbean region.",
+    "definition": "Silvery mullet found in warm coastal waters.",
     "pronunciation": {
       "syllables": [
         "lee",
@@ -656,7 +656,7 @@
   },
   "LOBSTER": {
     "partOfSpeech": "noun",
-    "definition": "Any of several edible marine crustaceans of the families Homaridae and Nephropsidae and Palinuridae.",
+    "definition": "Large shellfish with two big claws.",
     "pronunciation": {
       "syllables": [
         "lahb",
@@ -680,7 +680,7 @@
   },
   "MACKEREL": {
     "partOfSpeech": "noun",
-    "definition": "Any of various fishes of the family Scombridae.",
+    "definition": "Striped, oily sea fish.",
     "pronunciation": {
       "syllables": [
         "ma",
@@ -693,7 +693,7 @@
   },
   "MAMMOTH": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous extinct elephants widely distributed in the Pleistocene.",
+    "definition": "Extinct, hairy elephant with long, curved tusks.",
     "pronunciation": {
       "syllables": [
         "ma",
@@ -717,7 +717,7 @@
   },
   "MOSQUITO": {
     "partOfSpeech": "noun",
-    "definition": "Two-winged insect whose female has a long proboscis to pierce the skin and suck the blood of humans and animals.",
+    "definition": "Small flying insect that bites and leaves an itchy bump.",
     "pronunciation": {
       "syllables": [
         "muhs",
@@ -730,7 +730,7 @@
   },
   "MOTH": {
     "partOfSpeech": "noun",
-    "definition": "Typically crepuscular or nocturnal insect having a stout body and feathery or hairlike antennae.",
+    "definition": "Night-flying insect like a butterfly that is drawn to light.",
     "pronunciation": {
       "syllables": [
         "mawth"
@@ -741,7 +741,7 @@
   },
   "NEWT": {
     "partOfSpeech": "noun",
-    "definition": "Small usually bright-colored semiaquatic salamanders of North America and Europe and northern Asia.",
+    "definition": "Small salamander that lives partly in water.",
     "pronunciation": {
       "syllables": [
         "noot"
@@ -836,7 +836,7 @@
   },
   "PARROT": {
     "partOfSpeech": "noun",
-    "definition": "Usually brightly colored zygodactyl tropical birds with short hooked beaks and the ability to mimic sounds.",
+    "definition": "Colorful tropical bird that can copy speech.",
     "pronunciation": {
       "syllables": [
         "pe",
@@ -848,7 +848,7 @@
   },
   "PHEASANT": {
     "partOfSpeech": "noun",
-    "definition": "Large long-tailed gallinaceous bird native to the Old World but introduced elsewhere.",
+    "definition": "Long-tailed game bird with bright feathers.",
     "pronunciation": {
       "syllables": [
         "fe",
@@ -883,7 +883,7 @@
   },
   "RABBIT": {
     "partOfSpeech": "noun",
-    "definition": "Any of various burrowing animals of the family Leporidae having long ears and short tails.",
+    "definition": "Small, long-eared animal that hops and lives in burrows.",
     "pronunciation": {
       "syllables": [
         "ra",
@@ -907,7 +907,7 @@
   },
   "RAPTOR": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous carnivorous birds that hunt and kill other animals.",
+    "definition": "Bird of prey, such as an eagle or a hawk.",
     "pronunciation": {
       "syllables": [
         "rap",
@@ -919,7 +919,7 @@
   },
   "REINDEER": {
     "partOfSpeech": "noun",
-    "definition": "Arctic deer with large antlers in both sexes.",
+    "definition": "Arctic deer with large antlers, known for pulling sleds.",
     "pronunciation": {
       "syllables": [
         "reyn",
@@ -943,7 +943,7 @@
   },
   "ROACH": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous chiefly nocturnal insects.",
+    "definition": "Short name for a cockroach, or a small freshwater fish.",
     "pronunciation": {
       "syllables": [
         "rohch"
@@ -966,7 +966,7 @@
   },
   "RUFF": {
     "partOfSpeech": "noun",
-    "definition": "Common Eurasian sandpiper.",
+    "definition": "Wading bird whose males grow a big collar of feathers.",
     "pronunciation": {
       "syllables": [
         "ruhf"
@@ -977,7 +977,7 @@
   },
   "SAWYER": {
     "partOfSpeech": "noun",
-    "definition": "Any of several beetles whose larvae bore holes in dead or dying trees especially conifers.",
+    "definition": "Beetle whose young bore into dead trees.",
     "pronunciation": {
       "syllables": [
         "saw",
@@ -989,7 +989,7 @@
   },
   "SEAL": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous marine mammals that come on shore to breed.",
+    "definition": "Sea animal with flippers and thick fat that rests on beaches and ice.",
     "pronunciation": {
       "syllables": [
         "seel"
@@ -1023,7 +1023,7 @@
   },
   "SHELLFISH": {
     "partOfSpeech": "noun",
-    "definition": "Invertebrate having a soft unsegmented body usually enclosed in a shell.",
+    "definition": "Water animal with a shell, such as a crab, clam or shrimp.",
     "pronunciation": {
       "syllables": [
         "shel",
@@ -1035,7 +1035,7 @@
   },
   "SHRIMP": {
     "partOfSpeech": "noun",
-    "definition": "Small slender-bodied chiefly marine decapod crustaceans with a long tail and single pair of pincers.",
+    "definition": "Small, curled shellfish with a long tail.",
     "pronunciation": {
       "syllables": [
         "shrimp"
@@ -1059,7 +1059,7 @@
   },
   "SLATER": {
     "partOfSpeech": "noun",
-    "definition": "Any of various small terrestrial isopods having a flat elliptical segmented body.",
+    "definition": "Small gray creature found under logs, also called a woodlouse.",
     "pronunciation": {
       "syllables": [
         "sley",
@@ -1083,7 +1083,7 @@
   },
   "SLOTH": {
     "partOfSpeech": "noun",
-    "definition": "Any of several slow-moving arboreal mammals of South America and Central America.",
+    "definition": "Very slow animal that hangs upside down in trees.",
     "pronunciation": {
       "syllables": [
         "slohth"
@@ -1094,7 +1094,7 @@
   },
   "SLUG": {
     "partOfSpeech": "noun",
-    "definition": "Any of various terrestrial gastropods having an elongated slimy body and no external shell.",
+    "definition": "Slimy, snail-like animal without a shell.",
     "pronunciation": {
       "syllables": [
         "sluhg"
@@ -1105,7 +1105,7 @@
   },
   "SNAIL": {
     "partOfSpeech": "noun",
-    "definition": "Freshwater or marine or terrestrial gastropod mollusk usually having an external enclosing spiral shell.",
+    "definition": "Slow, slimy animal that carries a spiral shell.",
     "pronunciation": {
       "syllables": [
         "sneyl"
@@ -1128,7 +1128,7 @@
   },
   "SOLDIER": {
     "partOfSpeech": "noun",
-    "definition": "A wingless sterile ant or termite having a large head and powerful jaws adapted for defending the colony.",
+    "definition": "Ant or termite with big jaws that defends the colony.",
     "pronunciation": {
       "syllables": [
         "sohl",
@@ -1140,7 +1140,7 @@
   },
   "SPARROW": {
     "partOfSpeech": "noun",
-    "definition": "Any of several small dull-colored singing birds feeding on seeds or insects.",
+    "definition": "Small, common brown bird.",
     "pronunciation": {
       "syllables": [
         "spe",
@@ -1152,7 +1152,7 @@
   },
   "SPIDER": {
     "partOfSpeech": "noun",
-    "definition": "Predatory arachnid with eight legs, two poison fangs, two feelers, and usually two silk-spinning organs at the back end of the body.",
+    "definition": "Eight-legged animal that spins webs.",
     "pronunciation": {
       "syllables": [
         "spahy",
@@ -1164,7 +1164,7 @@
   },
   "SPRINGER": {
     "partOfSpeech": "noun",
-    "definition": "A cow about to give birth.",
+    "definition": "Spaniel bred to flush birds out of hiding.",
     "pronunciation": {
       "syllables": [
         "spri",
@@ -1176,7 +1176,7 @@
   },
   "SQUID": {
     "partOfSpeech": "noun",
-    "definition": "Widely distributed fast-moving ten-armed cephalopod mollusk having a long tapered body with triangular tail fins.",
+    "definition": "Fast sea animal with ten arms that squirts ink.",
     "pronunciation": {
       "syllables": [
         "skwid"
@@ -1222,7 +1222,7 @@
   },
   "STARLING": {
     "partOfSpeech": "noun",
-    "definition": "Gregarious birds native to the Old World.",
+    "definition": "Shiny, speckled black bird that flies in huge flocks.",
     "pronunciation": {
       "syllables": [
         "stahr",
@@ -1246,7 +1246,7 @@
   },
   "SWALLOW": {
     "partOfSpeech": "noun",
-    "definition": "Small long-winged songbird noted for swift graceful flight and the regularity of its migrations.",
+    "definition": "Small, graceful bird with a forked tail.",
     "pronunciation": {
       "syllables": [
         "swah",
@@ -1269,7 +1269,7 @@
   },
   "TIGER": {
     "partOfSpeech": "noun",
-    "definition": "Large feline of forests in most of Asia having a tawny coat with black stripes.",
+    "definition": "The largest cat, orange with black stripes.",
     "pronunciation": {
       "syllables": [
         "tahy",
@@ -1293,7 +1293,7 @@
   },
   "TOAD": {
     "partOfSpeech": "noun",
-    "definition": "Any of various tailless stout-bodied amphibians with long hind limbs for leaping.",
+    "definition": "Animal like a frog with dry, bumpy skin.",
     "pronunciation": {
       "syllables": [
         "tohd"
@@ -1304,7 +1304,7 @@
   },
   "TORPEDO": {
     "partOfSpeech": "noun",
-    "definition": "Any sluggish bottom-dwelling ray of the order Torpediniformes having a rounded body and electric organs on each side of the head capable of emitting strong electric discharges.",
+    "definition": "Ray that can give an electric shock.",
     "pronunciation": {
       "syllables": [
         "tawr",
@@ -1317,7 +1317,7 @@
   },
   "TROUT": {
     "partOfSpeech": "noun",
-    "definition": "Any of various game and food fishes of cool fresh waters mostly smaller than typical salmons.",
+    "definition": "Freshwater fish related to salmon.",
     "pronunciation": {
       "syllables": [
         "trout"
@@ -1328,7 +1328,7 @@
   },
   "TUNA": {
     "partOfSpeech": "noun",
-    "definition": "Any very large marine food and game fish of the genus Thunnus.",
+    "definition": "Very large, fast sea fish, often sold in cans.",
     "pronunciation": {
       "syllables": [
         "too",
@@ -1352,7 +1352,7 @@
   },
   "WASP": {
     "partOfSpeech": "noun",
-    "definition": "Social or solitary hymenopterans typically having a slender body with the abdomen attached by a narrow stalk and having a formidable sting.",
+    "definition": "Stinging insect with a narrow waist and yellow and black stripes.",
     "pronunciation": {
       "syllables": [
         "wahsp"
@@ -1410,7 +1410,7 @@
   },
   "WOLF": {
     "partOfSpeech": "noun",
-    "definition": "Any of various predatory carnivorous canine mammals of North America and Eurasia that usually hunt in packs.",
+    "definition": "Wild dog that hunts in packs and howls.",
     "pronunciation": {
       "syllables": [
         "woolf"
@@ -1421,7 +1421,7 @@
   },
   "WORM": {
     "partOfSpeech": "noun",
-    "definition": "Any of numerous relatively small elongated soft-bodied animals especially of the phyla Annelida and Chaetognatha and Nematoda and Nemertea and Platyhelminthes.",
+    "definition": "Long, soft, legless animal that lives in soil.",
     "pronunciation": {
       "syllables": [
         "wurm"

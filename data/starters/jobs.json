@@ -301,7 +301,7 @@
   },
   "CENSOR": {
     "partOfSpeech": "noun",
-    "definition": "A person who is authorized to read publications or correspondence or to watch theatrical performances and suppress in whole or in part anything considered obscene or politically unacceptable.",
+    "definition": "Person who removes parts of books, films or letters that aren't allowed.",
     "pronunciation": {
       "syllables": [
         "sen",
@@ -361,7 +361,7 @@
   },
   "COACH": {
     "partOfSpeech": "noun",
-    "definition": "(sports) someone in charge of training an athlete or a team.",
+    "definition": "Person who trains athletes or a team.",
     "pronunciation": {
       "syllables": [
         "kohch"
@@ -509,7 +509,7 @@
   },
   "DEVELOPER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who develops real estate (especially someone who prepares a site for residential or commercial use).",
+    "definition": "Person who creates software, or who builds on land to sell it.",
     "pronunciation": {
       "syllables": [
         "di",
@@ -549,7 +549,7 @@
   },
   "DISPATCHER": {
     "partOfSpeech": "noun",
-    "definition": "The official who signals the beginning of a race or competition.",
+    "definition": "Person who sends out vehicles or emergency crews.",
     "pronunciation": {
       "syllables": [
         "dis",
@@ -660,7 +660,7 @@
   },
   "EXPERT": {
     "partOfSpeech": "noun",
-    "definition": "A person with special knowledge or ability who performs skillfully.",
+    "definition": "Person who knows a great deal about a subject.",
     "pronunciation": {
       "syllables": [
         "ek",
@@ -733,7 +733,7 @@
   },
   "FREELANCER": {
     "partOfSpeech": "noun",
-    "definition": "A writer or artist who sells services to different employers without a long-term contract with any of them.",
+    "definition": "Person who works for many clients instead of one employer.",
     "pronunciation": {
       "syllables": [
         "free",
@@ -822,7 +822,7 @@
   },
   "HOST": {
     "partOfSpeech": "noun",
-    "definition": "A person who acts as host at formal occasions (makes an introductory speech and introduces other speakers).",
+    "definition": "Person who welcomes guests or presents a show.",
     "pronunciation": {
       "syllables": [
         "hohst"
@@ -967,7 +967,7 @@
   },
   "MECHANIC": {
     "partOfSpeech": "noun",
-    "definition": "A craftsman skilled in operating machine tools.",
+    "definition": "Person who repairs engines and machines.",
     "pronunciation": {
       "syllables": [
         "muh",
@@ -1194,7 +1194,7 @@
   },
   "PRIEST": {
     "partOfSpeech": "noun",
-    "definition": "A clergyman in Christian churches who has the authority to perform or administer various religious rites.",
+    "definition": "Person who leads worship and religious ceremonies.",
     "pronunciation": {
       "syllables": [
         "preest"
@@ -1541,7 +1541,7 @@
   },
   "SPENCER": {
     "partOfSpeech": "noun",
-    "definition": "English philosopher and sociologist who applied the theory of natural selection to human societies (1820-1903).",
+    "definition": "Old word for the person in charge of a great house's supplies.",
     "pronunciation": {
       "syllables": [
         "spen",
@@ -1626,7 +1626,7 @@
   },
   "TELLER": {
     "partOfSpeech": "noun",
-    "definition": "United States physicist (born in Hungary) who worked on the first atom bomb and the first hydrogen bomb (1908-2003).",
+    "definition": "Bank worker who handles customers' money.",
     "pronunciation": {
       "syllables": [
         "te",
@@ -1663,7 +1663,7 @@
   },
   "TINKER": {
     "partOfSpeech": "noun",
-    "definition": "Formerly a person (traditionally a Gypsy) who traveled from place to place mending pots and kettles and other metal utensils as a way to earn a living.",
+    "definition": "Person who once traveled around mending pots and pans.",
     "pronunciation": {
       "syllables": [
         "ting",
@@ -1713,7 +1713,7 @@
   },
   "USHER": {
     "partOfSpeech": "noun",
-    "definition": "Irish prelate who deduced from the Bible that Creation occurred in the year 4004 BC (1581-1656).",
+    "definition": "Person who shows people to their seats.",
     "pronunciation": {
       "syllables": [
         "uh",
@@ -1787,7 +1787,7 @@
   },
   "WALKER": {
     "partOfSpeech": "noun",
-    "definition": "New Zealand runner who in 1975 became the first person to run a mile in less that 3 minutes and 50 seconds (born in 1952).",
+    "definition": "Person who walks dogs for a living.",
     "pronunciation": {
       "syllables": [
         "waw",
@@ -1846,7 +1846,7 @@
   },
   "WRIGHT": {
     "partOfSpeech": "noun",
-    "definition": "United States aviation pioneer who (with his brother Orville Wright) invented the airplane (1867-1912).",
+    "definition": "Person who builds or makes things, such as ships or wheels.",
     "pronunciation": {
       "syllables": [
         "rahyt"

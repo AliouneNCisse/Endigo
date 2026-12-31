@@ -9,7 +9,7 @@ import { SaveNote } from "@/shared/AccountButton";
 import { InfinityIcon } from "@/shared/GameModes";
 import { useNowSeconds } from "@/shared/useNow";
 import { comboBonus, entryTotal, totalScore, type Entry } from "./reducer";
-import { MerriamWebsterCredit, WordMeaning, useMeanings } from "./WordMeaning";
+import { Chevron, WordMeaning, useMeanings } from "./WordMeaning";
 import { TIER_EMOJI, TIER_LABEL, TIER_TEXT } from "./tiers";
 
 type Props = {
@@ -99,7 +99,10 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedE
           <Stat label="rarest" value={rarest?.word ?? "—"} small className={rarest ? TIER_TEXT[rarest.tier] : ""} />
         </div>
 
-        <h2 className="mt-8 mb-3 text-xs font-bold uppercase tracking-[0.08em] text-muted">Your words</h2>
+        <div className="mt-8 mb-3 flex flex-wrap items-baseline justify-between gap-x-3">
+          <h2 className="text-xs font-bold uppercase tracking-[0.08em] text-muted">Your words</h2>
+          {words.length > 0 && <p className="text-sm text-soft">Tap a word to see what it means</p>}
+        </div>
         {words.length === 0 ? (
           <p className="text-soft">No words this time. {puzzleNumber === null ? "The next one's a new chain!" : "Tomorrow's a new chain!"}</p>
         ) : (
@@ -131,14 +134,19 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedE
                       )}
                     </span>
                     <span className="min-w-12 shrink-0 font-semibold text-paper tabular-nums">+{entryTotal(w).toLocaleString()}</span>
+                    <Chevron open={meanings.open === w.word} />
                   </span>
                 </button>
-                {meanings.open === w.word && <WordMeaning id={`meaning-${w.word}`} lookup={meanings.lookups[w.word]} />}
+                <WordMeaning
+                  id={`meaning-${w.word}`}
+                  open={meanings.open === w.word}
+                  text={meanings.meaningOf(w)}
+                  failed={meanings.failed}
+                />
               </li>
             ))}
           </ol>
         )}
-        {words.length > 0 && <MerriamWebsterCredit />}
         {comboTotal > 0 && (
           <p className="mt-3 text-sm text-soft">
             Best combo: {bestCombo} {bestCombo === 1 ? "word" : "words"} · Combo bonus total: +{comboTotal.toLocaleString()}

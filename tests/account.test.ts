@@ -123,7 +123,7 @@ describe("the age check", () => {
 
 describe("sign-up problems", () => {
   it("only blames the connection when nothing answered", () => {
-    expect(friendlyError({ code: "unexpected_failure", status: 500, message: "Error sending confirmation email" })).toMatch(/couldn't send the confirmation email/);
+    expect(friendlyError({ code: "unexpected_failure", status: 500, message: "Error sending confirmation email" })).toMatch(/couldn't send the email/);
     expect(friendlyError({ status: 500, message: "boom" })).toMatch(/on our side/);
     expect(friendlyError({})).toMatch(/connection/);
   });

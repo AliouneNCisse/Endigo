@@ -24,13 +24,15 @@ export type Account = {
   username: string | null;
   /** Came from a password reset email: ask for the new password. */
   recovering: boolean;
+  /** Came from a "Forgot your username?" email: show the username and offer a new one. */
+  renaming: boolean;
   /** The email link that was opened didn't work (too old, or already used). */
   linkProblem: boolean;
   /** Their account was deleted a moment ago. */
   deleted: boolean;
 };
 
-const LOGGED_OUT: Account = { status: "out", userId: null, email: null, username: null, recovering: false, linkProblem: false, deleted: false };
+const LOGGED_OUT: Account = { status: "out", userId: null, email: null, username: null, recovering: false, renaming: false, linkProblem: false, deleted: false };
 const OFF: Account = { ...LOGGED_OUT, status: "off" };
 export const LOADING: Account = { ...LOGGED_OUT, status: "loading" };
 
@@ -58,12 +60,17 @@ export function client(): Promise<SupabaseClient> {
   if (!URL_ || !KEY) return Promise.reject(new Error("Accounts aren't set up"));
   clientPromise ??= (async () => {
     // Read before Supabase tidies the address bar.
-    const linkProblem = new URLSearchParams(window.location.hash.slice(1)).has("error_code");
+    const link = new URLSearchParams(window.location.hash.slice(1));
+    const linkProblem = link.has("error_code");
+    // Only sendUsernameLink sends this kind of link. Used up by the first login after it.
+    let renamingLink = link.get("type") === "magiclink";
     const { createClient } = await import("@supabase/supabase-js");
     const supabase = createClient(URL_, KEY);
     supabase.auth.onAuthStateChange((event, session) => {
       if (!session) return update({ ...LOGGED_OUT, linkProblem: linkProblem && event === "INITIAL_SESSION" });
       const recovering = event === "PASSWORD_RECOVERY" || (account.recovering && event !== "SIGNED_OUT");
+      const renaming = renamingLink || account.renaming;
+      renamingLink = false;
       const same = account.userId === session.user.id;
       update({
         status: "in",
@@ -71,6 +78,7 @@ export function client(): Promise<SupabaseClient> {
         email: session.user.email ?? null,
         username: same ? account.username : nameIn(session.user),
         recovering,
+        renaming,
         linkProblem: false,
         deleted: false,
       });
@@ -129,14 +137,20 @@ export function friendlyError(error: { code?: string; message?: string; status?:
       return "Too many tries. Wait a few minutes and try again";
     case "PGRST202": // the database doesn't have delete_my_account yet
       return `That didn't work. Write to ${SUPPORT_EMAIL} and we'll delete it for you`;
+    case "username_not_ready":
+      return `Usernames can't be changed right now. Write to ${SUPPORT_EMAIL} and we'll change it for you`;
+    case "23505": // someone else has it
+      return "That username is taken";
+    case "23514": // not allowed
+      return "Please choose a different name";
     case "session_not_found":
     case "session_expired":
-      return "That took too long. Ask for a new reset email";
+      return "That took too long. Ask for a new email";
   }
   // The database refused the new profile: usually someone took the username a moment ago.
   if (/database error saving new user/i.test(error.message ?? "")) return "That username isn't available. Pick another";
   // Supabase couldn't hand the email to the mail service (its SMTP settings, or the day's limit).
-  if (/sending .*(email|mail)/i.test(error.message ?? "")) return "We couldn't send the confirmation email. Please try again later";
+  if (/sending .*(email|mail)/i.test(error.message ?? "")) return "We couldn't send the email. Please try again later";
   // It answered, so it isn't the player's connection.
   if (error.status) return "Something went wrong on our side. Please try again in a moment";
   return "Something went wrong. Check your connection and try again";
@@ -199,7 +213,39 @@ export async function setNewPassword(password: string): Result {
   return problem;
 }
 
-/** true / false, or null if we couldn't check (signing up checks again anyway). */
+/**
+ * For "Forgot your username?": emails a link that logs them in and shows their username, with
+ * the choice of a new one. An email without an account counts as sent, like a password reset
+ * does, so nobody can use this to find out who plays.
+ */
+export const sendUsernameLink = (email: string): Result =>
+  attempt(async (s) => {
+    const { error } = await s.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: accountPage() } });
+    return { error: error?.code === "otp_disabled" || error?.code === "user_not_found" ? null : error };
+  });
+
+/** Leaves the "Your username" step and shows the account. */
+export const keepUsername = () => update({ ...account, renaming: false });
+
+/** Gives the logged-in player a new username. The database checks again that it's free and allowed. */
+export async function changeUsername(username: string): Result {
+  const { userId } = account;
+  const problem = await attempt(async (s) => {
+    const { error } = await s.rpc("change_username", { new_name: username });
+    if (error?.code === "PGRST202") return { error: { code: "username_not_ready" } }; // schema.sql hasn't been run again
+    // The saved login has a copy of the old name: get a fresh one. If that fails it fixes itself within the hour.
+    if (!error) await s.auth.refreshSession().catch(() => null);
+    return { error };
+  });
+  if (problem) return problem;
+  if (account.userId === userId) {
+    setPlayerName(username);
+    update({ ...account, username, renaming: false });
+  }
+  return null;
+}
+
+/** true / false, or null if we couldn't check (the database checks again anyway). */
 export async function isUsernameFree(username: string): Promise<boolean | null> {
   try {
     const { data, error } = await (await client()).rpc("username_available", { name: username });

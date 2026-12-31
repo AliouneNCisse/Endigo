@@ -1,0 +1,401 @@
+KOI: Colorful ornamental carp kept in garden ponds.
+QUOKKA: Small, friendly-looking Australian marsupial that seems to smile.
+URCHIN: Round sea animal covered in spines.
+XERUS: African ground squirrel with bristly fur.
+BELUGA: Small white whale of Arctic seas.
+PEACOCK: Male peafowl, with a huge, colorful, fan-shaped tail.
+GOLDENEYE: Diving duck with bright yellow eyes.
+HARRIER: Slim hawk that hunts by flying low over open land.
+DIPPER: Small, plump bird that walks underwater in streams.
+EMPEROR: The largest penguin, which lives in Antarctica.
+JELLYFISH: Soft, umbrella-shaped sea animal with stinging tentacles.
+LARK: Small brown bird known for singing as it flies.
+LIZA: Silvery mullet found in warm coastal waters.
+MIDGE: Tiny two-winged fly, often seen in swarms near water.
+PONY: Small breed of horse.
+SHELLFISH: Water animal with a shell, such as a crab, clam or shrimp.
+SNOWBIRD: Small bird seen mainly in winter.
+SPRINGER: Spaniel bred to flush birds out of hiding.
+SUPERBUG: Insect or germ that is very hard to get rid of.
+YELLOWFIN: Large, fast tuna with yellow fins.
+DORY: Flat, round-bodied sea fish with long spines.
+DEER: Hoofed animal whose males grow antlers.
+COW: Large farm animal kept for its milk.
+BUZZARD: Large bird of prey, or an American vulture.
+FIREFLY: Beetle that glows in the dark.
+DOBSON: Large winged insect whose males have long, curved jaws.
+GNAT: Tiny biting fly.
+ELEPHANT: The largest land animal, with a trunk and tusks.
+GIRAFFE: African animal with a very long neck, the tallest in the world.
+HORSE: Large hoofed animal that people ride.
+PIG: Farm animal with a flat snout and a curly tail.
+CHIPMUNK: Small striped squirrel that carries food in its cheeks.
+KOALA: Furry Australian marsupial that lives in eucalyptus trees.
+TIGER: The largest cat, orange with black stripes.
+BULL: Adult male of cattle.
+RAM: Adult male sheep.
+OPOSSUM: American marsupial that plays dead when frightened.
+CRAB: Sea animal with a hard shell and two claws.
+RUFF: Wading bird whose males grow a big collar of feathers.
+RHINOCEROS: Huge, thick-skinned animal with one or two horns on its nose.
+BUFFALO: Large, horned wild ox.
+RATTLESNAKE: Venomous American snake that shakes the rattle on its tail.
+TARANTULA: Large, hairy spider.
+SOLDIER: Ant or termite with big jaws that defends the colony.
+COB: Male swan.
+HAG: Eel-like, slimy fish without jaws.
+TUMBLER: Pigeon that does backward somersaults in flight.
+AARDVARK: African animal with a long snout that digs for ants at night.
+AARDWOLF: Small, striped African hyena that eats termites.
+ADDER: Small venomous snake found in Europe and Asia.
+ALBACORE: Large tuna often sold in cans.
+ALBATROSS: Huge white seabird with the longest wings of any bird.
+ALPACA: South American animal like a small llama, kept for its soft wool.
+ANACONDA: Giant South American snake that squeezes its prey.
+ANCHOVY: Tiny silver sea fish with a strong, salty taste.
+ANGLER: Deep-sea fish that lures prey with a glowing rod on its head.
+ANT: Tiny insect that lives and works in large colonies.
+ANTEATER: South American animal with a long snout and sticky tongue for eating ants.
+ANTELOPE: Swift, graceful, deer-like animal with horns.
+APE: Large, tailless relative of monkeys, such as a gorilla.
+ARGENTINE: Small silvery sea fish.
+ARMADILLO: Burrowing animal covered in bony armor.
+AXOLOTL: Mexican salamander that keeps its feathery gills all its life.
+BABOON: Large African monkey with a dog-like face.
+BARNACLE: Small shelled sea animal that sticks to rocks and ships.
+BARRACUDA: Long, fierce sea fish with sharp teeth.
+BAT: The only mammal that can truly fly, active at night.
+BEARCAT: Shaggy Asian tree animal, also called a binturong.
+BEE: Flying insect that makes honey and pollinates flowers.
+BEETLE: Insect with hard wing covers.
+BISON: Huge, shaggy, humped wild ox.
+BLACKFISH: Dark-colored sea fish.
+BLOWFISH: Fish that puffs itself up like a ball when frightened.
+BLUEFIN: The largest kind of tuna.
+BLUEFISH: Fierce blue-green sea fish.
+BOBCAT: North American wildcat with a short tail.
+BONITO: Fast sea fish related to tuna.
+BONOBO: Peaceful African ape, closely related to the chimpanzee.
+BORER: Insect or worm that drills into wood.
+BOTTLENOSE: Common gray dolphin with a short beak.
+BUDGIE: Small, colorful Australian parrot kept as a pet.
+BULLHEAD: Fish with a big, flat head.
+BUTTERFLY: Insect with large, colorful wings that begins life as a caterpillar.
+CAIMAN: Reptile of Central and South America, like a small alligator.
+CANARY: Small yellow bird known for its singing.
+CAPON: Male chicken raised for eating.
+CARIBE: Another name for a piranha.
+CARIBOU: Wild reindeer of North America.
+CASSOWARY: Large, flightless Australian bird with a blue neck and a bony helmet.
+CAT: Small furry pet that purrs.
+CATERPILLAR: Worm-like creature that turns into a butterfly or moth.
+CERO: Large mackerel found off the Atlantic coast.
+CHAMELEON: Lizard that can change color.
+CHICK: Baby bird.
+CHICKEN: Farm bird kept for its eggs and meat.
+CHIMPANZEE: Very clever African ape, one of our closest relatives.
+CHINCHILLA: Small South American rodent with very soft, thick fur.
+CHINOOK: The largest Pacific salmon.
+CHUM: Pacific salmon, also called dog salmon.
+COCK: Adult male chicken.
+COCKEREL: Young male chicken.
+COD: Large sea fish, often eaten with chips.
+CODFISH: Another name for cod.
+COHO: Silver-colored Pacific salmon.
+CONDOR: Huge vulture of the Americas.
+CONEY: Old word for a rabbit.
+CONSTRICTOR: Snake that squeezes its prey.
+COOT: Black water bird with a white beak.
+COURSER: Swift horse, or a fast-running desert bird.
+COYOTE: Wild dog of North America that howls at night.
+CRANE: Tall wading bird with long legs and a long neck.
+CRAWFISH: Small freshwater animal like a tiny lobster.
+CRAYFISH: Small freshwater animal like a tiny lobster.
+CROCODILE: Large, dangerous reptile with powerful jaws that lives in rivers.
+DACE: Small European river fish.
+DAPHNIA: Tiny water creature, also called a water flea.
+DARTER: Water bird with a snake-like neck, or a small, quick fish.
+DINGO: Wild dog of Australia.
+DODO: Flightless bird of Mauritius that died out in the 1600s.
+DOG: Loyal pet that barks and wags its tail.
+DOGFISH: Small shark.
+DOLPHIN: Smart, playful sea mammal with a beak-like nose.
+DONKEY: Long-eared relative of the horse that brays.
+DOVE: Bird like a small pigeon, a symbol of peace.
+DRAGONFLY: Long, thin insect with four clear wings that lives near water.
+DRAKE: Male duck.
+DROMEDARY: Camel with one hump.
+DROSOPHILA: Tiny fruit fly often studied by scientists.
+DUCK: Water bird with a broad beak and webbed feet.
+DUGONG: Gentle, plant-eating sea mammal, like a manatee.
+EAGLE: Large, powerful bird of prey.
+EARWIG: Small insect with pincers at its tail.
+ECHIDNA: Spiny Australian mammal that lays eggs.
+EEL: Long, snake-like fish.
+EGGER: Large brown moth.
+EGRET: White wading bird of the heron family.
+ELK: Very large deer with wide antlers.
+EMU: Tall, flightless Australian bird.
+ERMINE: Stoat in its white winter coat.
+FALCON: Fast bird of prey with pointed wings.
+FLATHEAD: Fish with a wide, flat head.
+FLOUNDER: Flat fish with both eyes on one side of its head.
+FLUKE: Flat worm, or a flatfish.
+FLY: Common buzzing insect with two wings.
+FOX: Wild animal like a small dog, with red fur and a bushy tail.
+GAR: Long freshwater fish with a snout full of sharp teeth.
+GAZELLE: Small, very fast antelope.
+GECKO: Small lizard that can climb walls.
+GERBIL: Small desert rodent kept as a pet.
+GIBBON: Small ape with very long arms that swings through trees.
+GNU: Large African antelope, also called a wildebeest.
+GOBBLER: Male turkey.
+GOBY: Small fish that lives on the sea floor.
+GOOSE: Large, honking water bird with a long neck.
+GOPHER: Burrowing North American rodent with cheek pouches.
+GRASSHOPPER: Insect with strong back legs for jumping.
+GRENADIER: Deep-sea fish with a big head and a thin tail.
+GROUNDHOG: Burrowing rodent said to predict the end of winter.
+GROUSE: Plump game bird that lives on the ground.
+GUAN: Large, turkey-like bird of Central and South America.
+GUPPY: Tiny, colorful aquarium fish.
+HADDOCK: Sea fish related to cod.
+HAKE: Sea fish related to cod.
+HALIBUT: The largest flatfish.
+HAMMERHEAD: Shark with a wide, hammer-shaped head.
+HARE: Animal like a large rabbit that runs very fast.
+HARPY: Very large, powerful eagle of South American forests.
+HAWK: Bird of prey with rounded wings and sharp eyesight.
+HEN: Female chicken.
+HERON: Tall wading bird with a long neck that catches fish.
+HIPPOPOTAMUS: Huge African animal that spends its days in water.
+HUMMINGBIRD: Tiny bird that hovers by beating its wings very fast.
+HUMPBACK: Large whale known for its songs and leaps.
+HYENA: African animal like a dog, with a laughing cry.
+IBEX: Wild mountain goat with long, curved horns.
+IBIS: Wading bird with a long, curved beak.
+IGUANA: Large lizard with a spiny back.
+JACKAL: Wild dog of Africa and Asia.
+JAEGER: Seabird that steals food from other birds.
+JAY: Noisy, colorful bird, often blue.
+JIGGER: Tiny flea or mite that burrows into skin.
+KEA: Clever green mountain parrot of New Zealand.
+KINGFISH: Large, fast sea fish.
+KINGFISHER: Bright blue bird that dives for fish.
+KITE: Bird of prey with a forked tail.
+KITTEN: Baby cat.
+KIWI: Small, flightless bird of New Zealand.
+KOOKABURRA: Australian bird whose call sounds like laughter.
+KRILL: Tiny, shrimp-like sea animals eaten by whales.
+LADYBUG: Small, round red beetle with black spots.
+LAMPREY: Eel-like fish with a round, sucking mouth.
+LEMMING: Small Arctic rodent.
+LEMUR: Big-eyed tree animal from Madagascar.
+LICE: Tiny insects that live in hair.
+LIMPET: Sea snail with a cone-shaped shell that clings to rocks.
+LION: Large African cat; the male has a mane.
+LIONFISH: Striped fish with long, venomous spines.
+LLAMA: Woolly South American pack animal.
+LOACH: Small, slender freshwater fish.
+LOGGERHEAD: Large sea turtle with a big head.
+LOON: Diving bird with a wild, wailing call.
+LORY: Small, brightly colored parrot.
+LOUSE: Tiny insect that lives in hair.
+LYNX: Wildcat with tufted ears and a short tail.
+MACAW: Large, colorful, long-tailed parrot of South America.
+MAGGOT: Young, worm-like form of a fly.
+MAGPIE: Black-and-white bird of the crow family.
+MALLARD: Common wild duck; the male has a green head.
+MANATEE: Slow, gentle sea mammal, also called a sea cow.
+MANTA: Giant ray with wing-like fins.
+MARGATE: Pearl-gray sea fish found near coral reefs.
+MARLIN: Large sea fish with a spear-like nose.
+MARMOT: Large, burrowing ground squirrel.
+MASTODON: Extinct, elephant-like animal of the Ice Age.
+MAYFLY: Delicate insect that lives as an adult for only a day or so.
+MEERKAT: Small African animal that stands upright to keep watch.
+MINK: Small, sleek animal with thick, glossy fur.
+MINNOW: Very small freshwater fish.
+MITE: Tiny relative of the spider.
+MOA: Giant, flightless bird of New Zealand, now extinct.
+MOLA: Huge, round ocean sunfish.
+MOLE: Small, velvety animal that digs tunnels.
+MOLLY: Popular aquarium fish.
+MONGOOSE: Small, quick animal known for killing snakes.
+MONKEY: Clever, playful animal with a long tail that lives in trees.
+MONKFISH: Ugly deep-sea fish with a huge mouth.
+MOOSE: The largest deer, with broad, flat antlers.
+MOUSE: Very small rodent with a long tail.
+MULE: Animal whose parents are a donkey and a horse.
+MULLET: Silvery fish found in coastal waters.
+MUSKRAT: North American rodent that lives in ponds and marshes.
+MUSSEL: Shellfish with a dark, long shell that clings to rocks.
+NANDU: Tall, flightless South American bird, also called a rhea.
+NARWHAL: Arctic whale with a long, spiral tusk.
+NESTLING: Baby bird too young to leave the nest.
+NIGHTHAWK: American bird that hunts insects at dusk.
+NIGHTINGALE: Small brown bird that sings beautifully at night.
+NIGHTJAR: Night bird with soft, brown, speckled feathers.
+NUTHATCH: Small bird that climbs down trees head first.
+NYMPH: Young insect that looks like a small adult.
+OCELOT: Spotted wildcat of Central and South America.
+OKAPI: Shy African forest animal with striped legs, related to the giraffe.
+ORANGUTAN: Large, red-haired ape of Borneo and Sumatra.
+ORCA: Large black-and-white hunter of the sea, also called a killer whale.
+OSPREY: Bird of prey that dives for fish.
+OWL: Night bird with big eyes that hoots.
+PANGOLIN: Scaly anteater that rolls into a ball.
+PARAKEET: Small, long-tailed parrot.
+PARROTFISH: Bright reef fish with a beak-like mouth.
+PARTRIDGE: Plump brown game bird.
+PELICAN: Large water bird with a pouch under its beak.
+PENGUIN: Black-and-white bird that can't fly but swims very well.
+PICKEREL: Small North American fish of the pike family.
+PIGEON: Plump gray bird common in cities.
+PIKA: Small, round-eared mountain animal related to rabbits.
+PIKE: Long freshwater hunting fish with sharp teeth.
+PIRANHA: South American fish with razor-sharp teeth.
+PLAICE: Flat sea fish with orange spots.
+PLATYPUS: Australian mammal with a duck's bill that lays eggs.
+POACHER: Small sea fish covered in bony plates.
+POLECAT: European relative of the weasel with a strong smell.
+POLLOCK: Sea fish related to cod.
+POMFRET: Flat, silvery sea fish.
+PORCUPINE: Rodent covered in sharp quills.
+PORPOISE: Small sea mammal like a dolphin with a blunt nose.
+POULTRY: Farm birds such as chickens, ducks and turkeys.
+POUT: Eel-like fish that lives on the sea floor.
+PRAWN: Shellfish like a large shrimp.
+PRONGHORN: The fastest land animal in North America.
+PTERODACTYL: Flying reptile from the time of the dinosaurs.
+PUFFER: Fish that blows itself up like a balloon.
+PUFFIN: Black-and-white seabird with a bright, striped beak.
+PUG: Small dog with a flat, wrinkled face.
+PYTHON: Very large snake that squeezes its prey.
+QUETZAL: Bright green Central American bird with a very long tail.
+RACCOON: Night animal with a black mask and a ringed tail.
+RAT: Rodent like a large mouse.
+RAVEN: Large, very clever black bird.
+RAY: Flat sea fish with wing-like fins and a long tail.
+REDFISH: Reddish sea fish.
+ROBIN: Small bird with a red breast.
+ROCKFISH: Sea fish that lives among rocks.
+SAILFISH: Very fast sea fish with a tall, sail-like fin.
+SALAMANDER: Animal like a lizard with soft, moist skin.
+SALMON: Large pink-fleshed fish that swims up rivers to lay its eggs.
+SARDINE: Small, silvery fish often sold in cans.
+SCORPION: Animal with claws and a stinger at the end of its tail.
+SCREAMER: Large South American water bird with a loud call.
+SEABIRD: Bird that lives by the sea, such as a gull.
+SEAHORSE: Small, upright fish with a horse-like head.
+SHAD: Fish of the herring family.
+SHARK: Large sea fish with rows of sharp teeth.
+SHINER: Small, silvery freshwater fish.
+SHREW: Tiny, mouse-like animal with a pointed nose.
+SILKWORM: Caterpillar that spins silk.
+SILVERFISH: Small, silvery, wingless insect found in houses.
+SIMIAN: Ape or monkey.
+SIREN: Eel-shaped American salamander.
+SKATE: Flat fish related to the ray.
+SKIMMER: Water bird that skims the surface with its lower beak.
+SKIPJACK: Small, striped tuna.
+SKUNK: Black-and-white animal that sprays a terrible smell.
+SMELT: Small, silvery fish.
+SNAKE: Long reptile without legs.
+SNOOK: Large tropical fish.
+SOCKEYE: Salmon with bright red flesh.
+SOLE: Flat sea fish.
+SOLITAIRE: Songbird, or an extinct relative of the dodo.
+SONGBIRD: Bird known for its singing.
+STARGAZER: Fish with eyes on the top of its head that hides in sand.
+STEGOSAURUS: Plant-eating dinosaur with bony plates along its back.
+STILT: Wading bird with very long, thin legs.
+STINGRAY: Flat fish with a venomous spine in its tail.
+STORK: Tall white bird with a long beak, said to deliver babies.
+STURGEON: Huge fish whose eggs are eaten as caviar.
+SUNFISH: Round, brightly colored fish, or a giant ocean fish.
+SWAN: Large, graceful white water bird with a long neck.
+SWEEPER: Small, shiny fish of warm, shallow seas.
+SWORDFISH: Large sea fish with a long, sword-like nose.
+TADPOLE: Baby frog that lives in water and has a tail.
+TAPIR: Pig-like animal with a short, bendy trunk.
+TARPON: Large, silvery sea fish that leaps when hooked.
+TENCH: European freshwater fish.
+TERMITE: Insect that eats wood and lives in large colonies.
+TERN: Seabird like a small gull with a forked tail.
+TERRAPIN: Small freshwater turtle.
+TETRA: Small, bright aquarium fish.
+THRIPS: Tiny insect that feeds on plants.
+TICK: Tiny animal that sucks blood.
+TOM: Male cat or turkey.
+TORTOISE: Slow land animal with a hard, domed shell.
+TOUCAN: Tropical bird with a huge, colorful beak.
+TRICERATOPS: Dinosaur with three horns and a bony frill.
+TRUMPETER: The largest swan, or a crane-like South American bird.
+TSETSE: African fly that sucks blood and can spread disease.
+TURBOT: Large European flatfish.
+TURKEY: Large farm bird with a fan-shaped tail.
+TURTLE: Reptile with a hard shell that lives in water.
+UAKARI: Amazon monkey with a bright red face.
+VICUNA: Wild South American relative of the llama with very fine wool.
+VOLE: Small rodent like a mouse with a short tail.
+VULTURE: Large bird that eats dead animals.
+WAGTAIL: Small bird that bobs its long tail up and down.
+WAHOO: Large, fast tropical sea fish.
+WALLABY: Animal like a small kangaroo.
+WALRUS: Huge Arctic sea animal with long tusks.
+WARTHOG: African wild pig with tusks and a bumpy face.
+WATERFOWL: Water birds such as ducks and geese.
+WHALE: The largest kind of animal in the sea.
+WHITEFISH: Silvery freshwater fish.
+WOLVERINE: Strong, fierce animal of northern forests.
+WOMBAT: Stocky, burrowing Australian animal.
+WOODPECKER: Bird that drills into trees with its beak.
+WREN: Tiny brown bird with an upright tail.
+YAK: Shaggy ox of the Himalayas.
+YELLOWHAMMER: Small bird with a bright yellow head.
+YELLOWTAIL: Sea fish with a yellow tail.
+ZEBU: Humped ox kept in hot countries.
+ARGUS: Large Asian pheasant with eye-like spots on its feathers.
+BASS: Popular spiny-finned fish found in lakes and seas.
+CHAR: Fish of cold waters, related to trout.
+COCKROACH: Flat brown insect that runs fast and hides in kitchens.
+CUCKOO: Bird whose call sounds like its name and which lays eggs in other birds' nests.
+DINOSAUR: Extinct reptile that ruled the Earth millions of years ago.
+FINCH: Small songbird with a short, strong beak for cracking seeds.
+FROG: Small, jumping animal with smooth skin that lives near water.
+GOAT: Farm animal with horns and a beard.
+KANGAROO: Australian animal that hops and carries its baby in a pouch.
+LOBSTER: Large shellfish with two big claws.
+MACKEREL: Striped, oily sea fish.
+MAMMOTH: Extinct, hairy elephant with long, curved tusks.
+RABBIT: Small, long-eared animal that hops and lives in burrows.
+RAPTOR: Bird of prey, such as an eagle or a hawk.
+ROACH: Short name for a cockroach, or a small freshwater fish.
+SAWYER: Beetle whose young bore into dead trees.
+SEAL: Sea animal with flippers and thick fat that rests on beaches and ice.
+SLATER: Small gray creature found under logs, also called a woodlouse.
+SLOTH: Very slow animal that hangs upside down in trees.
+SLUG: Slimy, snail-like animal without a shell.
+SPARROW: Small, common brown bird.
+TOAD: Animal like a frog with dry, bumpy skin.
+TORPEDO: Ray that can give an electric shock.
+TROUT: Freshwater fish related to salmon.
+TUNA: Very large, fast sea fish, often sold in cans.
+WASP: Stinging insect with a narrow waist and yellow and black stripes.
+BOAR: Wild pig with tusks, or a male pig.
+DIVER: Water bird that dives deep for fish.
+MOSQUITO: Small flying insect that bites and leaves an itchy bump.
+MOTH: Night-flying insect like a butterfly that is drawn to light.
+NEWT: Small salamander that lives partly in water.
+PARROT: Colorful tropical bird that can copy speech.
+PHEASANT: Long-tailed game bird with bright feathers.
+REINDEER: Arctic deer with large antlers, known for pulling sleds.
+SHRIMP: Small, curled shellfish with a long tail.
+SNAIL: Slow, slimy animal that carries a spiral shell.
+SPIDER: Eight-legged animal that spins webs.
+SQUID: Fast sea animal with ten arms that squirts ink.
+STARLING: Shiny, speckled black bird that flies in huge flocks.
+SWALLOW: Small, graceful bird with a forked tail.
+WOLF: Wild dog that hunts in packs and howls.
+WORM: Long, soft, legless animal that lives in soil.

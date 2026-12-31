@@ -1,0 +1,123 @@
+BARISTA: Person who makes and serves coffee.
+QUILTER: Person who sews quilts.
+YODELER: Singer who jumps quickly between low and high notes.
+ZOOKEEPER: Person who looks after animals in a zoo.
+CASHIER: Person who takes payments in a shop.
+CLOWN: Performer who makes people laugh, often at a circus.
+DISPATCHER: Person who sends out vehicles or emergency crews.
+OPERATOR: Person who runs a machine or a telephone switchboard.
+MIDWIFE: Person trained to help deliver babies.
+MECHANIC: Person who repairs engines and machines.
+MODEL: Person who wears clothes to show them or poses for pictures.
+GUIDE: Person who shows visitors around.
+FIREFIGHTER: Person who puts out fires and rescues people.
+COACH: Person who trains athletes or a team.
+AIDE: Assistant to someone important.
+ANIMATOR: Artist who makes cartoons and pictures that move.
+APPRAISER: Person who judges how much things are worth.
+ACTUARY: Person who works out risks and costs for insurance companies.
+BAGGER: Person who packs shopping into bags.
+BEAUTICIAN: Person who does hair, nails and makeup.
+BOOKMAKER: Person who takes bets, or who makes books.
+BUCKAROO: Cowboy.
+BUSBOY: Person who clears tables in a restaurant.
+CELEBRANT: Person who leads a ceremony, such as a wedding.
+CHAIRMAN: Person in charge of a meeting or company board.
+CHAIRPERSON: Person in charge of a meeting or company board.
+CHAIRWOMAN: Woman in charge of a meeting or company board.
+CHAMBERLAIN: Officer who runs a royal household.
+CLERK: Person who does office work or serves in a shop.
+COACHMAN: Driver of a horse-drawn carriage.
+COLORIST: Artist or hairdresser who works with color.
+COMMENTATOR: Person who describes sports or news as it happens.
+COPILOT: Second pilot of an aircraft.
+CRAFTSMAN: Person skilled at making things by hand.
+DEACON: Church officer who helps the minister.
+DECORATOR: Person who designs or paints the inside of homes.
+DEPUTY: Person who acts for someone in charge, such as a sheriff.
+DOORKEEPER: Person who guards an entrance.
+DOULA: Person who supports a mother during birth.
+ENTERTAINER: Person who sings, jokes or performs for an audience.
+ENVOY: Person sent to speak for a government.
+EXPERT: Person who knows a great deal about a subject.
+FIREMAN: Person who puts out fires.
+FORESTER: Person who looks after forests.
+FREELANCE: Person who works for many clients instead of one employer.
+FUNCTIONARY: Official who carries out duties for an organization.
+GAFFER: Chief lighting technician on a film set.
+GENERAL: Very high-ranking army officer.
+GILDER: Person who covers things with thin gold.
+GILLIE: Guide for hunters and fishers in Scotland.
+GURU: Spiritual teacher, or an expert.
+HANDMAID: Female servant.
+HAWKER: Person who sells goods in the street.
+HERDER: Person who looks after a herd of animals.
+HOUSEMAID: Person who cleans a house for a living.
+ICEMAN: Person who once delivered ice to homes.
+INQUISITOR: Official who asks harsh, searching questions.
+INVESTIGATOR: Person who looks into crimes or problems.
+JURIST: Expert in law.
+KEEPER: Person who looks after something, such as a zoo or a museum.
+LAPIDARY: Person who cuts and polishes gemstones.
+MAESTRO: Great conductor or musician.
+MAGUS: Wise man or magician of ancient times.
+MASON: Person who builds with stone or brick.
+MILLWRIGHT: Person who builds or repairs mill machinery.
+MONK: Man who lives a religious life in a monastery.
+NANNY: Person paid to look after children at home.
+NEWSBOY: Boy who sells or delivers newspapers.
+NURSE: Person who cares for the sick.
+ORDERLY: Hospital worker who helps move and care for patients.
+OVERSEER: Person who supervises workers.
+PADRE: Priest or military chaplain.
+PAGE: Young person who runs errands in a hotel or a parliament.
+PSYCHOLOGIST: Expert who studies the mind and behavior.
+PUBLICAN: Person who runs a pub.
+PUNCHER: Cowhand.
+QUARTERBACK: Football player who leads the team's attack.
+QUEEN: Female ruler of a country.
+REPRESENTATIVE: Person chosen to speak for others.
+SALTER: Person who makes, sells or uses salt.
+SCHOOLMASTER: Man who teaches in or runs a school.
+SCHOOLTEACHER: Person who teaches in a school.
+SCRIBE: Person who copied out books and letters by hand.
+SECRETARY: Person who handles letters, calls and appointments.
+SEXTON: Person who looks after a church and its graveyard.
+SHAMAN: Spiritual healer in some traditional societies.
+SHARPSHOOTER: Person who shoots very accurately.
+SHEARER: Person who cuts the wool off sheep.
+SLAVE: Person who is owned by another and forced to work.
+SORTER: Person who arranges things into groups, such as mail.
+SPOTTER: Person who watches out for others, such as a gymnast or lifter.
+STOCKMAN: Person who looks after farm animals.
+STOKER: Person who feeds coal into a furnace.
+SUPERINTENDENT: Person in charge of a building, a school district or a police force.
+TAXIDERMIST: Person who stuffs animals so they look alive.
+TEAMSTER: Truck driver.
+TECHNICIAN: Person who looks after technical equipment.
+UMPIRE: Person who makes sure players follow the rules.
+UNDERWRITER: Person who decides whether to insure someone.
+VENTRILOQUIST: Performer who makes a puppet seem to talk.
+WEATHERMAN: Person who gives the weather forecast.
+WELDER: Person who joins metal with great heat.
+WORKMAN: Man who does manual work.
+WRANGLER: Person who looks after horses on a ranch.
+WRITER: Person who writes books, articles or stories.
+YEOMAN: Farmer with his own land, or a naval clerk.
+AIRMAN: Member of an air force.
+STATESMAN: Respected leader in government.
+WOODSMAN: Person who lives or works in the forest.
+CENSOR: Person who removes parts of books, films or letters that aren't allowed.
+TINKER: Person who once traveled around mending pots and pans.
+CONSUL: Official who helps their country's citizens in a foreign city.
+DEVELOPER: Person who creates software, or who builds on land to sell it.
+FREELANCER: Person who works for many clients instead of one employer.
+HOST: Person who welcomes guests or presents a show.
+PAPARAZZO: Photographer who chases celebrities for pictures.
+PRIEST: Person who leads worship and religious ceremonies.
+SPENCER: Old word for the person in charge of a great house's supplies.
+SPY: Person who secretly gathers information.
+TELLER: Bank worker who handles customers' money.
+USHER: Person who shows people to their seats.
+WALKER: Person who walks dogs for a living.
+WRIGHT: Person who builds or makes things, such as ships or wheels.
