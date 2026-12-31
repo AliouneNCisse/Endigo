@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { logOut } from "@/lib/account";
 import { DeleteAccount } from "./DeleteAccount";
+import { TextButton } from "./fields";
+import { UsernameForm } from "./forms";
 import { loadStats, type ModeKey, type ModeStats } from "@/lib/results";
 import { TIER_CHIP } from "@/features/game/tiers";
 
@@ -16,6 +18,7 @@ const MODES: { key: ModeKey; name: string; href: string }[] = [
 export function Profile({ username, email }: { username: string | null; email: string | null }) {
   const [stats, setStats] = useState<ModeStats[] | "loading" | "failed">("loading");
   const [problem, setProblem] = useState<string | null>(null);
+  const [renaming, setRenaming] = useState(false);
   const load = useCallback(() => loadStats().then((s) => setStats(s ?? "failed")), []);
   useEffect(() => {
     void load();
@@ -27,6 +30,7 @@ export function Profile({ username, email }: { username: string | null; email: s
         <div className="min-w-0">
           <h1 className="truncate font-display text-3xl font-bold md:text-4xl">{username ?? "Your account"}</h1>
           <p className="truncate text-sm text-muted">{email}</p>
+          {!renaming && <TextButton onClick={() => setRenaming(true)}>Change username</TextButton>}
         </div>
         <button
           type="button"
@@ -35,6 +39,12 @@ export function Profile({ username, email }: { username: string | null; email: s
         >
           Log out
         </button>
+        {renaming && (
+          <div className="flex w-full max-w-md flex-col gap-2">
+            <UsernameForm current={username} onDone={() => setRenaming(false)} />
+            <TextButton onClick={() => setRenaming(false)}>Cancel</TextButton>
+          </div>
+        )}
         {problem && (
           <p role="alert" className="w-full text-sm text-[#FF8A8A]">
             {problem}

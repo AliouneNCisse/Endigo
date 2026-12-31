@@ -7,7 +7,8 @@ import { getSettings } from "@/lib/settings";
 
 let ctx: AudioContext | null = null;
 
-function audio(): AudioContext | null {
+/** The page's one audio connection, shared with the music (lib/music.ts). */
+export function audio(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
     const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -40,8 +41,12 @@ export function wakeSoundOnTap(): () => void {
   return () => events.forEach((e) => document.removeEventListener(e, wake, { capture: true }));
 }
 
+/** No sounds for a player who's on another tab, even if a round's clock is still running here. */
+const away = () => typeof document !== "undefined" && document.hidden;
+
 /** One soft note: a quick rise, then a gentle fade. */
 function note(freq: number, at: number, length: number, type: OscillatorType = "sine", volume = 0.12) {
+  if (away()) return;
   const a = audio();
   if (!a) return;
   const start = a.currentTime + at;
@@ -112,8 +117,9 @@ function drumKit(a: AudioContext): { out: GainNode; noise: AudioBuffer } {
  * and it all gets louder and brighter on the way. `delay` (seconds) is when it lands.
  */
 export function playComboSound(n: number, delay = 0): void {
+  if (n < 1 || away()) return;
   const a = audio();
-  if (!a || n < 1) return;
+  if (!a) return;
   const kit = drumKit(a);
   const hit = a.currentTime + 0.02 + delay;
   const power = Math.min(n, 8) / 8;

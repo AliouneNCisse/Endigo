@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { ForgotForm, LogInForm } from "@/features/account/forms";
+import { FORGOT_TITLES, ForgotForm, LogInForm, type Forgot } from "@/features/account/forms";
 import { saveWaiting } from "@/lib/results";
 import { useAccount } from "./useAccount";
 
@@ -70,7 +70,7 @@ function LogInDialog({ onClose }: { onClose: () => void }) {
   const titleId = useId();
   const box = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
-  const [forgot, setForgot] = useState(false);
+  const [forgot, setForgot] = useState<Forgot | null>(null);
 
   // Kept in a ref so the pop-up doesn't set itself up again (and steal the cursor) on every redraw.
   const close = useRef(onClose);
@@ -110,7 +110,7 @@ function LogInDialog({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between">
           <h2 id={titleId} className="font-display text-2xl font-bold">
-            {forgot ? "Reset your password" : "Log in"}
+            {forgot ? FORGOT_TITLES[forgot] : "Log in"}
           </h2>
           <button
             type="button"
@@ -124,9 +124,9 @@ function LogInDialog({ onClose }: { onClose: () => void }) {
           </button>
         </div>
         {forgot ? (
-          <ForgotForm email={email} setEmail={setEmail} onBack={() => setForgot(false)} />
+          <ForgotForm what={forgot} email={email} setEmail={setEmail} onBack={() => setForgot(null)} />
         ) : (
-          <LogInForm email={email} setEmail={setEmail} onForgot={() => setForgot(true)} onSignUp={onClose} />
+          <LogInForm email={email} setEmail={setEmail} onForgot={setForgot} onSignUp={onClose} />
         )}
       </div>
     </div>

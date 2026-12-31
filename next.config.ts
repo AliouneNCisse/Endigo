@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
       ],
     },
+    // The music is kept for a week, so it isn't downloaded again on every visit.
+    { source: "/music/:file", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
   ],
   turbopack: {
     rules: {

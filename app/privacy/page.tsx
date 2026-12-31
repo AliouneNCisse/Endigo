@@ -120,8 +120,8 @@ export default function Privacy() {
             backups and security logs can last a little longer before they&apos;re cleared.
           </p>
           <p>
-            You can also write to <Mail /> to get a copy of your information, correct it, or have it deleted. We may ask you to write from
-            the email on your account, so that nobody else can do it for you.
+            You can change your username there too. Write to <Mail /> to get a copy of your information, correct it, or have it deleted. We
+            may ask you to write from the email on your account, so that nobody else can do it for you.
           </p>
         </Section>
 

@@ -9,7 +9,9 @@ import { useAccount } from "@/shared/useAccount";
 import { DAILY_BACKGROUND } from "@/lib/backgrounds";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 import { holidayFor } from "@/lib/season";
-import { ForgotForm, LogInForm, NewPasswordForm, SignUpForm } from "./forms";
+import { keepUsername } from "@/lib/account";
+import { FORGOT_TITLES, ForgotForm, LogInForm, NewPasswordForm, SignUpForm, UsernameForm, type Forgot } from "./forms";
+import { TextButton } from "./fields";
 import { Profile } from "./Profile";
 
 const noop = () => () => {};
@@ -47,6 +49,16 @@ export default function AccountPage() {
           <Card title="Choose a new password">
             <NewPasswordForm />
           </Card>
+        ) : account.status === "in" && account.renaming ? (
+          <Card title="Your username">
+            {account.username && (
+              <p className="text-lg">
+                It&apos;s <b className="break-words text-amber">{account.username}</b>. Keep it, or pick a new one.
+              </p>
+            )}
+            <UsernameForm current={account.username} />
+            <TextButton onClick={keepUsername}>{account.username ? `Keep ${account.username}` : "Go to my account"}</TextButton>
+          </Card>
         ) : account.status === "in" ? (
           <Profile username={account.username} email={account.email} />
         ) : (
@@ -69,10 +81,10 @@ export default function AccountPage() {
 function LoggedOut({ linkProblem, deleted }: { linkProblem: boolean; deleted: boolean }) {
   // /account?view=signup opens on the sign-up form.
   const asked = useSearchParams().get("view");
-  const [view, setView] = useState<"login" | "signup" | "forgot">(asked === "signup" ? "signup" : "login");
+  const [view, setView] = useState<"login" | "signup" | Forgot>(asked === "signup" ? "signup" : "login");
   const [email, setEmail] = useState("");
   const shared = { email, setEmail };
-  const titles = { login: "Log in", signup: "Create your account", forgot: "Reset your password" };
+  const titles = { login: "Log in", signup: "Create your account", ...FORGOT_TITLES };
   return (
     <Card title={titles[view]}>
       {linkProblem && (
@@ -85,7 +97,7 @@ function LoggedOut({ linkProblem, deleted }: { linkProblem: boolean; deleted: bo
           Your account and everything saved with it have been deleted.
         </p>
       )}
-      {view !== "forgot" && (
+      {(view === "login" || view === "signup") && (
         <div className="grid grid-cols-2 gap-1 rounded-xl border border-line p-1" role="group" aria-label="Log in or sign up">
           {(["login", "signup"] as const).map((v) => (
             <button
@@ -100,9 +112,9 @@ function LoggedOut({ linkProblem, deleted }: { linkProblem: boolean; deleted: bo
           ))}
         </div>
       )}
-      {view === "login" && <LogInForm {...shared} onForgot={() => setView("forgot")} />}
+      {view === "login" && <LogInForm {...shared} onForgot={setView} />}
       {view === "signup" && <SignUpForm {...shared} onLogIn={() => setView("login")} />}
-      {view === "forgot" && <ForgotForm {...shared} onBack={() => setView("login")} />}
+      {(view === "password" || view === "username") && <ForgotForm key={view} what={view} {...shared} onBack={() => setView("login")} />}
     </Card>
   );
 }
