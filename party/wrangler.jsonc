@@ -4,6 +4,8 @@
   "name": "endigo-match",
   "main": "server.ts",
   "compatibility_date": "2026-12-01",
+  // The sites that may connect. Add a custom domain here when there is one, and deploy again.
+  "vars": { "ALLOWED_ORIGINS": "https://endigo.vercel.app,http://localhost:3000" },
   "durable_objects": {
     "bindings": [
       { "name": "Matchmaker", "class_name": "Matchmaker" },

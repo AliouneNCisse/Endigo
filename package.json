@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "words": "node scripts/datamuse.mjs",
+    "party:check": "tsc -p party/tsconfig.json",
     "party:dev": "wrangler dev --config party/wrangler.jsonc",
     "party:deploy": "wrangler deploy --config party/wrangler.jsonc"
   },
@@ -20,6 +21,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
     "@electric-sql/pglite": "^0.6.4",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/turbopack": "4.3.3",
@@ -28,11 +30,16 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "partyserver": "^0.5.10",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
   "allowScripts": {
     "fsevents@2.3.3": true
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }

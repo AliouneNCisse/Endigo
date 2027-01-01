@@ -13,5 +13,5 @@
     "baseUrl": "..",
     "paths": { "@/*": ["./*"] }
   },
-  "include": ["server.ts", "../features/match/rules.ts"]
+  "include": ["server.ts", "../tests/server.test.ts", "../features/match/rules.ts"]
 }

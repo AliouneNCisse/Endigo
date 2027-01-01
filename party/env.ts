@@ -3,10 +3,12 @@ import type { ServerMessage } from "../features/match/rules";
 import type { Matchmaker } from "./matchmaker";
 import type { MatchRoom } from "./matchRoom";
 
-/** What Cloudflare gives the server: the two kinds of room, set up in wrangler.jsonc. */
+/** What Cloudflare gives the server: the two kinds of room and its settings, from wrangler.jsonc. */
 export type Env = {
   Matchmaker: DurableObjectNamespace<Matchmaker>;
   MatchRoom: DurableObjectNamespace<MatchRoom>;
+  /** The sites that may connect, with commas between them. */
+  ALLOWED_ORIGINS: string;
 };
 
 /**

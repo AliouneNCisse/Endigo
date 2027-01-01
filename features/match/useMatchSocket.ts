@@ -56,13 +56,13 @@ export function useMatchSocket(me: { id: string; name: string }): RoundTable {
   }, []);
 
   const connectRoom = useCallback(
-    (name: string) => {
+    (name: string, ticket: string) => {
       closeRoom();
       setView(null);
       setRejected(null);
       setStatus({ stage: "match", room: name });
       const open = () => {
-        const s = new WebSocket(url(`match-room/${name}`, { id: me.id }));
+        const s = new WebSocket(url(`match-room/${name}`, { ticket }));
         room.current = s;
         s.onmessage = (e) => {
           const msg = JSON.parse(String(e.data)) as ServerMessage;
@@ -84,7 +84,7 @@ export function useMatchSocket(me: { id: string; name: string }): RoundTable {
       };
       open();
     },
-    [closeRoom, me.id]
+    [closeRoom]
   );
 
   /** Send to the lobby, connecting first if needed. */
@@ -113,7 +113,7 @@ export function useMatchSocket(me: { id: string; name: string }): RoundTable {
             botsAt: m.botsIn === null ? null : Date.now() + m.botsIn,
           });
         else if (m.type === "unqueued") setStatus((s) => (s.stage === "queue" ? { stage: "idle" } : s));
-        else if (m.type === "matched") connectRoom(m.room);
+        else if (m.type === "matched") connectRoom(m.room, m.ticket);
       };
       fresh.onerror = () => setStatus({ stage: "offline", message: "Couldn't reach the game server." });
       fresh.onclose = () => {

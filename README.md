@@ -110,7 +110,7 @@ In development and on Vercel preview deployments, a test panel lets you jump to 
 | `npm run lint` | ESLint |
 | `npm run build` | Production build, including type checking |
 | `npm run words` | Rebuilds seven of the word lists from Datamuse |
-| `npm run party:dev` / `party:deploy` | Runs or deploys the Round Table server |
+| `npm run party:dev` / `party:check` / `party:deploy` | Runs, type-checks or deploys the Round Table server |
 
 ## Architecture
 
@@ -219,6 +219,7 @@ The browser holds only a publishable key, so the database assumes any request co
 - **Accounts are for players 13 and over.** The birthday is checked in the browser and never sent or saved. Younger players can play everything without an account.
 - **Usage numbers are anonymous.** The live site keeps daily totals and error messages in its own database, with no ids or third-party scripts, and sends nothing from browsers with Do Not Track or Global Privacy Control on.
 - **Players can delete their account themselves**, which removes their profile and games with it.
+- **Online players can't play for each other.** Each one gets a private ticket for their game, and the game server only answers the game's own site.
 - **Response headers** stop other sites framing the game, and turn off browser features it doesn't use, such as the camera, microphone and location.
 
 What the game stores, and why, is on the [privacy page](https://endigo.vercel.app/privacy).
@@ -287,7 +288,7 @@ Every push and pull request runs lint, unit tests, a production build and the br
 **Accounts.** Follow [`supabase/README.md`](supabase/README.md): run `schema.sql`, set the site's URLs, and connect an email service. The schema is safe to run again after an update.
 
 <a id="round-table-server"></a>
-**Round Table server.** Follow [`party/README.md`](party/README.md) to deploy it to Cloudflare. Then set `NEXT_PUBLIC_PARTY_HOST` to its address and `NEXT_PUBLIC_ROUND_TABLE_LIVE` to `1`, and redeploy the site. PartyServer and Wrangler aren't in `package.json`, so install them first as that guide shows.
+**Round Table server.** Follow [`party/README.md`](party/README.md) to deploy it to Cloudflare. Then set `NEXT_PUBLIC_PARTY_HOST` to its address and `NEXT_PUBLIC_ROUND_TABLE_LIVE` to `1`, and redeploy the site.
 
 ## Known limitations
 
