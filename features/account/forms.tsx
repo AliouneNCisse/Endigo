@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { hasGuestGames } from "@/lib/waitingGames";
 import { useEffect, useState, type FormEvent } from "react";
 import { changeUsername, isUsernameFree, logIn, resendConfirmation, sendPasswordReset, sendUsernameLink, setNewPassword, signUp } from "@/lib/account";

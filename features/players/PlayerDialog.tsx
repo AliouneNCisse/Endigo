@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { useCallback, useEffect, useState } from "react";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 import { actOn, addFriend, friendAnswer, loadPlayer, type PlayerAction, type PlayerProfile } from "@/lib/friends";
