@@ -49,7 +49,12 @@ const KEY = "endigo-settings";
 const EVENT = "endigo-settings-change";
 let cache: Settings | null = null;
 
-/** The current settings (always the same object until something changes). */
+/**
+ * Behavior: Gives the player's settings, with the default for anything they haven't changed.
+ * Exceptions: None.
+ * Returns: The settings. Always the same object until something changes.
+ * Parameters: None.
+ */
 export function getSettings(): Settings {
   if (typeof window === "undefined") return DEFAULT_SETTINGS;
   if (cache) return cache;
@@ -63,6 +68,15 @@ export function getSettings(): Settings {
   return cache;
 }
 
+/**
+ * Behavior: Changes one setting, saves it in this browser, and tells every part of the page that
+ *   uses it.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   key - which setting
+ *   value - its new value
+ */
 export function setSetting<K extends keyof Settings>(key: K, value: Settings[K]): void {
   cache = { ...getSettings(), [key]: value };
   try {
@@ -73,6 +87,13 @@ export function setSetting<K extends keyof Settings>(key: K, value: Settings[K])
   window.dispatchEvent(new Event(EVENT));
 }
 
+/**
+ * Behavior: Calls a function whenever a setting changes, in this tab or another.
+ * Exceptions: None.
+ * Returns: A function that stops it.
+ * Parameters:
+ *   onChange - what to call
+ */
 export function subscribeSettings(onChange: () => void): () => void {
   const fromOtherTab = (e: StorageEvent) => {
     if (e.key !== KEY) return;
@@ -87,7 +108,14 @@ export function subscribeSettings(onChange: () => void): () => void {
   };
 }
 
-/** Milliseconds to read the category and starting word before the clock starts. */
+/**
+ * Behavior: Works out how long the player gets to read the category and starting word before the
+ *   clock starts.
+ * Exceptions: None.
+ * Returns: Milliseconds.
+ * Parameters:
+ *   s - the player's settings
+ */
 export function revealMsFor(s: Settings): number {
   return s.longReveal ? 10_000 : 5_000;
 }

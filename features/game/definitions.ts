@@ -19,6 +19,13 @@ const FILES: Record<string, () => Promise<{ default: Definitions }>> = {
   household: () => import("@/data/definitions/household.json"),
 };
 
+/**
+ * Behavior: Downloads what every word in a category means. Only that category's file is loaded.
+ * Exceptions: Rejects if there is no such category, or the file can't be downloaded.
+ * Returns: Each main word in capitals, with its meaning.
+ * Parameters:
+ *   categoryId - the category's id, like "animals"
+ */
 export async function loadDefinitions(categoryId: string): Promise<Definitions> {
   const load = Object.hasOwn(FILES, categoryId) ? FILES[categoryId] : null;
   if (!load) throw new Error(`No definitions for ${categoryId}`);

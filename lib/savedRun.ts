@@ -12,7 +12,14 @@ export type SavedRun = ResumableRun & {
 
 const TIERS = new Set<unknown>(["start", "common", "uncommon", "rare", "epic", "legendary"]);
 
-/** Is this really a chain of words? What's in the browser can be old, damaged or edited. */
+/**
+ * Behavior: Checks that something is really a chain of words. What's in the browser can be old,
+ *   damaged or edited.
+ * Exceptions: None.
+ * Returns: True if it is.
+ * Parameters:
+ *   chain - anything
+ */
 export function isChain(chain: unknown): chain is Entry[] {
   return (
     Array.isArray(chain) &&
@@ -37,13 +44,26 @@ export const DAILY_RUN = "endigo-run";
 export const INFINITE_RUN = "endigo-infinite-run";
 export type RunSlot = typeof DAILY_RUN | typeof INFINITE_RUN;
 
-/** The unfinished run for this puzzle (its time may have run out since), or null if there isn't one. */
+/**
+ * Behavior: Gets the unfinished run for one puzzle. Its time may have run out since.
+ * Exceptions: None.
+ * Returns: The run, or null if there isn't one for this puzzle.
+ * Parameters:
+ *   slot - which mode's run
+ *   puzzle - the puzzle it has to belong to
+ */
 export function loadRun(slot: RunSlot, puzzle: SavedRun["puzzle"]): SavedRun | null {
   const run = loadSavedRun(slot);
   return run?.puzzle === puzzle ? run : null;
 }
 
-/** Whatever unfinished run this mode has, or null. */
+/**
+ * Behavior: Gets whatever unfinished run a mode has, with damaged parts repaired.
+ * Exceptions: None.
+ * Returns: The run, or null if there isn't a usable one.
+ * Parameters:
+ *   slot - which mode's run
+ */
 export function loadSavedRun(slot: RunSlot): SavedRun | null {
   try {
     const run = JSON.parse(window.localStorage.getItem(slot) ?? "null") as SavedRun | null;
@@ -61,6 +81,14 @@ export function loadSavedRun(slot: RunSlot): SavedRun | null {
   }
 }
 
+/**
+ * Behavior: Saves a round in progress. If storage is blocked, it just won't survive a refresh.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   slot - which mode's run
+ *   run - the round
+ */
 export function saveRun(slot: RunSlot, run: SavedRun): void {
   try {
     window.localStorage.setItem(slot, JSON.stringify(run));
@@ -69,6 +97,13 @@ export function saveRun(slot: RunSlot, run: SavedRun): void {
   }
 }
 
+/**
+ * Behavior: Forgets a mode's unfinished run.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   slot - which mode's run
+ */
 export function clearRun(slot: RunSlot): void {
   try {
     window.localStorage.removeItem(slot);

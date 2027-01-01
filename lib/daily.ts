@@ -10,27 +10,59 @@ export const RESET_HOUR_UTC = 22;
 const LAUNCH_MS = Date.UTC(2026, 10, 30, RESET_HOUR_UTC);
 const DAY_MS = 86_400_000;
 
-/** The current puzzle number, counted from launch. Never less than 1. */
+/**
+ * Behavior: Works out which puzzle is live at a moment, counted from launch.
+ * Exceptions: None.
+ * Returns: The puzzle's number. Never less than 1.
+ * Parameters:
+ *   date - the moment
+ */
 export function puzzleNumberFor(date: Date): number {
   return Math.max(1, Math.floor((date.getTime() - LAUNCH_MS) / DAY_MS) + 1);
 }
 
-/** The moment the next puzzle unlocks. */
+/**
+ * Behavior: Works out when the next puzzle unlocks.
+ * Exceptions: None.
+ * Returns: That moment.
+ * Parameters:
+ *   date - the moment to count from
+ */
 export function nextPuzzleAt(date: Date): Date {
   const n = Math.max(0, Math.floor((date.getTime() - LAUNCH_MS) / DAY_MS) + 1);
   return new Date(LAUNCH_MS + n * DAY_MS);
 }
 
-/** Picks the puzzle for a puzzle number, cycling through the list. */
+/**
+ * Behavior: Picks the puzzle for a puzzle number, cycling through the list.
+ * Exceptions: None.
+ * Returns: The puzzle. Undefined if the list is empty.
+ * Parameters:
+ *   puzzles - the list
+ *   puzzleNumber - the number, from 1
+ */
 export function pickPuzzle<T>(puzzles: T[], puzzleNumber: number): T {
   return puzzles[(puzzleNumber - 1) % puzzles.length];
 }
 
-/** Milliseconds until the next puzzle unlocks. */
+/**
+ * Behavior: Works out how long it is until the next puzzle unlocks.
+ * Exceptions: None.
+ * Returns: Milliseconds.
+ * Parameters:
+ *   date - the moment to count from
+ */
 export function msUntilNextPuzzle(date: Date): number {
   return nextPuzzleAt(date).getTime() - date.getTime();
 }
 
+/**
+ * Behavior: Writes a length of time the way a countdown shows it.
+ * Exceptions: None.
+ * Returns: Hours, minutes and seconds, like "05:09:30". "00:00:00" for anything below zero.
+ * Parameters:
+ *   ms - milliseconds
+ */
 export function formatCountdown(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));
   const h = Math.floor(total / 3600);

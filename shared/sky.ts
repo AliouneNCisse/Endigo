@@ -64,9 +64,24 @@ export const SKIES: Partial<Record<BackgroundId, { phone: Sky; desktop: Sky }>> 
 
 export type Star = { x: number; y: number; r: number; o: number };
 
+/**
+ * Behavior: Rounds a number to one decimal.
+ * Exceptions: None.
+ * Returns: The rounded number.
+ * Parameters:
+ *   n - any number
+ */
 const round = (n: number) => Math.round(n * 10) / 10;
 
-/** The same stars every time for the same seed. */
+/**
+ * Behavior: Scatters stars over the sky, away from places like the moon.
+ * Exceptions: None.
+ * Returns: The stars. The same ones every time for the same seed.
+ * Parameters:
+ *   seed - any text
+ *   size - the size of the picture
+ *   sky - how many, and where they can go
+ */
 export function makeStars(seed: string, size: Size, sky: Sky): Star[] {
   const rand = seededRandom(seed);
   const stars: Star[] = [];
@@ -218,7 +233,15 @@ export const CLASSIC: Template[] = [
 /** Every constellation that can appear: folklore, zodiac and classic. */
 export const CONSTELLATIONS: Template[] = [...FOLKLORE, ...ZODIAC, ...CLASSIC];
 
-/** Puts a constellation in a random open patch of sky. */
+/**
+ * Behavior: Puts a constellation in a random open patch of sky.
+ * Exceptions: None.
+ * Returns: Its lines, stars and label, ready to draw.
+ * Parameters:
+ *   t - the constellation's shape
+ *   sky - where there is room
+ *   rand - gives random numbers from 0 up to 1
+ */
 export function placeConstellation(t: Template, sky: Sky, rand: () => number): PlacedConstellation {
   const [x0, x1, y0, y1] = sky.regions[Math.floor(rand() * sky.regions.length)];
   const left = x0 + rand() * (x1 - x0);
@@ -281,7 +304,16 @@ export const HOLIDAY_CONSTELLATIONS: Template[] = [
   },
 ];
 
-/** A different constellation from last time (in the holiday season, festive ones half the time). */
+/**
+ * Behavior: Picks a different constellation from last time. In the holiday season it's a festive
+ *   one half the time.
+ * Exceptions: None.
+ * Returns: The constellation's shape.
+ * Parameters:
+ *   previous - the name of the last one, or null
+ *   rand - gives random numbers from 0 up to 1
+ *   holiday - whether it's the holiday season
+ */
 export function nextTemplate(previous: string | null, rand: () => number, holiday = false): Template {
   const pool = holiday && rand() < 0.5 ? HOLIDAY_CONSTELLATIONS : CONSTELLATIONS;
   const choices = pool.filter((c) => c.name !== previous);
@@ -290,7 +322,16 @@ export function nextTemplate(previous: string | null, rand: () => number, holida
 
 export type ShootingStar = { x: number; y: number; dx: number; dy: number; tailX: number; tailY: number };
 
-/** Starts in the upper part of the sky and streaks down and to the left. */
+/**
+ * Behavior: Plans a shooting star that starts in the upper part of the sky and streaks down and to
+ *   the left.
+ * Exceptions: None.
+ * Returns: Where it starts, how far it goes, and where its tail ends.
+ * Parameters:
+ *   size - the size of the picture
+ *   sky - the sky it crosses
+ *   rand - gives random numbers from 0 up to 1
+ */
 export function makeShootingStar(size: Size, sky: Sky, rand: () => number): ShootingStar {
   const wide = size.w > 1000;
   const x = size.w * (0.35 + rand() * 0.6);
@@ -306,6 +347,16 @@ export function makeShootingStar(size: Size, sky: Sky, rand: () => number): Shoo
 /** One pine tree: three stacked triangles and a little trunk. */
 export type Tree = { x: number; base: number; h: number; tiers: string[]; trunk: { x: number; y: number; w: number; h: number }; sway: number; delay: number };
 
+/**
+ * Behavior: Draws one pine tree: three stacked triangles and a little trunk.
+ * Exceptions: None.
+ * Returns: The tree, with its own slow sway.
+ * Parameters:
+ *   x - its middle
+ *   base - where it stands
+ *   h - its height
+ *   rand - gives random numbers from 0 up to 1
+ */
 function pine(x: number, base: number, h: number, rand: () => number): Tree {
   const w = h * 0.42;
   const tiers = [0, 1, 2].map((k) => {
@@ -325,7 +376,13 @@ function pine(x: number, base: number, h: number, rand: () => number): Tree {
   };
 }
 
-/** The firefly forest's trees: a far row and taller trees framing the edges. */
+/**
+ * Behavior: Plants the firefly forest: a far row of trees, and taller ones framing the edges.
+ * Exceptions: None.
+ * Returns: The trees. The same ones every time for the same size.
+ * Parameters:
+ *   size - the size of the picture
+ */
 export function makeForest(size: Size): { far: Tree[]; near: Tree[] } {
   const rand = seededRandom(`endigo-forest-${size.w}`);
   const span = (a: number, b: number) => a + rand() * (b - a);
@@ -347,7 +404,12 @@ export function makeForest(size: Size): { far: Tree[]; near: Tree[] } {
 /** Seconds for each part of a visit. */
 export const OWL_SECONDS = { flyIn: 4, settle: 1.8, turn: 0.7, stare: 7, flyOut: 4 };
 
-/** When each part starts, in seconds from the moment the owl appears. */
+/**
+ * Behavior: Works out when each part of an owl's visit starts.
+ * Exceptions: None.
+ * Returns: Seconds from the moment the owl appears.
+ * Parameters: None.
+ */
 export function owlTimeline() {
   const land = OWL_SECONDS.flyIn;
   const turnStart = land + OWL_SECONDS.settle;
@@ -372,8 +434,14 @@ export type OwlVisit = {
 };
 
 /**
- * A spot on the tree's outline at `height` (0 = ground, 1 = treetop), on the given side:
- * the edge of whichever layer of branches reaches out furthest at that height.
+ * Behavior: Finds a spot on a tree's outline: the edge of whichever layer of branches reaches out
+ *   furthest at that height.
+ * Exceptions: None.
+ * Returns: The spot as [x, y], just inside the edge so its feet are on the branches.
+ * Parameters:
+ *   t - the tree
+ *   side - -1 for its left side, 1 for its right
+ *   height - from 0 (the ground) to 1 (the treetop)
  */
 export function owlPerch(t: Tree, side: 1 | -1, height: number): [number, number] {
   const w = t.h * 0.42;
@@ -388,6 +456,15 @@ export function owlPerch(t: Tree, side: 1 | -1, height: number): [number, number
   return [tenth(t.x + side * half * 0.85), tenth(y)];
 }
 
+/**
+ * Behavior: Plans an owl's visit: which tree it lands on, and where it flies in from and away to.
+ * Exceptions: None.
+ * Returns: The visit, or null if no tree has a good spot.
+ * Parameters:
+ *   size - the size of the picture
+ *   near - the forest's near trees
+ *   rand - gives random numbers from 0 up to 1
+ */
 export function makeOwlVisit(size: Size, near: Tree[], rand: () => number): OwlVisit | null {
   const scale = size.w > 1000 ? 1.4 : 1;
   const spots = near
@@ -415,6 +492,13 @@ export const CAMPFIRE: Record<"phone" | "desktop", { x: number; y: number; scale
 
 export type Firefly = { x: number; y: number; dx: number; dy: number; d: number; delay: number };
 
+/**
+ * Behavior: Scatters the fireflies and gives each its own path.
+ * Exceptions: None.
+ * Returns: The fireflies. The same ones every time for the same size.
+ * Parameters:
+ *   size - the size of the picture
+ */
 export function makeFireflies(size: Size): Firefly[] {
   const rand = seededRandom(`endigo-fireflies-${size.w}`);
   const wide = size.w > 1000;
@@ -440,7 +524,15 @@ export const CHIMNEYS: Record<"phone" | "desktop", [number, number][]> = {
   desktop: [[1201, 698], [661, 716]],
 };
 
-/** A random number between a and b (uses Math.random: only call it from timers, never while rendering). */
+/**
+ * Behavior: Picks a random number in a range. Uses Math.random, so only call it from timers, never
+ *   while rendering.
+ * Exceptions: None.
+ * Returns: A number from a up to b.
+ * Parameters:
+ *   a - the smallest it can be
+ *   b - the largest it can be
+ */
 export function between(a: number, b: number): number {
   return a + Math.random() * (b - a);
 }
@@ -451,7 +543,14 @@ export function between(a: number, b: number): number {
  */
 export const WIND: Record<Tier, number> = { common: 1, uncommon: 1.5, rare: 2.1, epic: 2.8, legendary: 3.6 };
 
-/** The random breezes also pick up after rarer words, at half the strength of a word's own gust. */
+/**
+ * Behavior: Works out how hard the random breezes blow. They pick up after rarer words, at half the
+ *   strength of a word's own gust.
+ * Exceptions: None.
+ * Returns: 1 for a normal breeze, more for a stronger one.
+ * Parameters:
+ *   lastTier - how rare the last word was, or null if there isn't one
+ */
 export function breezeStrength(lastTier: Tier | null): number {
   return lastTier ? 1 + (WIND[lastTier] - 1) * 0.5 : 1;
 }
@@ -505,12 +604,31 @@ export type AnimalArt = {
   mouthX?: number;
 };
 
-/** An ellipse as an SVG path, so a whole silhouette can be one path. */
+/**
+ * Behavior: Draws an ellipse as an SVG path, so a whole silhouette can be one path.
+ * Exceptions: None.
+ * Returns: The path.
+ * Parameters:
+ *   cx - the middle, across
+ *   cy - the middle, down
+ *   rx - half its width
+ *   ry - half its height
+ */
 function ell(cx: number, cy: number, rx: number, ry: number): string {
   return `M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0 Z`;
 }
 
-/** Four legs: back pair at `back` (far, near) and front pair at `front` (far, near). */
+/**
+ * Behavior: Places an animal's four legs.
+ * Exceptions: None.
+ * Returns: The legs, far ones first so the near ones are drawn on top.
+ * Parameters:
+ *   back - where the back legs are, as [far, near]
+ *   front - where the front legs are, as [far, near]
+ *   y - the height of the hips
+ *   upper - the length of the upper leg
+ *   lower - the length of the lower leg
+ */
 function legs4(back: [number, number], front: [number, number], y: number, upper: number, lower: number): Leg[] {
   return [
     { x: back[0], y, upper, lower, role: "hindFar" },
@@ -589,7 +707,14 @@ export const ANIMALS: Record<AnimalKind, AnimalArt> = {
   },
 };
 
-/** Picks one of an animal's paces, more often the ones with a higher weight. */
+/**
+ * Behavior: Picks one of an animal's paces, more often the ones with a higher weight.
+ * Exceptions: None.
+ * Returns: The pace.
+ * Parameters:
+ *   art - the animal
+ *   rand - gives random numbers from 0 up to 1
+ */
 export function pickPace(art: AnimalArt, rand: () => number): Pace {
   const total = art.paces.reduce((sum, p) => sum + p.weight, 0);
   let roll = rand() * total;
@@ -607,11 +732,26 @@ export const RIDGE: Record<"phone" | "desktop", { path: string; groundY: number;
   desktop: { path: "M0 792 Q360 784 720 790 T1440 788 L1440 900 L0 900 Z", groundY: 790, scale: 1.35, speedUp: 1.7 },
 };
 
+/**
+ * Behavior: Rounds a number to one decimal.
+ * Exceptions: None.
+ * Returns: The rounded number.
+ * Parameters:
+ *   n - any number
+ */
 const tenth = (n: number) => Math.round(n * 10) / 10;
 
 /** Clumps of grass growing along the ridge. Always there; grazers walk to one and eat. */
 export type Tuft = { x: number; h: number };
 
+/**
+ * Behavior: Grows clumps of grass along the ridge. They're always there, and grazers walk to one
+ *   and eat.
+ * Exceptions: None.
+ * Returns: The clumps. The same ones every time for the same size.
+ * Parameters:
+ *   size - the size of the picture
+ */
 export function makeTufts(size: Size): Tuft[] {
   const rand = seededRandom(`endigo-grass-${size.w}`);
   const wide = size.w > 1000;
@@ -635,9 +775,15 @@ export type Walker = {
 };
 
 /**
- * A random animal crossing the screen from a random side.
- * Grazers stop at a clump of grass in the middle half of the screen about 60% of the time.
- * `kinds` limits which animals can appear (e.g. no second bear while one is in its den).
+ * Behavior: Plans a random animal crossing the screen from a random side. Grazers stop at a clump
+ *   of grass in the middle half of the screen about 60% of the time.
+ * Exceptions: None.
+ * Returns: The animal, its route and how long it takes.
+ * Parameters:
+ *   size - the size of the picture
+ *   rand - gives random numbers from 0 up to 1
+ *   tufts - the clumps of grass
+ *   kinds - which animals can appear (no second bear while one is in its den)
  */
 export function makeWalker(
   size: Size,
@@ -723,7 +869,14 @@ export type DigPlan = {
 /** Burrows must be at least this far apart (bear units), measured between their outer edges. */
 export const BURROW_GAP = 80;
 
-/** The stretch of ground a burrow uses, from its dirt pile to the far side of its den (screen x). */
+/**
+ * Behavior: Works out the stretch of ground a burrow uses, from its dirt pile to the far side of
+ *   its den.
+ * Exceptions: None.
+ * Returns: Its left and right ends on screen.
+ * Parameters:
+ *   p - the burrow's plan
+ */
 export function burrowSpan(p: DigPlan): [number, number] {
   const d = p.leftward ? -1 : 1;
   const a = p.holeX + d * (BURROW.pileAt - 14) * p.scale;
@@ -732,8 +885,14 @@ export function burrowSpan(p: DigPlan): [number, number] {
 }
 
 /**
- * Picks a spot anywhere along the landscape where the burrow (ahead) and dirt pile (behind) fit on
- * screen and it stays well away from every other burrow. Returns null if there is no room.
+ * Behavior: Picks a spot where a bear's burrow and dirt pile fit on screen, well away from every
+ *   other burrow.
+ * Exceptions: None.
+ * Returns: The plan, or null if it found no room in 30 tries.
+ * Parameters:
+ *   size - the size of the picture
+ *   rand - gives random numbers from 0 up to 1
+ *   others - the burrows that are already there
  */
 export function makeDigPlan(size: Size, rand: () => number, others: DigPlan[] = []): DigPlan | null {
   const ridge = RIDGE[size.w > 1000 ? "desktop" : "phone"];
@@ -770,7 +929,13 @@ export function makeDigPlan(size: Size, rand: () => number, others: DigPlan[] = 
   return null;
 }
 
-/** When each stage starts, in seconds from the moment the bear appears. */
+/**
+ * Behavior: Works out when each stage of a bear's stay starts.
+ * Exceptions: None.
+ * Returns: Seconds from the moment the bear appears.
+ * Parameters:
+ *   p - the burrow's plan
+ */
 export function digTimeline(p: DigPlan) {
   const digStart = p.walkIn;
   const tunnelEnd = digStart + DIG_SECONDS.tunnel;
@@ -790,7 +955,15 @@ export function digTimeline(p: DigPlan) {
  */
 export type Crossing = { mode: "normal" } | { mode: "behind" } | { mode: "jump"; start: number; end: number };
 
-/** `elapsed`: seconds since the bear appeared, at the moment this animal sets off. */
+/**
+ * Behavior: Works out how another animal gets past a bear's den.
+ * Exceptions: None.
+ * Returns: Whether it walks as normal, walks behind the bear, or jumps over the hole, and when.
+ * Parameters:
+ *   w - the animal
+ *   p - the burrow's plan
+ *   elapsed - seconds since the bear appeared, at the moment this animal sets off
+ */
 export function crossingFor(w: Walker, p: DigPlan, elapsed: number): Crossing {
   if (w.graze) return { mode: "normal" };
   const at = (x: number) => ((x - w.from) / (w.to - w.from)) * w.seconds;
@@ -830,8 +1003,15 @@ export type BatFlock = {
 };
 
 /**
- * The main colony, or (trailing = true) the smaller wave that follows it round:
- * fewer bats on a wider circle further away, so it always looks more distant.
+ * Behavior: Plans a colony of bats flying round in a circle: the main one, or the smaller wave that
+ *   follows it. That one has fewer bats on a wider circle further away, so it always looks more
+ *   distant.
+ * Exceptions: None.
+ * Returns: The bats and their two passes across the screen.
+ * Parameters:
+ *   size - the size of the picture
+ *   rand - gives random numbers from 0 up to 1
+ *   trailing - true for the smaller wave
  */
 export function makeBatFlock(size: Size, rand: () => number, trailing = false): BatFlock {
   const wide = size.w > 1000;
@@ -875,18 +1055,39 @@ export function makeBatFlock(size: Size, rand: () => number, trailing = false): 
 /** A colony visit: the main flock, plus a smaller, more distant wave following it round a few seconds later. */
 export type BatColonyVisit = { main: BatFlock; back: BatFlock; lag: number };
 
+/**
+ * Behavior: Plans a whole visit: the main flock, and the smaller wave following it round a few
+ *   seconds later.
+ * Exceptions: None.
+ * Returns: Both flocks, and how many seconds are between them.
+ * Parameters:
+ *   size - the size of the picture
+ *   rand - gives random numbers from 0 up to 1
+ */
 export function makeBatColonyVisit(size: Size, rand: () => number): BatColonyVisit {
   const main = makeBatFlock(size, rand);
   const back = { ...makeBatFlock(size, rand, true), dir: main.dir };
   return { main, back, lag: tenth(3 + rand() * 4) };
 }
 
-/** Seconds until both waves have gone. */
+/**
+ * Behavior: Works out how long it takes until both waves have gone.
+ * Exceptions: None.
+ * Returns: Seconds.
+ * Parameters:
+ *   v - the visit
+ */
 export function batColonySeconds(v: BatColonyVisit): number {
   return Math.max(batFlockSeconds(v.main), v.lag + batFlockSeconds(v.back));
 }
 
-/** Total seconds for the whole loop. */
+/**
+ * Behavior: Works out how long one flock's whole loop takes.
+ * Exceptions: None.
+ * Returns: Seconds.
+ * Parameters:
+ *   f - the flock
+ */
 export function batFlockSeconds(f: BatFlock): number {
   return f.front.seconds + f.turn + f.back.seconds;
 }

@@ -20,7 +20,14 @@ export const TRACKS = {
 export type TrackId = keyof typeof TRACKS;
 export const DEFAULT_TRACK: TrackId = "campfire";
 
-/** What should be playing with these settings: a track and how loud (0 to 1), or null for silence. */
+/**
+ * Behavior: Works out what should be playing with these settings. An unknown track becomes the
+ *   default one, and the volume is kept between 0 and 100.
+ * Exceptions: None.
+ * Returns: The track and how loud (0 to 1), or null for silence.
+ * Parameters:
+ *   s - the player's settings
+ */
 export function musicFor(s: Settings): { track: TrackId; gain: number } | null {
   const percent = Number.isFinite(s.musicVolume) ? Math.min(100, Math.max(0, s.musicVolume)) : 0;
   if (!s.sound || !s.music || percent === 0) return null;
@@ -30,8 +37,15 @@ export function musicFor(s: Settings): { track: TrackId; gain: number } | null {
 }
 
 /**
- * Where the loop is inside the decoded file. MP3s start and end with a little silence; most
- * browsers cut it off, and for the rest the loop starts after it (1,105 samples, always the same).
+ * Behavior: Finds where the loop is inside the decoded file. MP3s start and end with a little
+ *   silence. Most browsers cut it off, and for the rest the loop starts after it (1,105 samples,
+ *   always the same).
+ * Exceptions: None.
+ * Returns: Where the loop starts and ends, in seconds.
+ * Parameters:
+ *   duration - the decoded file's length, in seconds
+ *   seconds - the track's own length
+ *   sampleRate - samples per second
  */
 export function loopRange(duration: number, seconds: number, sampleRate = 44_100): { start: number; end: number } {
   const padded = duration - seconds > 0.02;
@@ -39,14 +53,27 @@ export function loopRange(duration: number, seconds: number, sampleRate = 44_100
   return { start, end: Math.min(duration, start + seconds) };
 }
 
-/** Where to pick a track up again. */
+/**
+ * Behavior: Works out where to pick a track up again.
+ * Exceptions: None.
+ * Returns: Seconds from the start of the loop. 0 if it hasn't played before.
+ * Parameters:
+ *   stop - where it stopped, and when the player left the tab (null if they paused it)
+ *   seconds - the track's length
+ *   now - the time, in milliseconds
+ */
 export function resumeAt(stop: { at: number; leftAt: number | null } | undefined, seconds: number, now: number): number {
   if (!stop) return 0;
   const away = stop.leftAt === null ? 0 : Math.max(0, now - stop.leftAt) / 1000;
   return (stop.at + away) % seconds;
 }
 
-/** Which track is playing and how far through it is (0 to 1), for the list in Settings. */
+/**
+ * Behavior: Says which track is playing and how far through it is, for the list in Settings.
+ * Exceptions: None.
+ * Returns: The track and a number from 0 to 1, or null if nothing is playing.
+ * Parameters: None.
+ */
 export function musicProgress(): { track: TrackId; at: number } | null {
   const a = playing && audio();
   if (!a || !playing) return null;
@@ -54,7 +81,14 @@ export function musicProgress(): { track: TrackId; at: number } | null {
   return { track: playing.track, at: ((a.currentTime - playing.startedAt) % seconds) / seconds };
 }
 
-/** Plays a track and keeps it as the music. Asking to hear one also turns on whatever was keeping it silent. */
+/**
+ * Behavior: Plays a track and keeps it as the music. Asking to hear one also turns on whatever was
+ *   keeping it silent.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   track - the track's id
+ */
 export function playTrack(track: TrackId): void {
   const s = getSettings();
   setSetting("musicTrack", track);
@@ -75,6 +109,15 @@ const stopped: Partial<Record<TrackId, { at: number; leftAt: number | null }>> =
 /** Browsers keep pages silent until the first tap or key press. */
 let tapped = false;
 
+/**
+ * Behavior: Downloads and unpacks a track. Only one is kept at a time, because they're big once
+ *   unpacked. A failed one can be tried again.
+ * Exceptions: Rejects if it can't be downloaded or unpacked.
+ * Returns: The track, ready to play.
+ * Parameters:
+ *   a - the page's audio connection
+ *   track - the track's id
+ */
 function load(a: AudioContext, track: TrackId): Promise<AudioBuffer> {
   let buffer = loaded.get(track);
   if (!buffer) {
@@ -90,6 +133,14 @@ function load(a: AudioContext, track: TrackId): Promise<AudioBuffer> {
   return buffer;
 }
 
+/**
+ * Behavior: Fades out what's playing and remembers where it was. It's almost instant when the
+ *   player has gone to another tab. Does nothing if nothing is playing.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   a - the page's audio connection
+ */
 function stop(a: AudioContext) {
   if (!playing) return;
   const { track, source, gain, startedAt } = playing;
@@ -101,7 +152,12 @@ function stop(a: AudioContext) {
   source.stop(a.currentTime + FADE * 1.5);
 }
 
-/** Makes what's playing match the settings. */
+/**
+ * Behavior: Makes what's playing match the settings.
+ * Exceptions: None. If a track can't be loaded, the game goes on without music.
+ * Returns: A promise that's done when it matches.
+ * Parameters: None.
+ */
 async function sync(): Promise<void> {
   const wanted = () => (tapped && !document.hidden ? musicFor(getSettings()) : null);
   const want = wanted();
@@ -138,7 +194,13 @@ async function sync(): Promise<void> {
   playing = { track: want.track, source, gain, startedAt: a.currentTime - from };
 }
 
-/** Starts the music at the first tap or key press and keeps it matching the settings. Returns a function to stop. */
+/**
+ * Behavior: Starts the music at the first tap or key press, and keeps it matching the settings and
+ *   the tab.
+ * Exceptions: None.
+ * Returns: A function that stops watching.
+ * Parameters: None.
+ */
 export function runMusic(): () => void {
   const update = () => void sync();
   const events = ["touchend", "click", "keydown"] as const;

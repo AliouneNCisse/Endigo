@@ -102,4 +102,39 @@ describe("Round Table game engine", () => {
     expect(after.score).toBeGreaterThan(before.score);
     expect(after.skipsUsed).toBe(0);
   });
+
+  it("has a stand-in bot answer with the letter the player skipped to", () => {
+    vi.useFakeTimers();
+    let answered = 0;
+    for (let game = 0; game < 30; game++) {
+      let view: MatchView | null = null;
+      const match = new MatchEngine([{ id: "a", name: "A" }, { id: "b", name: "B" }, ...makeBots(2, "t")], { state: (v) => (view = v), reject: () => {} });
+      match.join("a");
+      match.join("b");
+      vi.advanceTimersByTime(4_000);
+      match.skip("a");
+      const letter = view!.letters.a;
+      match.leave("a");
+      while (view!.entries.length === 0) vi.advanceTimersByTime(500);
+      const { word } = view!.entries[0];
+      if (word) expect(word[0]).toBe(letter);
+      if (word) answered++;
+      match.stop();
+    }
+    expect(answered).toBeGreaterThan(15); // now and then a bot lets its time run out
+  });
+
+  it("goes quiet once stopped", () => {
+    vi.useFakeTimers();
+    let updates = 0;
+    const game = new MatchEngine([{ id: "me", name: "Me" }, ...makeBots(3, "t")], { state: () => updates++, reject: () => {} });
+    game.join("me");
+    game.stop();
+    const before = updates;
+    vi.advanceTimersByTime(10 * 60_000);
+    game.skip("me");
+    game.submit("me", "TIGER");
+    expect(updates).toBe(before);
+    expect(vi.getTimerCount()).toBe(0);
+  });
 });

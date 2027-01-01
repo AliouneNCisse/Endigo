@@ -11,14 +11,30 @@ export type { MatchStatus } from "./roundTable";
  * or the local one started with `npm run party:dev`.
  */
 const HOST = process.env.NEXT_PUBLIC_PARTY_HOST || "localhost:8787";
+
+/**
+ * Behavior: Builds an address on the game server. It's encrypted unless the server is on this
+ *   computer.
+ * Exceptions: None.
+ * Returns: The WebSocket address.
+ * Parameters:
+ *   path - the room, like "matchmaker/global"
+ *   params - what to send along, like the player's id
+ */
 const url = (path: string, params: Record<string, string>) => {
   const secure = !HOST.startsWith("localhost") && !HOST.startsWith("127.0.0.1");
   return `${secure ? "wss" : "ws"}://${HOST}/parties/${path}?${new URLSearchParams(params)}`;
 };
 
 /**
- * Live games. Two connections: the lobby (parties and the queue, kept open while you're in a
- * party or queueing) and, during a game, the game room.
+ * Behavior: Plays live games on the game server. It keeps two connections: the lobby, while in a
+ *   party or queueing, and the game room during a game. If the game room's connection drops, it
+ *   reconnects.
+ * Exceptions: None. If the server can't be reached, `status` becomes "offline".
+ * Returns: Everything the Round Table screens need: the state of the game, and what the player can
+ *   do.
+ * Parameters:
+ *   me - this player's id and name
  */
 export function useMatchSocket(me: { id: string; name: string }): RoundTable {
   const [status, setStatus] = useState<MatchStatus>({ stage: "idle" });

@@ -12,7 +12,14 @@ export type Daily = { number: number; puzzle: Puzzle };
 
 const KEY = "endigo-daily-puzzle";
 
-/** Rebuilds the puzzle from its category and word, so a damaged or edited copy can't break the game. */
+/**
+ * Behavior: Rebuilds the puzzle from its category and word, so a damaged or edited copy can't break
+ *   the game.
+ * Exceptions: None.
+ * Returns: The puzzle, or null if the data doesn't describe a real one.
+ * Parameters:
+ *   data - anything, from the server or from storage
+ */
 function toDaily(data: unknown): Daily | null {
   const { number, category, start } = (data ?? {}) as Record<string, unknown>;
   if (typeof number !== "number" || typeof category !== "string" || typeof start !== "string") return null;
@@ -25,6 +32,12 @@ function toDaily(data: unknown): Daily | null {
   }
 }
 
+/**
+ * Behavior: Reads the puzzle saved in this browser.
+ * Exceptions: None.
+ * Returns: The puzzle, or null if there isn't a usable one.
+ * Parameters: None.
+ */
 function load(): Daily | null {
   try {
     return toDaily(JSON.parse(window.localStorage.getItem(KEY) ?? "null"));
@@ -33,12 +46,27 @@ function load(): Daily | null {
   }
 }
 
-/** This day's puzzle if this browser already has it. */
+/**
+ * Behavior: Gets a day's puzzle if this browser already has it.
+ * Exceptions: None.
+ * Returns: The puzzle, or null.
+ * Parameters:
+ *   number - the day's puzzle number
+ */
 export function savedPuzzle(number: number): Puzzle | null {
   const saved = load();
   return saved?.number === number ? saved.puzzle : null;
 }
 
+/**
+ * Behavior: Asks the server for a day's puzzle and saves it in this browser.
+ * Exceptions: Rejects if there's no connection, no answer within 10 seconds, or no usable puzzle in
+ *   it.
+ * Returns: The puzzle that's live. Its number can be lower than asked for, if this device's clock
+ *   is ahead.
+ * Parameters:
+ *   number - the day's puzzle number
+ */
 async function fetchDaily(number: number): Promise<Daily> {
   const res = await fetch(`/api/daily?n=${number}`, { signal: AbortSignal.timeout(10_000) });
   const daily = res.ok ? toDaily(await res.json()) : null;
@@ -54,8 +82,13 @@ async function fetchDaily(number: number): Promise<Daily> {
 type Got = { wanted: number; daily: Daily | null };
 
 /**
- * The puzzle for a day (0 = not known yet). If the device's clock is ahead, the server sends the
- * puzzle that's really live, so its `number` can be lower than the one asked for.
+ * Behavior: Gets the puzzle for a day, from this browser or else the server. It asks twice before
+ *   giving up.
+ * Exceptions: None. If it can't be loaded, `failed` is true.
+ * Returns: The puzzle (null until it's there), whether it failed, and a function to try again. If
+ *   the device's clock is ahead, the puzzle's `number` can be lower than `wanted`.
+ * Parameters:
+ *   wanted - the day's puzzle number, or 0 if it isn't known yet
  */
 export function usePuzzle(wanted: number): { daily: Daily | null; failed: boolean; retry: () => void } {
   const [got, setGot] = useState<Got | null>(null);

@@ -55,15 +55,42 @@ const LOOKALIKES: Record<string, string> = {
   "7": "t", "+": "t", "8": "b", "9": "g", "6": "g", "2": "z", "€": "e", "£": "l", "¡": "i",
 };
 
+/**
+ * Behavior: Takes the accents off letters and makes them small.
+ * Exceptions: None.
+ * Returns: The plain text.
+ * Parameters:
+ *   s - any text
+ */
 const deaccent = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+/**
+ * Behavior: Turns look-alike numbers and symbols into the letters they stand for, like "sh1t".
+ * Exceptions: None.
+ * Returns: The text with letters in their place.
+ * Parameters:
+ *   s - text in small letters
+ */
 const unLeet = (s: string) => [...s].map((c) => LOOKALIKES[c] ?? c).join("");
-/** Each letter may be stretched ("fuuuck"), but a double letter must stay at least double. */
+/**
+ * Behavior: Makes a pattern for a word that still finds it when letters are stretched ("fuuuck"). A
+ *   double letter must stay at least double.
+ * Exceptions: None.
+ * Returns: The pattern.
+ * Parameters:
+ *   word - the word, in small letters
+ */
 const stretchy = (word: string) => new RegExp([...word].map((c) => `${c}+`).join(""));
 const ANYWHERE_RE = ANYWHERE.map(stretchy);
 const WHOLE_RE = WHOLE_WORD.map((w) => new RegExp(`^${[...w].map((c) => `${c}+`).join("")}$`));
 
 /**
- * Why this name isn't allowed, or null if it's fine. The reason never repeats the bad word.
+ * Behavior: Checks a player's name for anything rude, hateful or dangerous, however it's disguised.
+ *   The reason never repeats the bad word.
+ * Exceptions: None.
+ * Returns: Why it isn't allowed, or null if it's fine.
+ * Parameters:
+ *   name - the name as typed
  */
 export function nameProblem(name: string): string | null {
   // Split camel case too, so "CumLord" is checked as "Cum Lord".
@@ -87,4 +114,11 @@ export function nameProblem(name: string): string | null {
   return bad ? "Please choose a different name" : null;
 }
 
+/**
+ * Behavior: Says whether a name may be used.
+ * Exceptions: None.
+ * Returns: True if nameProblem() finds nothing wrong.
+ * Parameters:
+ *   name - the name as typed
+ */
 export const isNameAllowed = (name: string) => nameProblem(name) === null;

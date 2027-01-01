@@ -23,7 +23,13 @@ export const COMBO_START = 10;
  */
 export const COMBO_MAX = 1_280;
 
-/** Bonus for the nth word in a row: 10, 20, 40, 80… */
+/**
+ * Behavior: Works out the bonus for the nth word in a row: 10, 20, 40, 80… up to COMBO_MAX.
+ * Exceptions: None.
+ * Returns: The bonus points. 0 if n is less than 1.
+ * Parameters:
+ *   n - which word in a row it is, from 1
+ */
 export function comboBonus(n: number): number {
   return n < 1 ? 0 : Math.min(COMBO_START * 2 ** (n - 1), COMBO_MAX);
 }
@@ -101,6 +107,13 @@ export type Action =
   | { type: "submit"; now: number }
   | { type: "pass"; now: number };
 
+/**
+ * Behavior: Sets up a round that hasn't started.
+ * Exceptions: None.
+ * Returns: The round, with only the starting word in its chain.
+ * Parameters:
+ *   startWord - the puzzle's starting word, in any capitals
+ */
 export function initialState(startWord: string): GameState {
   return {
     phase: "ready",
@@ -120,22 +133,51 @@ export function initialState(startWord: string): GameState {
   };
 }
 
+/**
+ * Behavior: Finds the letter the next word has to start with: the one from a skip or a dead end, or
+ *   else the last letter of the last word.
+ * Exceptions: None.
+ * Returns: One capital letter.
+ * Parameters:
+ *   state - the round
+ */
 export function requiredLetter(state: GameState): string {
   if (state.letterOverride) return state.letterOverride;
   const last = state.chain[state.chain.length - 1].word;
   return last[last.length - 1];
 }
 
-/** Everything a word earned: its points, the trap bonus and the combo bonus. */
+/**
+ * Behavior: Adds up everything a word earned: its points, the trap bonus and the combo bonus.
+ * Exceptions: None.
+ * Returns: The points.
+ * Parameters:
+ *   e - the word's place in the chain
+ */
 export function entryTotal(e: Entry): number {
   return e.points + e.bonus + comboBonus(e.combo ?? 0);
 }
 
+/**
+ * Behavior: Adds up a whole chain.
+ * Exceptions: None.
+ * Returns: The score.
+ * Parameters:
+ *   chain - the words played, with the starting word first
+ */
 export function totalScore(chain: Entry[]): number {
   return chain.reduce((sum, e) => sum + entryTotal(e), 0);
 }
 
-/** Move the round on to `now`: the countdown gives way to the clock, and the clock runs out. */
+/**
+ * Behavior: Moves the round on to a moment in time: the countdown gives way to the clock, and the
+ *   clock runs out.
+ * Exceptions: None.
+ * Returns: The round at that moment. The same object if the round hasn't started or is over.
+ * Parameters:
+ *   state - the round
+ *   now - the time, in milliseconds
+ */
 function passTime(state: GameState, now: number): GameState {
   let next = state;
   if (next.phase === "reveal" && now >= next.revealEndsAt) {
@@ -145,11 +187,26 @@ function passTime(state: GameState, now: number): GameState {
   return next.phase === "ready" || state.phase === "done" ? state : { ...next, now };
 }
 
+/**
+ * Behavior: Works out how long is left for the next word.
+ * Exceptions: None.
+ * Returns: Milliseconds, never below 0. A full clock if it hasn't started yet.
+ * Parameters:
+ *   state - the round
+ */
 export function msLeft(state: GameState): number {
   if (state.phase === "ready" || state.phase === "reveal") return WORD_MS;
   return Math.max(0, state.endAt - state.now);
 }
 
+/**
+ * Behavior: Puts the reason a word wasn't accepted into words.
+ * Exceptions: None.
+ * Returns: The message to show.
+ * Parameters:
+ *   reason - why it wasn't accepted
+ *   category - the round's category, which the message may name
+ */
 function errorText(reason: Extract<MoveResult, { ok: false }>["reason"], category: Category): string {
   switch (reason) {
     case "too-short":
@@ -174,6 +231,15 @@ export type GameOptions = {
 };
 const DEFAULT_OPTIONS: GameOptions = { autocorrect: true, clearWrong: false, revealMs: REVEAL_MS };
 
+/**
+ * Behavior: Makes the rules of a round for one category. The rules are a pure function: they never
+ *   read the clock or change what they're given, and the time comes with each action.
+ * Exceptions: None. An action that isn't possible right now changes nothing.
+ * Returns: The reducer: it takes the round and an action, and returns the round after it.
+ * Parameters:
+ *   category - the words that count
+ *   options - the player's settings that affect the rules
+ */
 export function createReducer(category: Category, options: GameOptions = DEFAULT_OPTIONS) {
   const playable = playableWords(category);
   const words = new Set(Object.keys(playable));

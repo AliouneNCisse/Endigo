@@ -3,7 +3,13 @@
  * Used so every player gets the same random puzzle on the same day.
  */
 
-/** Turns any text into a 32-bit number (FNV-1a hash). */
+/**
+ * Behavior: Turns any text into a number (the FNV-1a hash).
+ * Exceptions: None.
+ * Returns: A whole number from 0 to 4,294,967,295. Always the same for the same text.
+ * Parameters:
+ *   text - any text
+ */
 function hash(text: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
@@ -13,7 +19,14 @@ function hash(text: string): number {
   return h >>> 0;
 }
 
-/** Returns a function that gives numbers from 0 (inclusive) to 1 (exclusive), like Math.random(). */
+/**
+ * Behavior: Makes a source of repeatable "random" numbers (mulberry32). Not for anything secret.
+ * Exceptions: None.
+ * Returns: A function that gives numbers from 0 up to 1, like Math.random(). The same seed always
+ *   gives the same sequence.
+ * Parameters:
+ *   seed - any text
+ */
 export function seededRandom(seed: string): () => number {
   let a = hash(seed);
   return () => {
@@ -25,7 +38,14 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
-/** Picks one item using the given random function. */
+/**
+ * Behavior: Picks one item from a list.
+ * Exceptions: None.
+ * Returns: The item. Undefined if the list is empty.
+ * Parameters:
+ *   rand - gives random numbers from 0 up to 1
+ *   items - the list
+ */
 export function pickWith<T>(rand: () => number, items: T[]): T {
   return items[Math.floor(rand() * items.length)];
 }

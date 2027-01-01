@@ -11,7 +11,14 @@ const STEP = 8;
 /** Her drawing is wider than it is tall: this much (px) at the bottom of her square is empty. */
 const EMPTY_BELOW = 10;
 
-/** How much of the boxes (px²) she would cover with her centre at `p`. */
+/**
+ * Behavior: Works out how much of the boxes Wendy would cover.
+ * Exceptions: None.
+ * Returns: The area in square px. 0 if she's in nobody's way.
+ * Parameters:
+ *   p - where her center would be
+ *   boxes - what she shouldn't cover
+ */
 export function covered(p: Point, boxes: Box[]): number {
   const half = WENDY_SIZE / 2;
   const l = p.x - half - GAP;
@@ -27,7 +34,17 @@ export function covered(p: Point, boxes: Box[]): number {
   return sum;
 }
 
-/** The nearest spot to `from` that covers nothing. If the screen is that full, the one that covers least. */
+/**
+ * Behavior: Finds the nearest spot where Wendy covers nothing. If the screen is that full, it's the
+ *   one that covers least.
+ * Exceptions: None.
+ * Returns: Where her center should go, in px.
+ * Parameters:
+ *   from - where she is now
+ *   boxes - what she shouldn't cover
+ *   vw - the screen's width, in px
+ *   vh - the screen's height, in px
+ */
 export function clearSpot(from: Point, boxes: Box[], vw: number, vh: number): Point {
   let best = { p: from, cover: covered(from, boxes), far: 0 };
   if (best.cover === 0) return from;
@@ -43,7 +60,13 @@ export function clearSpot(from: Point, boxes: Box[], vw: number, vh: number): Po
   return best.p;
 }
 
-/** Everything on screen she shouldn't cover: each line of text, and every button, link and marked area. */
+/**
+ * Behavior: Finds everything on screen Wendy shouldn't cover: each line of text, and every button,
+ *   link and marked area.
+ * Exceptions: None.
+ * Returns: Where they are, in px.
+ * Parameters: None.
+ */
 export function thingsToAvoid(): Box[] {
   const { innerWidth: vw, innerHeight: vh } = window;
   const boxes: Box[] = [];

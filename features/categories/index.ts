@@ -51,22 +51,42 @@ export const MATCH_CATEGORIES: Record<string, Category> = {
   mythical: mythicalJson as Category,
 };
 
+/**
+ * Behavior: Finds one of the daily categories.
+ * Exceptions: Throws an Error if there is no daily category with that id. Mythical creatures is
+ *   only in MATCH_CATEGORIES.
+ * Returns: The category.
+ * Parameters:
+ *   id - the category's id, like "animals"
+ */
 export function getCategory(id: string): Category {
   const category = CATEGORIES[id];
   if (!category) throw new Error(`Unknown category: ${id}`);
   return category;
 }
 
-/** The main word for a nickname or alternate name, or the word itself. */
+/**
+ * Behavior: Finds the main word for a nickname or alternate name, so RHINO and RHINOCEROS count as
+ *   the same animal.
+ * Exceptions: None.
+ * Returns: The main word in capitals, or the word itself if it isn't a nickname.
+ * Parameters:
+ *   category - the category to look in
+ *   word - what the player typed, in any capitals
+ */
 export function canonicalOf(category: Category, word: string): string {
   const w = word.toUpperCase();
   return category.aliases?.[w] ?? w;
 }
 
 /**
- * Every word a player can type: main words plus nicknames. A nickname gets
- * its main word's frequency, so it has the same rarity; its length points
- * still come from the shorter (or longer) name the player actually typed.
+ * Behavior: Lists every word a player can type: main words plus nicknames. A nickname gets its main
+ *   word's frequency, so it has the same rarity. Its length points still come from the name the
+ *   player actually typed.
+ * Exceptions: None.
+ * Returns: Each word in capitals, with its frequency.
+ * Parameters:
+ *   category - the category
  */
 export function playableWords(category: Category): Record<string, number> {
   const out: Record<string, number> = { ...category.words };

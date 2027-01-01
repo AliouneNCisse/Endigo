@@ -9,11 +9,22 @@
 const KEY = "endigo-dev-day-offset";
 const EVENT = "endigo-dev-day-change";
 
+/**
+ * Behavior: Says whether the testing tools are on. They never are on the live site.
+ * Exceptions: None.
+ * Returns: True in development and on Vercel's preview links.
+ * Parameters: None.
+ */
 export function devToolsEnabled(): boolean {
   return process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_VERCEL_ENV === "preview";
 }
 
-/** How many days ahead of today we're pretending it is (0 = today). */
+/**
+ * Behavior: Gets how many days ahead of today we're pretending it is.
+ * Exceptions: None.
+ * Returns: The number of days. 0 means today, and always 0 on the live site.
+ * Parameters: None.
+ */
 export function getDayOffset(): number {
   if (!devToolsEnabled()) return 0;
   try {
@@ -23,6 +34,13 @@ export function getDayOffset(): number {
   }
 }
 
+/**
+ * Behavior: Pretends it's another day, and tells every part of the page that cares.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   offset - days ahead of today, or 0 for today
+ */
 export function setDayOffset(offset: number): void {
   try {
     if (offset === 0) window.localStorage.removeItem(KEY);
@@ -33,6 +51,13 @@ export function setDayOffset(offset: number): void {
   window.dispatchEvent(new Event(EVENT));
 }
 
+/**
+ * Behavior: Calls a function whenever the pretend day changes, in this tab or another.
+ * Exceptions: None.
+ * Returns: A function that stops it.
+ * Parameters:
+ *   onChange - what to call
+ */
 export function subscribeDayOffset(onChange: () => void): () => void {
   window.addEventListener(EVENT, onChange);
   window.addEventListener("storage", onChange);
@@ -42,7 +67,14 @@ export function subscribeDayOffset(onChange: () => void): () => void {
   };
 }
 
-/** A different puzzle than the current one, out of `puzzleCount` in the rotation. */
+/**
+ * Behavior: Picks a different puzzle than the current one.
+ * Exceptions: None.
+ * Returns: How many days ahead it is.
+ * Parameters:
+ *   current - days ahead now
+ *   puzzleCount - how many days to choose from
+ */
 export function randomOffset(current: number, puzzleCount: number): number {
   if (puzzleCount < 2) return current + 1;
   return current + 1 + Math.floor(Math.random() * (puzzleCount - 1));

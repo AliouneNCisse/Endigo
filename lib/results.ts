@@ -29,7 +29,14 @@ export type ModeStats = {
   bestWords: SavedWord[];
 };
 
-/** Call when a game ends. */
+/**
+ * Behavior: Saves a finished game: in this browser first, then to the account if the player is
+ *   logged in. Only the first try at a game counts. Does nothing if accounts are off.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   result - how the game went
+ */
 export function recordResult(result: GameResult): void {
   const { status, userId } = getAccount();
   if (status === "off") return;
@@ -42,7 +49,14 @@ export function recordResult(result: GameResult): void {
 
 let saving: Promise<void> | null = null;
 
-/** Send any waiting games to the account. Safe to call at any time. */
+/**
+ * Behavior: Sends any games waiting in this browser to the account. Safe to call at any time: it
+ *   never runs twice at once, and a game is only taken off the list once the account has it, or has
+ *   refused it.
+ * Exceptions: None. If it can't connect, the games wait for next time.
+ * Returns: A promise that's done when it has finished trying.
+ * Parameters: None.
+ */
 export function saveWaiting(): Promise<void> {
   saving ??= (async () => {
     const { userId } = getAccount();
@@ -79,6 +93,13 @@ type StatsRow = {
   best_words: SavedWord[] | null;
 };
 
+/**
+ * Behavior: Turns the database's rows into the shape the account page uses.
+ * Exceptions: None.
+ * Returns: The stats, one per mode.
+ * Parameters:
+ *   rows - what my_stats() returned
+ */
 export function toStats(rows: StatsRow[]): ModeStats[] {
   return rows.map((r) => ({
     mode: r.mode,
@@ -90,7 +111,12 @@ export function toStats(rows: StatsRow[]): ModeStats[] {
   }));
 }
 
-/** The logged-in player's stats, one per mode they've played. Null if they couldn't be loaded. */
+/**
+ * Behavior: Gets the logged-in player's stats, after saving any waiting games.
+ * Exceptions: None.
+ * Returns: One entry per mode they've played, or null if they couldn't be loaded.
+ * Parameters: None.
+ */
 export async function loadStats(): Promise<ModeStats[] | null> {
   await saveWaiting();
   try {
