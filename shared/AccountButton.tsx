@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { useEffect, useState } from "react";
 import { FORGOT_TITLES, ForgotForm, LogInForm, type Forgot } from "@/features/account/forms";
 import { claimGuestDaily } from "@/lib/leaderboard";

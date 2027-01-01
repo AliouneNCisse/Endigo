@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { WORD_SECONDS } from "@/lib/gameLength";
 import { revealMsFor } from "@/lib/settings";
 import { WENDY_HOME_ATTR } from "@/lib/wendy";

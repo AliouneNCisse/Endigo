@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
     },
     // The music is kept for a week, so it isn't downloaded again on every visit.
     { source: "/music/:file", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+    // The pictures are kept for a day. For a week after that they still show right away, while a newer one is fetched.
+    ...["/backgrounds/:file", "/favicon.ico"].map((source) => ({
+      source,
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+    })),
   ],
   turbopack: {
     rules: {

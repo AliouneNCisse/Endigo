@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { useCallback, useEffect, useState } from "react";
 import { logOut } from "@/lib/account";
 import { Friends } from "@/features/players/Friends";

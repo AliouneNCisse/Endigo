@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { useEffect, useState } from "react";
 import { askToJoin } from "@/lib/guestDaily";
 import { loadBoard, showOnBoard, type Board } from "@/lib/leaderboard";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Background } from "@/shared/Background";

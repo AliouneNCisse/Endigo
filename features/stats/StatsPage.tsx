@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { decideName, loadOwnerStats, type OwnerStats } from "@/lib/ownerStats";
 import { useAccount } from "@/shared/useAccount";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/shared/Link";
 import type { ReactNode } from "react";
 import { LIVE } from "@/features/match/live";
 import { MIN_AGE } from "@/lib/accountRules";

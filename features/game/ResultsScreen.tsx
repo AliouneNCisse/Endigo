@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/shared/Link";
 import { useState } from "react";
 import type { Category } from "@/features/categories";
 import { formatCountdown, msUntilNextPuzzle, nextPuzzleAt } from "@/lib/daily";
@@ -81,6 +81,7 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedE
         {puzzleNumber !== null && (
           <Link
             href="/infinite"
+            eager
             className="group mt-6 flex min-h-16 items-center gap-3 rounded-2xl border border-amber bg-surface p-3 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-amber md:p-4"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber text-ink">
