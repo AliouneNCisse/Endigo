@@ -25,10 +25,12 @@ export function useSteppedScenery(root: RefObject<HTMLElement | null>): void {
     const held = new Set<Animation>();
     let last = performance.now();
     const step = () => {
+      // Time spent away still counts: everything that crosses the screen is removed by a timer, which
+      // doesn't wait, so scenery that fell behind would vanish halfway.
+      if (document.hidden) return;
       const now = performance.now();
       const passed = now - last;
       last = now;
-      if (document.hidden) return;
       for (const svg of root.current?.querySelectorAll(":scope > svg") ?? []) {
         // Standing still to graze: its legs are paused by the stylesheet.
         const grazing = svg.querySelector(".amb-grazing") !== null;

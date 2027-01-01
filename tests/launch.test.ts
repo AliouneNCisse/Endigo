@@ -42,7 +42,7 @@ describe("whatever a player does", () => {
         if (k < 0.3) go({ type: "type", letter: any(["A", "Q", "é", "1", " ", "", "ZZ", "<", "\u0000", "ß"]) });
         else if (k < 0.4) go({ type: "back" });
         else if (k < 0.5) go({ type: "submit", now });
-        else if (k < 0.53) go({ type: "pass", now });
+        else if (k < 0.53) go({ type: "pass", now, roll: rand() });
         else if (k < 0.7) go({ type: "tick", now });
         else if (k < 0.75) go({ type: any(["reveal", "start"] as const), now });
         else {

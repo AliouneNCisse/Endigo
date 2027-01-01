@@ -247,7 +247,7 @@ export function ChainGame(props: ChainGameProps) {
         dispatch({ type: "back" });
       } else if (e.key === "Tab") {
         e.preventDefault();
-        dispatch({ type: "pass", now: Date.now() });
+        dispatch({ type: "pass", now: Date.now(), roll: Math.random() });
       } else if (/^[a-zA-Z]$/.test(e.key)) {
         dispatch({ type: "type", letter: e.key });
       }
