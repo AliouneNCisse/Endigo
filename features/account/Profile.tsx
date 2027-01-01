@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { logOut } from "@/lib/account";
+import { Friends } from "@/features/players/Friends";
 import { DeleteAccount } from "./DeleteAccount";
 import { TextButton } from "./fields";
 import { UsernameForm } from "./forms";
+import { claimGuestDaily } from "@/lib/leaderboard";
 import { loadStats, type ModeKey, type ModeStats } from "@/lib/results";
 import { TIER_CHIP } from "@/features/game/tiers";
 
@@ -22,6 +24,8 @@ export function Profile({ username, email }: { username: string | null; email: s
   const load = useCallback(() => loadStats().then((s) => setStats(s ?? "failed")), []);
   useEffect(() => {
     void load();
+    // This is the page people log in on, so a daily they played just before joins the leaderboard here.
+    void claimGuestDaily();
   }, [load]);
 
   return (
@@ -51,6 +55,8 @@ export function Profile({ username, email }: { username: string | null; email: s
           </p>
         )}
       </section>
+
+      <Friends />
 
       {stats === "loading" ? (
         <p role="status" className="rounded-2xl bg-surface px-4 py-3 text-center text-soft">

@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FORGOT_TITLES, ForgotForm, LogInForm, type Forgot } from "@/features/account/forms";
+import { claimGuestDaily } from "@/lib/leaderboard";
 import { saveWaiting } from "@/lib/results";
+import { countRequests, subscribeFriends } from "@/lib/friends";
+import { Dialog } from "./Dialog";
 import { useAccount } from "./useAccount";
 
 /**
@@ -13,12 +16,22 @@ import { useAccount } from "./useAccount";
  */
 export function AccountButton({ locked = false }: { locked?: boolean }) {
   const { status, userId } = useAccount();
-  // Logged in, on whichever page: add any games that were waiting for it.
+  // Logged in, on whichever page: add any games that were waiting for it, and today's leaderboard score.
   useEffect(() => {
-    if (userId) void saveWaiting();
+    if (!userId) return;
+    void saveWaiting();
+    void claimGuestDaily();
   }, [userId]);
+  // Friend requests waiting for an answer
+  const [requests, setRequests] = useState<{ for: string; count: number } | null>(null);
+  useEffect(() => {
+    if (!userId) return;
+    const count = () => void countRequests().then((n) => setRequests({ for: userId, count: n }));
+    count();
+    return subscribeFriends(count);
+  }, [userId]);
+  const waiting = requests && requests.for === userId ? requests.count : 0;
   const [open, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
   // Your party started a game while this was open: it closes, like the button locks.
   if (locked && open) setOpen(false);
   if (status === "off") return null;
@@ -34,13 +47,18 @@ export function AccountButton({ locked = false }: { locked?: boolean }) {
     ) : (
       <Link href="/account" className={look}>
         Account
+        {waiting > 0 && (
+          <span className="ml-1.5 min-w-5 rounded-full bg-amber px-1.5 text-center text-xs font-bold leading-5 text-ink">
+            {waiting > 9 ? "9+" : waiting}
+            <span className="sr-only">{waiting === 1 ? " friend request" : " friend requests"}</span>
+          </span>
+        )}
       </Link>
     );
   }
   return (
     <>
       <button
-        ref={button}
         type="button"
         onClick={() => setOpen(true)}
         disabled={locked}
@@ -53,83 +71,23 @@ export function AccountButton({ locked = false }: { locked?: boolean }) {
         <span className="sm:hidden">Log in</span>
         <span className="hidden sm:inline">Sign Up or Log in</span>
       </button>
-      {open && (
-        <LogInDialog
-          onClose={() => {
-            setOpen(false);
-            button.current?.focus();
-          }}
-        />
-      )}
+      {open && <LogInDialog onClose={() => setOpen(false)} />}
     </>
   );
 }
 
 /** The log-in pop-up. It closes by itself once you're logged in (the button becomes "Account"). */
 function LogInDialog({ onClose }: { onClose: () => void }) {
-  const titleId = useId();
-  const box = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
   const [forgot, setForgot] = useState<Forgot | null>(null);
-
-  // Kept in a ref so the pop-up doesn't set itself up again (and steal the cursor) on every redraw.
-  const close = useRef(onClose);
-  useEffect(() => {
-    close.current = onClose;
-  });
-  useEffect(() => {
-    // While it's open the game ignores typing, and Escape closes it.
-    document.documentElement.dataset.dialog = "open";
-    box.current?.querySelector("input")?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        close.current();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      delete document.documentElement.dataset.dialog;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, []);
-
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        ref={box}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className="flex max-h-[92vh] w-[min(92vw,26rem)] flex-col gap-4 overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-2xl md:p-6"
-      >
-        <div className="flex items-center justify-between">
-          <h2 id={titleId} className="font-display text-2xl font-bold">
-            {forgot ? FORGOT_TITLES[forgot] : "Log in"}
-          </h2>
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={onClose}
-            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl text-paper hover:bg-key focus-visible:outline-2 focus-visible:outline-amber"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-              <path d="M5 5l14 14M19 5L5 19" />
-            </svg>
-          </button>
-        </div>
-        {forgot ? (
-          <ForgotForm what={forgot} email={email} setEmail={setEmail} onBack={() => setForgot(null)} />
-        ) : (
-          <LogInForm email={email} setEmail={setEmail} onForgot={setForgot} onSignUp={onClose} />
-        )}
-      </div>
-    </div>
+    <Dialog title={forgot ? FORGOT_TITLES[forgot] : "Log in"} onClose={onClose}>
+      {forgot ? (
+        <ForgotForm what={forgot} email={email} setEmail={setEmail} onBack={() => setForgot(null)} />
+      ) : (
+        <LogInForm email={email} setEmail={setEmail} onForgot={setForgot} onSignUp={onClose} />
+      )}
+    </Dialog>
   );
 }
 

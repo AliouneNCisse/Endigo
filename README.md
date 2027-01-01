@@ -31,7 +31,8 @@ Around the game itself:
 - **Forgiving input.** Misspellings get a "Did you mean…?" suggestion, and nicknames count (RHINO is accepted, and is the same animal as RHINOCEROS).
 - **Refresh-proof rounds.** Reloading returns you to the same round with the clock where it would have been.
 - **Accounts, if you want them.** Usernames, saved games, and stats for each mode. Games played before signing up can join the new account.
-- **Daily leaderboard.** The server replays every round before it counts, and nobody is listed until they choose to be.
+- **Daily leaderboard.** The server replays every round before it counts, nobody is listed until they choose to be, and a round played before logging in still counts.
+- **Friends.** Look at other players' profiles, add friends, and compare the day's scores. Names can be reported, and players blocked. There's no chat, by design.
 - **Atmosphere.** Five illustrated animated backgrounds, six original music tracks, a combo meter that catches fire, and Wendy, a small guide who shares facts between rounds.
 - **Settings.** Autocorrect, longer reading time, on-screen keyboard, music and volume, and motion. The system's reduced-motion preference is respected.
 
@@ -175,6 +176,7 @@ features/
   game/                 Daily and Infinite: rules, screens, puzzle schedule, combo effects
   match/                Round Table: rules, engine, practice and online connections
   account/              Sign-up, login, username recovery, profile, deletion
+  players/              Other players' profiles, friends, blocking, reporting
   categories/           Loads the word lists and nicknames
 lib/                    Logic with no UI: scoring, validation, spelling, sound, music, saved rounds
 shared/                 Pieces used by every mode: settings, keyboard, Wendy
@@ -197,7 +199,7 @@ docs/                   Credits, ideas, images
 
 **Tomorrow's puzzle stays on the server.** This repository is public, so a schedule shipped to the browser, or computed from a seed anyone can read, would leak every future puzzle. [`schedule.ts`](features/game/schedule.ts) runs only on the server and mixes in `DAILY_SECRET`, and [`/api/daily`](app/api/daily/route.ts) decides what's live by the server's clock. Ask for a future day and you get today's. A test fails if anything other than the API route uses the schedule.
 
-**The leaderboard never takes the browser's word for a score.** The browser sends what the player did and when, not a number. The server [replays the round](features/game/replay.ts) through the same reducer, works out the score, and signs it. The [database](supabase/schema.sql) accepts only signed scores, once per player per day, and only if the time since they pressed Play fits how long the round took. Because of the signature, the server doesn't need the database's all-powerful key.
+**The leaderboard never takes the browser's word for a score.** The browser sends what the player did and when, not a number. The server [replays the round](features/game/replay.ts) through the same reducer, works out the score, and signs it. The [database](supabase/schema.sql) accepts only signed scores, once per player per day, and only if the time since they pressed Play fits how long the round took. Because of the signature, the server doesn't need the database's all-powerful key. Guests are timed and checked the same way: the server hands the browser a signed receipt, which becomes a score when they log in.
 
 **Published days never change.** The seven newer categories join the daily from puzzle #33, and the no-repeat rules apply from #30. Both cut-offs are written into the schedule, so adding content can't rewrite a puzzle people have already played.
 
