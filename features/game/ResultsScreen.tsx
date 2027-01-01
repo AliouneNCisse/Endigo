@@ -8,6 +8,7 @@ import { devToolsEnabled } from "@/lib/devDay";
 import { SaveNote } from "@/shared/AccountButton";
 import { InfinityIcon } from "@/shared/GameModes";
 import { useNowSeconds } from "@/shared/useNow";
+import { Leaderboard } from "./Leaderboard";
 import { comboBonus, entryTotal, totalScore, type Entry } from "./reducer";
 import { Chevron, WordMeaning, useMeanings } from "./WordMeaning";
 import { TIER_EMOJI, TIER_LABEL, TIER_TEXT } from "./tiers";
@@ -195,9 +196,7 @@ export function ResultsScreen({ puzzleNumber, category, categoryId, chain, usedE
           {resetLocal && <span className="block text-xs">New puzzles arrive daily at {resetLocal} your time</span>}
         </p>
         )}
-        <div className="rounded-2xl border border-line bg-surface p-4 text-sm text-soft">
-          Coming soon: see how you compare with everyone who played today, and search all of today&apos;s words.
-        </div>
+        <Leaderboard puzzleNumber={puzzleNumber} />
         {devToolsEnabled() && (
         <button
           type="button"

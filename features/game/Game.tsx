@@ -9,6 +9,7 @@ import { DevTools } from "@/shared/DevTools";
 import { Background } from "@/shared/Background";
 import { Wendy } from "@/shared/Wendy";
 import { recordResult } from "@/lib/results";
+import { startDaily, submitDaily } from "@/lib/leaderboard";
 import { DAILY_BACKGROUND, backgroundName, type BackgroundId } from "@/lib/backgrounds";
 import { createReducer, initialState, totalScore } from "./reducer";
 import { DAILY_RUN, INFINITE_RUN, clearRun, loadRun, loadSavedRun, saveRun } from "@/lib/savedRun";
@@ -162,8 +163,10 @@ export function ChainGame(props: ChainGameProps) {
       combo: state.combo,
       letterOverride: state.letterOverride,
       endsAt,
+      startedAt: state.startedAt,
+      moves: state.moves,
     });
-  }, [state.phase, state.chain, state.skipsUsed, state.combo, state.letterOverride, endsAt, slot, runId]);
+  }, [state.phase, state.chain, state.skipsUsed, state.combo, state.letterOverride, state.startedAt, state.moves, endsAt, slot, runId]);
 
   const started = state.phase === "reveal" || state.phase === "playing";
   const onStartedRef = useRef(onStarted);
@@ -192,6 +195,15 @@ export function ChainGame(props: ChainGameProps) {
       words: state.chain.flatMap((e) => (e.tier === "start" ? [] : [{ word: e.word, points: e.points, tier: e.tier }])),
     });
   }, [state.phase, state.chain, mode, runId, category.name, finished]);
+
+  // The daily's leaderboard: say when the round begins, and send it to be checked when it's over.
+  useEffect(() => {
+    if (started && puzzleNumber !== null && getDayOffset() === 0) void startDaily(puzzleNumber);
+  }, [started, puzzleNumber]);
+  useEffect(() => {
+    if (state.phase !== "done" || finished || puzzleNumber === null || getDayOffset() !== 0 || !state.moves) return;
+    void submitDaily(puzzleNumber, state.moves);
+  }, [state.phase, state.moves, finished, puzzleNumber]);
 
   // Clock: tick 10 times a second during the reveal countdown and while playing.
   // It reads the real time, so a hidden tab or a sleeping computer doesn't hold it up.

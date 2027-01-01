@@ -49,6 +49,7 @@ describe("GET /api/daily", () => {
     const files = (dir: string): string[] =>
       readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)]));
     const users = ["app", "features", "lib", "shared"].flatMap(files).filter((f) => /\.tsx?$/.test(f) && /from "[^"]*\/schedule"/.test(readFileSync(f, "utf8")));
-    expect(users).toEqual([join("app", "api", "daily", "route.ts")]);
+    expect(users.every((f) => f.startsWith(join("app", "api")))).toBe(true);
+    expect(users).toContain(join("app", "api", "daily", "route.ts"));
   });
 });
