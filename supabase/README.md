@@ -44,6 +44,19 @@ Keep it private: whoever has it can sign any score for their own account. To cha
 `update private.score_key set secret = encode(extensions.gen_random_bytes(32), 'hex');` and repeat steps 2 and 3.
 Without the variable, everything else works and no scores are added.
 
+## Reported usernames
+
+Players can report a name as inappropriate. Nothing happens by itself, so that a few people can't gang up on someone:
+have a look now and then, in the SQL Editor.
+
+```sql
+select * from private.reported_names;       -- the names waiting for a decision, most reported first
+select private.rename_player('BadName');    -- gives them a plain name; they can pick another
+select private.keep_name('FineName');       -- nothing wrong with it: takes it off the list
+```
+
+To block a word for good, add it to `lib/nameFilter.ts` and to the same list in `schema.sql`, and run the file again.
+
 ## How many play, and what breaks
 
 Once the latest `schema.sql` has run, the live site counts finished games and players, and reports errors. In the
@@ -70,4 +83,4 @@ open to the internet like everything a browser can call, so treat them as a good
 - The browser sends the scores for personal stats, so a determined player could fake their own. The leaderboard
   doesn't use them: its scores are checked by the server.
 - Games finished while logged out wait in the browser for a day, and join the first account that
-  logs in there.
+  logs in there. That includes today's leaderboard score.

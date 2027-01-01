@@ -5,8 +5,8 @@
  *
  * It catches the usual disguises: capitals, spacing and punctuation ("f.u c-k"), stretched
  * letters ("fuuuck"), look-alike numbers and symbols ("sh1t", "@ss", "$lut") and accents.
- * Camel case is split ("CumLord"). A few real words that happen to contain a blocked one (Scunthorpe, therapist, shiitake…)
- * are let through on purpose.
+ * Camel case is split ("CumLord"). There are no exceptions: a real word or name that happens to contain
+ * a blocked one (Scunthorpe, therapist, snigger…) isn't allowed either.
  *
  * The same lists are in supabase/schema.sql, so the database refuses rude usernames too (a test
  * checks they match).
@@ -25,7 +25,7 @@ export const ANYWHERE = [
   "orgasm", "masturb", "jizz", "whore", "slut", "hentai", "milf", "horny", "nude", "naked", "titties",
   "boobs", "anus", "clit", "molest", "pedo", "paedo", "rapist", "incest", "bestiality", "fetish",
   // slurs and hate
-  "nigg", "nigr", "faggot", "fagot", "retard", "tranny", "shemale", "wetback", "beaner", "raghead",
+  "nigg", "nigr", "niga", "niqq", "nlgg", "reggin", "faggot", "fagot", "retard", "tranny", "shemale", "wetback", "beaner", "raghead",
   "towelhead", "gook", "chingchong", "kyke", "hitler", "nazi", "siegheil", "whitepower", "whitepride",
   "kkk", "holocaust", "gaschamber", "skinhead",
   // violence, self-harm and danger
@@ -37,18 +37,12 @@ export const ANYWHERE = [
 export const WHOLE_WORD = [
   "fuk", "fukk", "ass", "arse", "asses", "dick", "dicks", "cock", "cocks", "cum", "tit", "tits", "fag", "fags",
   "hoe", "hoes", "sex", "anal", "semen", "rape", "raped", "raping", "spic", "spick", "coon", "coons", "chink",
-  "kike", "dyke", "homo", "jap", "paki", "negro", "slave", "kys", "isis", "kill", "die", "gun", "guns", "bomb",
+  "kike", "dyke", "homo", "jap", "paki", "negro", "niger", "nigers", "nig", "nigs", "slave", "kys", "isis", "kill", "die", "gun", "guns", "bomb",
   "nsfw", "wtf", "stfu", "gtfo", "piss", "crap", "damn", "hell", "thot", "incel",
 ];
 
 /** Hate-symbol numbers, checked as typed. */
 export const CODES = ["88", "1488"];
-
-/** Real words and names that contain a blocked word, which are fine. */
-export const ALLOWED = [
-  "scunthorpe", "penistone", "shiitake", "matsushita", "therapist", "retardant", "snigger",
-  "anusha", "anushka", "manus", "janus", "uranus", "nazir", "nazim",
-];
 
 const LOOKALIKES: Record<string, string> = {
   "0": "o", "1": "i", "!": "i", "|": "i", "3": "e", "4": "a", "@": "a", "5": "s", "$": "s",
@@ -105,12 +99,9 @@ export function nameProblem(name: string): string | null {
   // Words on their own: split on anything that isn't a letter (after undoing look-alikes).
   const words = letters.split(/[^\p{L}]+/u).filter(Boolean);
   // The whole name with spaces and punctuation removed, to catch "f u c k" or "k.y.s".
-  let squashed = words.join("");
-  for (const ok of ALLOWED) squashed = squashed.split(ok).join("_");
+  const squashed = words.join("");
 
-  const bad =
-    ANYWHERE_RE.some((re) => squashed.split("_").some((part) => re.test(part))) ||
-    [...words, squashed.replace(/_/g, "")].some((w) => !ALLOWED.includes(w) && WHOLE_RE.some((re) => re.test(w)));
+  const bad = ANYWHERE_RE.some((re) => re.test(squashed)) || [...words, squashed].some((w) => WHOLE_RE.some((re) => re.test(w)));
   return bad ? "Please choose a different name" : null;
 }
 

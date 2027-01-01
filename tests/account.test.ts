@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { ALLOWED, ANYWHERE, CODES, WHOLE_WORD } from "../lib/nameFilter";
+import { ANYWHERE, CODES, WHOLE_WORD } from "../lib/nameFilter";
 import { friendlyError } from "../lib/account";
 import { emailProblem, passwordProblem, usernameProblem, oldEnough, realBirthday } from "../lib/accountRules";
 import { toStats, type GameResult } from "../lib/results";
@@ -32,7 +32,7 @@ describe("sign-up rules", () => {
 
   it("keeps the database's list of rude words the same as the website's", () => {
     const sql = readFileSync(new URL("../supabase/schema.sql", import.meta.url), "utf8");
-    for (const list of [ANYWHERE, WHOLE_WORD, ALLOWED, CODES]) {
+    for (const list of [ANYWHERE, WHOLE_WORD, CODES]) {
       expect(sql).toContain(`array[${list.map((w) => `'${w}'`).join(", ")}]`);
     }
   });

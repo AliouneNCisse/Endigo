@@ -10,9 +10,8 @@
 create or replace function public.username_allowed(name text) returns boolean
 language plpgsql immutable set search_path = '' as $$
 declare
-  anywhere constant text[] := array['fuck', 'fck', 'shit', 'cunt', 'bitch', 'biatch', 'bastard', 'asshole', 'arsehole', 'motherf', 'dickhead', 'douche', 'wanker', 'bollock', 'bullshit', 'twat', 'porn', 'sexy', 'penis', 'vagina', 'pussy', 'dildo', 'blowjob', 'handjob', 'rimjob', 'boner', 'erection', 'orgasm', 'masturb', 'jizz', 'whore', 'slut', 'hentai', 'milf', 'horny', 'nude', 'naked', 'titties', 'boobs', 'anus', 'clit', 'molest', 'pedo', 'paedo', 'rapist', 'incest', 'bestiality', 'fetish', 'nigg', 'nigr', 'faggot', 'fagot', 'retard', 'tranny', 'shemale', 'wetback', 'beaner', 'raghead', 'towelhead', 'gook', 'chingchong', 'kyke', 'hitler', 'nazi', 'siegheil', 'whitepower', 'whitepride', 'kkk', 'holocaust', 'gaschamber', 'skinhead', 'killyourself', 'killurself', 'suicide', 'selfharm', 'cutyourself', 'terrorist', 'jihad', 'schoolshoot', 'massshoot', 'genocide', 'murder', 'behead'];
-  whole_word constant text[] := array['fuk', 'fukk', 'ass', 'arse', 'asses', 'dick', 'dicks', 'cock', 'cocks', 'cum', 'tit', 'tits', 'fag', 'fags', 'hoe', 'hoes', 'sex', 'anal', 'semen', 'rape', 'raped', 'raping', 'spic', 'spick', 'coon', 'coons', 'chink', 'kike', 'dyke', 'homo', 'jap', 'paki', 'negro', 'slave', 'kys', 'isis', 'kill', 'die', 'gun', 'guns', 'bomb', 'nsfw', 'wtf', 'stfu', 'gtfo', 'piss', 'crap', 'damn', 'hell', 'thot', 'incel'];
-  allowed constant text[] := array['scunthorpe', 'penistone', 'shiitake', 'matsushita', 'therapist', 'retardant', 'snigger', 'anusha', 'anushka', 'manus', 'janus', 'uranus', 'nazir', 'nazim'];
+  anywhere constant text[] := array['fuck', 'fck', 'shit', 'cunt', 'bitch', 'biatch', 'bastard', 'asshole', 'arsehole', 'motherf', 'dickhead', 'douche', 'wanker', 'bollock', 'bullshit', 'twat', 'porn', 'sexy', 'penis', 'vagina', 'pussy', 'dildo', 'blowjob', 'handjob', 'rimjob', 'boner', 'erection', 'orgasm', 'masturb', 'jizz', 'whore', 'slut', 'hentai', 'milf', 'horny', 'nude', 'naked', 'titties', 'boobs', 'anus', 'clit', 'molest', 'pedo', 'paedo', 'rapist', 'incest', 'bestiality', 'fetish', 'nigg', 'nigr', 'niga', 'niqq', 'nlgg', 'reggin', 'faggot', 'fagot', 'retard', 'tranny', 'shemale', 'wetback', 'beaner', 'raghead', 'towelhead', 'gook', 'chingchong', 'kyke', 'hitler', 'nazi', 'siegheil', 'whitepower', 'whitepride', 'kkk', 'holocaust', 'gaschamber', 'skinhead', 'killyourself', 'killurself', 'suicide', 'selfharm', 'cutyourself', 'terrorist', 'jihad', 'schoolshoot', 'massshoot', 'genocide', 'murder', 'behead'];
+  whole_word constant text[] := array['fuk', 'fukk', 'ass', 'arse', 'asses', 'dick', 'dicks', 'cock', 'cocks', 'cum', 'tit', 'tits', 'fag', 'fags', 'hoe', 'hoes', 'sex', 'anal', 'semen', 'rape', 'raped', 'raping', 'spic', 'spick', 'coon', 'coons', 'chink', 'kike', 'dyke', 'homo', 'jap', 'paki', 'negro', 'niger', 'nigers', 'nig', 'nigs', 'slave', 'kys', 'isis', 'kill', 'die', 'gun', 'guns', 'bomb', 'nsfw', 'wtf', 'stfu', 'gtfo', 'piss', 'crap', 'damn', 'hell', 'thot', 'incel'];
   codes constant text[] := array['88', '1488'];
   spaced text := lower(regexp_replace(name, '([a-z])([A-Z])', '\1 \2', 'g'));
   tokens text[];
@@ -25,14 +24,11 @@ begin
   tokens := regexp_split_to_array(spaced, '[^a-z]+');
   joined := regexp_replace(spaced, '[^a-z]+', '', 'g');
   tokens := tokens || joined;
-  foreach w in array allowed loop
-    joined := replace(joined, w, '_');
-  end loop;
   foreach w in array anywhere loop
     if joined ~ regexp_replace(w, '(.)', '\1+', 'g') then return false; end if;
   end loop;
   foreach w in array whole_word loop
-    if exists (select 1 from unnest(tokens) t where t <> all (allowed) and t ~ ('^' || regexp_replace(w, '(.)', '\1+', 'g') || '$')) then
+    if exists (select 1 from unnest(tokens) t where t ~ ('^' || regexp_replace(w, '(.)', '\1+', 'g') || '$')) then
       return false;
     end if;
   end loop;
@@ -46,6 +42,9 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 alter table public.profiles drop constraint if exists profiles_username_check;
+-- The list of blocked words has grown: anyone whose name is no longer allowed gets a plain one, and can pick another.
+update public.profiles set username = 'Player_' || (1000000 + abs(hashtext(id::text)::bigint) % 9000000)
+  where not public.username_allowed(username);
 alter table public.profiles add constraint profiles_username_check check (public.username_allowed(username));
 -- Unique whatever the capitals: "Wendy" and "wendy" are the same name.
 create unique index if not exists profiles_username_unique on public.profiles (lower(username));
@@ -209,6 +208,8 @@ create table if not exists public.daily_scores (
 create index if not exists daily_scores_by_puzzle on public.daily_scores (puzzle, score desc) where score is not null;
 -- No rules, so nobody can read or write it directly: only through the functions below.
 alter table public.daily_scores enable row level security;
+-- For a round played before logging in: which one it was, so it can't be given to two accounts.
+alter table public.daily_scores add column if not exists guest_round uuid unique;
 
 -- Which puzzle is live, as in lib/daily.ts: #1 came out on November 30, 2026 at 22:00 UTC.
 create or replace function private.puzzle_at(moment timestamptz) returns integer
@@ -259,6 +260,28 @@ begin
 end;
 $$;
 
+-- Gives a player the round they played just before logging in. The server timed and checked it while
+-- they were a guest, and signed it for this player. If they've already played that day, it's refused.
+create or replace function public.claim_daily_score(puzzle integer, score integer, words integer, took_ms integer, round uuid, signature text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  me constant uuid := (select auth.uid());
+  expected text;
+begin
+  select encode(extensions.hmac(concat_ws('|', 'claim', me, claim_daily_score.puzzle, claim_daily_score.score, claim_daily_score.words, took_ms, round), k.secret, 'sha256'), 'hex')
+    into expected from private.score_key k;
+  if me is null or signature is distinct from expected then
+    raise exception 'Not signed by the server';
+  end if;
+  insert into public.daily_scores (user_id, puzzle, started_at, score, words, finished_at, guest_round)
+    values (me, claim_daily_score.puzzle, now() - make_interval(secs => took_ms / 1000.0), claim_daily_score.score, claim_daily_score.words, now(), claim_daily_score.round)
+    on conflict do nothing;
+  if not found then
+    raise exception 'Already played, or already counted';
+  end if;
+end;
+$$;
+
 -- The day's best 50 among players who chose to be shown, and the player asking if they did too.
 create or replace function public.daily_leaderboard(puzzle integer)
 returns table (place bigint, username text, score integer, words smallint, you boolean)
@@ -282,6 +305,222 @@ $$;
 create or replace function public.show_on_leaderboard(show boolean) returns void
 language sql security definer set search_path = '' as $$
   update public.profiles set on_leaderboard = coalesce(show, false) where id = (select auth.uid());
+$$;
+
+-- ------------------------------------------- other players: friends, blocking, reports
+-- Everything here goes through the functions below; the tables can't be read or written directly.
+-- Strangers see a username, and daily scores only if that player joined the leaderboard. Friends
+-- see each other's stats. Somebody you've blocked can't find you at all.
+
+-- One row for each pair, whoever asked. accepted_at is empty until the other one says yes.
+create table if not exists public.friendships (
+  asked_by uuid not null references auth.users (id) on delete cascade,
+  asked uuid not null references auth.users (id) on delete cascade,
+  asked_at timestamptz not null default now(),
+  accepted_at timestamptz,
+  primary key (asked_by, asked),
+  check (asked_by <> asked)
+);
+create unique index if not exists friendships_one_per_pair on public.friendships (least(asked_by, asked), greatest(asked_by, asked));
+create index if not exists friendships_asked on public.friendships (asked);
+alter table public.friendships enable row level security;
+
+create table if not exists public.blocks (
+  blocker uuid not null references auth.users (id) on delete cascade,
+  blocked uuid not null references auth.users (id) on delete cascade,
+  primary key (blocker, blocked),
+  check (blocker <> blocked)
+);
+create index if not exists blocks_blocked on public.blocks (blocked);
+alter table public.blocks enable row level security;
+
+-- Each player counts once for a name. Keeps the name as it was, since it may have changed by the time anyone looks.
+create table if not exists private.name_reports (
+  reporter uuid not null references auth.users (id) on delete cascade,
+  reported uuid not null references auth.users (id) on delete cascade,
+  username text not null,
+  reported_at timestamptz not null default now(),
+  -- Looked at, and the name is fine.
+  kept boolean not null default false,
+  primary key (reporter, reported, username)
+);
+
+-- Finds a player by username, unless they've blocked the one asking.
+create or replace function private.find_player(name text) returns uuid
+language sql stable security definer set search_path = '' as $$
+  select p.id from public.profiles p
+  where lower(p.username) = lower(name)
+    and not exists (select 1 from public.blocks b where b.blocker = p.id and b.blocked = (select auth.uid()));
+$$;
+
+-- What the player asking is to another: 'self', 'friends', 'sent', 'received', 'blocked' or 'none'.
+create or replace function private.standing(other uuid) returns text
+language sql stable security definer set search_path = '' as $$
+  select case
+    when other = (select auth.uid()) then 'self'
+    when exists (select 1 from public.blocks b where b.blocker = (select auth.uid()) and b.blocked = other) then 'blocked'
+    else coalesce((
+      select case when f.accepted_at is not null then 'friends' when f.asked_by = other then 'received' else 'sent' end
+      from public.friendships f
+      where (f.asked_by, f.asked) in ((other, (select auth.uid())), ((select auth.uid()), other))
+    ), 'none')
+  end;
+$$;
+
+-- What one player may see of another, or null if there's nobody to show. Without an account, only
+-- players on the leaderboard can be looked at.
+create or replace function public.player_profile(name text) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  them constant uuid := private.find_player(name);
+  standing text;
+  who public.profiles;
+  close boolean;
+begin
+  select * into who from public.profiles p where p.id = them;
+  if who.id is null or ((select auth.uid()) is null and not who.on_leaderboard) then return null; end if;
+  standing := private.standing(them);
+  close := standing in ('self', 'friends');
+  return jsonb_build_object(
+    'username', who.username,
+    'joined', who.created_at,
+    'standing', standing,
+    -- Only scores the server checked
+    'daily', case when close or who.on_leaderboard then (
+      select jsonb_build_object('played', count(d.score), 'best', max(d.score), 'average', round(avg(d.score)),
+        'today', max(d.score) filter (where d.puzzle = private.puzzle_at(now())))
+      from public.daily_scores d where d.user_id = them) end,
+    'modes', case when close then (
+      select coalesce(jsonb_agg(jsonb_build_object('mode', m.mode, 'games', m.games, 'average', m.average, 'best', m.best, 'wins', m.wins)), '[]'::jsonb)
+      from (
+        select g.mode, count(*) as games, round(avg(g.score)) as average, max(g.score) as best, count(*) filter (where g.place = 1) as wins
+        from public.game_results g where g.user_id = them group by g.mode
+      ) m) end
+  );
+end;
+$$;
+
+-- Asks a player to be friends, or says yes if they already asked. Answers what you are to each
+-- other now, 'missing' if there's no such player, or 'full' if too many are waiting for an answer.
+create or replace function public.add_friend(name text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  me constant uuid := (select auth.uid());
+  them constant uuid := private.find_player(name);
+begin
+  if me is null then raise exception 'Not logged in'; end if;
+  if them is null then return 'missing'; end if;
+  if them = me then return 'self'; end if;
+  if private.standing(them) = 'blocked' then return 'blocked'; end if;
+  update public.friendships f set accepted_at = now() where f.asked_by = them and f.asked = me and f.accepted_at is null;
+  if private.standing(them) = 'none' then
+    if (select count(*) from public.friendships f where f.asked_by = me and f.accepted_at is null) >= 50
+      or (select count(*) from public.friendships f where me in (f.asked_by, f.asked)) >= 500 then
+      return 'full';
+    end if;
+    insert into public.friendships (asked_by, asked) values (me, them) on conflict do nothing;
+    -- They asked at the very same moment: then it's a yes from both.
+    update public.friendships f set accepted_at = now() where f.asked_by = them and f.asked = me and f.accepted_at is null;
+  end if;
+  return private.standing(them);
+end;
+$$;
+
+-- Ends a friendship, takes back a request or turns one down. The other player isn't told.
+create or replace function public.remove_friend(name text) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.friendships f using public.profiles p
+  where lower(p.username) = lower(name) and (f.asked_by, f.asked) in ((p.id, (select auth.uid())), ((select auth.uid()), p.id));
+$$;
+
+-- Blocking ends any friendship, and hides you from them. They aren't told.
+create or replace function public.block_player(name text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  me constant uuid := (select auth.uid());
+  them uuid;
+begin
+  if me is null then raise exception 'Not logged in'; end if;
+  select p.id into them from public.profiles p where lower(p.username) = lower(name);
+  if them is null or them = me then return; end if;
+  perform public.remove_friend(name);
+  insert into public.blocks (blocker, blocked) values (me, them) on conflict do nothing;
+end;
+$$;
+
+create or replace function public.unblock_player(name text) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.blocks b using public.profiles p
+  where lower(p.username) = lower(name) and b.blocker = (select auth.uid()) and b.blocked = p.id;
+$$;
+
+-- Everyone on a player's list, with their friends' checked score for today's daily.
+create or replace function public.my_friends() returns table (username text, standing text, today integer)
+language sql stable security definer set search_path = '' as $$
+  select l.username, l.standing,
+    case when l.standing = 'friends' then
+      (select d.score from public.daily_scores d where d.user_id = l.id and d.puzzle = private.puzzle_at(now())) end
+  from (
+    select p.id, p.username, case when f.accepted_at is not null then 'friends' when f.asked = (select auth.uid()) then 'received' else 'sent' end as standing
+    from public.friendships f join public.profiles p on p.id = case when f.asked_by = (select auth.uid()) then f.asked else f.asked_by end
+    where (select auth.uid()) in (f.asked_by, f.asked)
+    union all
+    select p.id, p.username, 'blocked' from public.blocks b join public.profiles p on p.id = b.blocked
+    where b.blocker = (select auth.uid())
+  ) l
+  order by 3 desc nulls last, lower(l.username);
+$$;
+
+-- How many requests are waiting, for the number on the account button.
+create or replace function public.friend_requests() returns integer
+language sql stable security definer set search_path = '' as $$
+  select count(*)::integer from public.friendships f where f.asked = (select auth.uid()) and f.accepted_at is null;
+$$;
+
+-- Reports a player's username. At most 20 a day each, so nobody can flood the list.
+create or replace function public.report_name(name text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  me constant uuid := (select auth.uid());
+begin
+  if me is null then raise exception 'Not logged in'; end if;
+  if (select count(*) from private.name_reports r where r.reporter = me and r.reported_at > now() - interval '1 day') >= 20 then return; end if;
+  insert into private.name_reports (reporter, reported, username)
+    select me, p.id, p.username from public.profiles p where lower(p.username) = lower(name) and p.id <> me
+    on conflict do nothing;
+end;
+$$;
+
+-- For the people running the game, in the SQL Editor:
+--   select * from private.reported_names;            the names waiting for a decision
+--   select private.rename_player('BadName');         gives them a plain name; they can pick another
+--   select private.keep_name('FineName');            nothing wrong with it: off the list
+create or replace view private.reported_names as
+  select r.username, count(*) as reports, max(r.reported_at) as last_report
+  from private.name_reports r join public.profiles p on p.id = r.reported and p.username = r.username
+  where not r.kept group by r.username order by count(*) desc, max(r.reported_at) desc;
+
+create or replace function private.rename_player(name text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  them uuid;
+  plain text;
+begin
+  select p.id into them from public.profiles p where lower(p.username) = lower(name);
+  if them is null then return 'There is no player called ' || name; end if;
+  loop
+    plain := 'Player_' || (1000000 + floor(random() * 9000000))::integer;
+    exit when public.username_allowed(plain) and not exists (select 1 from public.profiles p where lower(p.username) = lower(plain));
+  end loop;
+  update public.profiles set username = plain where id = them;
+  update auth.users set raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb) || jsonb_build_object('username', plain) where id = them;
+  return name || ' is now ' || plain;
+end;
+$$;
+
+create or replace function private.keep_name(name text) returns void
+language sql security definer set search_path = '' as $$
+  update private.name_reports r set kept = true where lower(r.username) = lower(name);
 $$;
 
 -- --------------------------------------------------- how many play, what breaks
@@ -355,7 +594,7 @@ end;
 $$;
 
 -- ------------------------------------------------------------- who may do what
-revoke all on public.profiles, public.game_results, public.daily_scores from anon, authenticated;
+revoke all on public.profiles, public.game_results, public.daily_scores, public.friendships, public.blocks from anon, authenticated;
 revoke all on private.score_key from public, anon, authenticated;
 grant select on public.profiles to authenticated;
 grant select on public.game_results to authenticated;
@@ -367,10 +606,19 @@ grant execute on function public.username_available(text) to anon, authenticated
 grant execute on function public.my_stats(), public.delete_my_account(), public.change_username(text) to authenticated;
 
 revoke execute on function private.puzzle_at(timestamptz), public.start_daily(integer), public.daily_leaderboard(integer), public.show_on_leaderboard(boolean),
-  public.save_daily_score(integer, integer, integer, integer, text) from public, anon, authenticated;
+  public.save_daily_score(integer, integer, integer, integer, text), public.claim_daily_score(integer, integer, integer, integer, uuid, text) from public, anon, authenticated;
 grant execute on function public.daily_leaderboard(integer) to anon, authenticated;
-grant execute on function public.start_daily(integer), public.show_on_leaderboard(boolean), public.save_daily_score(integer, integer, integer, integer, text) to authenticated;
+grant execute on function public.start_daily(integer), public.show_on_leaderboard(boolean), public.save_daily_score(integer, integer, integer, integer, text),
+  public.claim_daily_score(integer, integer, integer, integer, uuid, text) to authenticated;
 
 revoke all on private.daily_totals, private.error_reports, private.usage, private.errors from public, anon, authenticated;
 revoke execute on function public.count_event(text), public.report_error(text, text, text) from public, anon, authenticated;
 grant execute on function public.count_event(text), public.report_error(text, text, text) to anon, authenticated;
+
+revoke all on private.name_reports, private.reported_names from public, anon, authenticated;
+revoke execute on function private.find_player(text), private.standing(uuid), private.rename_player(text), private.keep_name(text),
+  public.player_profile(text), public.add_friend(text), public.remove_friend(text), public.block_player(text), public.unblock_player(text),
+  public.my_friends(), public.friend_requests(), public.report_name(text) from public, anon, authenticated;
+grant execute on function public.player_profile(text) to anon, authenticated;
+grant execute on function public.add_friend(text), public.remove_friend(text), public.block_player(text), public.unblock_player(text),
+  public.my_friends(), public.friend_requests(), public.report_name(text) to authenticated;

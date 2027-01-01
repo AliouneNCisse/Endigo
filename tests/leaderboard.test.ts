@@ -134,6 +134,36 @@ describe("the database", () => {
     }
   });
 
+  describe("a round played before logging in", () => {
+    const ROUND = "11111111-1111-4111-8111-111111111111";
+    const claim = (player: string | null, score = 900, signedFor = player, round = ROUND) =>
+      base.as(player, "select public.claim_daily_score($1, $2, 4, 40000, $3, $4)", [
+        today, score, round, createHmac("sha256", secret).update(["claim", signedFor, today, 900, 4, 40_000, round].join("|")).digest("hex"),
+      ]);
+
+    it("counts after logging in, on one account only", async () => {
+      await base.db.exec("update public.profiles set on_leaderboard = true");
+      await claim(WENDY);
+      expect(await board(null)).toMatchObject([{ username: "Wendy", score: 900 }]);
+      await expect(claim(OTHER)).rejects.toThrow("already counted");
+      await expect(claim(WENDY, 900, WENDY, ROUND.replaceAll("1", "2"))).rejects.toThrow("Already played");
+      expect(await board(null)).toHaveLength(1);
+    });
+
+    it("isn't a second try for someone who already started", async () => {
+      await base.as(WENDY, "select public.start_daily($1)", [today]);
+      await expect(claim(WENDY)).rejects.toThrow("Already played");
+    });
+
+    it("needs the server's signature, for that player and score", async () => {
+      await expect(claim(WENDY, 50_000)).rejects.toThrow("Not signed");
+      await expect(claim(WENDY, 900, OTHER)).rejects.toThrow("Not signed");
+      await expect(claim(null)).rejects.toThrow("permission denied");
+      // A signature for the ordinary way in doesn't work here.
+      await expect(base.as(WENDY, "select public.claim_daily_score($1, 900, 4, 40000, $2, $3)", [today, ROUND, sign(WENDY, today, 900, 4, 40_000)])).rejects.toThrow("Not signed");
+    });
+  });
+
   it("only starts today's puzzle", async () => {
     for (const n of [today - 1, today + 2, 0]) await expect(base.as(WENDY, "select public.start_daily($1)", [n])).rejects.toThrow("not live");
   });
@@ -201,6 +231,13 @@ describe("POST /api/daily/score", () => {
     expect(sent).not.toHaveBeenCalled();
     vi.stubEnv("SCORE_SECRET", "");
     expect((await post({ puzzle: today, moves: [] })).status).toBe(503);
+  });
+
+  it("lets the browser try again when the database can't answer", async () => {
+    for (const status of [404, 429, 500]) {
+      sent.mockResolvedValue(new Response("{}", { status }));
+      expect((await post({ puzzle: today, moves: [] })).status).toBe(503);
+    }
   });
 
   it("passes on a refusal from the database", async () => {

@@ -9,7 +9,7 @@ import { SUPPORT_EMAIL } from "@/lib/contact";
  * This has to stay true. Update it (and the date) before adding ads, analytics, the live Round
  * Table server, or any new service that handles players' information.
  */
-const UPDATED = "December 31, 2026";
+const UPDATED = "January 1, 2027";
 
 export const metadata: Metadata = { title: "Endigo: Privacy policy" };
 
@@ -76,6 +76,12 @@ export default function Privacy() {
             Games you finished in the last day without an account are added when you log in. In Round Table, the players at your table can
             see the name you use. On the daily leaderboard, everyone can see your username and daily scores, but only if you choose to
             join it. You can leave it again at any time.
+          </p>
+          <p>
+            Anyone logged in can find you by your exact username and see when you joined. If you add friends, you can see each other&apos;s
+            scores and stats in every mode, whether or not you&apos;re on the leaderboard. We keep your friends, requests and blocked
+            players for that. If you report a username, we keep who reported it, to check the name and stop false reports. We never tell the
+            other player. All of it goes when you delete your account.
           </p>
         </Section>
 
