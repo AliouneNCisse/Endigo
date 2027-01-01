@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { LIVE } from "@/features/match/live";
 import { MIN_AGE } from "@/lib/accountRules";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 
@@ -87,6 +88,12 @@ export default function Privacy() {
             <li>
               <b className="text-paper">Supabase</b> stores accounts and saved games.
             </li>
+            {LIVE && (
+              <li>
+                <b className="text-paper">Cloudflare</b> runs online Round Table games. It gets the name you play with and your answers, and
+                forgets them after the game.
+              </li>
+            )}
             <li>
               <b className="text-paper">An email service</b> delivers confirmation and password emails.
             </li>

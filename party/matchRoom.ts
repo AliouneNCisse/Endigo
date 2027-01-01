@@ -3,6 +3,9 @@ import { MatchEngine } from "../features/match/engine";
 import type { ClientMessage, Player, ServerMessage } from "../features/match/rules";
 import { send, type Env } from "./env";
 
+/** Who plays, and which ticket belongs to which player's id. Bots don't need one. */
+export type MatchSetup = { players: Player[]; seats: [ticket: string, playerId: string][] };
+
 /** How long a game waits for players who never turn up. */
 const LATE_MS = 15_000;
 
@@ -12,21 +15,24 @@ const LATE_MS = 15_000;
  */
 export class MatchRoom extends Server<Env> {
   private engine: MatchEngine | null = null;
+  private seats = new Map<string, string>();
   /** Which player each connection belongs to. */
   private sockets = new Map<string, string>();
 
   /**
    * Behavior: Sets up the game. The matchmaker does this before it sends the players here. Asking
    *   again changes nothing.
-   * Exceptions: Rejects if the list of players isn't valid JSON.
+   * Exceptions: Rejects if the setup isn't valid JSON.
    * Returns: 200 when the game is set up, or 404 for any other request.
    * Parameters:
-   *   request - a POST to /setup with the players as JSON
+   *   request - a POST to /setup with a MatchSetup as JSON
    */
   async onRequest(request: Request): Promise<Response> {
     if (request.method !== "POST" || !new URL(request.url).pathname.endsWith("/setup")) return new Response("Not found", { status: 404 });
     if (!this.engine) {
-      this.engine = new MatchEngine((await request.json()) as Player[], {
+      const { players, seats } = (await request.json()) as MatchSetup;
+      this.seats = new Map(seats);
+      this.engine = new MatchEngine(players, {
         state: (view) => this.broadcast(JSON.stringify({ type: "state", view } satisfies ServerMessage)),
         reject: (playerId, message) => this.reject(playerId, message),
       });
@@ -42,11 +48,13 @@ export class MatchRoom extends Server<Env> {
    * Returns: Nothing.
    * Parameters:
    *   connection - their connection
-   *   ctx - the request they connected with, which has their id
+   *   ctx - the request they connected with, which has their ticket. An id wouldn't do: everyone at
+   *     the table can see it.
    */
   onConnect(connection: Connection, ctx: ConnectionContext): void {
-    const id = new URL(ctx.request.url).searchParams.get("id") ?? "";
-    if (!this.engine?.join(id)) {
+    const ticket = new URL(ctx.request.url).searchParams.get("ticket") ?? "";
+    const id = this.seats.get(ticket);
+    if (!id || !this.engine?.join(id)) {
       send(connection, { type: "error", message: "This game is for other players." });
       connection.close();
       return;

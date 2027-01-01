@@ -116,7 +116,8 @@ export type ServerMessage =
   | { type: "queue"; waiting: number; needed: number; botsIn: number | null }
   /** Out of the queue without a game: the leader cancelled, or someone in the party left. */
   | { type: "unqueued" }
-  | { type: "matched"; room: string }
+  /** `ticket` proves who you are in that room. Only you get yours, and everyone can see your id. */
+  | { type: "matched"; room: string; ticket: string }
   | { type: "state"; view: MatchView }
   | { type: "rejected"; message: string }
   | { type: "error"; message: string };

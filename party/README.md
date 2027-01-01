@@ -13,12 +13,6 @@ Real-time games run on Cloudflare Durable Objects through PartyServer.
 | `tableQueue.ts` | Who plays together, and when bots are due |
 | `matchRoom.ts` | One game's connections; the game itself is `features/match/engine.ts` |
 
-## Setup (once)
-
-```bash
-npm install -D partyserver wrangler @cloudflare/workers-types
-```
-
 ## Run it locally
 
 Two terminals:
@@ -32,6 +26,13 @@ Open http://localhost:3000/multiplayer in 4 windows (private windows or other br
 
 ## Deploy
 
+It runs on Cloudflare's free plan.
+
+1. Make a free account at https://dash.cloudflare.com/sign-up.
+2. If the site's address isn't `https://endigo.vercel.app`, change `ALLOWED_ORIGINS` in `wrangler.jsonc`. Pages from
+   anywhere else are refused.
+3. Run:
+
 ```bash
 npx wrangler login
 npm run party:deploy
@@ -39,4 +40,10 @@ npm run party:deploy
 
 Wrangler prints the address, like `endigo-match.<your-account>.workers.dev`. In Vercel, add the environment variable
 `NEXT_PUBLIC_PARTY_HOST` = that host (no `https://`) and `NEXT_PUBLIC_ROUND_TABLE_LIVE` = `1`, then redeploy the site.
-Without the second one, Round Table stays in practice mode against bots.
+Without the second one, Round Table stays in practice mode against bots. The privacy policy mentions Cloudflare by itself
+once it's on.
+
+## Who is who
+
+Everyone at a table can see each other's ids, so an id proves nothing. When a game starts, the matchmaker gives each player a
+private ticket for that room, and the room only lets someone play with theirs.

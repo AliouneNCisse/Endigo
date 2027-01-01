@@ -3,6 +3,7 @@ import { PLAYERS, isBotLikeName, makeBots, type LobbyMessage, type Party, type P
 import { isNameAllowed } from "../lib/nameFilter";
 import { normalizePartyCode } from "../lib/partyCode";
 import { send, type Env } from "./env";
+import type { MatchSetup } from "./matchRoom";
 import { PartyRegistry } from "./partyRegistry";
 import { TableQueue } from "./tableQueue";
 
@@ -226,7 +227,7 @@ export class Matchmaker extends Server<Env> {
 
   /**
    * Behavior: Opens a game room, tells it who is playing, with bots in any empty seats, and then
-   *   sends the players there.
+   *   sends each player there with a ticket of their own.
    * Exceptions: Rejects if the room can't be reached.
    * Returns: A promise that's done when everyone has been told.
    * Parameters:
@@ -236,9 +237,11 @@ export class Matchmaker extends Server<Env> {
     if (people.length === 0) return;
     const room = crypto.randomUUID();
     const players: Player[] = [...people.map(({ id, name }) => ({ id, name })), ...makeBots(PLAYERS - people.length, room.slice(0, 8))];
+    const tickets = people.map(() => crypto.randomUUID());
+    const setup: MatchSetup = { players, seats: people.map((m, i) => [tickets[i], m.id]) };
     const stub = await getServerByName(this.env.MatchRoom, room);
-    await stub.fetch(new Request("https://match/setup", { method: "POST", body: JSON.stringify(players) }));
-    for (const m of people) send(m.connection, { type: "matched", room });
+    await stub.fetch(new Request("https://match/setup", { method: "POST", body: JSON.stringify(setup) }));
+    people.forEach((m, i) => send(m.connection, { type: "matched", room, ticket: tickets[i] }));
   }
 
   /* --- who is connected --- */
