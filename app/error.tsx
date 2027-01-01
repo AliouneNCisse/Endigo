@@ -1,7 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
+import { reportError } from "@/lib/usage";
+
 /** Shown instead of a blank page if something in the game breaks. */
-export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
+export default function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
+  useEffect(() => reportError(error), [error]);
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
       <h1 className="font-display text-3xl font-bold">Something went wrong</h1>

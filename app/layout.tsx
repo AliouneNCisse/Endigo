@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { ErrorReports } from "@/shared/ErrorReports";
 import { WakeSound } from "@/shared/WakeSound";
 import "./globals.css";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-ink font-sans text-paper" suppressHydrationWarning>
         {children}
         <WakeSound />
+        <ErrorReports />
       </body>
     </html>
   );

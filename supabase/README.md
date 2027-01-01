@@ -44,6 +44,20 @@ Keep it private: whoever has it can sign any score for their own account. To cha
 `update private.score_key set secret = encode(extensions.gen_random_bytes(32), 'hex');` and repeat steps 2 and 3.
 Without the variable, everything else works and no scores are added.
 
+## How many play, and what breaks
+
+Once the latest `schema.sql` has run, the live site counts finished games and players, and reports errors. In the
+SQL Editor:
+
+```sql
+select * from private.usage;                                     -- players and games, day by day
+select sum(players) as visits, sum(games) as games, sum(new_players) as players from private.usage;
+select * from private.errors;                                    -- what broke, where, and how often
+```
+
+A "player" is a browser that finished a game that day, so one person on two devices counts twice. The counters are
+open to the internet like everything a browser can call, so treat them as a good estimate, not proof.
+
 ## Good to know
 
 - Players can delete their account from the account page (`delete_my_account()` in `schema.sql`). If someone
