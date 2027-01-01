@@ -176,6 +176,7 @@ features/
   game/                 Daily and Infinite: rules, screens, puzzle schedule, combo effects
   match/                Round Table: rules, engine, practice and online connections
   account/              Sign-up, login, username recovery, profile, deletion
+  stats/                The owner's private page: who's playing, totals, reported names
   players/              Other players' profiles, friends, blocking, reporting
   categories/           Loads the word lists and nicknames
 lib/                    Logic with no UI: scoring, validation, spelling, sound, music, saved rounds

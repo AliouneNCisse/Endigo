@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers";
 
-for (const path of ["/", "/infinite", "/multiplayer", "/privacy"]) {
+for (const path of ["/", "/infinite", "/multiplayer", "/privacy", "/stats"]) {
   test(`${path} opens without errors and fits the screen`, async ({ page }) => {
     const errors = await open(page, path);
     await expect(page.getByText("Loading…")).toHaveCount(0);

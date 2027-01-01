@@ -1,6 +1,7 @@
 /**
  * How many people play, and what breaks. Only totals are kept ("41 dailies finished today"), in the
  * game's own database: no names, no ids, nothing that could be linked to a player or a device.
+ * To count who's playing now, each open tab has a random number that's forgotten when it closes.
  *
  * Nothing is sent from test sites, or from browsers that ask not to be tracked.
  */
@@ -12,6 +13,11 @@ const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const COUNTED = "endigo-counted";
 /** One broken page can't send reports forever. */
 const MOST_REPORTS = 5;
+
+/** This tab's random number, kept until it's closed. */
+const VISIT = "endigo-visit";
+/** How often an open game says it's still there. */
+const STILL_HERE_MS = 60_000;
 
 const counted = new Set<string>();
 const reported = new Set<string>();
@@ -68,6 +74,71 @@ export function countGame(mode: ModeKey, gameKey: string): void {
   } catch {
     // Storage blocked: the game counts, the player can't.
   }
+}
+
+/** What the player is doing: in a round, or just looking around. */
+type Doing = ModeKey | "looking";
+let doing: Doing = "looking";
+let tellNow: (() => void) | null = null;
+
+/**
+ * Behavior: Notes what the player is doing, for the count of who's playing now.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   mode - the mode of the round they're in, or null if they aren't in one
+ */
+export function nowPlaying(mode: ModeKey | null): void {
+  const next = mode ?? "looking";
+  if (next === doing) return;
+  doing = next;
+  tellNow?.();
+}
+
+/**
+ * Behavior: Gets this tab's random number, which survives a refresh but not closing the tab.
+ * Exceptions: None.
+ * Returns: The number, or null if the browser can't keep one.
+ * Parameters: None.
+ */
+function visitNumber(): string | null {
+  try {
+    let visit = window.sessionStorage.getItem(VISIT);
+    if (!visit) window.sessionStorage.setItem(VISIT, (visit = crypto.randomUUID()));
+    return visit;
+  } catch {
+    return null; // Storage blocked: counting each refresh as someone new would be worse than not counting.
+  }
+}
+
+/**
+ * Behavior: Says that the game is open, now and once a minute, while the page can be seen.
+ * Exceptions: None.
+ * Returns: A function that stops it.
+ * Parameters: None.
+ */
+export function startStillHere(): () => void {
+  const visit = allowed() ? visitNumber() : null;
+  if (!visit) return () => {};
+  let last = 0;
+  const tell = () => {
+    if (document.hidden) return;
+    last = Date.now();
+    send("still_here", { visit, doing });
+  };
+  // Coming back to the tab counts right away, but flicking between tabs doesn't send a flood.
+  const onVisible = () => {
+    if (Date.now() - last > STILL_HERE_MS / 2) tell();
+  };
+  tell();
+  tellNow = tell;
+  const id = setInterval(tell, STILL_HERE_MS);
+  document.addEventListener("visibilitychange", onVisible);
+  return () => {
+    tellNow = null;
+    clearInterval(id);
+    document.removeEventListener("visibilitychange", onVisible);
+  };
 }
 
 /**

@@ -44,7 +44,20 @@ Keep it private: whoever has it can sign any score for their own account. To cha
 `update private.score_key set secret = encode(extensions.gen_random_bytes(32), 'hex');` and repeat steps 2 and 3.
 Without the variable, everything else works and no scores are added.
 
+## Your stats page
+
+`/stats` on the live site shows who's playing now, plays, players and accounts, reported names and recent problems. Only
+owners can open it; for anyone else it says there's nothing there. Make yourself one once, in the SQL Editor:
+
+```sql
+select private.make_owner('YourUsername');
+```
+
+"Playing now" comes from open tabs, which check in once a minute, so it can be a minute or two behind.
+
 ## Reported usernames
+
+They're on `/stats`, with buttons to rename or keep each one. The SQL Editor works too:
 
 Players can report a name as inappropriate. Nothing happens by itself, so that a few people can't gang up on someone:
 have a look now and then, in the SQL Editor.

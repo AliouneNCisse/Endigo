@@ -1,4 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import type { OwnerStats } from "../lib/ownerStats";
 import { startDatabase } from "./helpers/database";
 
 const sent = vi.fn();
@@ -52,6 +53,27 @@ describe("usage numbers", () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
+  it("says it's still here every minute, and when a round starts, but not while hidden", async () => {
+    vi.useFakeTimers({ now: new Date("2027-01-02T10:00:00Z") });
+    const usage = await visit();
+    const store = new Map<string, string>();
+    Object.assign(window, { sessionStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } });
+    const page = { hidden: false, addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    vi.stubGlobal("document", page);
+    const stop = usage.startStillHere();
+    usage.nowPlaying("daily");
+    vi.advanceTimersByTime(60_000);
+    expect(calls().map((c) => [c.to, c.doing])).toEqual([["still_here", "looking"], ["still_here", "daily"], ["still_here", "daily"]]);
+    expect(new Set(calls().map((c) => c.visit)).size).toBe(1);
+    page.hidden = true;
+    vi.advanceTimersByTime(180_000);
+    page.hidden = false;
+    stop();
+    usage.nowPlaying(null);
+    vi.advanceTimersByTime(180_000);
+    expect(sent).toHaveBeenCalledTimes(3);
+  });
+
   it("reports an error once, without anything personal or from extensions", async () => {
     const usage = await visit();
     const error = Object.assign(new Error("No row for wendy@mail.test at /account?token=abc 00000000-0000-4000-8000-000000000001"), {
@@ -98,6 +120,59 @@ describe("the totals in the database", () => {
     await report("Same");
     const { rows } = await base.db.query<{ message: string; total: number }>("select message, total from private.errors where version = 'abc1234' order by total desc, message");
     expect(rows.map((r) => [r.message.length, Number(r.total)])).toEqual([[4, 3], [0, 1], [300, 1]]);
+  });
+
+  describe("the owner's page", () => {
+    const OWNER = "00000000-0000-4000-8000-000000000001";
+    const PLAYER = "00000000-0000-4000-8000-000000000002";
+    const visit = (n: number) => `11111111-1111-4111-8111-${String(n).padStart(12, "0")}`;
+    const here = (n: number, doing: string | null) => base.as(null, "select public.still_here($1, $2)", [visit(n), doing]);
+    const stats = async (who: string) => (await base.as<{ s: OwnerStats | null }>(who, "select public.owner_stats() as s"))[0].s;
+    beforeAll(async () => {
+      await base.addPlayer(OWNER, "Alioune");
+      await base.addPlayer(PLAYER, "Wendy");
+      await base.db.query("select private.make_owner('alioune')");
+    });
+
+    it("counts who's here now, each tab once, and forgets them soon after", async () => {
+      await here(1, "looking");
+      await here(1, "daily");
+      await here(2, "infinite");
+      await here(3, "looking");
+      for (const bad of ["hacking", null]) await here(4, bad);
+      expect((await stats(OWNER))!.now).toEqual({ daily: 1, infinite: 1, round_table: 0, looking: 1 });
+      await base.db.query("update private.here_now set seen_at = now() - interval '3 minutes' where visit = $1", [visit(2)]);
+      expect((await stats(OWNER))!.now.infinite).toBe(0);
+      await base.db.exec("update private.here_now set seen_at = now() - interval '6 minutes'");
+      await here(5, "daily");
+      expect((await base.db.query("select * from private.here_now")).rows).toHaveLength(1);
+    });
+
+    it("has the totals, 30 days and the accounts", async () => {
+      const s = (await stats(OWNER))!;
+      expect(s.totals).toMatchObject({ games: 3, daily: 2, infinite: 1, round_table: 0 });
+      expect(s.days).toHaveLength(30);
+      expect(s.days[0]).toMatchObject({ day: new Date().toISOString().slice(0, 10), games: 3, players: 1 });
+      expect([s.accounts, s.new_accounts]).toEqual([2, 2]);
+    });
+
+    it("settles reported names", async () => {
+      await base.as(OWNER, "select public.report_name('Wendy')");
+      expect((await stats(OWNER))!.reports).toEqual([{ username: "Wendy", reports: 1 }]);
+      await base.as(OWNER, "select public.decide_name('Wendy', true)");
+      expect((await stats(OWNER))!.reports).toEqual([]);
+      await base.as(OWNER, "select public.decide_name('Wendy', false)");
+      expect((await base.db.query<{ username: string }>("select username from public.profiles where id = $1", [PLAYER])).rows[0].username).toMatch(/^Player_/);
+    });
+
+    it("gives nothing to anyone else", async () => {
+      expect(await stats(PLAYER)).toBeNull();
+      await expect(base.as(PLAYER, "select public.decide_name('Alioune', false)")).rejects.toThrow("Only for the owner");
+      await expect(base.as(null, "select public.owner_stats()")).rejects.toThrow("permission denied");
+      for (const sql of ["select private.make_owner('Wendy')", `insert into private.owners values ('${PLAYER}')`, "select * from private.here_now"]) {
+        await expect(base.as(PLAYER, sql), sql).rejects.toThrow("permission denied");
+      }
+    });
   });
 
   it("can't be read by players", async () => {

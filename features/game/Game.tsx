@@ -15,6 +15,7 @@ import { createReducer, initialState, totalScore } from "./reducer";
 import { DAILY_RUN, INFINITE_RUN, clearRun, loadRun, loadSavedRun, saveRun } from "@/lib/savedRun";
 import { revealMsFor } from "@/lib/settings";
 import { playComboSound, playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
+import { nowPlaying } from "@/lib/usage";
 import { useSettings } from "@/shared/useSettings";
 import type { Puzzle } from "./starters";
 import { usePuzzle } from "./dailyPuzzle";
@@ -171,6 +172,11 @@ export function ChainGame(props: ChainGameProps) {
   useEffect(() => {
     if (started) onStartedRef.current?.();
   }, [started]);
+  useEffect(() => {
+    if (!started) return;
+    nowPlaying(mode);
+    return () => nowPlaying(null);
+  }, [started, mode]);
 
   // The daily's over: remember it, so it can't be played again today.
   const usedEveryWord = state.now < state.endAt;
