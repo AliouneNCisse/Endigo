@@ -1,6 +1,6 @@
 {
   "name": "endigo",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "words": "node scripts/datamuse.mjs",
     "party:dev": "wrangler dev --config party/wrangler.jsonc",
     "party:deploy": "wrangler deploy --config party/wrangler.jsonc"
@@ -19,6 +20,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^19",

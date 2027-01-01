@@ -104,6 +104,7 @@ In development and on Vercel preview deployments, a test panel lets you jump to 
 | --- | --- |
 | `npm run dev` | Development server |
 | `npm test` | Unit tests |
+| `npm run test:e2e` | Browser tests, on the last build |
 | `npm run lint` | ESLint |
 | `npm run build` | Production build, including type checking |
 | `npm run words` | Rebuilds seven of the word lists from Datamuse |
@@ -156,7 +157,7 @@ flowchart LR
 | Audio | Web Audio API |
 | Accounts and stats | Supabase (Auth and Postgres) |
 | Multiplayer server | Cloudflare Durable Objects through PartyServer |
-| Quality | Vitest, ESLint, GitHub Actions |
+| Quality | Vitest, Playwright, ESLint, GitHub Actions |
 
 The app has four runtime dependencies: Next.js, React, React DOM and the Supabase client. Sound effects are synthesized in the browser, and there is no animation, state-management or component library.
 
@@ -177,6 +178,7 @@ scripts/curated/        Hand-written words and definitions, the source to edit
 party/                  Round Table server
 supabase/               Database schema and setup guide
 tests/                  Unit tests
+e2e/                    Browser tests
 docs/                   Credits, ideas, images
 ```
 
@@ -247,10 +249,13 @@ python scripts/build_definitions.py
 ## Testing
 
 ```bash
-npm test        # 366 tests in 23 files, a few seconds
+npm test            # 370 unit tests, a few seconds
+
+npx playwright install chromium   # once
+npm run build && npm run test:e2e # plays the built site in a real browser
 ```
 
-The tests aim at what would be expensive to get wrong:
+The unit tests aim at what would be expensive to get wrong:
 
 - **Rules under abuse.** Random keys, submissions, skips and clock jumps are thrown at the reducer to check that no sequence breaks the rules.
 - **Damaged saves.** Old, edited or corrupted browser data has to be repaired or ignored, never crash the game.
@@ -260,7 +265,9 @@ The tests aim at what would be expensive to get wrong:
 - **The lobby.** Parties, codes and the queue, including which groups share a table and when bots step in.
 - **Filters in step.** The username filter exists in TypeScript and SQL, and a test checks that their word lists match.
 
-Every push and pull request runs lint, tests and a production build in [GitHub Actions](.github/workflows/ci.yml).
+The browser tests play the daily from start to results, refresh in the middle of a round, use every skip, and start a Round Table game, on a computer and a phone-sized screen. They also check that no page throws an error or scrolls sideways.
+
+Every push and pull request runs lint, unit tests, a production build and the browser tests in [GitHub Actions](.github/workflows/ci.yml).
 
 ## Deployment
 
@@ -276,7 +283,7 @@ Every push and pull request runs lint, tests and a production build in [GitHub A
 - **Daily and Infinite scores are reported by the browser.** A determined player could fake their own stats. That's acceptable for personal stats, but a public leaderboard would need the server to replay each game first.
 - **"One try a day" is kept in the browser.** A private window gets another go.
 - **The word lists are public**, both here and in the browser, because words are checked on the device for instant feedback.
-- **No component or end-to-end tests are in the repository.** The automated tests cover logic and data, not screens.
+- **Browser tests run in Chromium only,** and don't cover accounts or online Round Table, which need live services.
 - **English only.**
 
 ## Contributing
