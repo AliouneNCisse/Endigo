@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type Ref } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
 import { seededRandom } from "@/lib/random";
 import { useSettings } from "./useSettings";
 import { DESKTOP, PHONE, RIDGE, type Size } from "./sky";
 import { useMedia } from "./useMedia";
+import { whenVisible } from "./whenVisible";
 
 /**
  * The holiday-season dressing for the maps (Dec 1 – Jan 6; see lib/season.ts), drawn on top of
@@ -717,10 +718,6 @@ const SLEIGH_SECONDS = 12; // time to cross at the map's usual distance (farther
 type Trip = { id: number; dir: 1 | -1; k: number; y0: number; y1: number; seconds: number; opacity: number };
 
 /**
- * Each trip picks its own direction and how near or far Santa is: closer trips are bigger,
- * a little lower and quicker; farther ones smaller, higher, slower and fainter.
- */
-/**
  * How much of the picture's top is cut off on this screen. The scenery fills the window and is
  * pinned to the bottom, so a window wider than the picture's shape loses some of its sky.
  */
@@ -730,6 +727,10 @@ function hiddenTop(p: SleighPath): number {
   return Math.max(0, p.h - window.innerHeight / scale);
 }
 
+/**
+ * Each trip picks its own direction and how near or far Santa is: closer trips are bigger,
+ * a little lower and quicker; farther ones smaller, higher, slower and fainter.
+ */
 function planTrip(id: number, p: SleighPath): Trip {
   const near = 0.6 + Math.random() * 0.9; // 0.6 (far off) … 1.5 (close)
   const k = p.k * near;
@@ -756,37 +757,56 @@ function planTrip(id: number, p: SleighPath): Trip {
 /** Santa's sleigh and four reindeer, crossing the sky now and then, rising and dipping in a wave. */
 export function Sleigh(path: SleighPath) {
   const [trip, setTrip] = useState<Trip | null>(null);
+  const crossing = useRef<SVGGElement>(null);
   useEffect(() => {
     let id = 0;
     let timer = 0;
+    let stopWaiting = () => {};
     const between = ([lo, hi]: [number, number]) => (lo + Math.random() * (hi - lo)) * 1000;
     const next = (wait: number) => {
       timer = window.setTimeout(() => {
-        const t = planTrip(++id, path);
-        setTrip(t);
-        // clear it once it has crossed, then plan the next one
-        timer = window.setTimeout(() => {
-          setTrip(null);
-          next(between(SLEIGH_GAP));
-        }, t.seconds * 1000 + 200);
+        stopWaiting = whenVisible(fly);
       }, wait);
     };
+    const fly = () => {
+      const t = planTrip(++id, path);
+      setTrip(t);
+      /**
+       * Clears it once it has crossed, then plans the next one. Asks the flight itself how far it
+       * is: it can be behind the clock, and Santa must never vanish halfway.
+       */
+      const land = () => {
+        const flight = crossing.current?.getAnimations?.()[0];
+        const left = flight ? t.seconds * 1000 - Number(flight.currentTime ?? 0) : 0;
+        if (left > 0) {
+          timer = window.setTimeout(land, left + 200);
+          return;
+        }
+        setTrip(null);
+        next(between(SLEIGH_GAP));
+      };
+      timer = window.setTimeout(land, t.seconds * 1000 + 200);
+    };
     next(between(SLEIGH_FIRST));
-    return () => clearTimeout(timer);
+    return () => {
+      stopWaiting();
+      clearTimeout(timer);
+    };
     // the path is fixed for a map and screen size
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path.w, path.y0, path.y1, path.k]);
   if (!trip) return null;
-  return <SleighTrip key={trip.id} trip={trip} w={path.w} tone={path.tone} />;
+  return <SleighTrip key={trip.id} ref={crossing} trip={trip} w={path.w} tone={path.tone} />;
 }
 
-function SleighTrip({ trip, w, tone }: { trip: Trip; w: number; tone: SleighPath["tone"] }) {
+function SleighTrip({ ref, trip, w, tone }: { ref: Ref<SVGGElement>; trip: Trip; w: number; tone: SleighPath["tone"] }) {
   const { k, dir } = trip;
   const margin = 75 * k + 12; // far enough out that the whole team is off screen
   const [x0, x1] = dir === 1 ? [-margin, w + margin] : [w + margin, -margin];
   const left = dir === -1;
   return (
     <g
+      ref={ref}
       className="wn-cross"
       opacity={trip.opacity}
       style={vars({

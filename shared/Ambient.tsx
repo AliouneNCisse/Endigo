@@ -1,5 +1,6 @@
 "use client";
 
+import { whenVisible } from "./whenVisible";
 import { Sleigh, SLEIGH } from "./Winter";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
@@ -94,7 +95,7 @@ function Scene({ id, wide, word, holiday }: { id: BackgroundId; wide: boolean; w
       {sky && <StarrySky id={id} size={size} sky={sky} holiday={holiday} />}
       {(id === "fireflies" || id === "storybook" || id === "aurora") && <BatColony size={size} />}
       {/* In the holiday season Santa's sleigh flies far off behind the firefly forest's trees */}
-      {holiday && id === "fireflies" && <Sleigh {...SLEIGH.fireflies![wide ? "desktop" : "phone"]} />}
+      {holiday && !frozen && id === "fireflies" && <Sleigh {...SLEIGH.fireflies![wide ? "desktop" : "phone"]} />}
       {id === "fireflies" && <Forest size={size} word={word} snowy={holiday} />}
       {id === "storybook" && <LitWindows wide={wide} />}
       {id === "storybook" && <ChimneySmoke wide={wide} />}
@@ -1458,6 +1459,7 @@ function useSpawner<T>(
   useEffect(() => {
     if (frozen) return;
     let alive = true;
+    let stopWaiting = () => {};
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const later = (ms: number, run: () => void) => {
       const t = setTimeout(() => {
@@ -1472,11 +1474,16 @@ function useSpawner<T>(
       setItems((list) => [...list, { key: k, value }]);
       const life = lifeRef.current;
       later(typeof life === "function" ? life(value) : life, () => setItems((list) => list.filter((item) => item.key !== k)));
-      later(between(g0, g1), spawn);
+      later(between(g0, g1), launch);
     };
-    later(between(f0, f1), spawn);
+    /** Nothing sets off while nobody is looking. */
+    const launch = () => {
+      stopWaiting = whenVisible(spawn);
+    };
+    later(between(f0, f1), launch);
     return () => {
       alive = false;
+      stopWaiting();
       timers.forEach(clearTimeout);
       // Their removal timers are gone, so clear them out now rather than leave them stuck.
       setItems([]);

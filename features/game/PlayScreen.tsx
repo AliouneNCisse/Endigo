@@ -181,7 +181,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           skipsLeft={skipsLeft}
           onLetter={(l) => dispatch({ type: "type", letter: l })}
           onBack={() => dispatch({ type: "back" })}
-          onPass={() => dispatch({ type: "pass", now: Date.now() })}
+          onPass={() => dispatch({ type: "pass", now: Date.now(), roll: Math.random() })}
         />
       </section>
 
@@ -196,7 +196,7 @@ export function PlayScreen({ state, dispatch, category }: Props) {
           </div>
           <button
             type="button"
-            onClick={() => dispatch({ type: "pass", now: Date.now() })}
+            onClick={() => dispatch({ type: "pass", now: Date.now(), roll: Math.random() })}
             aria-disabled={skipsLeft === 0}
             className={`mt-4 w-full rounded-xl border border-amber py-2 text-sm font-semibold text-amber ${
               skipsLeft === 0 ? "cursor-not-allowed opacity-40" : ""

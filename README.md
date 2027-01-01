@@ -56,7 +56,7 @@ A word's value is fixed in advance. It never depends on what other players do, s
 | **Combo** | +10 for the first word in a row, doubling each time: 20, 40, 80… up to +1,280 |
 | **Trap letters** | +40 for a word that starts with X, Q, Z or J |
 
-Rarity also sets the tier: Common, Uncommon (50+), Rare (100+), Epic (150+) or Legendary (180+). Each round has three skips. A skip gives you a new letter and a full clock, and ends the combo.
+Rarity also sets the tier: Common, Uncommon (50+), Rare (100+), Epic (150+) or Legendary (180+). Each round has three skips. A skip gives you a random new letter and a full clock, and ends the combo.
 
 The round in the screenshots, scored:
 

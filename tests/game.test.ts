@@ -66,7 +66,7 @@ describe("game reducer", () => {
     const late = run(started(), ...typeWord("ABBIT").slice(0, -1), { type: "submit", now: 1000 + WORD_MS });
     expect(late.phase).toBe("done");
     expect(late.chain).toHaveLength(1);
-    expect(run(started(), { type: "pass", now: 1000 + WORD_MS })).toMatchObject({ phase: "done", skipsUsed: 0 });
+    expect(run(started(), { type: "pass", now: 1000 + WORD_MS, roll: 0.5 })).toMatchObject({ phase: "done", skipsUsed: 0 });
   });
 
   it("rejects words outside the category with a message", () => {
@@ -90,7 +90,7 @@ describe("game reducer", () => {
     const two = run(one, ...typeWord("ERMITE"));
     expect(two.combo).toBe(2);
     expect(totalScore(two.chain)).toBe(two.chain[1].points + two.chain[2].points + 10 + 20);
-    const skipped = run(two, { type: "pass", now: 1000 });
+    const skipped = run(two, { type: "pass", now: 1000, roll: 0.5 });
     expect(skipped.combo).toBe(0);
     expect(totalScore(skipped.chain)).toBe(totalScore(two.chain)); // what's earned stays
   });
@@ -103,18 +103,46 @@ describe("game reducer", () => {
     let s = started();
     const letters = [requiredLetter(s)];
     for (let n = 1; n <= 3; n++) {
-      s = run(s, { type: "pass", now: n * 10_000 });
+      s = run(s, { type: "pass", now: n * 10_000, roll: 0.5 });
       expect(s.skipsUsed).toBe(n);
       expect(s.endAt).toBe(n * 10_000 + WORD_MS);
       letters.push(requiredLetter(s));
     }
     expect(new Set(letters).size).toBe(4); // never back to a letter you just skipped
-    const denied = run(s, { type: "pass", now: 31_000 });
+    const denied = run(s, { type: "pass", now: 31_000, roll: 0.5 });
     expect(denied).toMatchObject({ endAt: s.endAt, letterOverride: s.letterOverride, skipsUsed: 3, skipDeniedId: 1 });
   });
 
+  it("skips to a random letter, any of them as likely, always with words to play", () => {
+    const words = Object.keys(playableWords(animals));
+    const counts = new Map<string, number>();
+    for (let n = 0; n < 1_000; n++) {
+      const letter = requiredLetter(run(started(), { type: "pass", now: 1000, roll: n / 1_000 }));
+      counts.set(letter, (counts.get(letter) ?? 0) + 1);
+    }
+    expect(counts.has("R")).toBe(false); // TIGER's own letter
+    expect(counts.size).toBeGreaterThan(15);
+    expect(Math.max(...counts.values()) - Math.min(...counts.values())).toBeLessThanOrEqual(1);
+    for (const l of counts.keys()) expect(words.filter((w) => w[0] === l).length).toBeGreaterThanOrEqual(4);
+    expect(requiredLetter(run(started(), { type: "pass", now: 1000, roll: 1 }))).toMatch(/^[A-Z]$/);
+  });
+
+  it("never skips back to a letter skipped since the last word", () => {
+    for (let n = 0; n < 200; n++) {
+      let s = started();
+      const seen = [requiredLetter(s)];
+      for (const roll of [n / 200, (n * 7 % 200) / 200, (n * 13 % 200) / 200]) {
+        s = run(s, { type: "pass", now: 1000, roll });
+        seen.push(requiredLetter(s));
+      }
+      expect(new Set(seen).size).toBe(4);
+    }
+  });
+
   it("carries on from a skip's letter, with the other skips still there", () => {
-    const s = run(started(), { type: "pass", now: 1000 }, ...typeWord("HARK"), { type: "pass", now: 1000 });
+    const rolls = Array.from({ length: 100 }, (_, n) => n / 100);
+    const toS = rolls.find((roll) => requiredLetter(run(started(), { type: "pass", now: 1000, roll })) === "S")!;
+    const s = run(started(), { type: "pass", now: 1000, roll: toS }, ...typeWord("HARK"), { type: "pass", now: 1000, roll: 0.5 });
     expect(s.chain.at(-1)?.word).toBe("SHARK");
     expect(s.skipsUsed).toBe(2);
     expect(requiredLetter(s)).not.toBe("K");

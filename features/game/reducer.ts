@@ -34,10 +34,10 @@ export function comboBonus(n: number): number {
   return n < 1 ? 0 : Math.min(COMBO_START * 2 ** (n - 1), COMBO_MAX);
 }
 const MAX_LETTERS = 15;
-/** Letters a pass can jump to, friendliest first. */
-const PASS_LETTERS = "STCPBRMLDGHAEFKW".split("");
-/** After a dead end any letter will do, so the round only ends early when no words are left at all. */
-const FREE_LETTERS = [...PASS_LETTERS, ..."NOIVUYJZQX"];
+/** A skip lands on a letter with at least this many unused words, so that it helps. */
+const SKIP_CHOICES = 4;
+/** The letters a dead end tries, friendliest first. Any will do, so the round only ends early when no words are left at all. */
+const FREE_LETTERS = "STCPBRMLDGHAEFKWNOIVUYJZQX".split("");
 
 export type Entry = {
   word: string;
@@ -63,6 +63,8 @@ export type GameState = {
   /** Increments on every new message so the UI can replay its animation. */
   messageId: number;
   letterOverride: string | null;
+  /** Letters skipped since the last word, so that another skip doesn't give one back. */
+  skippedLetters: string[];
   skipsUsed: number;
   /** Words in a row since the start or the last skip. A wrong word doesn't break it. */
   combo: number;
@@ -105,7 +107,8 @@ export type Action =
   | { type: "type"; letter: string }
   | { type: "back" }
   | { type: "submit"; now: number }
-  | { type: "pass"; now: number };
+  /** Skip to a random letter. `roll` (0 up to 1) picks it, so the same action always gives the same letter. */
+  | { type: "pass"; now: number; roll: number };
 
 /**
  * Behavior: Sets up a round that hasn't started.
@@ -123,6 +126,7 @@ export function initialState(startWord: string): GameState {
     messageKind: "info",
     messageId: 0,
     letterOverride: null,
+    skippedLetters: [],
     skipsUsed: 0,
     combo: 0,
     skipDeniedId: 0,
@@ -381,6 +385,7 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
           ],
           input: "",
           letterOverride: freeLetter,
+          skippedLetters: [],
           suggestion: null,
           message: notes.length > 0 ? notes.join(" · ") : null,
           messageKind: "info",
@@ -394,22 +399,24 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
         if (state.skipsUsed >= SKIPS) return { ...state, skipDeniedId: state.skipDeniedId + 1 };
         const current = requiredLetter(state);
         const used = new Set(state.chain.map((e) => canonical(e.word)));
-        // Skipping again carries on down the list, so you don't get back a letter you just skipped.
-        const from = state.letterOverride ? PASS_LETTERS.indexOf(state.letterOverride) + 1 : 0;
         const lastWord = state.chain[state.chain.length - 1].word;
-        const next =
-          [...PASS_LETTERS.slice(from), ...PASS_LETTERS.slice(0, from)].find(
-            (l) =>
-              l !== current &&
-              l !== lastWord[lastWord.length - 1] &&
-              [...words].some((w) => w[0] === l && !used.has(canonical(w)))
-          ) ?? current;
+        const avoid = new Set([current, lastWord[lastWord.length - 1], ...state.skippedLetters]);
+        const choices = new Map<string, Set<string>>();
+        for (const w of words) {
+          if (avoid.has(w[0]) || used.has(canonical(w))) continue;
+          choices.set(w[0], (choices.get(w[0]) ?? new Set()).add(canonical(w)));
+        }
+        // Any letter with plenty of words is as likely as the next. Near the end, the best that's left.
+        const most = Math.max(0, ...[...choices.values()].map((c) => c.size));
+        const letters = [...choices].filter(([, c]) => c.size >= Math.min(SKIP_CHOICES, most)).map(([l]) => l).sort();
+        const next = letters[Math.min(letters.length - 1, Math.floor(action.roll * letters.length))] ?? current;
         return {
           ...state,
           skipsUsed: state.skipsUsed + 1,
           combo: 0,
           endAt: action.now + WORD_MS,
           letterOverride: next,
+          skippedLetters: [...state.skippedLetters, current],
           input: "",
           suggestion: null,
           message: `Skipped: now starts with ${next}${state.combo > 0 ? ". Combo over!" : ""}`,
