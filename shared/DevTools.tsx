@@ -2,8 +2,9 @@
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { devToolsEnabled, getDayOffset, randomOffset, setDayOffset } from "@/lib/devDay";
-import { getHolidayOverride, setHolidayOverride, type HolidayOverride } from "@/lib/season";
+import { getSeasonOverride, SEASON_OVERRIDES, setSeasonOverride, type Season } from "@/lib/season";
 import { BEAR_DIG_EVENT } from "@/shared/sky";
+import { useSeason } from "@/shared/useSeason";
 
 type Props = {
   puzzleNumber: number;
@@ -11,11 +12,9 @@ type Props = {
   startWord: string;
   backgroundName: string;
   puzzleCount: number;
-  /** Are the winter maps showing right now? */
-  holiday: boolean;
 };
 
-const NEXT_HOLIDAY: Record<HolidayOverride, HolidayOverride> = { auto: "on", on: "off", off: "auto" };
+const SEASON_NAMES: Record<Season, string> = { christmas: "Christmas", newYear: "New Year", fireworks: "Fireworks only", none: "Off" };
 
 /** Where the panel was dragged to (its top-left corner, px), saved in this browser. */
 type Pos = { x: number; y: number };
@@ -44,12 +43,14 @@ function savePos(p: Pos | null) {
  * Drag it by its "Test mode" title to move it out of the way (double-click the title to
  * put it back in the corner; arrow keys move it too).
  */
-export function DevTools({ puzzleNumber, categoryName, startWord, backgroundName, puzzleCount, holiday }: Props) {
+export function DevTools({ puzzleNumber, categoryName, startWord, backgroundName, puzzleCount }: Props) {
+  const season = useSeason();
   const [pos, setPos] = useState<Pos | null>(() => (typeof window === "undefined" ? null : loadPos()));
   const panel = useRef<HTMLElement>(null);
   const drag = useRef<{ id: number; dx: number; dy: number } | null>(null);
   if (!devToolsEnabled()) return null;
   const offset = getDayOffset();
+  const override = getSeasonOverride();
 
   const onPointerDown = (e: PointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0 || !panel.current) return;
@@ -137,9 +138,9 @@ export function DevTools({ puzzleNumber, categoryName, startWord, backgroundName
         <DevButton onClick={() => setDayOffset(offset + 1)}>Next day</DevButton>
         <DevButton onClick={() => setDayOffset(randomOffset(offset, puzzleCount))}>Random day</DevButton>
         {offset !== 0 && <DevButton onClick={() => setDayOffset(0)}>Back to today</DevButton>}
-        {/* Preview the winter maps any time: Auto (follow the calendar) → On → Off */}
-        <DevButton onClick={() => setHolidayOverride(NEXT_HOLIDAY[getHolidayOverride()])}>
-          Holiday: {getHolidayOverride() === "auto" ? `Auto (${holiday ? "on" : "off"})` : getHolidayOverride() === "on" ? "On" : "Off"}
+        {/* Preview the seasons any time: Auto (follow the calendar) → Christmas → New Year → Fireworks only → Off */}
+        <DevButton onClick={() => setSeasonOverride(SEASON_OVERRIDES[(SEASON_OVERRIDES.indexOf(override) + 1) % SEASON_OVERRIDES.length])}>
+          Season: {override === "auto" ? `Auto (${SEASON_NAMES[season]})` : SEASON_NAMES[season]}
         </DevButton>
         {backgroundName === "Aurora sky" && (
           <DevButton onClick={() => window.dispatchEvent(new Event(BEAR_DIG_EVENT))}>Bear digs</DevButton>

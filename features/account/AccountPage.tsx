@@ -2,27 +2,22 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Background } from "@/shared/Background";
 import { SettingsButtons } from "@/shared/SettingsMenu";
 import { useAccount } from "@/shared/useAccount";
 import { DAILY_BACKGROUND } from "@/lib/backgrounds";
 import { SUPPORT_EMAIL } from "@/lib/contact";
-import { holidayFor } from "@/lib/season";
 import { keepUsername } from "@/lib/account";
 import { FORGOT_TITLES, ForgotForm, LogInForm, NewPasswordForm, SignUpForm, UsernameForm, type Forgot } from "./forms";
 import { TextButton } from "./fields";
 import { Profile } from "./Profile";
 
-const noop = () => () => {};
-const holidayNow = () => holidayFor(new Date());
-
 export default function AccountPage() {
   const account = useAccount();
-  const holiday = useSyncExternalStore(noop, holidayNow, () => false);
   return (
     <>
-      <Background id={DAILY_BACKGROUND} holiday={holiday} />
+      <Background id={DAILY_BACKGROUND} />
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
           <Link href="/" className="font-display text-xl font-bold tracking-[0.06em] md:text-2xl">

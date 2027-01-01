@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { holidayFor } from "@/lib/season";
 import { getPlayer, subscribePlayer } from "@/lib/player";
 import { Lobby } from "./Lobby";
 
@@ -11,10 +10,6 @@ import { Lobby } from "./Lobby";
  */
 export default function MatchGame() {
   const me = useSyncExternalStore(subscribePlayer, getPlayer, () => null);
-  const holiday = useSyncExternalStore(noop, holidayNow, () => null);
-  if (!me || holiday === null) return <div className="flex flex-1 items-center justify-center text-muted">Loading…</div>;
-  return <Lobby me={me} holiday={holiday} />;
+  if (!me) return <div className="flex flex-1 items-center justify-center text-muted">Loading…</div>;
+  return <Lobby me={me} />;
 }
-
-const noop = () => () => {};
-const holidayNow = () => holidayFor(new Date());
