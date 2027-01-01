@@ -14,7 +14,6 @@ import { DAILY_BACKGROUND, backgroundName, type BackgroundId } from "@/lib/backg
 import { createReducer, initialState, totalScore } from "./reducer";
 import { DAILY_RUN, INFINITE_RUN, clearRun, loadRun, loadSavedRun, saveRun } from "@/lib/savedRun";
 import { revealMsFor } from "@/lib/settings";
-import { getHolidayOverride, holidayFor, subscribeHoliday } from "@/lib/season";
 import { playComboSound, playErrorSound, playTick, playWordSound, vibrate } from "@/lib/sound";
 import { useSettings } from "@/shared/useSettings";
 import type { Puzzle } from "./starters";
@@ -124,10 +123,6 @@ export function ChainGame(props: ChainGameProps) {
   const runId = props.mode === "daily" ? props.puzzleNumber : props.runId;
   const slot = mode === "daily" ? DAILY_RUN : INFINITE_RUN;
   const category = getCategory(puzzle.category);
-  // Dec 1 – Jan 6 the maps get snow and decorations (test mode can force it on or off).
-  const holidayOverride = useSyncExternalStore(subscribeHoliday, getHolidayOverride, () => "auto" as const);
-  const [today] = useState(() => new Date(Date.now() + getDayOffset() * 86_400_000));
-  const holiday = holidayFor(today, holidayOverride);
   const settings = useSettings();
   const reducer = useMemo(
     () => createReducer(category, {
@@ -277,7 +272,8 @@ export function ChainGame(props: ChainGameProps) {
 
   return (
     <>
-      <Background id={background} word={latestWord} holiday={holiday} />
+      {/* New Year's fireworks keep it quiet during a round and go all out when it's over */}
+      <Background id={background} word={latestWord} mood={started ? "calm" : state.phase === "done" && !finished ? "finale" : "full"} />
       <Header puzzleNumber={puzzleNumber} />
       {/* Wendy keeps her facts to herself while a round is on */}
       <Wendy
@@ -290,7 +286,6 @@ export function ChainGame(props: ChainGameProps) {
         categoryName={category.name}
         startWord={puzzle.start}
         backgroundName={backgroundName(background)}
-        holiday={holiday}
         puzzleCount={TEST_MODE_RANGE}
       />}
       {state.phase === "ready" && (

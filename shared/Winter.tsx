@@ -6,10 +6,11 @@ import { seededRandom } from "@/lib/random";
 import { useSettings } from "./useSettings";
 import { DESKTOP, PHONE, RIDGE, type Size } from "./sky";
 import { useMedia } from "./useMedia";
+import { seasonNow } from "./useSeason";
 import { whenVisible } from "./whenVisible";
 
 /**
- * The holiday-season dressing for the maps (Dec 1 – Jan 6; see lib/season.ts), drawn on top of
+ * The holiday-season dressing for the maps (Dec 1 – Jan 6, with Santa until New Year; see lib/season.ts), drawn on top of
  * the still picture and the moving scenery, in the same coordinates:
  *
  * - Storybook night hills: snow on the hills, roofs and chimneys, string lights on the castle and
@@ -27,7 +28,7 @@ import { whenVisible } from "./whenVisible";
  * Falling snow on every one. Still parts always show; the snowfall, twinkling and sleigh only
  * move when moving backgrounds are on.
  */
-export function Winter({ id }: { id: BackgroundId }) {
+export function Winter({ id, santa }: { id: BackgroundId; santa: boolean }) {
   const wide = useMedia("(min-width: 768px)");
   const still = useMedia("(prefers-reduced-motion: reduce)");
   const { motion } = useSettings();
@@ -47,7 +48,7 @@ export function Winter({ id }: { id: BackgroundId }) {
       {id === "constellations" && <ConstellationsWinter wide={wide} />}
       {id === "tapestry" && <TapestryWinter wide={wide} size={size} alive={alive} />}
       {/* (on the Firefly forest the sleigh flies behind the trees, so <Ambient> draws it there) */}
-      {alive && id !== "fireflies" && <Sleigh {...SLEIGH[id]![wide ? "desktop" : "phone"]} />}
+      {alive && santa && id !== "fireflies" && <Sleigh {...SLEIGH[id]![wide ? "desktop" : "phone"]} />}
     </svg>
   );
 }
@@ -84,7 +85,7 @@ function FirefliesWinter({ wide }: { wide: boolean }) {
 
 /* ------------------------------------------------------------ storybook */
 
-const HILLS = {
+export const STORYBOOK_HILLS = {
   back: { top: "M0 600 Q60 560 120 585 T240 570 T390 585", shiftDesktop: 60 },
   mid: { top: "M0 660 Q90 620 190 650 T390 640", shiftDesktop: 40 },
   front: { top: "M0 720 Q120 690 230 715 T390 705", shiftDesktop: 20 },
@@ -93,7 +94,7 @@ const HILLS = {
 function StorybookWinter({ wide }: { wide: boolean }) {
   return (
     <g>
-      {Object.entries(HILLS).map(([name, h]) => (
+      {Object.entries(STORYBOOK_HILLS).map(([name, h]) => (
         <SnowCap
           key={name}
           top={h.top}
@@ -143,7 +144,7 @@ function StorybookWinter({ wide }: { wide: boolean }) {
 
 /* ---------------------------------------------------------------- aurora */
 
-const MOUNTAINS = {
+export const MOUNTAINS = {
   phone: [[0, 640], [60, 600], [110, 630], [170, 580], [230, 625], [290, 590], [350, 630], [390, 610]] as Pt[],
   desktop: [
     [0, 700], [110, 650], [220, 690], [340, 620], [470, 680], [600, 640], [720, 690],
@@ -770,6 +771,9 @@ export function Sleigh(path: SleighPath) {
     };
     const fly = () => {
       const t = planTrip(++id, path);
+      // Santa goes home at New Year. He only sets off if he can be across before midnight, so the
+      // sky is clear when the fireworks start and he never vanishes halfway.
+      if (seasonNow(t.seconds * 1000 + 5000) !== "christmas") return;
       setTrip(t);
       /**
        * Clears it once it has crossed, then plans the next one. Asks the flight itself how far it

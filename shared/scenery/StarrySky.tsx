@@ -14,7 +14,7 @@ import {
 } from "../sky";
 import { useSpawner, vars } from "./scene";
 
-export function StarrySky({ id, size, sky, holiday }: { id: BackgroundId; size: Size; sky: Sky; holiday: boolean }) {
+export function StarrySky({ id, size, sky, festive, santa }: { id: BackgroundId; size: Size; sky: Sky; festive: boolean; santa: boolean }) {
   const stars = useMemo(() => makeStars(`endigo-stars-${id}-${size.w}`, size, sky), [id, size, sky]);
 
   // A random star flares up every 1.5–4.5 s.
@@ -27,7 +27,7 @@ export function StarrySky({ id, size, sky, holiday }: { id: BackgroundId; size: 
     [20000, 45000],
     8000,
     () => {
-      const t = nextTemplate(last.current, Math.random, holiday);
+      const t = nextTemplate(last.current, Math.random, festive, santa);
       last.current = t.name;
       return placeConstellation(t, sky, Math.random);
     },

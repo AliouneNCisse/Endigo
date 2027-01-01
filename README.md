@@ -100,7 +100,7 @@ That's enough to play every mode. The game runs without any of these settings:
 > [!WARNING]
 > Never change `DAILY_SECRET` on the live site. It decides every puzzle from #30 on, so a new value would replace the current day's puzzle while people are playing it.
 
-In development and on Vercel preview deployments, a test panel lets you jump to other days' puzzles, replay the daily and preview the holiday scenery. It never appears on the live site.
+In development and on Vercel preview deployments, a test panel lets you jump to other days' puzzles, replay the daily and preview the seasons (Christmas, New Year). It never appears on the live site.
 
 | Command | What it does |
 | --- | --- |

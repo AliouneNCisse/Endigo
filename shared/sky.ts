@@ -304,19 +304,23 @@ export const HOLIDAY_CONSTELLATIONS: Template[] = [
   },
 ];
 
+/** The ones that belong to Santa. */
+const SANTAS = ["The Reindeer", "The Sleigh"];
+
 /**
  * Behavior: Picks a different constellation from last time. In the holiday season it's a festive
- *   one half the time.
+ *   one half the time, but the sleigh and reindeer leave with Santa at New Year.
  * Exceptions: None.
  * Returns: The constellation's shape.
  * Parameters:
  *   previous - the name of the last one, or null
  *   rand - gives random numbers from 0 up to 1
  *   holiday - whether it's the holiday season
+ *   santa - whether Santa is still around
  */
-export function nextTemplate(previous: string | null, rand: () => number, holiday = false): Template {
+export function nextTemplate(previous: string | null, rand: () => number, holiday = false, santa = holiday): Template {
   const pool = holiday && rand() < 0.5 ? HOLIDAY_CONSTELLATIONS : CONSTELLATIONS;
-  const choices = pool.filter((c) => c.name !== previous);
+  const choices = pool.filter((c) => c.name !== previous && (santa || !SANTAS.includes(c.name)));
   return choices[Math.floor(rand() * choices.length)];
 }
 

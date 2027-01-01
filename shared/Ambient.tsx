@@ -23,7 +23,7 @@ import { NightWalkers } from "./scenery/NightWalkers";
  * When the device asks for reduced motion, or the player switches off "Moving background" in
  * Settings, the same trees, stars and campfire are there but stand still, and nothing passes by.
  */
-export function Ambient({ id, word, holiday = false }: { id: BackgroundId; word?: WordGust; holiday?: boolean }) {
+export function Ambient({ id, word, snowy, santa }: { id: BackgroundId; word?: WordGust; snowy: boolean; santa: boolean }) {
   const wide = useMedia("(min-width: 768px)");
   const still = useMedia("(prefers-reduced-motion: reduce)");
   const { motion } = useSettings();
@@ -31,12 +31,12 @@ export function Ambient({ id, word, holiday = false }: { id: BackgroundId; word?
   // Remount when the layout changes so every timer starts fresh.
   return (
     <Frozen value={frozen}>
-      <Scene key={`${id}-${wide}`} id={id} wide={wide} word={frozen ? undefined : word} holiday={holiday} />
+      <Scene key={`${id}-${wide}`} id={id} wide={wide} word={frozen ? undefined : word} snowy={snowy} santa={santa} />
     </Frozen>
   );
 }
 
-function Scene({ id, wide, word, holiday }: { id: BackgroundId; wide: boolean; word?: WordGust; holiday: boolean }) {
+function Scene({ id, wide, word, snowy, santa }: { id: BackgroundId; wide: boolean; word?: WordGust; snowy: boolean; santa: boolean }) {
   const frozen = useContext(Frozen);
   const size = wide ? DESKTOP : PHONE;
   const sky = SKIES[id]?.[wide ? "desktop" : "phone"];
@@ -48,11 +48,11 @@ function Scene({ id, wide, word, holiday }: { id: BackgroundId; wide: boolean; w
       className={`absolute inset-0 h-full w-full will-change-transform ${frozen ? "amb-frozen" : ""}`}
     >
       {id === "tapestry" && <Tapestry size={size} />}
-      {sky && <StarrySky id={id} size={size} sky={sky} holiday={holiday} />}
+      {sky && <StarrySky id={id} size={size} sky={sky} festive={snowy} santa={santa} />}
       {(id === "fireflies" || id === "storybook" || id === "aurora") && <BatColony size={size} />}
-      {/* In the holiday season Santa's sleigh flies far off behind the firefly forest's trees */}
-      {holiday && !frozen && id === "fireflies" && <Sleigh {...SLEIGH.fireflies![wide ? "desktop" : "phone"]} />}
-      {id === "fireflies" && <Forest size={size} word={word} snowy={holiday} />}
+      {/* In December Santa's sleigh flies far off behind the firefly forest's trees */}
+      {santa && !frozen && id === "fireflies" && <Sleigh {...SLEIGH.fireflies![wide ? "desktop" : "phone"]} />}
+      {id === "fireflies" && <Forest size={size} word={word} snowy={snowy} />}
       {id === "storybook" && <LitWindows wide={wide} />}
       {id === "storybook" && <ChimneySmoke wide={wide} />}
       {id === "aurora" && <NightWalkers size={size} wide={wide} />}

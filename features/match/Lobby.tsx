@@ -55,7 +55,7 @@ function useLeaveWarning(on: boolean) {
   }, [on]);
 }
 
-export function Lobby({ me, holiday }: { me: { id: string; name: string }; holiday: boolean }) {
+export function Lobby({ me }: { me: { id: string; name: string } }) {
   const rt = useMatch(me);
   const { status, view, rejected, offset, party, submit, skip } = rt;
   const nameIssue = isBotLikeName(me.name) ? "That name is saved for bots" : nameProblem(me.name);
@@ -77,7 +77,8 @@ export function Lobby({ me, holiday }: { me: { id: string; name: string }; holid
   // From queueing until the podium, you're committed to this game.
   const locked = status.stage === "queue" || (status.stage === "match" && view?.phase !== "done");
   useLeaveWarning(status.stage === "match" && view !== null && view.phase !== "done");
-  const background = <Background id={inGame ? view.background : lobbyBackground} holiday={holiday} />;
+  const mood = !inGame ? "full" : view.phase === "done" ? "finale" : "calm";
+  const background = <Background id={inGame ? view.background : lobbyBackground} mood={mood} />;
 
   if (inGame) {
     return (
