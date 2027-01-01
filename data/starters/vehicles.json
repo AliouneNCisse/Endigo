@@ -1,7 +1,7 @@
 {
   "AIRCRAFT": {
     "partOfSpeech": "noun",
-    "definition": "Any machine that flies, from gliders to jumbo jets.",
+    "definition": "Any machine that flies, from silent gliders and helicopters to jumbo jets.",
     "pronunciation": {
       "syllables": [
         "er",
@@ -13,7 +13,7 @@
   },
   "AIRSHIP": {
     "partOfSpeech": "noun",
-    "definition": "A huge, lighter-than-air craft that floats and is steered by engines.",
+    "definition": "Huge, cigar-shaped craft that floats on light gas and is steered by engines.",
     "pronunciation": {
       "syllables": [
         "er",
@@ -25,7 +25,7 @@
   },
   "BATTLESHIP": {
     "partOfSpeech": "noun",
-    "definition": "A massive armored warship with big guns.",
+    "definition": "Largest and most heavily armored warship of its day, bristling with enormous guns.",
     "pronunciation": {
       "syllables": [
         "ba",
@@ -38,7 +38,7 @@
   },
   "BLIMP": {
     "partOfSpeech": "noun",
-    "definition": "A soft balloon-like airship, often seen floating above sports events.",
+    "definition": "Soft, balloon-like airship with no frame inside, often seen floating above sports events.",
     "pronunciation": {
       "syllables": [
         "blimp"
@@ -49,7 +49,7 @@
   },
   "BOAT": {
     "partOfSpeech": "noun",
-    "definition": "A small craft for traveling on water.",
+    "definition": "Small craft for traveling on water, moved by oars, sails or an engine.",
     "pronunciation": {
       "syllables": [
         "boht"
@@ -60,7 +60,7 @@
   },
   "BULLDOZER": {
     "partOfSpeech": "noun",
-    "definition": "A heavy machine with a wide blade for pushing earth and rubble.",
+    "definition": "Heavy yellow machine on tracks that shoves earth and rubble with its wide steel blade.",
     "pronunciation": {
       "syllables": [
         "bool",
@@ -73,7 +73,7 @@
   },
   "BUS": {
     "partOfSpeech": "noun",
-    "definition": "A large road vehicle that carries many passengers along a set route.",
+    "definition": "Long road vehicle that stops to pick up passengers along a set route.",
     "pronunciation": {
       "syllables": [
         "buhs"
@@ -96,7 +96,7 @@
   },
   "CHARIOT": {
     "partOfSpeech": "noun",
-    "definition": "An ancient two-wheeled cart pulled by horses, used in racing and war.",
+    "definition": "Ancient two-wheeled cart pulled by horses, raced before roaring crowds in Rome.",
     "pronunciation": {
       "syllables": [
         "che",
@@ -109,7 +109,7 @@
   },
   "FORKLIFT": {
     "partOfSpeech": "noun",
-    "definition": "A small truck with prongs for lifting heavy loads.",
+    "definition": "Small warehouse truck with two steel prongs that lifts heavy pallets.",
     "pronunciation": {
       "syllables": [
         "fawrk",
@@ -121,7 +121,7 @@
   },
   "GLIDER": {
     "partOfSpeech": "noun",
-    "definition": "A light aircraft with no engine that rides on air currents.",
+    "definition": "Long-winged aircraft with no engine that soars silently on rising air.",
     "pronunciation": {
       "syllables": [
         "glahy",
@@ -133,7 +133,7 @@
   },
   "GONDOLA": {
     "partOfSpeech": "noun",
-    "definition": "A long, narrow boat steered through the canals of Venice.",
+    "definition": "Long black boat with a curved prow, steered through Venice's canals by a man in a striped shirt.",
     "pronunciation": {
       "syllables": [
         "gahn",
@@ -146,7 +146,7 @@
   },
   "HELICOPTER": {
     "partOfSpeech": "noun",
-    "definition": "An aircraft lifted by large spinning blades, able to hover in place.",
+    "definition": "Aircraft with whirling blades on top that can hover, fly backward and land almost anywhere.",
     "pronunciation": {
       "syllables": [
         "he",
@@ -160,7 +160,7 @@
   },
   "HOVERCRAFT": {
     "partOfSpeech": "noun",
-    "definition": "A craft that travels over land or water on a cushion of air.",
+    "definition": "Vehicle that rides on a cushion of air, gliding over water, mud or ice.",
     "pronunciation": {
       "syllables": [
         "huh",
@@ -173,7 +173,7 @@
   },
   "ICEBREAKER": {
     "partOfSpeech": "noun",
-    "definition": "A strong ship built to push through frozen seas.",
+    "definition": "Ship with a reinforced bow that rides up onto sea ice and crushes it with its weight.",
     "pronunciation": {
       "syllables": [
         "ahys",
@@ -186,7 +186,7 @@
   },
   "JEEP": {
     "partOfSpeech": "noun",
-    "definition": "A tough, boxy car built for rough ground.",
+    "definition": "Tough, boxy, open car built for rough ground that became famous in World War II.",
     "pronunciation": {
       "syllables": [
         "jeep"
@@ -197,7 +197,7 @@
   },
   "LIFEBOAT": {
     "partOfSpeech": "noun",
-    "definition": "A small craft used to rescue people at sea.",
+    "definition": "Small, tough boat that rescues people at sea or hangs from a ship for emergencies.",
     "pronunciation": {
       "syllables": [
         "lahyf",
@@ -209,7 +209,7 @@
   },
   "MINIBUS": {
     "partOfSpeech": "noun",
-    "definition": "A small passenger vehicle with about a dozen seats.",
+    "definition": "Small bus with about a dozen seats, used for school trips and airport rides.",
     "pronunciation": {
       "syllables": [
         "mi",
@@ -222,7 +222,7 @@
   },
   "MONORAIL": {
     "partOfSpeech": "noun",
-    "definition": "Train that runs on a single rail.",
+    "definition": "Train that glides along a single raised rail, often seen in theme parks and airports.",
     "pronunciation": {
       "syllables": [
         "mah",
@@ -235,7 +235,7 @@
   },
   "MOPED": {
     "partOfSpeech": "noun",
-    "definition": "Small, low-powered motorcycle.",
+    "definition": "Small, slow motorbike that once had pedals too. Its name joins motor and pedal.",
     "pronunciation": {
       "syllables": [
         "moh",
@@ -247,7 +247,7 @@
   },
   "RAFT": {
     "partOfSpeech": "noun",
-    "definition": "Flat floating platform.",
+    "definition": "Flat platform of logs or an inflatable boat, like the one Huck Finn floated down the Mississippi.",
     "pronunciation": {
       "syllables": [
         "raft"
@@ -258,7 +258,7 @@
   },
   "ROCKET": {
     "partOfSpeech": "noun",
-    "definition": "A craft that blasts into space by burning fuel.",
+    "definition": "Tall craft that burns fuel to blast straight up into space with a roar.",
     "pronunciation": {
       "syllables": [
         "rah",
@@ -270,7 +270,7 @@
   },
   "SAILBOAT": {
     "partOfSpeech": "noun",
-    "definition": "A craft moved across the water by the wind.",
+    "definition": "Boat that catches the wind in its sails to move across the water.",
     "pronunciation": {
       "syllables": [
         "seyl",
@@ -282,7 +282,7 @@
   },
   "SCOOTER": {
     "partOfSpeech": "noun",
-    "definition": "Light motorcycle, or a board with two wheels and a handle.",
+    "definition": "Light motorbike with a footboard, like an Italian Vespa, or a two-wheeled board you push with one foot.",
     "pronunciation": {
       "syllables": [
         "skoo",
@@ -294,7 +294,7 @@
   },
   "SKATEBOARD": {
     "partOfSpeech": "noun",
-    "definition": "A short deck on four wheels, ridden standing up.",
+    "definition": "Short deck on four small wheels for flips, grinds and rolling down the street.",
     "pronunciation": {
       "syllables": [
         "skeyt",
@@ -306,7 +306,7 @@
   },
   "SLED": {
     "partOfSpeech": "noun",
-    "definition": "A low platform on runners for sliding over snow.",
+    "definition": "Low seat on runners for whizzing down snowy hills.",
     "pronunciation": {
       "syllables": [
         "sled"
@@ -317,7 +317,7 @@
   },
   "SLEIGH": {
     "partOfSpeech": "noun",
-    "definition": "A horse-drawn carriage on runners, or Santa's favorite ride.",
+    "definition": "Open carriage on runners that glides over snow behind jingling horses, or Santa's reindeer.",
     "pronunciation": {
       "syllables": [
         "sley"
@@ -328,7 +328,7 @@
   },
   "SPACESHIP": {
     "partOfSpeech": "noun",
-    "definition": "Vehicle for traveling through space.",
+    "definition": "Vehicle that carries people through space, in real life or science fiction.",
     "pronunciation": {
       "syllables": [
         "speys",
@@ -340,7 +340,7 @@
   },
   "SPEEDBOAT": {
     "partOfSpeech": "noun",
-    "definition": "A small, fast craft with a powerful engine.",
+    "definition": "Small, powerful motorboat that bounces over the waves and tows water-skiers.",
     "pronunciation": {
       "syllables": [
         "speed",
@@ -352,7 +352,7 @@
   },
   "STAGECOACH": {
     "partOfSpeech": "noun",
-    "definition": "A horse-drawn carriage that once carried mail and passengers in the Old West.",
+    "definition": "Horse-drawn coach of the Old West that carried mail and passengers, and was sometimes robbed.",
     "pronunciation": {
       "syllables": [
         "steyj",
@@ -376,7 +376,7 @@
   },
   "TRACTOR": {
     "partOfSpeech": "noun",
-    "definition": "A powerful farm machine used for pulling plows and trailers.",
+    "definition": "Farm machine with huge back wheels that pulls plows and trailers through muddy fields.",
     "pronunciation": {
       "syllables": [
         "trak",
@@ -388,7 +388,7 @@
   },
   "TRAM": {
     "partOfSpeech": "noun",
-    "definition": "An electric rail car that runs along city streets.",
+    "definition": "Electric passenger car that glides along rails in city streets, as in Lisbon or Melbourne.",
     "pronunciation": {
       "syllables": [
         "tram"
@@ -399,7 +399,7 @@
   },
   "TUGBOAT": {
     "partOfSpeech": "noun",
-    "definition": "A small, strong craft that tows large ships into harbor.",
+    "definition": "Small but mighty boat that pushes and pulls giant ships into harbor.",
     "pronunciation": {
       "syllables": [
         "tuhg",
@@ -411,7 +411,7 @@
   },
   "WHEELBARROW": {
     "partOfSpeech": "noun",
-    "definition": "A garden cart with one wheel and two handles.",
+    "definition": "Cart with one wheel in front and two handles behind, for moving soil and leaves.",
     "pronunciation": {
       "syllables": [
         "weel",
@@ -424,7 +424,7 @@
   },
   "WHEELCHAIR": {
     "partOfSpeech": "noun",
-    "definition": "Chair with wheels for someone who has difficulty walking.",
+    "definition": "Chair on wheels for people who can't walk or find it hard, moved by hand or motor.",
     "pronunciation": {
       "syllables": [
         "weel",
@@ -436,7 +436,7 @@
   },
   "YACHT": {
     "partOfSpeech": "noun",
-    "definition": "A sleek, often luxurious boat used for cruising or racing.",
+    "definition": "Sleek boat for pleasure or racing, from small sailboats to billionaires' floating palaces.",
     "pronunciation": {
       "syllables": [
         "yaht"

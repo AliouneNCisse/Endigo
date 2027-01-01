@@ -1,86 +1,289 @@
+ABACUS: Frame of beads sliding on rods, used for quick sums for centuries before calculators.
+AFGHAN: Knitted or crocheted blanket, often in bright squares or zigzags, draped over the couch.
+ANDIRON: One of a pair of iron stands that hold up burning logs in a fireplace.
+ARMCHAIR: Comfy, padded chair with supports for the arms, perfect for reading by the fire.
+ARMOIRE: Tall, often grand French cupboard for hanging clothes.
+ASHTRAY: Small dish for cigarette ash and stubs, once found on almost every table.
+AXE: Heavy blade on a long handle for chopping wood.
+BAG: Soft container with an opening at the top for carrying shopping, books or anything else.
+BASKET: Container woven from twigs, straw or wire, for picnics, laundry or Easter eggs.
+BASSINET: Small, cozy, hooded basket where a newborn baby sleeps.
+BASTER: Giant eyedropper for squirting hot juices over a roasting turkey.
+BATHTUB: Large tub you fill with warm water for a long soak, bubbles and rubber duck optional.
+BEANBAG: Squashy chair filled with beads that molds to your body, or a small bag for tossing.
+BED: Piece of furniture you sleep in, dream in and would rather not leave on Mondays.
+BEDROLL: Blankets rolled up and tied for sleeping outdoors, carried by cowboys behind the saddle.
 BEDSHEET: Large piece of cloth for covering a mattress.
+BELLOWS: Squeezable bag with handles that puffs air onto a fire to make it blaze.
+BENCH: Long seat for several people, found in parks, gardens and locker rooms.
+BIDET: Low basin for washing yourself after using the toilet.
+BIN: Container for trash, recycling or storage, usually with a lid.
+BLANKET: Warm, soft cover to snuggle under, or to build a fort with.
+BLENDER: Jug with whirling blades in its base that whizzes fruit into smoothies and soup into cream.
+BLINDS: Window covers made of slats that tilt to let in light or keep out nosy neighbors.
+BOILER: Tank that heats water for a home's taps and radiators.
+BOLSTER: Long, firm, sausage-shaped pillow.
+BOOKCASE: Tall piece of furniture with rows of shelves for books. In mysteries, one hides a secret door.
+BOOKEND: Heavy, often decorative support that keeps a row of books from toppling over.
+BOOKSHELF: Shelf that holds books, lined up by author, color or not at all.
 BOOKSTAND: Stand that holds a book open.
-BROOMSTICK: Long handle of a broom.
+BOTTLE: Narrow-necked container of glass or plastic for drinks and other liquids.
+BOWL: Round, deep dish for soup, cereal, fruit or a goldfish.
+BOX: Stiff container with flat sides and often a lid. Cats can't resist an empty one.
+BRAZIER: Metal basket or pan of burning coals, used for warmth outdoors.
+BREADBOX: Lidded kitchen box that keeps loaves fresh, and a classic measure of size.
+BROILER: Part of an oven that cooks food with fierce heat from above.
+BROOM: Long-handled brush for sweeping floors, or for flying if you're a witch.
+BROOMSTICK: Handle of a broom, and a witch's favorite way to travel.
+BRUSH: Handle set with bristles, for painting, scrubbing or smoothing hair.
+BUCKET: Open container with a curved handle for carrying water, sand or a mop's suds.
+BUFFET: Long, low cabinet in a dining room from which food is served.
+CAN: Sealed metal container that keeps food or drink for years.
+CANDELABRA: Grand, branched candlestick like the one Liberace kept on his piano.
+CANDLE: Stick of wax with a wick that burns with a soft flame, for dinners, birthdays and blackouts.
 CANDLEHOLDER: Holder for a candle.
+CANISTER: Container with a lid for tea, sugar or flour.
+CARPET: Thick, soft, woven floor covering, often fitted from wall to wall. In tales, some fly.
+CASSEROLE: Deep, lidded oven dish, or the bubbling meal cooked in it.
+CAULDRON: Huge, round iron pot hung over a fire, in which witches stir their potions.
+CHAIR: Seat for one person, with a back and usually four legs.
+CHAISE: Long, elegant chair for lying back with your feet up.
+CHANDELIER: Grand light with many branches, often dripping with crystals, hung from a high ceiling.
+CHEST: Large, strong box with a hinged lid for blankets, toys or buried treasure.
+CHESTERFIELD: Deep, buttoned leather sofa with rolled arms the same height as its back.
+CHINA: Thin, delicate white porcelain plates and cups, brought out for special guests.
+CHISEL: Tool with a sharp, flat steel end, tapped with a mallet to carve wood or stone.
+CHOPSTICKS: Pair of slim sticks held in one hand to pick up food, used in East Asia for thousands of years.
+CLEAVER: Heavy, rectangular knife that can chop straight through bone.
+CLOCK: Device with hands or numbers that tells the time. Some tick, some chime and some cuckoo.
+CLOTHESLINE: Cord strung across a yard where wet washing flaps dry in the sun.
+CLOTHESPIN: Small wooden or plastic clip that holds washing on the line.
+COASTER: Small mat that stops a cold glass or hot mug from leaving a ring on the table.
 COFFEEMAKER: Machine that brews coffee.
+COLANDER: Bowl full of holes for draining pasta and rinsing vegetables.
+COMFORTER: Thick, fluffy quilted bed cover.
+COMMODE: Toilet, or a low chest of drawers.
 COOKPOT: Deep pot for cooking.
 COOKTOP: Flat stove surface with burners.
-CROCKPOT: Electric pot that cooks food slowly.
-DETERGENT: Powder or liquid for washing clothes or dishes.
-DOORKNOB: Round handle for opening a door.
-DROPLEAF: Table with hinged sides that fold down.
-HAIRDRYER: Machine that blows warm air to dry hair.
-HUMIDIFIER: Machine that adds moisture to the air.
-JERRYCAN: Flat-sided can for carrying water or fuel.
-KEYCHAIN: Ring or chain for holding keys.
-LADDERBACK: Chair with a back like a ladder.
-LUNCHBOX: Box for carrying a packed lunch.
-NIGHTLIGHT: Small, dim light left on at night.
-NIGHTSTAND: Small table beside a bed.
-NIGHTSTOOL: Old-fashioned chair with a chamber pot inside.
-NOTEPAD: Pad of paper for writing notes.
-PLACEMAT: Mat placed under a plate at the table.
-SOAP: Used with water for washing.
-SPONGE: Soft, absorbent pad for washing.
-STEWPOT: Large pot for making stews.
-TRASHCAN: Container for garbage.
-WATERBED: Bed with a mattress filled with water.
-WHITEBOARD: Shiny white board to write on with markers.
-ABACUS: Frame with sliding beads for counting.
-BIDET: Low basin for washing yourself after using the toilet.
-BLINDS: Slatted covers for a window.
-CANISTER: Container with a lid for tea, sugar or flour.
-CHOPSTICKS: Pair of thin sticks used for eating.
-COMMODE: Toilet, or a low chest of drawers.
 COOLER: Insulated box that keeps food and drinks cold.
-COT: Small bed, often one that folds.
-CUSHION: Soft pad for a chair or sofa.
-DUSTER: Cloth or brush for removing dust.
+CORKSCREW: Twisted metal spike that winds into a wine cork and pulls it out with a pop.
+COT: Light, folding camp bed in America, or a baby's crib in Britain.
+COUCH: Long, soft seat for stretching out on, and the natural home of a potato.
+CRADLE: Small baby bed on curved rockers that sways gently from side to side.
+CRIB: Baby's bed with high, slatted sides.
+CROCKPOT: Electric pot that cooks stew slowly all day so that dinner is ready when you get home.
+CRUET: Small glass bottle with a stopper for oil or vinegar at the table.
+CUP: Small, round container with a handle for tea, coffee or cocoa.
+CUPBOARD: Cabinet with doors and shelves for dishes or food. Old Mother Hubbard's was bare.
+CURTAIN: Hanging cloth drawn across a window at night or a stage at the end of a play.
+CUSHION: Soft, stuffed pad that makes a chair or sofa comfier.
+DAYBED: Couch by day and bed by night.
+DECANTER: Elegant glass bottle with a stopper, used for serving wine or whiskey.
+DESK: Table for writing, working or doing homework, usually with drawers.
+DETERGENT: Powder or liquid for washing clothes or dishes.
+DISH: Shallow plate or bowl for serving food. In the nursery rhyme, one ran away with the spoon.
+DISHWASHER: Machine that sprays hot, soapy water over dirty plates so you don't have to scrub them.
+DIVAN: Long, low, backless couch that began in Turkish council rooms.
+DOORBELL: Button that goes ding-dong to tell you a visitor is there, and sets the dog barking.
+DOORKNOB: Round handle you turn to open a door.
+DOORMAT: Rough mat for wiping your shoes, often printed with the word WELCOME.
+DOORSTOP: Wedge or weight that keeps a door from swinging shut.
+DRAWER: Sliding box in a desk or dresser. Every kitchen has one full of junk.
+DRESSER: Chest of drawers for folded clothes, often with a mirror on top.
+DRILL: Power tool with a spinning bit that bores holes in wood, metal or walls.
+DROPLEAF: Table with hinged sides that fold down.
+DRYER: Machine that tumbles wet laundry in hot air, and mysteriously eats socks.
+DUSTER: Cloth or bunch of feathers on a stick for whisking away dust.
+DUSTPAN: Flat scoop, the partner of a small broom, for picking up what you've swept.
+DUVET: Soft, thick bed cover filled with feathers or fluff, slipped inside a washable case.
+EASEL: Three-legged stand that holds a painter's canvas.
 EGGBEATER: Hand tool for whisking eggs.
+EGGCUP: Little cup that holds a boiled egg upright while you tap off its top.
+EWER: Tall, wide-mouthed jug with a handle, once used to pour water for washing.
+EXTINGUISHER: Red cylinder that sprays foam, powder or gas to put out a small fire.
+FAN: Device with spinning blades, or a folding paper one you wave, for a cool breeze.
+FAUCET: Fixture over a sink that you turn for hot or cold running water.
+FILE: Cabinet or folder that keeps papers in order, or a rough metal tool for smoothing.
+FLASHLIGHT: Handheld electric light for power cuts, camping and ghost stories.
+FLASK: Narrow-necked bottle used in science labs, or a slim one for the pocket.
 FLATWARE: Knives, forks and spoons.
-FRAME: Border around a picture or mirror.
-GRILL: Metal rack or cooker for grilling food.
-GRINDER: Machine for crushing coffee beans or spices.
-HAMMER: Tool for hitting nails.
-HAMPER: Large basket for laundry or picnics.
-HOSE: Long, bendy tube for watering.
+FOOTSTOOL: Low, padded stool for putting your feet up.
+FORK: Pronged tool for spearing food, slow to catch on in Europe, where it once seemed silly.
+FRAME: Border of wood or metal around a picture, photo or mirror.
+FREEZER: Icy box that keeps food frozen solid, including the ice cream.
+FUNNEL: Cone with a narrow spout for pouring liquid into a small opening without spilling.
+FURNACE: Big heater, often in the basement, that blows warm air through the house.
+FUTON: Thin Japanese mattress rolled out on the floor at night and put away by day.
+GLASS: Clear cup without a handle for water, milk or juice.
+GOBLET: Large, stemmed drinking cup, often of metal or crystal, fit for a medieval feast.
+GRATER: Metal tool with rough, sharp holes that shreds cheese, and sometimes knuckles.
+GRIDDLE: Flat, hot cooking plate just right for pancakes, eggs and bacon.
+GRILL: Metal rack over hot coals or gas for cooking burgers and steaks outdoors.
+GRINDER: Machine that crushes coffee beans, pepper or meat.
+HAIRBRUSH: Bristled brush for smoothing tangles, and a popular pretend microphone.
+HAIRDRYER: Handheld blower that roars hot air to dry wet hair.
+HAMMER: Tool with a heavy metal head for driving in nails, and a claw for pulling them out.
+HAMMOCK: Hanging bed of cloth or net slung between two trees, made for lazy afternoons.
+HAMPER: Large lidded basket for dirty laundry or a fancy picnic.
+HANGER: Shoulder-shaped frame of wire, wood or plastic for hanging clothes.
+HASSOCK: Firm, stuffed cushion for resting your feet or kneeling on in church.
+HEADBOARD: Upright panel at the top of a bed, nice to lean on while you read.
+HEATER: Device that warms a chilly room or a tank of water.
+HIGHCHAIR: Tall chair with a tray where a baby eats, and throws food on the floor.
+HOE: Long-handled garden tool with a flat blade for chopping weeds and breaking up soil.
+HOSE: Long, bendy tube for watering the garden or spraying your friends on a hot day.
+HUMIDIFIER: Machine that puffs out cool mist to make dry air easier to breathe.
 HUTCH: Cabinet with shelves above for dishes.
-IRON: Heated tool for pressing clothes smooth.
-KETTLE: Pot for boiling water.
-LEVEL: Tool with a bubble that shows if something is straight.
+IRON: Hot, flat metal tool that presses the wrinkles out of clothes.
+JAR: Wide-mouthed glass container with a screw-on lid for jam, pickles or cookies.
+JERRYCAN: Flat-sided metal can for fuel or water, designed by the German army in the 1930s.
+JUG: Container with a handle and narrow mouth or spout for pouring.
+JUICER: Ridged cone or machine that squeezes the juice out of oranges and lemons.
+KETTLE: Spouted pot that whistles or clicks when the water boils for tea.
+KEY: Notched piece of metal that turns a lock, easily lost at the bottom of a bag.
+KEYCHAIN: Ring or chain for holding keys.
+KNICKKNACK: Small, pretty ornament that sits on a shelf gathering dust.
+KNIFE: Sharp blade with a handle for cutting bread, meat and vegetables.
+LADDER: Two rails joined by rungs for climbing. Walking under one is said to be unlucky.
+LADDERBACK: Chair with a back like a ladder.
+LADLE: Long-handled, deep spoon for serving soup.
+LAMP: Light with a shade that stands on a table, desk or floor.
+LAMPSHADE: Cover of cloth, paper or glass that softens a bulb's glare, or a party hat for a joker.
+LANTERN: Portable light in a protective case, carried by night watchmen and campers.
+LEVEL: Tool with a bubble in a tube that shows if a shelf is perfectly flat.
+LIGHTBULB: Glass bulb that glows at the flick of a switch, and appears over the head of anyone with an idea.
+LIGHTER: Pocket-sized device that makes a small flame with a flick of the thumb.
 LINEN: Sheets, tablecloths and towels.
-MIRROR: Glass that shows your reflection.
-MIXER: Kitchen machine for mixing food.
-MUG: Large cup with a handle.
-PLATE: Flat dish for food.
-PLUG: Part that connects a cord to electricity, or stops up a drain.
-RADIO: Device that plays broadcasts.
-RANGE: Kitchen stove with an oven.
-SCOOP: Deep spoon for serving ice cream, flour or sugar.
-SCREEN: Folding panel that divides a room, or mesh over a window.
-SIDEBOARD: Long, low cabinet for dishes in a dining room.
-STAND: Small table or rack that holds something.
-TELEVISION: Device with a screen for watching shows.
-THROW: Light blanket draped over a sofa or bed.
-TOILET: Bathroom fixture that flushes waste away.
-TOOTHBRUSH: Small brush for cleaning teeth.
-WASHER: Machine for washing clothes.
-WICK: String in a candle that burns.
-LIGHTBULB: Glass bulb that glows when electricity passes through it.
-TONGS: Tool with two arms for gripping and lifting things.
-BASTER: Tube with a rubber bulb for pouring juices over roasting meat.
-FURNACE: Machine that heats a building.
-FUTON: Japanese mattress that folds away or into a sofa.
-KEY: Shaped piece of metal that opens a lock.
 LOUNGER: Long chair for lying back on.
-PADLOCK: Lock with a curved bar that can be moved from place to place.
-PERCOLATOR: Pot that makes coffee by bubbling water through the grounds.
-PIANO: Large instrument with black and white keys.
-RADIATOR: Metal heater filled with hot water or steam.
-RECLINER: Armchair that tips back and has a footrest.
+LUNCHBOX: Small case for carrying a sandwich, fruit and snack to school or work.
+MALLET: Hammer with a large wooden or rubber head that won't dent what it hits.
+MANTELPIECE: Shelf above a fireplace for clocks, photos and Christmas stockings.
+MAT: Small, flat piece of material for the floor, for wiping feet, doing yoga or exercising.
+MATCHBOX: Little sliding box of matches with a rough strip on the side for striking them.
+MATTRESS: Thick, springy pad you sleep on. In one tale, a princess felt a pea through twenty of them.
+MICROWAVE: Oven that heats food in minutes using invisible waves, discovered when they melted a scientist's candy.
+MIRROR: Shiny glass that shows your reflection. Breaking one is said to bring seven years' bad luck.
+MIXER: Kitchen machine with spinning beaters for whipping cream and mixing cake batter.
+MOP: Bundle of thick strings or a sponge on a long handle for washing floors.
+MOUSETRAP: Spring-loaded device, baited with cheese, that snaps shut on small, squeaky intruders.
+MUG: Large, sturdy cup with a handle for coffee or cocoa, no saucer needed.
+NAIL: Thin, pointed metal spike hammered in to join wood or hang a picture.
+NIGHTLIGHT: Small, dim light left on at night.
+NIGHTSTAND: Small table beside the bed for a lamp, a glass of water and a book.
+NIGHTSTOOL: Old-fashioned chair with a chamber pot hidden under its seat.
+NOTEPAD: Pad of paper for writing notes.
+NUTCRACKER: Tool that squeezes nutshells open, or a toothy wooden soldier from a Christmas ballet.
+OTTOMAN: Low, padded seat without a back, often used as a footrest and named after the Turkish empire.
+OVEN: Hot box for baking bread, roasting meat and, in one fairy tale, trapping a witch.
+PADLOCK: Portable lock with a curved bar that snaps shut on lockers, gates and sheds.
+PAIL: Bucket with a handle, like the one Jack and Jill took up the hill.
+PAN: Wide, shallow metal dish with a handle for frying.
+PERCOLATOR: Coffee pot that bubbles hot water up through the grounds again and again.
+PIANO: Large instrument with 88 black and white keys, once the pride of every parlor.
+PICKAXE: Heavy tool with a pointed iron head for breaking up rock, used by miners.
+PILLOW: Soft cushion for your sleeping head, or for a feathery fight.
+PINCUSHION: Small stuffed pad, often shaped like a tomato, that holds pins and needles.
+PITCHER: Large jug with a handle and a lip for pouring water or lemonade.
+PITCHFORK: Long-handled fork with sharp prongs for tossing hay, also carried by devils and angry mobs.
+PLACEMAT: Mat placed under a plate at the table.
+PLATE: Flat, round dish that food is served on.
+PLIERS: Hand tool with pinching jaws for gripping, bending and twisting wire.
+PLUG: Part that connects a cord to electricity, or stops up a drain.
+PLUNGER: Rubber cup on a stick that unblocks a sink or toilet with a few hard pumps.
+POKER: Metal rod for stirring the logs in a fire.
+POT: Deep, round metal pan with a lid for boiling pasta and making soup.
+POTHOLDER: Thick, padded square that protects your hands from hot pans.
+QUILT: Bed cover of stitched, padded layers, often pieced together from scraps into beautiful patterns.
+RADIATOR: Ribbed metal heater on the wall, filled with hot water or steam.
+RADIO: Device that picks up music, news and sports broadcasts from invisible waves in the air.
+RAKE: Long-handled tool with a row of teeth for gathering fallen leaves into jumpable piles.
+RAMEKIN: Small, straight-sided baking dish for one, used for soufflés and crème brûlée.
+RANGE: Kitchen stove with an oven.
+RAZOR: Very sharp blade for shaving off whiskers and hair.
+RECLINER: Big armchair that tips back and lifts a footrest, made for napping in front of the TV.
+REFRIGERATOR: Cold, humming cupboard that keeps food fresh and has notes stuck on its door.
+ROCKER: Chair on curved runners that sways back and forth, a fixture of front porches.
+RUG: Thick piece of fabric that covers part of the floor. Persian ones are woven with intricate patterns.
+SAMOVAR: Ornate Russian metal urn with a little tap that keeps water hot for tea all day.
+SAUCER: Small, shallow dish under a teacup that catches drips, and the shape of a UFO.
+SAW: Blade with sharp teeth pushed and pulled to cut through wood.
+SCALE: Device that tells you how heavy something is, in the kitchen or under your feet.
+SCISSORS: Two sharp blades joined in the middle, with finger loops, for snipping paper, cloth and hair.
+SCOOP: Deep spoon for serving ice cream, flour or sugar.
+SCREEN: Folding panel that hides part of a room, or window mesh that keeps out bugs.
+SCREWDRIVER: Tool whose tip fits into the slot of a screw to twist it in or out.
+SETTEE: Small, upright sofa for two or three people.
+SETTLE: High-backed wooden bench for a hallway or fireside, often with a storage box under the seat.
+SHEET: Large, thin piece of cotton spread over a bed, or worn by a homemade ghost.
+SHELF: Flat board fixed to a wall or in a cupboard to hold books, jars or trophies.
+SHOEHORN: Smooth, curved tool that helps your heel slide into a tight shoe.
+SHOVEL: Long-handled tool with a broad, curved blade for scooping up snow, sand or dirt.
+SHOWER: Spray of water you stand under to wash, and a great place to sing.
 SHUTTER: Wooden or metal cover for a window.
-SWITCH: Button or lever that turns something on or off.
-TABLE: Piece of furniture with a flat top and legs.
-TEACUP: Cup for drinking tea.
-THERMOSTAT: Device that keeps a room at a set temperature.
+SIDEBOARD: Long, low cabinet for dishes in a dining room.
+SIEVE: Fine wire mesh in a round frame that catches lumps in flour or seeds in sauce.
+SINK: Basin with taps and a drain for washing hands or dishes.
+SKILLET: Heavy frying pan, often cast iron, that gets better with age.
+SOAP: Slippery, often scented bar or liquid that lathers with water to wash away dirt and germs.
+SOFA: Long, cushioned seat for flopping onto after a hard day. Coins gather down its sides.
+SPADE: Digging tool with a flat, sharp blade that you push into the ground with your foot.
+SPATULA: Flat, flexible tool for flipping pancakes or scraping the last batter from the bowl.
+SPITTOON: Brass pot on the floor of Old West saloons for spitting tobacco into.
+SPONGE: Squishy pad full of holes that soaks up water. Natural ones are sea animals.
+SPOON: Small bowl on a handle for eating soup, stirring tea or hanging from your nose.
+SPORK: Plastic cross between a spoon and a fork, found in school cafeterias and camping kits.
+SQUEEGEE: Rubber blade on a handle that wipes windows clean without leaving streaks.
+STAND: Small table or rack that holds something.
+STEAMER: Pot or bamboo basket that cooks vegetables and dumplings in hot steam.
+STEWPOT: Large pot for making stews.
+STOOL: Simple seat with no back or arms, such as those along a bar or beside a cow.
+STOVE: Kitchen appliance with burners on top for cooking, once fed with wood or coal.
+STRAINER: Mesh scoop that lets liquid through but catches tea leaves, pasta or lumps.
+SWITCH: Little lever or button you flick to turn on a light.
+TABLE: Flat top on legs where people gather to eat, work and play games.
+TALLBOY: High chest of drawers, often made as one chest stacked on another.
+TANKARD: Large metal or wooden beer mug with a handle and sometimes a hinged lid.
+TAP: Handle you turn to make water run into a sink or bath.
+TAPESTRY: Heavy cloth woven with pictures, hung on castle walls to tell stories and keep out drafts.
+TEACUP: Small, often dainty cup with a handle, paired with a saucer.
+TEAPOT: Round pot with a spout and handle for brewing tea, short and stout in the children's song.
+TEASPOON: Small spoon for stirring sugar into tea, or for measuring spices.
+TELEVISION: Screen for watching shows, movies, news and sports, and for arguing over the remote.
+THERMOSTAT: Wall dial or screen that sets how warm a house is, and starts family arguments.
+THIMBLE: Tiny metal cap that protects a finger from the needle while sewing, and a Monopoly piece.
+THROW: Light blanket draped over a sofa or bed.
+TIMER: Small device that counts down the minutes and rings when the cookies are done.
+TINDERBOX: Small box holding flint, steel and dry fluff to spark a fire before matches were invented.
+TINFOIL: Thin, shiny sheet of metal, now aluminum, for wrapping leftovers.
+TOASTER: Machine that browns bread between glowing wires, then pops it up.
+TOILET: Flushing bathroom seat, also known as the throne, the john or the loo.
+TONGS: Long, pinching tool for turning meat on a grill or picking up ice or salad.
+TOOTHBRUSH: Small, bristled brush for scrubbing your teeth, ideally for two minutes, twice a day.
+TOOTHPICK: Tiny pointed stick for cleaning between teeth or holding a club sandwich together.
+TOWEL: Soft, thirsty cloth for drying off after a bath or a swim.
+TRASHCAN: Container for garbage, and a raccoon's favorite restaurant.
+TRAY: Flat board with raised edges for carrying drinks or breakfast in bed.
+TRIVET: Small stand or mat that stops a hot dish from burning the table.
+TROWEL: Small hand tool with a pointed scoop for planting, or a flat blade for spreading cement.
+TUMBLER: Plain, straight-sided drinking glass with no stem or handle.
+TUREEN: Large, deep, lidded bowl from which soup is ladled at the table.
+TWEEZERS: Tiny pinching tool for pulling out splinters and plucking eyebrows.
+UMBRELLA: Folding canopy on a stick that keeps off the rain until the wind turns it inside out.
+UPHOLSTERY: Padding and fabric that cover a sofa or chair.
+URN: Large vase on a base, for flowers, tea or someone's ashes.
+VACUUM: Noisy machine that sucks dust and crumbs from the carpet and terrifies the cat.
+VALANCE: Short, decorative strip of cloth across the top of a window or around the base of a bed.
+VANITY: Dressing table with a mirror for doing hair and makeup.
+VASE: Tall, often beautiful container for cut flowers. Ming ones from China can cost millions.
+WARDROBE: Tall cupboard for hanging clothes, and in one famous book, the way into Narnia.
+WASHBOARD: Ridged board for scrubbing clothes by hand before washing machines.
+WASHCLOTH: Small square of toweling for washing your face.
+WASHER: Machine for washing clothes.
 WASHSTAND: Table that once held a basin and jug for washing.
+WATERBED: Wobbly bed with a mattress full of water, a craze of the 1970s.
+WHEELBARROW: One-wheeled cart with two handles for pushing soil, bricks or giggling children around the yard.
+WHISK: Balloon of looped wires for beating eggs and whipping cream.
+WHITEBOARD: Shiny white board to write on with markers.
+WICK: String in the middle of a candle that carries melted wax up to the flame.
+WOK: Large, round-bottomed Chinese pan for tossing stir-fries over very high heat.
+WRENCH: Tool with jaws that grip a nut or bolt so that you can turn it.

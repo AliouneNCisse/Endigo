@@ -1,7 +1,7 @@
 {
   "APRON": {
     "partOfSpeech": "noun",
-    "definition": "A covering tied over the front of your clothes to keep them clean while cooking.",
+    "definition": "Cloth tied over your front to keep splashes off while cooking, painting or welding.",
     "pronunciation": {
       "syllables": [
         "ey",
@@ -24,7 +24,7 @@
   },
   "BERET": {
     "partOfSpeech": "noun",
-    "definition": "A soft, flat, round cap linked with France.",
+    "definition": "Soft, round, flat cap tipped to one side, linked with French artists and special forces.",
     "pronunciation": {
       "syllables": [
         "ber",
@@ -36,7 +36,7 @@
   },
   "BONNET": {
     "partOfSpeech": "noun",
-    "definition": "A hat that frames the face and ties under the chin.",
+    "definition": "Old-fashioned hat that frames the face and ties under the chin, as worn by Jane Austen's heroines.",
     "pronunciation": {
       "syllables": [
         "bah",
@@ -48,7 +48,7 @@
   },
   "BOOT": {
     "partOfSpeech": "noun",
-    "definition": "A sturdy shoe that covers the ankle and sometimes the whole lower leg.",
+    "definition": "Sturdy shoe that covers the ankle and sometimes the whole calf, for rain, riding or hiking.",
     "pronunciation": {
       "syllables": [
         "boot"
@@ -59,7 +59,7 @@
   },
   "CARDIGAN": {
     "partOfSpeech": "noun",
-    "definition": "A knitted sweater that opens down the front.",
+    "definition": "Knitted sweater that buttons down the front, named after an earl who led a famous cavalry charge.",
     "pronunciation": {
       "syllables": [
         "kahr",
@@ -72,7 +72,7 @@
   },
   "CLOAK": {
     "partOfSpeech": "noun",
-    "definition": "Loose outer garment without sleeves, fastened at the neck.",
+    "definition": "Loose, sweeping outer garment fastened at the neck, worn by travelers and wizards.",
     "pronunciation": {
       "syllables": [
         "klohk"
@@ -94,7 +94,7 @@
   },
   "GOWN": {
     "partOfSpeech": "noun",
-    "definition": "A long, elegant dress for formal events.",
+    "definition": "Long, elegant dress for formal events, or the robe worn by judges and graduates.",
     "pronunciation": {
       "syllables": [
         "goun"
@@ -117,7 +117,7 @@
   },
   "HELMET": {
     "partOfSpeech": "noun",
-    "definition": "Hard hat that protects the head.",
+    "definition": "Hard hat that protects the head, for knights, cyclists, soldiers and football players.",
     "pronunciation": {
       "syllables": [
         "hel",
@@ -141,7 +141,7 @@
   },
   "JEANS": {
     "partOfSpeech": "noun",
-    "definition": "Tough denim trousers first made for miners and cowboys.",
+    "definition": "Tough denim trousers held together with copper rivets, patented by Levi Strauss and a tailor in 1873.",
     "pronunciation": {
       "syllables": [
         "jeenz"
@@ -152,7 +152,7 @@
   },
   "KILT": {
     "partOfSpeech": "noun",
-    "definition": "A knee-length pleated wrap in tartan, traditional in Scotland.",
+    "definition": "Pleated tartan skirt worn by Scottish men, its pattern often showing the family clan.",
     "pronunciation": {
       "syllables": [
         "kilt"
@@ -163,7 +163,7 @@
   },
   "MITTEN": {
     "partOfSpeech": "noun",
-    "definition": "A hand warmer with one space for the thumb and one for all four fingers.",
+    "definition": "Cozy hand warmer with one space for the thumb and another for all four fingers together.",
     "pronunciation": {
       "syllables": [
         "mi",
@@ -175,7 +175,7 @@
   },
   "MOCCASIN": {
     "partOfSpeech": "noun",
-    "definition": "Soft leather slip-on shoe first made by Native Americans.",
+    "definition": "Soft, flat shoe of deerskin, often beaded, first made by Native Americans.",
     "pronunciation": {
       "syllables": [
         "mah",
@@ -188,7 +188,7 @@
   },
   "OVERALLS": {
     "partOfSpeech": "noun",
-    "definition": "Trousers with a bib and shoulder straps, worn for messy work.",
+    "definition": "Denim trousers with a bib and shoulder straps, worn by farmers, painters and toddlers.",
     "pronunciation": {
       "syllables": [
         "oh",
@@ -201,7 +201,7 @@
   },
   "PAJAMAS": {
     "partOfSpeech": "noun",
-    "definition": "A loose top and bottoms worn for sleeping.",
+    "definition": "Loose, comfy top and bottoms for bed. The word comes from the Persian for leg garment.",
     "pronunciation": {
       "syllables": [
         "puh",
@@ -214,7 +214,7 @@
   },
   "RAINCOAT": {
     "partOfSpeech": "noun",
-    "definition": "A waterproof layer for wet weather.",
+    "definition": "Waterproof coat for wet weather, a bright yellow one being every child's favorite.",
     "pronunciation": {
       "syllables": [
         "reyn",
@@ -226,7 +226,7 @@
   },
   "SANDAL": {
     "partOfSpeech": "noun",
-    "definition": "An open shoe held on with straps, worn in warm weather.",
+    "definition": "Open shoe with straps, worn in hot weather and by ancient Romans.",
     "pronunciation": {
       "syllables": [
         "san",
@@ -238,7 +238,7 @@
   },
   "SCARF": {
     "partOfSpeech": "noun",
-    "definition": "A strip of fabric wrapped around the neck for warmth or style.",
+    "definition": "Strip of fabric wrapped around the neck, a thick one for warmth or a silk one for style.",
     "pronunciation": {
       "syllables": [
         "skahrf"
@@ -249,7 +249,7 @@
   },
   "SHAWL": {
     "partOfSpeech": "noun",
-    "definition": "A large piece of fabric draped over the shoulders.",
+    "definition": "Large cloth draped over the shoulders, often knitted or fringed.",
     "pronunciation": {
       "syllables": [
         "shawl"
@@ -260,7 +260,7 @@
   },
   "SHIRT": {
     "partOfSpeech": "noun",
-    "definition": "A top with a collar and buttons down the front.",
+    "definition": "Top with sleeves, usually with a collar and buttons down the front.",
     "pronunciation": {
       "syllables": [
         "shurt"
@@ -293,7 +293,7 @@
   },
   "SOCK": {
     "partOfSpeech": "noun",
-    "definition": "A soft knitted covering worn inside a shoe.",
+    "definition": "Soft knitted tube for the foot. One of each pair always seems to vanish in the wash.",
     "pronunciation": {
       "syllables": [
         "sahk"
@@ -304,7 +304,7 @@
   },
   "STOCKING": {
     "partOfSpeech": "noun",
-    "definition": "A close-fitting covering for the foot and leg, sometimes hung up at Christmas.",
+    "definition": "Long, thin covering for the leg, or a giant sock hung by the fireplace for Santa.",
     "pronunciation": {
       "syllables": [
         "stah",
@@ -327,7 +327,7 @@
   },
   "SUNGLASSES": {
     "partOfSpeech": "noun",
-    "definition": "Dark glasses that protect the eyes from the sun.",
+    "definition": "Dark glasses that protect the eyes from bright sun and make anyone look cool.",
     "pronunciation": {
       "syllables": [
         "suhn",
@@ -375,7 +375,7 @@
   },
   "TURBAN": {
     "partOfSpeech": "noun",
-    "definition": "Long cloth wound around the head.",
+    "definition": "Long cloth wound around the head, worn by Sikh men and across Asia and Africa.",
     "pronunciation": {
       "syllables": [
         "tur",
@@ -387,7 +387,7 @@
   },
   "VEST": {
     "partOfSpeech": "noun",
-    "definition": "A sleeveless garment worn over a shirt.",
+    "definition": "Sleeveless garment worn over a shirt, the third part of a three-piece suit.",
     "pronunciation": {
       "syllables": [
         "vest"
@@ -398,7 +398,7 @@
   },
   "WRISTWATCH": {
     "partOfSpeech": "noun",
-    "definition": "Watch worn on the wrist.",
+    "definition": "Small clock strapped to the wrist, made popular by soldiers in World War I.",
     "pronunciation": {
       "syllables": [
         "rist",

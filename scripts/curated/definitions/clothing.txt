@@ -1,120 +1,293 @@
+ALB: Long white linen robe worn by priests at Christian services, tied at the waist with a cord.
+ANKLET: Delicate chain worn around the ankle, or a short sock.
+ANORAK: Hooded, windproof pullover jacket, first made of sealskin by Arctic peoples.
+APRON: Cloth tied over your front to keep splashes off while cooking, painting or welding.
 ARMBAND: Band worn around the upper arm.
-BACKPACK: Bag with two straps, carried on the back.
-BALLGOWN: Long, formal dress for dances.
-BERMUDAS: Shorts that reach almost to the knee.
-BLOUSON: Loose jacket or top gathered at the waist.
-BODYSUIT: One-piece garment that fits tightly over the body.
-CAPELET: Small cape covering the shoulders.
-CATSUIT: Tight one-piece suit covering the arms and legs.
-CHEONGSAM: Close-fitting Chinese dress with a high collar.
-CORSAGE: Small bunch of flowers worn on a dress or wrist.
-CRAMPON: Metal frame of spikes strapped to a boot for walking on ice.
-CROC: Light foam clog with holes.
-CUMMERBUND: Wide sash worn around the waist with a tuxedo.
-CUTOFFS: Shorts made by cutting the legs off jeans.
-FARTHINGALE: Hoops worn under a skirt in the 1500s to spread it out.
-FASCINATOR: Small, fancy headpiece worn instead of a hat.
-GARTER: Elastic band that holds up a stocking or sock.
-GILET: Light, sleeveless jacket.
-GOGGLES: Close-fitting glasses that protect the eyes.
-GUMBOOT: High rubber boot.
-HAKAMA: Wide, pleated Japanese trousers.
-HARDHAT: Tough helmet worn on building sites.
-HEADBAND: Band worn around the head to hold back hair.
-HEEL: Shoe with a raised back.
-HENNIN: Tall, cone-shaped hat worn by medieval ladies.
-HOODIE: Sweatshirt with a hood.
-KEFFIYEH: Square cotton headscarf worn in the Middle East.
-KITTEL: White robe worn by some Jewish men on special days.
-LEGWARMERS: Footless knitted coverings for the lower legs.
-LOCKET: Small case on a necklace that holds a picture.
-MITT: Glove with one space for the fingers, or a baseball glove.
-MONOCLE: Single eyeglass held in place by the muscles around the eye.
-MUKLUK: Soft, warm Arctic boot.
-OBI: Wide sash worn with a kimono.
-ONESIE: One-piece garment for babies or for lounging.
-OVERSHIRT: Shirt worn on top of another one.
-POLO: Short-sleeved shirt with a collar and a few buttons.
-REDINGOTE: Long, fitted coat of the 1700s and 1800s.
-SARAFAN: Long, sleeveless traditional Russian dress.
-SASH: Strip of cloth worn around the waist or over a shoulder.
-SHAPKA: Round Russian fur hat.
-SHOELACE: Cord that ties a shoe.
-SHRUG: Very short, open cardigan.
-SNOWSHOE: Wide frame strapped to a boot for walking on deep snow.
-SPORRAN: Pouch worn at the front of a kilt.
-STILETTO: Shoe with a high, very thin heel.
-SUNGLASSES: Dark glasses that protect the eyes from the sun.
-TANKTOP: Sleeveless shirt.
-TRACKSUIT: Loose jacket and trousers for sport.
-UNDERSHORTS: Short underpants.
-USHANKA: Russian fur hat with ear flaps.
-WAISTBAND: Strip of cloth at the top of trousers or a skirt.
-WETSUIT: Tight rubber suit that keeps swimmers warm.
-WINGTIP: Dress shoe with a pointed, wing-shaped toe piece.
-WRISTBAND: Band worn around the wrist.
-WRISTWATCH: Watch worn on the wrist.
-YUKATA: Light cotton summer kimono.
-ZUCCHETTO: Small round cap worn by Catholic clergy.
+ASCOT: Wide, patterned tie folded flat under the chin, named after England's royal horse races.
+BACKPACK: Bag with two shoulder straps, carried to school or up mountains.
+BALACLAVA: Knitted hood covering everything but the eyes or face, worn by skiers and movie bank robbers.
+BALDRIC: Sash-like belt slung across the chest to carry a sword, drum or bugle.
+BALLGOWN: Grand, full-skirted dress that sweeps the floor, like the one Cinderella wore.
+BANDANA: Large, bright, patterned cloth tied around the head or neck by cowboys, bikers and hikers.
+BATHROBE: Thick, cozy robe of toweling, tied with a belt and worn after a shower.
+BEANIE: Snug knitted cap pulled down over the ears in winter.
+BERET: Soft, round, flat cap tipped to one side, linked with French artists and special forces.
+BERMUDAS: Knee-length shorts, worn with long socks and a blazer by businessmen in Bermuda.
 BIB: Cloth worn under the chin to keep clothes clean while eating.
-CHAPS: Leather leg coverings worn by cowboys over their trousers.
-CLOAK: Loose outer garment without sleeves, fastened at the neck.
-CLOCHE: Close-fitting, bell-shaped hat from the 1920s.
+BICORNE: Two-cornered hat worn sideways by Napoleon.
+BIKINI: Tiny two-piece swimsuit, named after a Pacific island where atomic bombs were tested.
+BIRETTA: Stiff, square cap with three ridges on top, worn by Catholic clergy.
+BLAZER: Smart jacket, often navy with metal buttons, worn for school uniforms and sailing clubs.
+BLOOMERS: Loose, baggy trousers gathered at the ankle or knee, a daring step for women's freedom in the 1850s.
+BLOUSE: Light, often pretty shirt for women, sometimes with frills or a bow.
+BLOUSON: Short jacket or top gathered at the waist so that it puffs out.
+BOA: Long, fluffy scarf of feathers, tossed around the neck by showgirls.
+BOATER: Flat-topped, stiff straw hat with a ribbon, worn for summer boating and by barbershop singers.
+BODYSUIT: One-piece garment that fits tightly over the body.
+BOLERO: Very short, open jacket inspired by those of Spanish dancers and bullfighters.
+BONNET: Old-fashioned hat that frames the face and ties under the chin, as worn by Jane Austen's heroines.
+BOOT: Sturdy shoe that covers the ankle and sometimes the whole calf, for rain, riding or hiking.
+BOWTIE: Short tie knotted in a neat bow at the collar, worn with a tuxedo.
+BRACELET: Band, chain or string of beads worn around the wrist.
+BREECHES: Trousers that end just below the knee, worn by gentlemen in the 1700s and by horse riders today.
+BROGUE: Sturdy leather shoe decorated with patterns of tiny holes, first made for Irish bogs.
+BROOCH: Decorative pin, often jeweled, fastened to a dress, coat or scarf.
+BUCKSKINS: Soft, fringed clothes made from deer hide, as worn by Native Americans and frontiersmen.
+BURKA: Loose robe worn by some Muslim women that covers the whole body, with a mesh screen over the eyes.
+BURNOOSE: Long, hooded wool cloak worn by Arabs and Berbers in North Africa.
+BUSKIN: Laced boot worn by actors in ancient Greek tragedies.
+BUSTIER: Close-fitting, strapless top.
+CAP: Soft hat with a stiff front brim, such as the one worn by baseball players.
+CAPE: Sleeveless cloak that hangs from the shoulders, a must for vampires and superheroes.
+CAPELET: Small cape covering the shoulders.
+CARDIGAN: Knitted sweater that buttons down the front, named after an earl who led a famous cavalry charge.
+CASSOCK: Ankle-length, close-fitting robe, usually black, worn by priests and choir members.
+CATSUIT: Skin-tight one-piece outfit covering the arms and legs, worn by film spies and superheroines.
+CHADOR: Large cloth, usually black, that wraps the head and body, worn by many women in Iran.
+CHAPS: Leather leg coverings worn over jeans to protect cowboys from thorns.
+CHASUBLE: Wide, colorful, poncho-like robe a priest wears over other garments to celebrate Mass.
+CHEMISE: Simple, loose, shirt-like undergarment once worn next to the skin beneath a corset.
+CHEONGSAM: Slim, silky Chinese dress with a high collar and side slits, made famous in 1920s Shanghai.
+CHINOS: Smart-casual cotton trousers, usually tan, first worn as army uniform.
+CLOAK: Loose, sweeping outer garment fastened at the neck, worn by travelers and wizards.
+CLOCHE: Close-fitting, bell-shaped hat pulled low over the eyes by stylish women in the 1920s.
+CLOG: Shoe with a thick wooden sole. The Dutch kind is carved from a single block.
+CODPIECE: Padded pouch at the front of men's hose, showily large in the age of Henry VIII.
+COIF: Close-fitting cap tied under the chin, worn in the Middle Ages by nearly everyone.
+COPE: Long, richly embroidered cloak worn by bishops and priests in processions.
+CORDUROYS: Trousers made of thick, velvety cotton with soft ridges that swish as you walk.
+CORONET: Small crown worn by nobles such as dukes and earls.
+CORSAGE: Small bunch of flowers pinned to a dress or worn on the wrist at a prom.
+CORSET: Stiff, laced undergarment that pulls in the waist, once worn tight enough to make women faint.
+COVERALLS: One-piece suit zipped over other clothes to keep off paint and grease.
+COWL: Large, loose hood, as worn by monks, or a soft, draped neckline.
+CRAMPON: Frame of steel spikes strapped to a boot for gripping ice on mountains and glaciers.
+CRAVAT: Cloth tied loosely at the throat, the ancestor of the tie, first worn by Croatian soldiers.
+CRINOLINE: Stiff petticoat or cage of hoops that made Victorian skirts enormously wide.
+CROC: Light, chunky foam clog dotted with holes that people love or love to mock.
+CROWN: Golden, jeweled circle worn by kings and queens.
+CUFFLINK: One of a pair of small ornaments that fasten the cuffs of a dress shirt.
+CULOTTES: Wide, knee-length trousers cut to look like a skirt.
+CUMMERBUND: Wide, pleated sash worn around the waist with a tuxedo, an idea from India.
+CUTOFFS: Shorts made by snipping the legs off old jeans, with frayed edges.
+DASHIKI: Loose, brilliantly patterned West African shirt, also a symbol of Black pride in 1960s America.
+DENIM: Tough cotton cloth, dyed blue with indigo, used for jeans. The name comes from Nîmes, France.
+DERBY: American name for a bowler, the hard, round felt hat worn by Charlie Chaplin.
+DHOTI: Long white cloth wrapped around the waist and legs by men in India, as worn by Gandhi.
+DIADEM: Jeweled band worn on the head as a sign of royalty since ancient times.
+DIAPER: Soft, absorbent garment wrapped around a baby's bottom and changed many times a day.
+DIRNDL: Traditional Alpine dress with a tight bodice, full skirt and apron, worn at Oktoberfest.
+DOLMAN: Long Turkish robe, a braided hussar's jacket, or a sleeve cut wide at the armhole.
+DOUBLET: Fitted, padded jacket worn by men in Shakespeare's time, with hose below.
+DRAWERS: Old-fashioned word for underpants, often long and baggy.
+DRESS: One-piece garment with a top and skirt joined together, from sundress to wedding gown.
 DUNGAREE: Tough blue cotton cloth used for work clothes.
 DUNGAREES: Work trousers or overalls made of tough cotton.
-FLEECE: Soft, warm jacket or pullover.
-GLOVE: Covering for the hand with a place for each finger.
-HALTER: Top that fastens behind the neck, leaving the back bare.
-HAT: Covering for the head.
-HELMET: Hard hat that protects the head.
-KHAKIS: Light brown cotton trousers.
-KIMONO: Long, wide-sleeved Japanese robe tied with a sash.
-MANTLE: Loose cloak without sleeves.
-TEDDY: One-piece undergarment for women.
-THONG: Flat sandal held on by a strap between the toes.
-TURBAN: Long cloth wound around the head.
-VISOR: Stiff brim that shades the eyes.
-WIMPLE: Cloth covering the head and neck, worn by some nuns.
-HUARACHES: Mexican sandals of woven leather.
-ANKLET: Short sock, or a chain worn around the ankle.
-BLOOMERS: Loose, baggy underpants or trousers once worn by women.
-COWL: Large, loose hood, like a monk's.
-DENIM: Strong cotton cloth used for jeans, or the jeans themselves.
-FLIPPERS: Rubber paddles worn on the feet for swimming.
+EARMUFFS: Two furry or padded cups on a band that keep the ears warm.
+EARRING: Jewelry worn on the earlobe, such as a hoop, stud or dangling gem.
+ESPADRILLE: Light canvas summer shoe from Spain and France with a sole of woven rope.
+FARTHINGALE: Cone or wheel of hoops under a skirt, seen in portraits of Queen Elizabeth I.
+FASCINATOR: Tiny, fancy headpiece of feathers and net, perched at an angle at British weddings and races.
+FEDORA: Soft felt hat with a creased crown and wide brim, worn by gangsters, detectives and Indiana Jones.
+FEZ: Red felt hat shaped like a flowerpot with a black tassel, once common in Turkey and Morocco.
+FLATS: Comfortable shoes with no heel, often styled like ballet slippers.
+FLEECE: Soft, warm, fluffy jacket, often made from recycled plastic bottles.
+FLIPPERS: Rubber paddles worn on the feet to swim faster, like a duck's webbed toes.
 FROCK: Dress, or a monk's long robe.
 FUR: Coat or trim made from an animal's pelt.
-GETA: Raised wooden Japanese sandals.
+GAITER: Covering strapped over the shoe and lower leg to keep out mud, snow or ticks.
+GALOSHES: Rubber overshoes pulled on over good shoes in rain or slush.
+GARTER: Elastic band that holds up a stocking. Brides' ones are tossed to the guests.
+GAUNTLET: Knight's armored glove, thrown down as a challenge, or a long protective glove.
+GETA: Wooden Japanese sandals raised on two blocks that click-clack as you walk.
+GILET: Sleeveless, often quilted jacket worn over a sweater.
+GIRDLE: Cord or belt around the waist, or stretchy underwear that flattens the stomach.
+GLOVE: Hand covering with a place for each finger, for warmth, work, boxing or baseball.
+GOGGLES: Snug glasses that seal around the eyes for swimming, skiing or chemistry class.
+GOWN: Long, elegant dress for formal events, or the robe worn by judges and graduates.
+GUMBOOT: Tall, waterproof rubber boot for puddles and mud.
+HABIT: Long robe worn by nuns and monks, or an outfit for riding horses.
+HAIRNET: Fine net that holds hair in place, worn by cooks and food workers.
+HAKAMA: Wide, pleated Japanese trousers worn over a kimono by samurai and martial artists.
+HALTER: Top that fastens behind the neck, leaving the back bare.
+HANDKERCHIEF: Cloth square for blowing your nose, drying your tears or peeking from a suit pocket.
+HARDHAT: Tough plastic helmet, often yellow, worn by builders to protect against falling objects.
+HAT: Covering for the head.
+HAUBERK: Long shirt of chain mail, made of thousands of linked metal rings, worn by medieval knights.
+HEADBAND: Band worn around the head to hold back hair.
+HEADDRESS: Decorative covering for the head, from Native American war bonnets to Carnival feathers.
+HEADSCARF: Cloth worn over the hair and tied under the chin or behind the neck.
+HEEL: Shoe with a raised back that makes the wearer taller. Persian horsemen wore them first.
+HELMET: Hard hat that protects the head, for knights, cyclists, soldiers and football players.
+HENNIN: Tall, cone-shaped hat with a floating veil, worn by medieval ladies and fairy-tale princesses.
+HIJAB: Headscarf that covers the hair and neck, worn by many Muslim women.
+HOMBURG: Stiff felt hat with a dented crown and curled brim, a favorite of Winston Churchill.
 HOOD: Part of a coat or sweater that covers the head.
+HOODIE: Comfy sweatshirt with a hood, a drawstring and a big front pocket.
 HOSE: Stockings or tights.
-JACKBOOT: Tall, heavy military boot.
+HOUSECOAT: Loose, long robe buttoned up the front and worn for chores around the home.
+HUARACHES: Mexican sandals of woven leather strips, sometimes with soles cut from old tires.
+JABOT: Lacy frill hanging from the neck of a shirt, as worn by 18th-century gentlemen and some judges.
+JACKBOOT: Tall, heavy military boot that has come to stand for harsh rule.
+JEANS: Tough denim trousers held together with copper rivets, patented by Levi Strauss and a tailor in 1873.
+JERKIN: Close-fitting, sleeveless leather jacket worn over a doublet in the 1500s.
+JERSEY: Knitted sweater, or the numbered shirt of a sports team. It's named after an island.
+JODHPURS: Riding trousers, tight below the knee and traditionally puffed at the hips, named after an Indian city.
+JUMPER: British word for a sweater, or an American word for a sleeveless dress worn over a shirt.
 JUMPSUIT: One-piece garment that joins a top and trousers.
-KAFTAN: Long, loose robe from the Middle East.
+KAFTAN: Long, flowing robe with wide sleeves, worn by Ottoman sultans and on beaches today.
+KANZU: Long white or cream robe worn by men in East Africa on special occasions.
+KEFFIYEH: Checkered cotton headscarf, usually black or red and white, that shields Arabs from sun and dust.
+KEPI: Round, flat-topped cap with a short visor, worn by French soldiers and police.
+KERCHIEF: Square of cloth folded into a triangle and tied over the hair or around the neck.
+KHAKIS: Light brown cotton trousers.
+KILT: Pleated tartan skirt worn by Scottish men, its pattern often showing the family clan.
+KIMONO: Long, wide-sleeved Japanese robe of beautiful silk, wrapped left over right and tied with a sash.
+KIRTLE: Simple fitted gown or tunic that was everyday wear in the Middle Ages.
+KITTEL: White robe worn by some Jewish men on special days.
 KNICKERS: Loose, knee-length trousers, or British women's underpants.
+KURTA: Long, loose, collarless shirt worn over trousers across South Asia.
+LAVALAVA: Bright rectangle of cloth wrapped around the waist by men and women in Samoa.
+LEDERHOSEN: Leather shorts with embroidered suspenders, worn in Bavaria and at Oktoberfest.
 LEGGINGS: Tight, stretchy trousers.
+LEGWARMERS: Footless knitted coverings for the lower legs.
+LEOTARD: Stretchy, skin-tight outfit for dancers and gymnasts, named after a French trapeze artist.
+LIVERY: Special uniform worn by a great house's footmen, a chauffeur or a royal coachman.
+LOAFER: Low leather shoe you slip on with no laces. The penny kind once held a lucky coin.
+LOCKET: Small hinged case on a necklace that hides a tiny photo or lock of hair.
 LOINCLOTH: Piece of cloth worn around the hips.
-PANTS: Trousers.
-PANAMA: Light straw hat with a brim.
-PATTEN: Raised wooden sole once worn to keep shoes out of the mud.
-PICKELHAUBE: Spiked helmet once worn by German soldiers.
-PUMPS: Women's low-cut shoes, usually with a heel.
-SHOE: Covering for the foot with a stiff sole.
-SHORTS: Trousers that end above the knee.
-SMOCK: Loose shirt or dress worn to protect clothes.
-SPATS: Cloth covers worn over the ankle and top of the shoe.
-SWEATER: Warm knitted top.
-JUMPER: Warm knitted top, or a sleeveless dress.
-TOPPER: Top hat.
-TROUSERS: Garment that covers each leg separately, from waist to ankles.
-WRAP: Shawl or cloth folded around the body.
-BLOUSE: Light shirt for women.
-CAP: Soft hat with a stiff front brim.
-DRESS: One-piece garment with a skirt.
-COIF: Close-fitting cap worn under a veil or helmet.
-BEANIE: Small, snug knitted cap.
-BUSTIER: Close-fitting, strapless top.
-LEOTARD: Stretchy, skin-tight outfit worn by dancers and gymnasts.
-MOCCASIN: Soft leather slip-on shoe first made by Native Americans.
+MACKINTOSH: Waterproof coat named after Charles Macintosh, the Scot who put rubber between layers of cloth.
+MANTILLA: Lace veil worn over a high comb by Spanish women at weddings and in church.
+MANTLE: Loose cloak without sleeves.
+MASK: Face covering that hides, protects or transforms, worn by surgeons, superheroes and partygoers.
+MINISKIRT: Very short skirt that shocked parents and defined the fashion of 1960s London.
+MITRE: Tall, pointed hat with a cleft in the top, worn by bishops.
+MITT: Glove with one space for the fingers, or a baseball glove.
+MITTEN: Cozy hand warmer with one space for the thumb and another for all four fingers together.
+MOCCASIN: Soft, flat shoe of deerskin, often beaded, first made by Native Americans.
+MONOCLE: Single round lens squeezed in place at one eye, like Mr. Peanut's.
+MORTARBOARD: Flat, square graduation cap with a tassel, thrown in the air to celebrate.
+MUFF: Furry tube worn to keep both hands warm, popular with Victorian ladies.
+MUKLUK: Soft, warm Arctic boot of sealskin or reindeer hide, sometimes trimmed with fur.
+MUUMUU: Loose, bright, flowery Hawaiian dress that hangs from the shoulders.
+NECKERCHIEF: Small scarf knotted around the neck by scouts and cowboys.
+NECKLACE: Chain, string of pearls or beads worn around the neck.
 NECKTIE: Long, thin cloth knotted at the collar of a shirt.
-TIE: Long, thin cloth knotted at the collar of a shirt.
+NEGLIGEE: Light, filmy nightgown or robe, usually trimmed with lace.
+NIGHTGOWN: Long, loose dress for sleeping in.
+NIGHTSHIRT: Long shirt worn in bed, as Ebenezer Scrooge did, with a matching cap.
+NIQAB: Veil worn by some Muslim women that covers the face but leaves the eyes clear.
+OBI: Wide, decorated sash tied in an elaborate knot at the back of a kimono.
+ONESIE: One-piece garment for babies or for lounging.
+OVERALLS: Denim trousers with a bib and shoulder straps, worn by farmers, painters and toddlers.
+OVERSHIRT: Shirt worn on top of another one.
+OXFORDS: Smart leather lace-up shoes, named after the English university whose students wore them.
+PAJAMAS: Loose, comfy top and bottoms for bed. The word comes from the Persian for leg garment.
+PANAMA: Light, hand-woven straw hat that, despite its name, comes from Ecuador.
+PANTALOONS: Baggy or ankle-strapped trousers from old times, worn by pirates and clowns in costume boxes.
+PANTS: Trousers.
+PANTSUIT: Woman's matching jacket and trousers, a badge of power dressing since the 1970s.
+PARKA: Warm, thigh-length winter coat with a big, fur-trimmed hood, invented by Arctic peoples.
+PATTEN: Raised wooden or iron sole strapped under shoes to lift them out of muddy medieval streets.
+PEACOAT: Short, thick navy-blue wool coat with two rows of big buttons, first worn by sailors.
+PEIGNOIR: Flowing, see-through robe worn over a nightgown, a French bit of bedroom glamour.
+PELISSE: Fur-trimmed cloak slung over one shoulder by hussars, and later a lady's long coat.
+PENDANT: Ornament that hangs from a chain around the neck.
+PEPLUM: Short, flared frill at the waist of a jacket or top.
+PICKELHAUBE: German military helmet with a tall metal spike on top, worn until World War I.
+PINAFORE: Sleeveless, apron-like dress worn over a blouse, like Alice's in Wonderland.
+PLATFORMS: Shoes with very thick soles, sky-high in the disco days of the 1970s.
+PLIMSOLL: Simple canvas shoe with a rubber sole, worn for gym class in British schools.
+POLO: Short-sleeved knitted shirt with a collar and a few buttons, made for tennis, golf and polo.
+PONCHO: Blanket-like cloak with a hole for the head, worn in the Andes and by cowboys in Westerns.
+PUMPS: Women's low-cut shoes, usually with a heel.
+PUTTEE: Long strip of cloth wound from ankle to knee by soldiers in World War I.
+RAINCOAT: Waterproof coat for wet weather, a bright yellow one being every child's favorite.
+REDINGOTE: Long, fitted coat of the 1700s and 1800s. The name is how the French said riding coat.
+ROBE: Long, loose garment worn by judges, wizards, monks or people just out of the bath.
+ROMPER: One-piece outfit of a top joined to shorts, worn by toddlers and in summer fashion.
+SABOT: Wooden shoe once worn by French and Belgian peasants, said to be the root of the word sabotage.
+SANDAL: Open shoe with straps, worn in hot weather and by ancient Romans.
+SARAFAN: Long, trapeze-shaped Russian dress with straps, worn over a blouse for folk dances.
+SARI: Several yards of bright cloth wrapped and draped over one shoulder, worn by women in South Asia.
+SARONG: Long, colorful cloth wrapped around the waist, worn in Southeast Asia and on beaches.
+SASH: Strip of cloth worn around the waist or over a shoulder.
+SCARF: Strip of fabric wrapped around the neck, a thick one for warmth or a silk one for style.
+SCRUBS: Simple, loose cotton top and trousers, often blue or green, worn by hospital staff.
+SERAPE: Bright, striped Mexican blanket-shawl with fringed ends, worn over the shoulders.
+SHAKO: Tall, stiff, cylinder-shaped military hat with a plume, now worn by marching bands.
+SHAPKA: Round Russian fur hat.
+SHAWL: Large cloth draped over the shoulders, often knitted or fringed.
+SHIRT: Top with sleeves, usually with a collar and buttons down the front.
+SHOE: Covering for the foot with a tough sole, from sneakers to a princess's glass slipper.
+SHOELACE: Cord threaded through holes to fasten a shoe, often the first knot a child learns.
+SHORTS: Trousers that end above the knee.
+SHRUG: Tiny, open cardigan covering little more than the arms and shoulders.
+SINGLET: Sleeveless top worn by runners, wrestlers and, under a shirt, by older men.
+SKULLCAP: Small, brimless cap that fits closely over the top of the head.
+SLICKER: Long, shiny waterproof coat, traditionally bright yellow oilskin for fishermen.
+SLIP: Silky, thin dress worn under another so that the cloth hangs smoothly.
+SLIPPER: Soft indoor shoe you slide your feet into at home.
+SMOCK: Loose, long shirt worn by painters and farm workers to protect their clothes.
+SNEAKER: Comfy rubber-soled sports shoe, quiet enough to sneak about in, hence the name.
+SNOOD: Ornamental net that holds the hair at the back of the head, or a tube-shaped scarf.
+SNOWSHOE: Wide frame strapped to a boot that spreads your weight so you don't sink into deep snow.
+SNOWSUIT: Padded one-piece that zips a small child up against the cold.
+SOCK: Soft knitted tube for the foot. One of each pair always seems to vanish in the wash.
+SOMBRERO: Mexican hat with a tall crown and a brim wide enough to shade the whole body.
+SPATS: White cloth covers buttoned over the ankle and shoe, favored by gangsters and Scrooge McDuck.
+SPORRAN: Leather or fur pouch worn at the front of a kilt, which has no pockets.
+STETSON: Classic wide-brimmed cowboy hat, named after John B. Stetson, who first sold it in 1865.
+STILETTO: Shoe with a tall heel as thin as the dagger it's named after.
+STOCKING: Long, thin covering for the leg, or a giant sock hung by the fireplace for Santa.
+STOLE: Long, wide scarf, often of fur or silk, worn around the shoulders with evening dress.
 SUNDRESS: Light, sleeveless summer dress.
-UNITARD: Stretchy, one-piece outfit that covers the body and legs.
+SUNGLASSES: Dark glasses that protect the eyes from bright sun and make anyone look cool.
+SURCOAT: Loose tunic bearing a coat of arms, worn over a knight's armor.
+SUSPENDERS: Stretchy straps over the shoulders that hold trousers up.
+SWEATER: Warm knitted pullover, from chunky fishermen's wool to ugly Christmas ones.
+SWEATPANTS: Soft, baggy trousers with elastic cuffs, for the gym or a lazy Sunday.
+TABARD: Short, open-sided tunic showing a coat of arms, worn by knights and heralds.
+TAM: Round, floppy Scottish wool cap with a pompom on top.
+TANKTOP: Sleeveless shirt.
+TEDDY: One-piece undergarment for women.
+THONG: Flat sandal held on by a strap between the toes, often called a flip-flop.
+TIARA: Small, sparkling crown worn by princesses, brides and beauty queens.
+TIE: Strip of silk knotted around a shirt collar, worn for work, weddings and school.
+TIPPET: Scarf-like cape with long hanging ends, often of fur, worn over the shoulders.
+TOGA: Long white cloth draped around the body and over one shoulder by men of ancient Rome.
+TOPCOAT: Smart, lightweight overcoat worn over a suit.
+TOPPER: Tall, black, shiny top hat worn by Victorian gentlemen and magicians.
+TOQUE: Chef's tall, pleated white hat, or a knitted winter cap in Canada.
+TRACKSUIT: Loose jacket and trousers for sport.
+TREWS: Close-fitting tartan trousers worn by some Scottish soldiers.
+TRICORNE: Three-cornered hat worn by pirates, Paul Revere and the soldiers of the American Revolution.
+TRILBY: Soft felt hat like a fedora but with a narrower brim, popular with jazz musicians.
+TROUSERS: Garment that covers each leg separately, from waist to ankles.
+TRUNKS: Men's swimming shorts.
+TUNIC: Simple, loose top reaching the hips or knees, worn by ancient Greeks and Robin Hood.
+TURBAN: Long cloth wound around the head, worn by Sikh men and across Asia and Africa.
+TUTU: Ballerina's stiff, frothy skirt made of many layers of net.
+TUXEDO: Black evening suit with satin lapels, worn with a bow tie to weddings and by James Bond.
+UNDERSHORTS: Short underpants.
+UNITARD: Stretchy one-piece outfit covering the body and legs, worn by dancers and acrobats.
+USHANKA: Thick Russian fur hat with flaps that tie up on top or fold down over the ears.
+VEIL: Thin, see-through cloth over the face or hair, traditionally worn by brides.
+VEST: Sleeveless garment worn over a shirt, the third part of a three-piece suit.
+VISOR: Stiff peak that shades the eyes, worn by golfers and card dealers. On a knight's helmet, it flips up.
+WADERS: Waterproof boots that reach the hips or chest, worn by anglers standing in rivers.
+WAISTBAND: Strip of cloth at the top of trousers or a skirt.
+WAISTCOAT: British word for a vest, the buttoned, sleeveless part of a three-piece suit.
+WETSUIT: Tight rubber suit that traps a thin layer of water to keep surfers and divers warm.
+WIG: False hair, from powdered curls in old courtrooms to a rainbow one on a clown.
+WIMPLE: Cloth wrapped around the head, neck and chin by medieval women and nuns.
+WINDBREAKER: Light, thin jacket that keeps out the wind and folds up small.
+WINGTIP: Dress shoe whose toe cap spreads back in a W shape, like a bird's wings.
+WRAP: Shawl or cloth folded around the body.
+WRISTBAND: Band worn around the wrist.
+WRISTWATCH: Small clock strapped to the wrist, made popular by soldiers in World War I.
+YARMULKE: Small, round cap worn by Jewish men and boys as a sign of respect for God.
+YASHMAK: Veil once worn by Turkish Muslim women, covering the face except for the eyes.
+YUKATA: Light cotton kimono worn at Japanese summer festivals and hot springs.
+ZORI: Flat Japanese sandals of straw or cloth with a thong between the toes, like flip-flops.
+ZUCCHETTO: Small, round Catholic skullcap. The pope's is white, a cardinal's is red.

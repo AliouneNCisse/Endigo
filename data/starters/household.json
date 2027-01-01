@@ -1,7 +1,7 @@
 {
   "BLANKET": {
     "partOfSpeech": "noun",
-    "definition": "A warm covering for a bed.",
+    "definition": "Warm, soft cover to snuggle under, or to build a fort with.",
     "pronunciation": {
       "syllables": [
         "blang",
@@ -13,7 +13,7 @@
   },
   "BROOM": {
     "partOfSpeech": "noun",
-    "definition": "A long-handled brush for sweeping floors.",
+    "definition": "Long-handled brush for sweeping floors, or for flying if you're a witch.",
     "pronunciation": {
       "syllables": [
         "broom"
@@ -24,7 +24,7 @@
   },
   "BUCKET": {
     "partOfSpeech": "noun",
-    "definition": "An open container with a handle, used for carrying water.",
+    "definition": "Open container with a curved handle for carrying water, sand or a mop's suds.",
     "pronunciation": {
       "syllables": [
         "buh",
@@ -36,7 +36,7 @@
   },
   "CARPET": {
     "partOfSpeech": "noun",
-    "definition": "A thick woven floor covering.",
+    "definition": "Thick, soft, woven floor covering, often fitted from wall to wall. In tales, some fly.",
     "pronunciation": {
       "syllables": [
         "kahr",
@@ -48,7 +48,7 @@
   },
   "CHAIR": {
     "partOfSpeech": "noun",
-    "definition": "A seat for one person, with a back and usually four legs.",
+    "definition": "Seat for one person, with a back and usually four legs.",
     "pronunciation": {
       "syllables": [
         "cher"
@@ -59,7 +59,7 @@
   },
   "CHANDELIER": {
     "partOfSpeech": "noun",
-    "definition": "A grand hanging light with many branches.",
+    "definition": "Grand light with many branches, often dripping with crystals, hung from a high ceiling.",
     "pronunciation": {
       "syllables": [
         "shan",
@@ -72,7 +72,7 @@
   },
   "CORKSCREW": {
     "partOfSpeech": "noun",
-    "definition": "A twisted metal spike for opening wine bottles.",
+    "definition": "Twisted metal spike that winds into a wine cork and pulls it out with a pop.",
     "pronunciation": {
       "syllables": [
         "kawrk",
@@ -84,7 +84,7 @@
   },
   "CURTAIN": {
     "partOfSpeech": "noun",
-    "definition": "A piece of fabric hung across a window.",
+    "definition": "Hanging cloth drawn across a window at night or a stage at the end of a play.",
     "pronunciation": {
       "syllables": [
         "kur",
@@ -96,7 +96,7 @@
   },
   "CUSHION": {
     "partOfSpeech": "noun",
-    "definition": "Soft pad for a chair or sofa.",
+    "definition": "Soft, stuffed pad that makes a chair or sofa comfier.",
     "pronunciation": {
       "syllables": [
         "koo",
@@ -108,7 +108,7 @@
   },
   "DISHWASHER": {
     "partOfSpeech": "noun",
-    "definition": "A machine that cleans plates, glasses and cutlery.",
+    "definition": "Machine that sprays hot, soapy water over dirty plates so you don't have to scrub them.",
     "pronunciation": {
       "syllables": [
         "dish",
@@ -121,7 +121,7 @@
   },
   "DOORBELL": {
     "partOfSpeech": "noun",
-    "definition": "A button visitors press to let you know they're there.",
+    "definition": "Button that goes ding-dong to tell you a visitor is there, and sets the dog barking.",
     "pronunciation": {
       "syllables": [
         "dawr",
@@ -133,7 +133,7 @@
   },
   "DOORMAT": {
     "partOfSpeech": "noun",
-    "definition": "A rough pad at the entrance for wiping your shoes.",
+    "definition": "Rough mat for wiping your shoes, often printed with the word WELCOME.",
     "pronunciation": {
       "syllables": [
         "dawr",
@@ -145,7 +145,7 @@
   },
   "DRAWER": {
     "partOfSpeech": "noun",
-    "definition": "A sliding box in a desk or dresser.",
+    "definition": "Sliding box in a desk or dresser. Every kitchen has one full of junk.",
     "pronunciation": {
       "syllables": [
         "drawr"
@@ -156,7 +156,7 @@
   },
   "FAUCET": {
     "partOfSpeech": "noun",
-    "definition": "The fixture you turn to get running water.",
+    "definition": "Fixture over a sink that you turn for hot or cold running water.",
     "pronunciation": {
       "syllables": [
         "faw",
@@ -168,7 +168,7 @@
   },
   "FREEZER": {
     "partOfSpeech": "noun",
-    "definition": "A very cold compartment that keeps food frozen.",
+    "definition": "Icy box that keeps food frozen solid, including the ice cream.",
     "pronunciation": {
       "syllables": [
         "free",
@@ -180,7 +180,7 @@
   },
   "HAMMER": {
     "partOfSpeech": "noun",
-    "definition": "Tool for hitting nails.",
+    "definition": "Tool with a heavy metal head for driving in nails, and a claw for pulling them out.",
     "pronunciation": {
       "syllables": [
         "ha",
@@ -192,7 +192,7 @@
   },
   "LADDER": {
     "partOfSpeech": "noun",
-    "definition": "Two long rails joined by rungs, used for climbing up to high places.",
+    "definition": "Two rails joined by rungs for climbing. Walking under one is said to be unlucky.",
     "pronunciation": {
       "syllables": [
         "la",
@@ -204,7 +204,7 @@
   },
   "LAMP": {
     "partOfSpeech": "noun",
-    "definition": "A light that stands on a table or the floor.",
+    "definition": "Light with a shade that stands on a table, desk or floor.",
     "pronunciation": {
       "syllables": [
         "lamp"
@@ -215,7 +215,7 @@
   },
   "LANTERN": {
     "partOfSpeech": "noun",
-    "definition": "A portable light with a protective case.",
+    "definition": "Portable light in a protective case, carried by night watchmen and campers.",
     "pronunciation": {
       "syllables": [
         "lan",
@@ -227,7 +227,7 @@
   },
   "MATTRESS": {
     "partOfSpeech": "noun",
-    "definition": "The thick, springy pad you sleep on.",
+    "definition": "Thick, springy pad you sleep on. In one tale, a princess felt a pea through twenty of them.",
     "pronunciation": {
       "syllables": [
         "ma",
@@ -239,7 +239,7 @@
   },
   "MIRROR": {
     "partOfSpeech": "noun",
-    "definition": "Glass that shows your reflection.",
+    "definition": "Shiny glass that shows your reflection. Breaking one is said to bring seven years' bad luck.",
     "pronunciation": {
       "syllables": [
         "mi",
@@ -251,7 +251,7 @@
   },
   "MOUSETRAP": {
     "partOfSpeech": "noun",
-    "definition": "A device for catching small, squeaky intruders.",
+    "definition": "Spring-loaded device, baited with cheese, that snaps shut on small, squeaky intruders.",
     "pronunciation": {
       "syllables": [
         "mous",
@@ -275,7 +275,7 @@
   },
   "OVEN": {
     "partOfSpeech": "noun",
-    "definition": "The heated compartment used for baking and roasting.",
+    "definition": "Hot box for baking bread, roasting meat and, in one fairy tale, trapping a witch.",
     "pronunciation": {
       "syllables": [
         "uh",
@@ -287,7 +287,7 @@
   },
   "PILLOW": {
     "partOfSpeech": "noun",
-    "definition": "A soft cushion that supports your head while you sleep.",
+    "definition": "Soft cushion for your sleeping head, or for a feathery fight.",
     "pronunciation": {
       "syllables": [
         "pi",
@@ -299,7 +299,7 @@
   },
   "QUILT": {
     "partOfSpeech": "noun",
-    "definition": "A bed cover made of stitched layers, often in a patchwork pattern.",
+    "definition": "Bed cover of stitched, padded layers, often pieced together from scraps into beautiful patterns.",
     "pronunciation": {
       "syllables": [
         "kwilt"
@@ -310,7 +310,7 @@
   },
   "REFRIGERATOR": {
     "partOfSpeech": "noun",
-    "definition": "The appliance that keeps food cold and fresh.",
+    "definition": "Cold, humming cupboard that keeps food fresh and has notes stuck on its door.",
     "pronunciation": {
       "syllables": [
         "ruh",
@@ -325,7 +325,7 @@
   },
   "SCISSORS": {
     "partOfSpeech": "noun",
-    "definition": "A cutting tool with two pivoting blades and loops for your fingers.",
+    "definition": "Two sharp blades joined in the middle, with finger loops, for snipping paper, cloth and hair.",
     "pronunciation": {
       "syllables": [
         "si",
@@ -337,7 +337,7 @@
   },
   "SCREWDRIVER": {
     "partOfSpeech": "noun",
-    "definition": "A tool for turning screws.",
+    "definition": "Tool whose tip fits into the slot of a screw to twist it in or out.",
     "pronunciation": {
       "syllables": [
         "skroo",
@@ -350,7 +350,7 @@
   },
   "SHOVEL": {
     "partOfSpeech": "noun",
-    "definition": "A tool with a broad blade for digging or moving snow.",
+    "definition": "Long-handled tool with a broad, curved blade for scooping up snow, sand or dirt.",
     "pronunciation": {
       "syllables": [
         "shuh",
@@ -362,7 +362,7 @@
   },
   "SPOON": {
     "partOfSpeech": "noun",
-    "definition": "A utensil with a small, shallow bowl on a handle, used for soup.",
+    "definition": "Small bowl on a handle for eating soup, stirring tea or hanging from your nose.",
     "pronunciation": {
       "syllables": [
         "spoon"
@@ -373,7 +373,7 @@
   },
   "TEAPOT": {
     "partOfSpeech": "noun",
-    "definition": "A container with a spout and handle for brewing a hot drink.",
+    "definition": "Round pot with a spout and handle for brewing tea, short and stout in the children's song.",
     "pronunciation": {
       "syllables": [
         "tee",
@@ -385,7 +385,7 @@
   },
   "TELEVISION": {
     "partOfSpeech": "noun",
-    "definition": "Device with a screen for watching shows.",
+    "definition": "Screen for watching shows, movies, news and sports, and for arguing over the remote.",
     "pronunciation": {
       "syllables": [
         "te",
@@ -399,7 +399,7 @@
   },
   "TOASTER": {
     "partOfSpeech": "noun",
-    "definition": "An appliance that browns slices of bread.",
+    "definition": "Machine that browns bread between glowing wires, then pops it up.",
     "pronunciation": {
       "syllables": [
         "tohs",
@@ -411,7 +411,7 @@
   },
   "TOOTHBRUSH": {
     "partOfSpeech": "noun",
-    "definition": "Small brush for cleaning teeth.",
+    "definition": "Small, bristled brush for scrubbing your teeth, ideally for two minutes, twice a day.",
     "pronunciation": {
       "syllables": [
         "tooth",
@@ -423,7 +423,7 @@
   },
   "TOWEL": {
     "partOfSpeech": "noun",
-    "definition": "A piece of absorbent cloth for drying yourself.",
+    "definition": "Soft, thirsty cloth for drying off after a bath or a swim.",
     "pronunciation": {
       "syllables": [
         "tou",
@@ -435,7 +435,7 @@
   },
   "UMBRELLA": {
     "partOfSpeech": "noun",
-    "definition": "A folding canopy that keeps off the rain.",
+    "definition": "Folding canopy on a stick that keeps off the rain until the wind turns it inside out.",
     "pronunciation": {
       "syllables": [
         "uhm",
@@ -461,7 +461,7 @@
   },
   "WRENCH": {
     "partOfSpeech": "noun",
-    "definition": "A tool for gripping and turning nuts and bolts.",
+    "definition": "Tool with jaws that grip a nut or bolt so that you can turn it.",
     "pronunciation": {
       "syllables": [
         "rench"

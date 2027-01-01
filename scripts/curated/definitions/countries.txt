@@ -1,166 +1,166 @@
-AFGHANISTAN: Mountainous country in South and Central Asia. Capital: Kabul.
-ALBANIA: Country in southeastern Europe, on the Adriatic Sea. Capital: Tirana.
-ALGERIA: The largest country in Africa, mostly Sahara desert. Capital: Algiers.
-AMERICA: The United States, in North America, made up of 50 states. Capital: Washington, D.C.
-ANDORRA: Tiny country in the Pyrenees, between France and Spain. Capital: Andorra la Vella.
-ANGOLA: Country on the Atlantic coast of southern Africa. Capital: Luanda.
-ARGENTINA: Large country in the south of South America. Capital: Buenos Aires.
-ARMENIA: Mountainous country in the Caucasus, between Turkey and Azerbaijan. Capital: Yerevan.
-AUSTRALIA: Country that is also a whole continent, home of the kangaroo. Capital: Canberra.
-AUSTRIA: Country in the Alps of central Europe. Capital: Vienna.
-AZERBAIJAN: Country in the Caucasus, on the Caspian Sea. Capital: Baku.
-BAHAMAS: Country of hundreds of islands in the Atlantic, near Florida. Capital: Nassau.
-BAHRAIN: Small island country in the Persian Gulf. Capital: Manama.
-BANGLADESH: Country in South Asia, on the Bay of Bengal. Capital: Dhaka.
-BARBADOS: Island country in the eastern Caribbean. Capital: Bridgetown.
-BELARUS: Country in eastern Europe, west of Russia. Capital: Minsk.
-BELGIUM: Country in western Europe, known for chocolate and waffles. Capital: Brussels.
-BELIZE: Country on the Caribbean coast of Central America. Capital: Belmopan.
-BENIN: Country in West Africa, next to Nigeria. Capital: Porto-Novo.
-BHUTAN: Small kingdom in the Himalayas, between India and China. Capital: Thimphu.
-BOLIVIA: Landlocked country in the Andes of South America. Capital: Sucre, with the government in La Paz.
-BOTSWANA: Country in southern Africa, mostly Kalahari desert. Capital: Gaborone.
-BRAZIL: The largest country in South America, home to most of the Amazon. Capital: Brasília.
+AFGHANISTAN: Mountainous, landlocked country in Asia, crossed by the Hindu Kush and the old Silk Road. Capital: Kabul.
+ALBANIA: Small Balkan country on the Adriatic Sea, dotted with thousands of old concrete bunkers. Capital: Tirana.
+ALGERIA: The largest country in Africa, with Roman ruins on its coast and the Sahara covering the rest. Capital: Algiers.
+AMERICA: The United States, a country of 50 states stretching from Hawaii to Maine. Capital: Washington, D.C.
+ANDORRA: Tiny ski-loving country high in the Pyrenees, between France and Spain. Capital: Andorra la Vella.
+ANGOLA: Oil- and diamond-rich country on the Atlantic coast of southern Africa. Capital: Luanda.
+ARGENTINA: Large South American country, home of tango, gauchos and great steak. Capital: Buenos Aires.
+ARMENIA: Mountainous Caucasus country, the first to make Christianity its state religion. Capital: Yerevan.
+AUSTRALIA: Country that is also a whole continent, home of kangaroos and the Great Barrier Reef. Capital: Canberra.
+AUSTRIA: Alpine country in central Europe, birthplace of Mozart. Capital: Vienna.
+AZERBAIJAN: Caucasus country on the Caspian Sea, called the Land of Fire for its burning natural gas. Capital: Baku.
+BAHAMAS: Country of some 700 sunny Atlantic islands near Florida, known for clear water and swimming pigs. Capital: Nassau.
+BAHRAIN: Small island country in the Persian Gulf, once famous for its pearl divers. Capital: Manama.
+BANGLADESH: Low, river-laced South Asian country, home of Bengal tigers and a vast mangrove forest. Capital: Dhaka.
+BARBADOS: Easternmost Caribbean island, known for rum, cricket and as the birthplace of Rihanna. Capital: Bridgetown.
+BELARUS: Flat, forested country between Poland and Russia, home to wild European bison. Capital: Minsk.
+BELGIUM: Country in western Europe, known for chocolate, waffles and comic books such as Tintin. Capital: Brussels.
+BELIZE: English-speaking Central American country with Maya ruins and the diving spot called the Blue Hole. Capital: Belmopan.
+BENIN: Narrow West African country, the birthplace of the Vodun religion, or voodoo. Capital: Porto-Novo.
+BHUTAN: Himalayan kingdom that measures its success by happiness and has a dragon on its flag. Capital: Thimphu.
+BOLIVIA: High Andean country with the world's largest salt flat. Capital: Sucre, with the government in La Paz.
+BOTSWANA: Southern African country of Kalahari desert and the wildlife-filled Okavango Delta. Capital: Gaborone.
+BRAZIL: The largest country in South America, home of the Amazon, samba, Carnival and soccer stars. Capital: Brasília.
 BRITAIN: The United Kingdom, or the island of England, Scotland and Wales. Capital: London.
-BRUNEI: Small, oil-rich country on the island of Borneo. Capital: Bandar Seri Begawan.
-BULGARIA: Country in southeastern Europe, on the Black Sea. Capital: Sofia.
-BURUNDI: Small country in East Africa, on Lake Tanganyika. Capital: Gitega.
-CAMBODIA: Country in Southeast Asia, home of the temple Angkor Wat. Capital: Phnom Penh.
-CAMEROON: Country in Central Africa, on the Gulf of Guinea. Capital: Yaoundé.
-CANADA: The second-largest country in the world, in North America. Capital: Ottawa.
-CHAD: Landlocked country in Central Africa, partly in the Sahara. Capital: N'Djamena.
-CHILE: Long, narrow country along the Pacific coast of South America. Capital: Santiago.
-CHINA: Huge country in East Asia with over a billion people. Capital: Beijing.
-COLOMBIA: Country in the northwest of South America, known for coffee. Capital: Bogotá.
-COMOROS: Country of small islands off the east coast of Africa. Capital: Moroni.
-CROATIA: Country in Europe with a long, island-dotted Adriatic coast. Capital: Zagreb.
-CUBA: The largest island in the Caribbean. Capital: Havana.
-CYPRUS: Island country in the eastern Mediterranean. Capital: Nicosia.
-CZECHIA: Country in central Europe, also called the Czech Republic. Capital: Prague.
-DENMARK: Country in northern Europe, between the North and Baltic seas. Capital: Copenhagen.
-DJIBOUTI: Small country in East Africa, where the Red Sea meets the Gulf of Aden. Capital: Djibouti City.
-DOMINICA: Mountainous, green island country in the Caribbean. Capital: Roseau.
-ECUADOR: Country in South America, named after the equator. Capital: Quito.
-EGYPT: Country in northeast Africa, on the Nile, famous for its pyramids. Capital: Cairo.
-ENGLAND: The largest country of the United Kingdom. Capital: London.
-ERITREA: Country in East Africa, on the Red Sea. Capital: Asmara.
-ESTONIA: Country in northern Europe, on the Baltic Sea. Capital: Tallinn.
-ESWATINI: Small kingdom in southern Africa, once called Swaziland. Capital: Mbabane.
-ETHIOPIA: Highland country in East Africa, the birthplace of coffee. Capital: Addis Ababa.
-FIJI: Country of over 300 islands in the South Pacific. Capital: Suva.
-FINLAND: Country in northern Europe, full of lakes and forests. Capital: Helsinki.
-FRANCE: Country in western Europe, home of the Eiffel Tower. Capital: Paris.
-GABON: Forested country on the equator in Central Africa. Capital: Libreville.
-GAMBIA: The smallest country in mainland Africa, along a single river. Capital: Banjul.
-GEORGIA: Country in the Caucasus, on the Black Sea. Capital: Tbilisi.
-GERMANY: Country in central Europe, the most populous in the European Union. Capital: Berlin.
-GHANA: Country in West Africa, a major grower of cocoa. Capital: Accra.
-GREECE: Country in southeastern Europe, birthplace of the Olympic Games. Capital: Athens.
-GRENADA: Caribbean country known as the Island of Spice. Capital: St. George's.
-GUATEMALA: Country in Central America with volcanoes and Maya ruins. Capital: Guatemala City.
-GUINEA: Country on the Atlantic coast of West Africa. Capital: Conakry.
-GUYANA: English-speaking country in the north of South America. Capital: Georgetown.
-HAITI: Caribbean country that shares an island with the Dominican Republic. Capital: Port-au-Prince.
-HONDURAS: Country in Central America, on the Caribbean Sea. Capital: Tegucigalpa.
-HUNGARY: Landlocked country in central Europe, crossed by the Danube. Capital: Budapest.
-ICELAND: Island country in the North Atlantic, full of volcanoes and glaciers. Capital: Reykjavik.
-INDIA: Huge country in South Asia, home of the Taj Mahal. Capital: New Delhi.
-INDONESIA: Country of more than 17,000 islands in Southeast Asia, including Java and Bali.
-IRAN: Country in western Asia, once known as Persia. Capital: Tehran.
-IRAQ: Country in western Asia, on the Tigris and Euphrates rivers. Capital: Baghdad.
-IRELAND: Island country in northwestern Europe, known as the Emerald Isle. Capital: Dublin.
+BRUNEI: Small, oil-rich country on Borneo, ruled by a sultan with one of the world's largest palaces. Capital: Bandar Seri Begawan.
+BULGARIA: Balkan country on the Black Sea, famous for yogurt and for the roses used in perfume. Capital: Sofia.
+BURUNDI: Small, hilly country in East Africa on deep Lake Tanganyika, known for its royal drummers. Capital: Gitega.
+CAMBODIA: Southeast Asian country, home of Angkor Wat, the largest religious monument on Earth. Capital: Phnom Penh.
+CAMEROON: Central African country called Africa in miniature for its beaches, deserts and rainforest. Capital: Yaoundé.
+CANADA: The second-largest country in the world, known for maple syrup, ice hockey and countless lakes. Capital: Ottawa.
+CHAD: Landlocked Central African country, partly in the Sahara, named after its shrinking lake. Capital: N'Djamena.
+CHILE: Long ribbon of a country between the Andes and the Pacific, with the driest desert on Earth. Capital: Santiago.
+CHINA: Huge East Asian country of over a billion people, home of the Great Wall and giant pandas. Capital: Beijing.
+COLOMBIA: Country with both Pacific and Caribbean coasts, known for coffee, emeralds and cumbia music. Capital: Bogotá.
+COMOROS: Volcanic islands between Africa and Madagascar, scented with ylang-ylang, used in perfume. Capital: Moroni.
+CROATIA: European country with over a thousand Adriatic islands. It gave the world the necktie. Capital: Zagreb.
+CUBA: The largest Caribbean island, known for cigars, salsa music and colorful 1950s cars. Capital: Havana.
+CYPRUS: Mediterranean island said to be the birthplace of the goddess Aphrodite. Capital: Nicosia.
+CZECHIA: Country of castles and beer in central Europe, also called the Czech Republic. Capital: Prague.
+DENMARK: Flat, bike-loving Nordic country, home of LEGO and Hans Christian Andersen. Capital: Copenhagen.
+DJIBOUTI: Small, very hot East African country with one of the saltiest lakes on Earth. Capital: Djibouti City.
+DOMINICA: Green Caribbean island with a boiling lake and a purple parrot on its flag. Capital: Roseau.
+ECUADOR: Country named after the equator, which owns the Galápagos Islands and their giant tortoises. Capital: Quito.
+EGYPT: Ancient land of pharaohs, pyramids and the Sphinx, along the Nile in northeast Africa. Capital: Cairo.
+ENGLAND: The largest country of the United Kingdom, home of Shakespeare, Stonehenge and afternoon tea. Capital: London.
+ERITREA: East African country on the Red Sea whose capital is full of old Italian buildings. Capital: Asmara.
+ESTONIA: Baltic country of forests and islands where people vote and do most paperwork online. Capital: Tallinn.
+ESWATINI: Small kingdom in southern Africa, once called Swaziland, famous for its reed dance. Capital: Mbabane.
+ETHIOPIA: Highland country in East Africa, the birthplace of coffee, with churches carved from solid rock. Capital: Addis Ababa.
+FIJI: Country of over 300 Pacific islands, known for coral reefs and rugby. Capital: Suva.
+FINLAND: Nordic country of forests, saunas and nearly 200,000 lakes, where Santa is said to live. Capital: Helsinki.
+FRANCE: Country in western Europe, home of the Eiffel Tower, baguettes and hundreds of cheeses. Capital: Paris.
+GABON: Country on the equator, mostly rainforest, where elephants wander onto the beaches. Capital: Libreville.
+GAMBIA: The smallest country in mainland Africa, a thin strip along both banks of one river. Capital: Banjul.
+GEORGIA: Caucasus country where people have made wine for about 8,000 years. Capital: Tbilisi.
+GERMANY: Country of castles, cars and sausages, with the most people in the European Union. Capital: Berlin.
+GHANA: West African country, once called the Gold Coast, known for cocoa and bright kente cloth. Capital: Accra.
+GREECE: Country of islands and ancient temples, birthplace of democracy and the Olympic Games. Capital: Athens.
+GRENADA: Caribbean country called the Island of Spice, with a nutmeg on its flag. Capital: St. George's.
+GUATEMALA: Central American country of volcanoes, Maya pyramids and bright woven cloth. Capital: Guatemala City.
+GUINEA: West African country where the Niger River begins, rich in the ore used to make aluminum. Capital: Conakry.
+GUYANA: English-speaking South American country with Kaieteur Falls, one of the world's mightiest waterfalls. Capital: Georgetown.
+HAITI: Caribbean country that won its freedom in the only successful national slave revolt. Capital: Port-au-Prince.
+HONDURAS: Central American country with Caribbean reefs and the carved Maya ruins of Copán. Capital: Tegucigalpa.
+HUNGARY: Landlocked country on the Danube, known for paprika, hot baths and the Rubik's Cube. Capital: Budapest.
+ICELAND: North Atlantic island of volcanoes, glaciers, geysers and northern lights. Capital: Reykjavik.
+INDIA: Huge South Asian country, home of the Taj Mahal, Bollywood and the festival of Diwali. Capital: New Delhi.
+INDONESIA: Country of more than 17,000 islands in Southeast Asia, including Bali, and home of the Komodo dragon.
+IRAN: Country in western Asia, once called Persia, known for poetry, carpets and saffron. Capital: Tehran.
+IRAQ: Country on the Tigris and Euphrates, where the first cities and writing appeared. Capital: Baghdad.
+IRELAND: Green island country of harps, shamrocks and lively music, known as the Emerald Isle. Capital: Dublin.
 ISRAEL: Country in western Asia, on the eastern Mediterranean coast.
-ITALY: Boot-shaped country in southern Europe. Capital: Rome.
-JAMAICA: Caribbean island country, the birthplace of reggae. Capital: Kingston.
-JAPAN: Island country in East Asia, home of Mount Fuji. Capital: Tokyo.
-JORDAN: Country in western Asia, home of the ancient city of Petra. Capital: Amman.
-KAZAKHSTAN: Vast country in Central Asia, the largest with no ocean coast. Capital: Astana.
-KENYA: Country in East Africa, famous for its wildlife. Capital: Nairobi.
-KIRIBATI: Country of low coral islands in the central Pacific. Capital: Tarawa.
+ITALY: Boot-shaped country in southern Europe, home of pizza, the Colosseum and Leonardo da Vinci. Capital: Rome.
+JAMAICA: Caribbean island that gave the world reggae, jerk chicken and sprinter Usain Bolt. Capital: Kingston.
+JAPAN: Island country of cherry blossoms, sushi, bullet trains and Mount Fuji. Capital: Tokyo.
+JORDAN: Desert country in western Asia, home of Petra, a city carved into rose-red cliffs. Capital: Amman.
+KAZAKHSTAN: The world's largest landlocked country, a land of grassland horsemen and space rockets. Capital: Astana.
+KENYA: East African country famous for lion safaris, Maasai warriors and champion runners. Capital: Nairobi.
+KIRIBATI: Low coral islands spread across the central Pacific, among the first places to see each new day. Capital: Tarawa.
 KOREA: Peninsula in East Asia, divided into North Korea (capital Pyongyang) and South Korea (capital Seoul).
 KOSOVO: Land in southeastern Europe that declared independence from Serbia in 2008, which some countries don't recognize. Capital: Pristina.
-KUWAIT: Small, oil-rich country at the tip of the Persian Gulf. Capital: Kuwait City.
-KYRGYZSTAN: Mountainous country in Central Asia. Capital: Bishkek.
-LAOS: Landlocked country in Southeast Asia, on the Mekong River. Capital: Vientiane.
-LATVIA: Country in northern Europe, on the Baltic Sea. Capital: Riga.
-LEBANON: Small country on the eastern Mediterranean, known for its cedars. Capital: Beirut.
-LESOTHO: Mountain kingdom completely surrounded by South Africa. Capital: Maseru.
+KUWAIT: Small, oil-rich desert country at the tip of the Persian Gulf, known for its blue-domed towers. Capital: Kuwait City.
+KYRGYZSTAN: Mountainous Central Asian country where herders live in round felt tents called yurts. Capital: Bishkek.
+LAOS: Landlocked country of temples and jungle on the Mekong River in Southeast Asia. Capital: Vientiane.
+LATVIA: Baltic country of pine forests and amber beaches that loves huge song festivals. Capital: Riga.
+LEBANON: Small Mediterranean country with a cedar tree on its flag and food loved worldwide. Capital: Beirut.
+LESOTHO: Mountain kingdom completely surrounded by South Africa, where people wear warm blankets as cloaks. Capital: Maseru.
 LIBERIA: Country in West Africa, founded by freed American slaves. Capital: Monrovia.
-LIBYA: Mostly desert country in North Africa, on the Mediterranean. Capital: Tripoli.
-LIECHTENSTEIN: Tiny country in the Alps, between Austria and Switzerland. Capital: Vaduz.
-LITHUANIA: Country in northern Europe, the southernmost of the Baltic states. Capital: Vilnius.
-LUXEMBOURG: Small country between Belgium, France and Germany. Capital: Luxembourg City.
-MADAGASCAR: Huge island country off southeast Africa, home of the lemurs. Capital: Antananarivo.
-MALAWI: Country in southeastern Africa, along a great lake. Capital: Lilongwe.
-MALAYSIA: Country in Southeast Asia, partly on the island of Borneo. Capital: Kuala Lumpur.
-MALDIVES: Country of low coral islands in the Indian Ocean. Capital: Malé.
-MALI: Country in West Africa, home of the old city of Timbuktu. Capital: Bamako.
-MALTA: Small island country in the Mediterranean, south of Sicily. Capital: Valletta.
-MAURITANIA: Mostly desert country in northwest Africa. Capital: Nouakchott.
-MAURITIUS: Island country in the Indian Ocean, once home of the dodo. Capital: Port Louis.
-MEXICO: Country in North America, south of the United States. Capital: Mexico City.
-MICRONESIA: Country of hundreds of small islands in the western Pacific. Capital: Palikir.
-MOLDOVA: Small country between Romania and Ukraine. Capital: Chișinău.
-MONACO: Tiny, wealthy country on the French Riviera, less than a mile square.
-MONGOLIA: Vast grassland country between Russia and China. Capital: Ulaanbaatar.
-MONTENEGRO: Small mountainous country on the Adriatic Sea. Capital: Podgorica.
-MOROCCO: Country in the northwest corner of Africa, across from Spain. Capital: Rabat.
-MOZAMBIQUE: Country on the southeast coast of Africa. Capital: Maputo.
-MYANMAR: Country in Southeast Asia, also known as Burma. Capital: Naypyidaw.
-NAMIBIA: Country in southwest Africa with a vast coastal desert. Capital: Windhoek.
-NAURU: Tiny Pacific island, one of the smallest countries in the world.
-NEPAL: Country in the Himalayas, home of Mount Everest. Capital: Kathmandu.
-NETHERLANDS: Low-lying country in western Europe, known for tulips and windmills. Capital: Amsterdam.
-NICARAGUA: The largest country in Central America. Capital: Managua.
-NIGER: Landlocked country in West Africa, mostly in the Sahara. Capital: Niamey.
-NIGERIA: The country with the most people in Africa. Capital: Abuja.
-NORWAY: Country in northern Europe, famous for its fjords. Capital: Oslo.
-OMAN: Country on the southeast coast of the Arabian Peninsula. Capital: Muscat.
-PAKISTAN: Country in South Asia, along the Indus River. Capital: Islamabad.
-PALAU: Country of small islands in the western Pacific. Capital: Ngerulmud.
-PANAMA: Country joining North and South America, crossed by a famous canal. Capital: Panama City.
-PARAGUAY: Landlocked country in the middle of South America. Capital: Asunción.
-PERU: Country in South America, home of Machu Picchu. Capital: Lima.
-PHILIPPINES: Country of more than 7,000 islands in Southeast Asia. Capital: Manila.
-POLAND: Country in central Europe, on the Baltic Sea. Capital: Warsaw.
-PORTUGAL: Country on the southwest edge of Europe. Capital: Lisbon.
-QATAR: Small, gas-rich country on the Persian Gulf. Capital: Doha.
-ROMANIA: Country in southeastern Europe, home of Transylvania. Capital: Bucharest.
-RUSSIA: The largest country in the world, across Europe and Asia. Capital: Moscow.
-RWANDA: Small, hilly country in East Africa, home of mountain gorillas. Capital: Kigali.
-SAMOA: Island country in the South Pacific. Capital: Apia.
-SCOTLAND: Country in the north of the United Kingdom, known for its lochs and highlands. Capital: Edinburgh.
-SENEGAL: The westernmost country in mainland Africa. Capital: Dakar.
-SERBIA: Landlocked country in southeastern Europe. Capital: Belgrade.
-SEYCHELLES: Country of 115 islands in the Indian Ocean. Capital: Victoria.
-SINGAPORE: City that is also a country, on an island in Southeast Asia.
-SLOVAKIA: Mountainous country in central Europe. Capital: Bratislava.
-SLOVENIA: Small country between the Alps and the Adriatic Sea. Capital: Ljubljana.
-SOMALIA: Country on the Horn of Africa. Capital: Mogadishu.
-SPAIN: Country in southwestern Europe, home of flamenco. Capital: Madrid.
-SUDAN: Large country in northeast Africa, where the two Niles meet. Capital: Khartoum.
-SURINAME: The smallest country in South America, where people speak Dutch. Capital: Paramaribo.
-SWEDEN: The largest of the Scandinavian countries. Capital: Stockholm.
-SWITZERLAND: Country in the Alps, known for chocolate and watches. Capital: Bern.
-SYRIA: Country in western Asia with some of the world's oldest cities. Capital: Damascus.
-TAIWAN: Island in East Asia, off the coast of China. Its government is in Taipei.
-TAJIKISTAN: Very mountainous country in Central Asia. Capital: Dushanbe.
-TANZANIA: Country in East Africa, home of Mount Kilimanjaro. Capital: Dodoma.
-THAILAND: Country in Southeast Asia, once called Siam. Capital: Bangkok.
-TOGO: Long, narrow country in West Africa. Capital: Lomé.
-TONGA: Island kingdom in the South Pacific. Capital: Nuku'alofa.
-TUNISIA: Country in North Africa, home of ancient Carthage. Capital: Tunis.
-TURKEY: Country in both Europe and Asia, also written Türkiye. Capital: Ankara.
-TURKMENISTAN: Mostly desert country in Central Asia. Capital: Ashgabat.
-TUVALU: Country of nine tiny islands in the Pacific. Capital: Funafuti.
-UGANDA: Country in East Africa, on Lake Victoria. Capital: Kampala.
-UKRAINE: Large country in eastern Europe, on the Black Sea. Capital: Kyiv.
-URUGUAY: Small country between Brazil and Argentina. Capital: Montevideo.
-UZBEKISTAN: Country in Central Asia, on the old Silk Road. Capital: Tashkent.
-VANUATU: Country of volcanic islands in the South Pacific. Capital: Port Vila.
-VENEZUELA: Country in South America, home of the world's highest waterfall. Capital: Caracas.
-VIETNAM: Long, narrow country in Southeast Asia. Capital: Hanoi.
-WALES: Country in the west of Great Britain, with a red dragon on its flag. Capital: Cardiff.
-YEMEN: Country in the south of the Arabian Peninsula. Capital: Sanaa.
-ZAMBIA: Country in southern Africa, by Victoria Falls. Capital: Lusaka.
-ZIMBABWE: Country in southern Africa, named after an ancient stone city. Capital: Harare.
+LIBYA: Mostly Sahara desert country in North Africa with grand Roman ruins by the sea. Capital: Tripoli.
+LIECHTENSTEIN: Tiny Alpine country ruled by a prince, small enough to cross on foot in a day. Capital: Vaduz.
+LITHUANIA: Southernmost Baltic state, known for amber, basketball and a hill covered in crosses. Capital: Vilnius.
+LUXEMBOURG: Small, wealthy land of castles where buses and trains are free, ruled by a grand duke. Capital: Luxembourg City.
+MADAGASCAR: Huge island off southeast Africa where lemurs and fat-trunked baobab trees live. Capital: Antananarivo.
+MALAWI: Friendly southeast African country beside a great lake full of colorful fish. Capital: Lilongwe.
+MALAYSIA: Southeast Asian country of rainforest, orangutans and the twin Petronas Towers. Capital: Kuala Lumpur.
+MALDIVES: The lowest country on Earth, a chain of coral islands in the Indian Ocean with luxury beaches. Capital: Malé.
+MALI: West African country, home of Timbuktu and the world's largest mud-brick mosque. Capital: Bamako.
+MALTA: Small Mediterranean island country with temples older than the pyramids. Capital: Valletta.
+MAURITANIA: Desert country in northwest Africa, crossed by one of the longest trains in the world. Capital: Nouakchott.
+MAURITIUS: Island country in the Indian Ocean, famous for beaches and as the only home of the dodo. Capital: Port Louis.
+MEXICO: Country of Aztec and Maya pyramids, mariachi, tacos and the Day of the Dead. Capital: Mexico City.
+MICRONESIA: Hundreds of small western Pacific islands, home of Yap's giant stone money. Capital: Palikir.
+MOLDOVA: Small country between Romania and Ukraine with some of the world's largest wine cellars. Capital: Chișinău.
+MONACO: Tiny, glamorous country on the French Riviera, known for its casino, yachts and Grand Prix.
+MONGOLIA: Vast land of grass and desert, home of horse riders and once ruled by Genghis Khan. Capital: Ulaanbaatar.
+MONTENEGRO: Small Adriatic country of steep bays and peaks whose name means black mountain. Capital: Podgorica.
+MOROCCO: North African country of busy markets, mint tea and desert dunes, across from Spain. Capital: Rabat.
+MOZAMBIQUE: Southeast African country with a long tropical coast and a rifle on its flag. Capital: Maputo.
+MYANMAR: Southeast Asian country of golden pagodas, also known as Burma. Capital: Naypyidaw.
+NAMIBIA: Southwest African country where giant red dunes meet the foggy Skeleton Coast. Capital: Windhoek.
+NAURU: Tiny Pacific island, the smallest island country in the world, with no official capital.
+NEPAL: Himalayan home of Mount Everest and the only country whose flag isn't a rectangle. Capital: Kathmandu.
+NETHERLANDS: Low, flat country of tulips, windmills, canals and more bikes than people. Capital: Amsterdam.
+NICARAGUA: The largest country in Central America, known as the land of lakes and volcanoes. Capital: Managua.
+NIGER: Hot, landlocked West African country, mostly Sahara, where camel caravans still cross. Capital: Niamey.
+NIGERIA: The country with the most people in Africa, home of Afrobeats and Nollywood films. Capital: Abuja.
+NORWAY: Nordic country of deep fjords, Viking ships and summer nights when the sun never sets. Capital: Oslo.
+OMAN: Arabian country of forts, deserts and mountains, long famous for frankincense. Capital: Muscat.
+PAKISTAN: South Asian country that shares K2, the world's second-highest mountain. Capital: Islamabad.
+PALAU: Green, mushroom-shaped Pacific islands with a lake full of harmless jellyfish. Capital: Ngerulmud.
+PANAMA: Narrow land joining two continents, cut by a canal that links two oceans. Capital: Panama City.
+PARAGUAY: Landlocked South American country where most people speak the native language Guarani. Capital: Asunción.
+PERU: Andean country of llamas, potatoes and the lost Inca city of Machu Picchu. Capital: Lima.
+PHILIPPINES: Country of more than 7,000 Southeast Asian islands with volcanoes, beaches and jeepneys. Capital: Manila.
+POLAND: Country in central Europe, birthplace of Chopin and Marie Curie and home of pierogi. Capital: Warsaw.
+PORTUGAL: Country of great explorers, blue tiles and sad fado songs on Europe's Atlantic edge. Capital: Lisbon.
+QATAR: Small, gas-rich Gulf country that hosted the 2022 soccer World Cup. Capital: Doha.
+ROMANIA: Country of Carpathian forests and Transylvania, the setting of Dracula. Capital: Bucharest.
+RUSSIA: The largest country in the world, spanning eleven time zones across Europe and Asia. Capital: Moscow.
+RWANDA: East African land of a thousand hills, home of rare mountain gorillas. Capital: Kigali.
+SAMOA: South Pacific island country known for traditional tattoos and strong rugby players. Capital: Apia.
+SCOTLAND: Land of lochs, kilts, bagpipes and the Loch Ness Monster, in the north of Great Britain. Capital: Edinburgh.
+SENEGAL: The westernmost country in mainland Africa, known for wrestling, drumming and a bright pink lake. Capital: Dakar.
+SERBIA: Landlocked Balkan country, birthplace of inventor Nikola Tesla. Capital: Belgrade.
+SEYCHELLES: Indian Ocean islands with giant tortoises and the coco de mer, the world's largest seed. Capital: Victoria.
+SINGAPORE: City that is also a country, a spotless island of skyscrapers and giant garden trees in Southeast Asia.
+SLOVAKIA: Mountainous country in central Europe with a remarkable number of castles. Capital: Bratislava.
+SLOVENIA: Small, green country of Alps and caves, with a fairy-tale church on Lake Bled. Capital: Ljubljana.
+SOMALIA: Country on the Horn of Africa with a very long coastline and a great love of camels. Capital: Mogadishu.
+SPAIN: Country of flamenco, tapas, siestas and the unfinished church of the Sagrada Família. Capital: Madrid.
+SUDAN: Large northeast African country where the two Niles meet, with more pyramids than Egypt. Capital: Khartoum.
+SURINAME: The smallest country in South America, almost all rainforest, where people speak Dutch. Capital: Paramaribo.
+SWEDEN: The largest Scandinavian country, home of IKEA, ABBA and the Nobel Prizes. Capital: Stockholm.
+SWITZERLAND: Alpine country known for chocolate, cheese, fine watches and staying out of wars. Capital: Bern.
+SYRIA: Country in western Asia whose capital is one of the oldest lived-in cities in the world. Capital: Damascus.
+TAIWAN: Mountainous island off the coast of China that invented bubble tea. Its government is in Taipei.
+TAJIKISTAN: Central Asian country almost entirely covered by the towering Pamir Mountains. Capital: Dushanbe.
+TANZANIA: East African home of Mount Kilimanjaro, the Serengeti and the spice island of Zanzibar. Capital: Dodoma.
+THAILAND: Southeast Asian kingdom of golden temples, elephants and spicy food, once called Siam. Capital: Bangkok.
+TOGO: Long, thin West African country only about 35 miles wide at the coast. Capital: Lomé.
+TONGA: South Pacific island kingdom where humpback whales come to have their calves. Capital: Nuku'alofa.
+TUNISIA: North African home of ancient Carthage, and the desert setting of Star Wars films. Capital: Tunis.
+TURKEY: Country on two continents, home of the Hagia Sophia, also written Türkiye. Capital: Ankara.
+TURKMENISTAN: Desert country in Central Asia with a gas crater that has burned for decades. Capital: Ashgabat.
+TUVALU: Nine tiny Pacific islands at risk from rising seas, famous for its .tv web address. Capital: Funafuti.
+UGANDA: East African country of mountain gorillas, where the White Nile leaves Lake Victoria. Capital: Kampala.
+UKRAINE: Large eastern European country, called a breadbasket for its golden wheat fields. Capital: Kyiv.
+URUGUAY: Small South American country of cattle ranches that won the first soccer World Cup. Capital: Montevideo.
+UZBEKISTAN: Central Asian country of dazzling blue-tiled Silk Road cities such as Samarkand. Capital: Tashkent.
+VANUATU: South Pacific volcanic islands where a land-diving ritual inspired bungee jumping. Capital: Port Vila.
+VENEZUELA: South American country with Angel Falls, the highest waterfall in the world. Capital: Caracas.
+VIETNAM: Long, S-shaped Southeast Asian country of rice fields, pho and misty Ha Long Bay. Capital: Hanoi.
+WALES: Land of castles, sheep and choirs with a red dragon on its flag, in the west of Great Britain. Capital: Cardiff.
+YEMEN: Ancient Arabian country with tall mud-brick towers and a famous old coffee port, Mocha. Capital: Sanaa.
+ZAMBIA: Southern African country sharing Victoria Falls, whose local name means the smoke that thunders. Capital: Lusaka.
+ZIMBABWE: Southern African country named after Great Zimbabwe, a ruined city of stone. Capital: Harare.
