@@ -10,6 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Endigo project rules
 - Game logic lives in lib/ and every change there needs a test in tests/.
+- Give each class one job. Comment every class, method and function in a .ts file with Behavior, Exceptions, Returns and Parameters, as in lib/scoring.ts (tests/comments.test.ts checks this).
 - Word scores are fixed per word (lib/scoring.ts); never score from live player data.
 - Never commit secrets (.env files, tokens, keys).
 - Don't hand-edit generated data (e.g. data/puzzles.json once it exists).

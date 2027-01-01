@@ -28,9 +28,26 @@ type Scene = {
   letter: HTMLElement;
 };
 
+/**
+ * Behavior: Picks a random number in a range.
+ * Exceptions: None.
+ * Returns: A number from lo up to hi.
+ * Parameters:
+ *   lo - the smallest it can be
+ *   hi - the largest it can be
+ */
 const between = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
-/** Adds a shape, moves it, and takes it away again. */
+/**
+ * Behavior: Adds a shape, moves it, and takes it away again when it's done.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   parent - the element it's drawn in
+ *   style - how it looks and where it starts
+ *   frames - the steps of its movement
+ *   options - how long it takes, and when
+ */
 function fly(parent: HTMLElement, style: Partial<CSSStyleDeclaration>, frames: Keyframe[], options: KeyframeAnimationOptions) {
   const el = document.createElement("span");
   Object.assign(el.style, { position: "absolute", ...style });
@@ -38,13 +55,29 @@ function fly(parent: HTMLElement, style: Partial<CSSStyleDeclaration>, frames: K
   el.animate(frames, { fill: "both", ...options }).onfinish = () => el.remove();
 }
 
-/** Where an element is inside another (px). */
+/**
+ * Behavior: Measures where an element is inside another.
+ * Exceptions: None.
+ * Returns: Its left and top edge (x, y) and its size (w, h), in px.
+ * Parameters:
+ *   parent - the outer element
+ *   el - the element to measure
+ */
 export function boxIn(parent: HTMLElement, el: HTMLElement) {
   const p = parent.getBoundingClientRect();
   const r = el.getBoundingClientRect();
   return { x: r.left - p.left, y: r.top - p.top, w: r.width, h: r.height };
 }
 
+/**
+ * Behavior: Plays everything that flies out when a word adds to the combo. More effects join as the
+ *   combo grows, and each gets bigger until COMBO_FULL. They clean up after themselves.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   combo - how many words in a row
+ *   scene - the parts of the screen the effects use
+ */
 export function playComboEffects(combo: number, { layer, sky, stage, counter, letter }: Scene): void {
   const n = Math.min(combo, COMBO_FULL);
   const delay = COMBO_LANDS * 1000;

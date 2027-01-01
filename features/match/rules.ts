@@ -132,6 +132,14 @@ export type LobbyMessage =
   | { type: "queue" }
   | { type: "unqueue" };
 
+/**
+ * Behavior: Mixes a list into a random order.
+ * Exceptions: None.
+ * Returns: A new list. The original isn't changed.
+ * Parameters:
+ *   items - the list
+ *   rand - gives random numbers from 0 up to 1
+ */
 const shuffle = <T,>(items: T[], rand: () => number): T[] => {
   const a = [...items];
   for (let i = a.length - 1; i > 0; i--) {
@@ -142,8 +150,13 @@ const shuffle = <T,>(items: T[], rand: () => number): T[] => {
 };
 
 /**
- * A good starting word: well known, 4–10 letters, and ending in a letter that plenty of the
- * category's words start with, so all four players have something to say.
+ * Behavior: Picks a good starting word: well known, 4 to 10 letters, and ending in a letter that
+ *   plenty of the category's words start with, so all four players have something to say.
+ * Exceptions: None.
+ * Returns: The word, in capitals.
+ * Parameters:
+ *   category - the category
+ *   rand - gives random numbers from 0 up to 1
  */
 export function startWordFor(category: Category, rand: () => number): string {
   const main = Object.keys(category.words);
@@ -163,7 +176,15 @@ export function startWordFor(category: Category, rand: () => number): string {
   return main[0];
 }
 
-/** A starting word for this category that hasn't been used (DRESSER is both a job and furniture). */
+/**
+ * Behavior: Picks a starting word that hasn't been used. (DRESSER is both a job and furniture.)
+ * Exceptions: None.
+ * Returns: The word, in capitals.
+ * Parameters:
+ *   categoryId - the category's id
+ *   used - starting words that are taken
+ *   rand - gives random numbers from 0 up to 1
+ */
 function unusedStart(categoryId: string, used: Set<string>, rand: () => number): string {
   const category = MATCH_CATEGORIES[categoryId];
   for (let tries = 0; tries < 50; tries++) {
@@ -173,7 +194,13 @@ function unusedStart(categoryId: string, used: Set<string>, rand: () => number):
   return Object.keys(category.words).find((w) => !used.has(w))!;
 }
 
-/** The 5 rounds: 5 different categories and 5 different starting words. */
+/**
+ * Behavior: Plans phase 1: a different category and starting word for each round.
+ * Exceptions: None.
+ * Returns: ROUNDS rounds, in order.
+ * Parameters:
+ *   rand - gives random numbers from 0 up to 1
+ */
 export function planRounds(rand: () => number = Math.random): Round[] {
   const ids = shuffle(Object.keys(MATCH_CATEGORIES), rand).slice(0, ROUNDS);
   const used = new Set<string>();
@@ -185,8 +212,13 @@ export function planRounds(rand: () => number = Math.random): Round[] {
 }
 
 /**
- * Phase 2's category and starting word: a category phase 1 didn't use (or any, if it used
- * them all), and never a starting word that phase 1 used.
+ * Behavior: Plans phase 2: a category phase 1 didn't use (or any, if it used them all), and never a
+ *   starting word that phase 1 used.
+ * Exceptions: None.
+ * Returns: The category and starting word.
+ * Parameters:
+ *   rounds - phase 1's rounds
+ *   rand - gives random numbers from 0 up to 1
  */
 export function planChain(rounds: Round[], rand: () => number = Math.random): Round {
   const all = Object.keys(MATCH_CATEGORIES);
@@ -196,7 +228,15 @@ export function planChain(rounds: Round[], rand: () => number = Math.random): Ro
   return { categoryId, startWord: unusedStart(categoryId, new Set(rounds.map((r) => r.startWord)), rand) };
 }
 
-/** Who goes in which order in a round (0-based): left to right, starting one seat further right each round. */
+/**
+ * Behavior: Works out who goes in which order: left to right, starting one seat further right each
+ *   round.
+ * Exceptions: None.
+ * Returns: The player ids, first to go first.
+ * Parameters:
+ *   seats - the player ids, in seating order
+ *   round - which round, from 0
+ */
 export function turnOrder(seats: string[], round: number): string[] {
   return seats.map((_, i) => seats[(round + i) % seats.length]);
 }
@@ -204,8 +244,16 @@ export function turnOrder(seats: string[], round: number): string[] {
 export type EntryCheck = { ok: true; word: string; points: number; tier: Tier } | { ok: false; message: string };
 
 /**
- * Is this a good answer, given the words already used? In phase 1 it must follow the round's
- * starting word; in phase 2 (pass `previous`) it follows the player's own last word.
+ * Behavior: Checks whether a word is a good answer. In phase 1 it has to follow the round's
+ *   starting word. In phase 2 it follows the player's own last word.
+ * Exceptions: None.
+ * Returns: The word with its points and tier, or a message saying why it doesn't count.
+ * Parameters:
+ *   round - its category and starting word
+ *   input - what the player typed
+ *   used - words that can't be used again
+ *   previous - the word or letter it has to follow
+ *   inChain - whether this is phase 2, which only changes the message for a repeat
  */
 export function checkEntry(
   round: Round,
@@ -236,17 +284,38 @@ export function checkEntry(
   return { ok: true, word: result.word, points: score.total, tier: score.tier };
 }
 
-/** The bots that fill the seats left empty: Bot1, Bot2, … */
+/**
+ * Behavior: Makes the bots that fill the empty seats: Bot1, Bot2…
+ * Exceptions: None.
+ * Returns: The bots.
+ * Parameters:
+ *   count - how many
+ *   gameId - the game's id, so bots in different games don't share an id
+ */
 export function makeBots(count: number, gameId: string): Player[] {
   return Array.from({ length: count }, (_, i) => ({ id: `bot-${gameId}-${i + 1}`, name: `Bot${i + 1}`, bot: true }));
 }
 
-/** Only bots may be called Bot1, Bot2, … */
+/**
+ * Behavior: Says whether a name looks like a bot's. Only bots may be called Bot1, Bot2…
+ * Exceptions: None.
+ * Returns: True if it does.
+ * Parameters:
+ *   name - the name
+ */
 export const isBotLikeName = (name: string) => /^bot\s*\d*$/i.test(name.trim());
 
 /**
- * A bot's answer: a real word from the category that fits, usually a well-known one, sometimes
- * a rarer one. Null if it can't think of anything (or, now and then, it just runs out of time).
+ * Behavior: Picks a bot's answer: a real word that fits, usually a well-known one, sometimes a
+ *   rarer one.
+ * Exceptions: None.
+ * Returns: The word, or null if it can't think of anything (or, now and then, lets its time run
+ *   out).
+ * Parameters:
+ *   round - the category and starting word
+ *   used - words that can't be used again
+ *   previous - the word or letter it has to follow
+ *   rand - gives random numbers from 0 up to 1
  */
 export function botWord(round: Round, used: string[], previous: string = round.startWord, rand: () => number = Math.random): string | null {
   if (rand() < 0.08) return null;
@@ -263,8 +332,15 @@ export function botWord(round: Round, used: string[], previous: string = round.s
 }
 
 /**
- * The letter a skip switches to: a different one, with plenty of unused words in the category
- * (so the skip actually helps). Null if there's no better letter.
+ * Behavior: Picks the letter a skip switches to: a different one, with plenty of unused words, so
+ *   the skip actually helps.
+ * Exceptions: None.
+ * Returns: A capital letter, or null if there's no better one.
+ * Parameters:
+ *   round - the category and starting word
+ *   used - words that can't be used again
+ *   current - the letter they have now
+ *   rand - gives random numbers from 0 up to 1
  */
 export function skipLetter(round: Round, used: string[], current: string, rand: () => number = Math.random): string | null {
   const category = MATCH_CATEGORIES[round.categoryId];
@@ -278,23 +354,48 @@ export function skipLetter(round: Round, used: string[], current: string, rand: 
   return good.length > 0 ? good[Math.floor(rand() * good.length)] : null;
 }
 
-/** Can the chain go on: is there an unused word that starts with this letter? */
+/**
+ * Behavior: Says whether a chain can go on: is there an unused word that starts with this letter?
+ * Exceptions: None.
+ * Returns: True if there is.
+ * Parameters:
+ *   round - the category and starting word
+ *   used - words that can't be used again
+ *   letter - the capital letter it has to start with
+ */
 export function hasNextWord(round: Round, used: string[], letter: string): boolean {
   return Object.keys(playableWords(MATCH_CATEGORIES[round.categoryId])).some(
     (w) => w[0] === letter && checkEntry(round, w, used, letter, true).ok
   );
 }
 
-/** How long a bot "thinks" before answering, in ms. */
+/**
+ * Behavior: Picks how long a bot "thinks" before answering.
+ * Exceptions: None.
+ * Returns: Milliseconds, from 2,500 to 9,000.
+ * Parameters:
+ *   rand - gives random numbers from 0 up to 1
+ */
 export const botThinkMs = (rand: () => number = Math.random) => 2_500 + rand() * 6_500;
 
+/**
+ * Behavior: Gives a category's names for showing on screen.
+ * Exceptions: Throws a TypeError if there is no such category.
+ * Returns: Its name ("Animals") and the word for one of it ("animal").
+ * Parameters:
+ *   categoryId - the category's id
+ */
 export function categoryLabel(categoryId: string): { name: string; singular: string } {
   const c = MATCH_CATEGORIES[categoryId];
   return { name: c.name, singular: c.singular };
 }
 
 /**
- * Final places by total score. Ties share a place (1, 2, 2, 4), and the podium shows places 1–3.
+ * Behavior: Works out the final places by total score. Ties share a place (1, 2, 2, 4).
+ * Exceptions: None.
+ * Returns: The players, best first, each with their place.
+ * Parameters:
+ *   players - everyone in the game, with their score
  */
 export function standings(players: { id: string; name: string; score: number }[]) {
   const sorted = [...players].sort((a, b) => b.score - a.score);

@@ -8,6 +8,13 @@ import { isChain } from "./savedRun";
 const KEY = "endigo-daily-done";
 export type DailyDone = { puzzle: number; chain: Entry[]; usedEveryWord: boolean };
 
+/**
+ * Behavior: Gets how a day's puzzle went, if it was already finished in this browser.
+ * Exceptions: None.
+ * Returns: The finished round, or null if there isn't one or it's damaged.
+ * Parameters:
+ *   puzzle - the day's puzzle number
+ */
 export function loadDailyDone(puzzle: number): DailyDone | null {
   try {
     const done = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as DailyDone | null;
@@ -17,7 +24,14 @@ export function loadDailyDone(puzzle: number): DailyDone | null {
   }
 }
 
-/** The first finish counts, even if it was also open in another tab. */
+/**
+ * Behavior: Remembers how today's puzzle went. The first finish counts, even if it was also open in
+ *   another tab.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   done - the finished round
+ */
 export function saveDailyDone(done: DailyDone): void {
   if (loadDailyDone(done.puzzle)) return;
   try {
@@ -27,7 +41,12 @@ export function saveDailyDone(done: DailyDone): void {
   }
 }
 
-/** For testing: play the day again. */
+/**
+ * Behavior: Forgets today's result, to play the day again. For testing.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters: None.
+ */
 export function clearDailyDone(): void {
   try {
     window.localStorage.removeItem(KEY);

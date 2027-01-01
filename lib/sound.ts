@@ -7,7 +7,13 @@ import { getSettings } from "@/lib/settings";
 
 let ctx: AudioContext | null = null;
 
-/** The page's one audio connection, shared with the music (lib/music.ts). */
+/**
+ * Behavior: Gives the page's one audio connection, shared with the music (lib/music.ts). Wakes it
+ *   up if the phone had put it to sleep.
+ * Exceptions: None.
+ * Returns: The connection, or null on the server or if the browser can't make sound.
+ * Parameters: None.
+ */
 export function audio(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
@@ -21,9 +27,12 @@ export function audio(): AudioContext | null {
 }
 
 /**
- * Phones only let a page make sound once it has started during a tap, and the game's sounds play
- * a moment after one, so iPhones kept them all silent. This starts the sound during the first
- * tap or key press, and again whenever the phone has stopped it. Returns a function to stop.
+ * Behavior: Starts the sound during a tap or key press, and again whenever the phone has stopped
+ *   it. Phones only let a page make sound once it has started during a tap, and the game's sounds
+ *   play a moment after one, so iPhones kept them all silent.
+ * Exceptions: None.
+ * Returns: A function that stops listening.
+ * Parameters: None.
  */
 export function wakeSoundOnTap(): () => void {
   const wake = () => {
@@ -41,10 +50,27 @@ export function wakeSoundOnTap(): () => void {
   return () => events.forEach((e) => document.removeEventListener(e, wake, { capture: true }));
 }
 
-/** No sounds for a player who's on another tab, even if a round's clock is still running here. */
+/**
+ * Behavior: Says whether the player is on another tab. They don't get sounds, even if a round's
+ *   clock is still running here.
+ * Exceptions: None.
+ * Returns: True if this tab is hidden.
+ * Parameters: None.
+ */
 const away = () => typeof document !== "undefined" && document.hidden;
 
-/** One soft note: a quick rise, then a gentle fade. */
+/**
+ * Behavior: Plays one soft note: a quick rise, then a gentle fade. Does nothing if the player is on
+ *   another tab.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   freq - its pitch, in hertz
+ *   at - seconds from now
+ *   length - seconds
+ *   type - the shape of the sound wave
+ *   volume - from 0 to 1
+ */
 function note(freq: number, at: number, length: number, type: OscillatorType = "sine", volume = 0.12) {
   if (away()) return;
   const a = audio();
@@ -71,18 +97,35 @@ const CHIMES: Record<Tier, number[]> = {
   legendary: [523, 659, 784, 1047, 1319],
 };
 
-/** `soft` keeps it in the background, for when the combo drums play too. */
+/**
+ * Behavior: Plays a little chime for an accepted word, longer and brighter for rarer ones.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   tier - how rare the word is
+ *   soft - keeps it in the background, for when the combo drums play too
+ */
 export function playWordSound(tier: Tier, soft = false): void {
   CHIMES[tier].forEach((f, i) => note(f, i * 0.075, 0.35, "sine", soft ? 0.04 : 0.1));
 }
 
-/** A low, soft "nope" when a word isn't accepted. */
+/**
+ * Behavior: Plays a low, soft "nope" when a word isn't accepted.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters: None.
+ */
 export function playErrorSound(): void {
   note(220, 0, 0.12, "triangle", 0.09);
   note(175, 0.1, 0.18, "triangle", 0.09);
 }
 
-/** The clock ticking in the last 5 seconds. */
+/**
+ * Behavior: Plays one tick of the clock, for the last 5 seconds.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters: None.
+ */
 export function playTick(): void {
   note(1100, 0, 0.05, "triangle", 0.05);
 }
@@ -97,6 +140,13 @@ let drums: GainNode | null = null;
 /** One second of noise, for the snap of a hit. */
 let noise: AudioBuffer | null = null;
 
+/**
+ * Behavior: Sets up the combo's drums the first time they're needed.
+ * Exceptions: None.
+ * Returns: Where the drums play to, and a second of noise for the snap of a hit.
+ * Parameters:
+ *   a - the page's audio connection
+ */
 function drumKit(a: AudioContext): { out: GainNode; noise: AudioBuffer } {
   if (!drums) {
     drums = a.createGain();
@@ -112,9 +162,15 @@ function drumKit(a: AudioContext): { out: GainNode; noise: AudioBuffer } {
 }
 
 /**
- * The nth word in a row without a skip: a drum hit with a chord that climbs and gains layers as
- * the combo grows. More notes join at 3, 5 and 7, a second hit at 4, a third at 6, a crash at 8,
- * and it all gets louder and brighter on the way. `delay` (seconds) is when it lands.
+ * Behavior: Plays the sound for the nth word in a row: a drum hit with a chord that climbs and
+ *   gains layers as the combo grows. More notes join at 3, 5 and 7, a second hit at 4, a third at
+ *   6, a crash at 8, and it all gets louder and brighter on the way. Does nothing if the player is
+ *   on another tab.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   n - which word in a row it is, from 1
+ *   delay - seconds until it lands
  */
 export function playComboSound(n: number, delay = 0): void {
   if (n < 1 || away()) return;
@@ -188,6 +244,13 @@ export function playComboSound(n: number, delay = 0): void {
   }
 }
 
+/**
+ * Behavior: Makes a phone buzz. Does nothing on devices that can't.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   ms - how long, in milliseconds
+ */
 export function vibrate(ms: number): void {
   if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(ms);
 }

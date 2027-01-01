@@ -7,8 +7,13 @@ import { devToolsEnabled } from "@/lib/devDay";
 const EARLY_MS = 60_000;
 
 /**
- * GET /api/daily?n=27 -> that day's category and starting word, by the server's clock. Asking for
- * a day that isn't live yet gets today's instead. In test mode (never the live site) any day works.
+ * Behavior: Answers GET /api/daily?n=27 with that day's category and starting word, by the server's
+ *   clock. A day that isn't live yet gets today's instead. In test mode (never the live site) any
+ *   day works.
+ * Exceptions: None. A bad number gets a 400 answer.
+ * Returns: The day's number, category and starting word as JSON.
+ * Parameters:
+ *   request - the request, with the day's number as `n`
  */
 export function GET(request: NextRequest) {
   const asked = Number(request.nextUrl.searchParams.get("n"));

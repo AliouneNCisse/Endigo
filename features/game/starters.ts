@@ -51,7 +51,14 @@ const HAND_WRITTEN = handWrittenJson as Puzzle[];
 
 const pools = new Map<string, Record<string, StarterInfo>>();
 
-/** Every starting word available for a category, with its definition card. */
+/**
+ * Behavior: Lists every starting word a category has. Hand-written ones win over generated ones,
+ *   and words that are no longer playable are left out. Worked out once for each category.
+ * Exceptions: None.
+ * Returns: Each word in capitals, with its definition card. Empty if the category has none.
+ * Parameters:
+ *   categoryId - the category's id
+ */
 export function starterPool(categoryId: string): Record<string, StarterInfo> {
   const known = pools.get(categoryId);
   if (known) return known;

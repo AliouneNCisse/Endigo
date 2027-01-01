@@ -14,7 +14,13 @@ import { starterPool, type Puzzle } from "./starters";
 export const NEW_CATEGORIES_FROM = 33;
 const FIRST_CATEGORIES = ["animals", "foods", "countries", "jobs"];
 
-/** The categories a day's puzzle can come from. */
+/**
+ * Behavior: Lists the categories a day's puzzle can come from.
+ * Exceptions: None.
+ * Returns: The category ids.
+ * Parameters:
+ *   puzzleNumber - the day's number
+ */
 export function categoriesFor(puzzleNumber: number): string[] {
   return puzzleNumber < NEW_CATEGORIES_FROM ? FIRST_CATEGORIES : Object.keys(CATEGORIES);
 }
@@ -33,17 +39,40 @@ const WORD_GAP = 90;
 const LAST_PLANNED = 10_000;
 
 /**
- * This project's code is public, so without a secret anyone could run it and list every daily to
- * come. DAILY_SECRET is set in Vercel (Production only) and never changes once #30 is live:
- * a new one would reshuffle the current day too. Without it the game still works, but the puzzles
- * can be worked out.
+ * Behavior: Reads the secret that keeps upcoming puzzles from being worked out.
+ * Exceptions: None.
+ * Returns: DAILY_SECRET, or an empty text if it isn't set.
+ * Parameters: None.
  */
 const secret = () => process.env.DAILY_SECRET?.trim() ?? "";
 
+/**
+ * Behavior: Puts together a puzzle from its category and word.
+ * Exceptions: None.
+ * Returns: The puzzle, with the word's definition and pronunciation.
+ * Parameters:
+ *   category - the category's id
+ *   start - the starting word
+ */
 const make = (category: string, start: string): Puzzle => ({ category, start, ...starterPool(category)[start] });
+
+/**
+ * Behavior: Says whether a category has any starting words.
+ * Exceptions: None.
+ * Returns: True if it does.
+ * Parameters:
+ *   id - the category's id
+ */
 const hasStarters = (id: string) => Object.keys(starterPool(id)).length > 0;
 
-/** A random category, then a random starting word from it. */
+/**
+ * Behavior: Picks a day's puzzle on its own: a random category, then a random starting word from
+ *   it.
+ * Exceptions: None.
+ * Returns: The puzzle. Always the same one for the same number.
+ * Parameters:
+ *   puzzleNumber - the day's number
+ */
 function pickAlone(puzzleNumber: number): Puzzle {
   const rand = seededRandom(`endigo-day-${puzzleNumber}`);
   const category = pickWith(rand, categoriesFor(puzzleNumber).filter(hasStarters).sort());
@@ -54,6 +83,14 @@ function pickAlone(puzzleNumber: number): Puzzle {
 let planned: { category: string; start: string }[] = [];
 let plannedWith = "";
 
+/**
+ * Behavior: Picks a day's puzzle so that it keeps clear of the days just before it. Each day needs
+ *   the days before it, so they're worked out in order once and kept.
+ * Exceptions: None.
+ * Returns: The puzzle. Always the same one for the same number and secret.
+ * Parameters:
+ *   puzzleNumber - the day's number, from 1
+ */
 function plan(puzzleNumber: number): Puzzle {
   if (plannedWith !== secret()) {
     planned = [];
@@ -80,8 +117,12 @@ function plan(puzzleNumber: number): Puzzle {
 }
 
 /**
- * The puzzle for a given day. "Random" is seeded by the puzzle number, so every player gets the
- * same puzzle that day, and a past day always shows the same puzzle.
+ * Behavior: Gives the puzzle for a day. "Random" is seeded by the puzzle number, so every player
+ *   gets the same one that day, and a past day always shows the same puzzle.
+ * Exceptions: None.
+ * Returns: The puzzle.
+ * Parameters:
+ *   puzzleNumber - the day's number
  */
 export function puzzleFor(puzzleNumber: number): Puzzle {
   return puzzleNumber < NO_REPEATS_FROM || puzzleNumber > LAST_PLANNED ? pickAlone(puzzleNumber) : plan(puzzleNumber);

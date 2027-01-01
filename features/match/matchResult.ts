@@ -1,7 +1,15 @@
 import type { GameResult } from "@/lib/results";
 import { standings, type MatchView } from "./rules";
 
-/** A finished Round Table game from one player's side, ready for their stats. */
+/**
+ * Behavior: Describes a finished Round Table game from one player's side, ready for their stats.
+ * Exceptions: None.
+ * Returns: The result: their score, place and words, and a key that stays the same if the screen
+ *   redraws.
+ * Parameters:
+ *   view - the finished game
+ *   me - the player's id
+ */
 export function matchResult(view: MatchView, me: string): GameResult {
   const mine = standings(view.players).find((p) => p.id === me);
   const answers = view.history.flatMap((h) => h.entries.filter((e) => e.playerId === me));

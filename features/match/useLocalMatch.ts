@@ -31,6 +31,12 @@ type Msg =
   | { t: "reject"; to: string; message: string }
   | { t: "ended"; code: string; message: string };
 
+/**
+ * Behavior: Reads every party code this browser has handed out.
+ * Exceptions: None.
+ * Returns: The codes. Empty if storage is blocked.
+ * Parameters: None.
+ */
 function issuedCodes(): Set<string> {
   try {
     return new Set(JSON.parse(window.localStorage.getItem(CODES_KEY) ?? "[]") as string[]);
@@ -39,6 +45,12 @@ function issuedCodes(): Set<string> {
   }
 }
 
+/**
+ * Behavior: Makes a party code this browser has never used, and remembers it.
+ * Exceptions: None.
+ * Returns: The code.
+ * Parameters: None.
+ */
 function claimCode(): string {
   const used = issuedCodes();
   const code = newPartyCode((c) => used.has(c));
@@ -50,6 +62,15 @@ function claimCode(): string {
   return code;
 }
 
+/**
+ * Behavior: Runs practice games in this browser, with no server: against bots, or with friends in
+ *   other tabs. In a party, the leader's tab runs the game for everyone.
+ * Exceptions: None. Problems are shown through `partyError` and `rejected`.
+ * Returns: Everything the Round Table screens need: the state of the game, and what the player can
+ *   do.
+ * Parameters:
+ *   me - this player's id and name
+ */
 export function useLocalMatch(me: { id: string; name: string }): RoundTable {
   const [status, setStatus] = useState<MatchStatus>({ stage: "idle" });
   const [view, setView] = useState<MatchView | null>(null);

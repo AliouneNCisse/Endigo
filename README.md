@@ -190,7 +190,7 @@ docs/                   Credits, ideas, images
 
 **Published days never change.** The seven newer categories join the daily from puzzle #33, and the no-repeat rules apply from #30. Both cut-offs are written into the schedule, so adding content can't rewrite a puzzle people have already played.
 
-**One multiplayer engine, two homes.** [`MatchEngine`](features/match/engine.ts) knows turns, timers, scores and bots, and nothing about networking. Practice games run it in the browser. Online games run the same class in a Durable Object, which keeps the official time and checks every word itself.
+**One multiplayer engine, two homes.** [`MatchEngine`](features/match/engine.ts) runs the course of a game and knows nothing about networking. Seats and scores, words played, timers and bots each have a class of their own. Practice games run it in the browser. Online games run the same class in a Durable Object, which keeps the official time and checks every word itself.
 
 **Definitions are built, not fetched.** Every word's meaning is generated ahead of time and loaded one category at a time, so tapping a word involves no third-party request, key or daily limit. The build script stops if any word is left without one.
 
@@ -247,7 +247,7 @@ python scripts/build_definitions.py
 ## Testing
 
 ```bash
-npm test        # 238 tests in 21 files, a few seconds
+npm test        # 366 tests in 23 files, a few seconds
 ```
 
 The tests aim at what would be expensive to get wrong:
@@ -257,6 +257,7 @@ The tests aim at what would be expensive to get wrong:
 - **The puzzle schedule.** Past puzzles stay the same, future ones stay hidden, and words and categories don't return too soon.
 - **Content.** Every playable word has a definition, and every nickname leads to a real word.
 - **Round Table.** Full games run on a simulated clock, covering turns, bots, skips and players who leave.
+- **The lobby.** Parties, codes and the queue, including which groups share a table and when bots step in.
 - **Filters in step.** The username filter exists in TypeScript and SQL, and a test checks that their word lists match.
 
 Every push and pull request runs lint, tests and a production build in [GitHub Actions](.github/workflows/ci.yml).
@@ -283,6 +284,7 @@ Every push and pull request runs lint, tests and a production build in [GitHub A
 Every change follows the same path: new branch, pull request, green CI, merge. Before opening one:
 
 - Put game rules in plain functions rather than components, with a test for each change.
+- Comment every class, method and function in a `.ts` file with its Behavior, Exceptions, Returns and Parameters. A test checks that they match the code.
 - Keep word values fixed. Never score from live player data.
 - Edit `scripts/curated/`, not the generated files in `data/`.
 - Never commit keys or `.env` files.

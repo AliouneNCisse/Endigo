@@ -40,7 +40,12 @@ export const WENDY_FACTS: string[] = [
 
 let bag: number[] = [];
 
-/** A random fact, never repeating one until all have been shown. */
+/**
+ * Behavior: Picks a random fact, never repeating one until all have been shown.
+ * Exceptions: None.
+ * Returns: The fact.
+ * Parameters: None.
+ */
 export function nextWendyFact(): string {
   if (bag.length === 0) {
     bag = WENDY_FACTS.map((_, i) => i);

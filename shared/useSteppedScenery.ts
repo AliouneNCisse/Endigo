@@ -9,9 +9,14 @@ export const LIGHT_DEVICE = "(max-width: 767px), (pointer: coarse)";
 const STEP_MS = 50;
 
 /**
- * The scenery is one big drawing, so anything that moves in it makes the browser draw all of it
- * again. Left alone that's 60 times a second, which made phones slow and choppy. On them, this
- * stops the scenery's animations and moves them all forward together 20 times a second instead.
+ * Behavior: Keeps the scenery light on phones. It's one big drawing, so anything that moves in it
+ *   makes the browser draw all of it again. Left alone that's 60 times a second, which made phones
+ *   slow and choppy. On them, this stops the scenery's animations and moves them all forward
+ *   together 20 times a second instead. Does nothing on other devices.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   root - the element the scenery is in
  */
 export function useSteppedScenery(root: RefObject<HTMLElement | null>): void {
   const light = useMedia(LIGHT_DEVICE);

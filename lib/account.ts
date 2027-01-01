@@ -40,22 +40,54 @@ let account: Account = URL_ && KEY ? LOADING : OFF;
 let clientPromise: Promise<SupabaseClient> | null = null;
 const listeners = new Set<() => void>();
 
+/**
+ * Behavior: Changes who is logged in, and tells every part of the page that shows it.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters:
+ *   next - the new state
+ */
 function update(next: Account) {
   account = next;
   listeners.forEach((l) => l());
 }
 
+/**
+ * Behavior: Gives who is logged in on this device.
+ * Exceptions: None.
+ * Returns: The account. Always the same object until something changes.
+ * Parameters: None.
+ */
 export const getAccount = () => account;
-/** What the server renders: it can't know who's logged in. */
+/**
+ * Behavior: Gives what the server renders. It can't know who's logged in.
+ * Exceptions: None.
+ * Returns: "loading" if accounts are set up, otherwise "off".
+ * Parameters: None.
+ */
 export const getServerAccount = () => (URL_ && KEY ? LOADING : OFF);
 
+/**
+ * Behavior: Calls a function whenever the account changes. The first use also starts checking
+ *   whether this device is logged in.
+ * Exceptions: None.
+ * Returns: A function that stops it.
+ * Parameters:
+ *   onChange - what to call
+ */
 export function subscribeAccount(onChange: () => void): () => void {
   listeners.add(onChange);
   if (account.status !== "off") void client();
   return () => listeners.delete(onChange);
 }
 
-/** The Supabase connection, loaded the first time it's needed. */
+/**
+ * Behavior: Gives the connection to Supabase, which is loaded the first time it's needed. It also
+ *   notices when the page was opened from an email link.
+ * Exceptions: Rejects if accounts aren't set up, or Supabase's code can't be downloaded.
+ * Returns: The connection. Always the same one.
+ * Parameters: None.
+ */
 export function client(): Promise<SupabaseClient> {
   if (!URL_ || !KEY) return Promise.reject(new Error("Accounts aren't set up"));
   clientPromise ??= (async () => {
@@ -90,11 +122,27 @@ export function client(): Promise<SupabaseClient> {
   return clientPromise;
 }
 
+/**
+ * Behavior: Reads the username out of Supabase's own record of a user.
+ * Exceptions: None.
+ * Returns: The username, or null if there isn't one.
+ * Parameters:
+ *   user - the user, from Supabase
+ */
 const nameIn = (user: User) => {
   const name: unknown = user.user_metadata?.username;
   return typeof name === "string" ? name : null;
 };
 
+/**
+ * Behavior: Looks up a player's username and uses it as their Round Table name too. Does nothing if
+ *   someone else has logged in by then.
+ * Exceptions: Rejects if there's no connection.
+ * Returns: A promise that's done when the name is up to date.
+ * Parameters:
+ *   supabase - the connection
+ *   user - who just logged in
+ */
 async function loadUsername(supabase: SupabaseClient, user: User) {
   const { data } = await supabase.from("profiles").select("username").eq("id", user.id).maybeSingle();
   const username = (data?.username as string | undefined) ?? nameIn(user);
@@ -108,12 +156,23 @@ async function loadUsername(supabase: SupabaseClient, user: User) {
 /** null when it worked, otherwise what to tell the player. */
 type Result = Promise<string | null>;
 
-/** The page email links come back to. */
+/**
+ * Behavior: Gives the page that email links come back to.
+ * Exceptions: None.
+ * Returns: Its full address on this site.
+ * Parameters: None.
+ */
 const accountPage = () => `${window.location.origin}/account`;
 
 const EMAIL_TAKEN = "That email already has an account. Log in, or reset your password if you forgot it";
 
-/** Supabase's errors, in the game's words. */
+/**
+ * Behavior: Puts Supabase's errors into the game's words.
+ * Exceptions: None.
+ * Returns: What to tell the player.
+ * Parameters:
+ *   error - the error's code, message and HTTP status. All empty means nothing answered.
+ */
 export function friendlyError(error: { code?: string; message?: string; status?: number }): string {
   switch (error.code) {
     case "invalid_credentials":
@@ -156,6 +215,13 @@ export function friendlyError(error: { code?: string; message?: string; status?:
   return "Something went wrong. Check your connection and try again";
 }
 
+/**
+ * Behavior: Runs something on Supabase and turns anything that goes wrong into a message.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   run - what to do with the connection
+ */
 async function attempt(run: (s: SupabaseClient) => Promise<{ error: { code?: string; message?: string } | null }>): Result {
   try {
     const { error } = await run(await client());
@@ -165,7 +231,16 @@ async function attempt(run: (s: SupabaseClient) => Promise<{ error: { code?: str
   }
 }
 
-/** One account per email (Supabase ignores capitals, so Me@x.com and me@x.com are the same). */
+/**
+ * Behavior: Makes an account and emails a link to confirm it. Games played here while logged out
+ *   are kept for it. There's one account per email, whatever the capitals.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   username - the name they chose
+ *   email - their address
+ *   password - their password
+ */
 export async function signUp(username: string, email: string, password: string): Result {
   let taken = false;
   const problem = await attempt(async (s) => {
@@ -178,17 +253,41 @@ export async function signUp(username: string, email: string, password: string):
   return problem ?? (taken ? EMAIL_TAKEN : null);
 }
 
+/**
+ * Behavior: Sends the confirmation email again.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   email - the address they signed up with
+ */
 export const resendConfirmation = (email: string): Result =>
   attempt((s) => s.auth.resend({ type: "signup", email, options: { emailRedirectTo: accountPage() } }));
 
+/**
+ * Behavior: Logs a player in on this device.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   email - their address
+ *   password - their password
+ */
 export const logIn = (email: string, password: string): Result => attempt((s) => s.auth.signInWithPassword({ email, password }));
 
-/** Logs out on this device only. */
+/**
+ * Behavior: Logs out on this device only.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters: None.
+ */
 export const logOut = (): Result => attempt((s) => s.auth.signOut({ scope: "local" }));
 
 /**
- * Deletes the account, its username and every saved game, for good. Asks for the password again,
- * in case someone else is using a device that was left logged in.
+ * Behavior: Deletes the logged-in player's account, username and every saved game, for good. Asks
+ *   for the password again, in case someone else is using a device that was left logged in.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   password - their password
  */
 export async function deleteAccount(password: string): Result {
   const { email, userId } = account;
@@ -204,9 +303,23 @@ export async function deleteAccount(password: string): Result {
   return null;
 }
 
+/**
+ * Behavior: Emails a link to choose a new password. An email without an account counts as sent.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   email - their address
+ */
 export const sendPasswordReset = (email: string): Result =>
   attempt((s) => s.auth.resetPasswordForEmail(email, { redirectTo: accountPage() }));
 
+/**
+ * Behavior: Changes the logged-in player's password, and ends the "choose a new password" step.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   password - the new one
+ */
 export async function setNewPassword(password: string): Result {
   const problem = await attempt((s) => s.auth.updateUser({ password }));
   if (!problem) update({ ...account, recovering: false });
@@ -214,9 +327,13 @@ export async function setNewPassword(password: string): Result {
 }
 
 /**
- * For "Forgot your username?": emails a link that logs them in and shows their username, with
- * the choice of a new one. An email without an account counts as sent, like a password reset
- * does, so nobody can use this to find out who plays.
+ * Behavior: Emails a link that logs a player in and shows their username, with the choice of a new
+ *   one. An email without an account counts as sent, like a password reset does, so nobody can use
+ *   this to find out who plays.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   email - their address
  */
 export const sendUsernameLink = (email: string): Result =>
   attempt(async (s) => {
@@ -224,10 +341,22 @@ export const sendUsernameLink = (email: string): Result =>
     return { error: error?.code === "otp_disabled" || error?.code === "user_not_found" ? null : error };
   });
 
-/** Leaves the "Your username" step and shows the account. */
+/**
+ * Behavior: Leaves the "Your username" step and shows the account.
+ * Exceptions: None.
+ * Returns: Nothing.
+ * Parameters: None.
+ */
 export const keepUsername = () => update({ ...account, renaming: false });
 
-/** Gives the logged-in player a new username. The database checks again that it's free and allowed. */
+/**
+ * Behavior: Gives the logged-in player a new username. The database checks again that it's free and
+ *   allowed.
+ * Exceptions: None. Errors become the message.
+ * Returns: null if it worked, otherwise what to tell the player.
+ * Parameters:
+ *   username - the new one
+ */
 export async function changeUsername(username: string): Result {
   const { userId } = account;
   const problem = await attempt(async (s) => {
@@ -245,7 +374,13 @@ export async function changeUsername(username: string): Result {
   return null;
 }
 
-/** true / false, or null if we couldn't check (the database checks again anyway). */
+/**
+ * Behavior: Asks the database whether a username can be taken.
+ * Exceptions: None.
+ * Returns: Whether it can, or null if we couldn't check (the database checks again anyway).
+ * Parameters:
+ *   username - the name
+ */
 export async function isUsernameFree(username: string): Promise<boolean | null> {
   try {
     const { data, error } = await (await client()).rpc("username_available", { name: username });

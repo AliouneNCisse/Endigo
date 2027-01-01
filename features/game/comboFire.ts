@@ -6,8 +6,23 @@ import { COMBO_FULL } from "./comboEffects";
 
 /** How lit the fire is at 5, 6, 7, 8 and 9 words: nothing, a glowing edge, small licks, flames, all of it. */
 const LIT = [0, 0.15, 0.42, 0.72, 1];
+
+/**
+ * Behavior: Works out how lit the fire is: nothing at 5 words, a glowing edge at 6, all of it from
+ *   9.
+ * Exceptions: None.
+ * Returns: From 0 (out) to 1 (fully lit).
+ * Parameters:
+ *   combo - how many words in a row
+ */
 export const litFor = (combo: number) => LIT[Math.min(4, Math.max(0, combo - 5))];
-/** How tall it burns, from 9 words on. */
+/**
+ * Behavior: Works out how tall the fire burns. It grows from 9 words until COMBO_FULL.
+ * Exceptions: None.
+ * Returns: The size the fire's drawing code uses.
+ * Parameters:
+ *   combo - how many words in a row
+ */
 export const sizeFor = (combo: number) => 0.18 + Math.max(0, Math.min(combo, COMBO_FULL) - 9) * 0.0745;
 
 /** Phones draw the fire 30 times a second and a little softer: it looks the same at that size, for a quarter of the work. */
@@ -71,7 +86,14 @@ export type ComboFire = {
   stop: () => void;
 };
 
-/** Sets up the fire on this canvas, or returns null if the browser can't draw it. */
+/**
+ * Behavior: Sets up the fire on a canvas. Nothing is drawn until burn() is called, and drawing
+ *   stops by itself once the fire has gone out.
+ * Exceptions: None.
+ * Returns: The fire's controls, or null if the browser can't draw it.
+ * Parameters:
+ *   canvas - where to draw
+ */
 export function startComboFire(canvas: HTMLCanvasElement): ComboFire | null {
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
   const program = gl?.createProgram();

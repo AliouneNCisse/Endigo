@@ -3,8 +3,13 @@
  */
 
 /**
- * Number of single-letter changes (add, remove, replace, or swap two
- * neighboring letters) needed to turn `a` into `b`.
+ * Behavior: Counts the single-letter changes (add, remove, replace, or swap two neighbors) that
+ *   turn one word into another.
+ * Exceptions: None.
+ * Returns: The number of changes. 0 if the words are the same.
+ * Parameters:
+ *   a - one word
+ *   b - the other word
  */
 export function editDistance(a: string, b: string): number {
   const rows = a.length + 1;
@@ -24,7 +29,13 @@ export function editDistance(a: string, b: string): number {
   return d[a.length][b.length];
 }
 
-/** How many typos we forgive: 1 for short words (4 letters or fewer), 2 for longer ones. */
+/**
+ * Behavior: Decides how many typos we forgive.
+ * Exceptions: None.
+ * Returns: 1 for words of 4 letters or fewer, 2 for longer ones.
+ * Parameters:
+ *   word - what the player typed
+ */
 export function maxTyposFor(word: string): number {
   return word.length <= 4 ? 1 : 2;
 }
@@ -37,9 +48,14 @@ type Options = {
 };
 
 /**
- * The closest category word to a misspelled input, or null if nothing is
- * within 1–2 typos. Ties go to the fewest typos, then the closest length,
- * then the more common word.
+ * Behavior: Finds the word a player probably meant. Ties go to the fewest typos, then the closest
+ *   length, then the more common word.
+ * Exceptions: None.
+ * Returns: The word in capitals, or null if nothing is close enough.
+ * Parameters:
+ *   input - what they typed
+ *   words - every playable word, with its frequency
+ *   options - the letter it has to start with, and the words that can't be suggested
  */
 export function nearestWord(input: string, words: Record<string, number>, { startsWith, exclude }: Options): string | null {
   const typed = input.trim().toUpperCase();

@@ -20,12 +20,27 @@ export const DAILY_BACKGROUND: BackgroundId = "fireflies";
 /** The backgrounds Round Table games are played on: all but the daily one. */
 export const MATCH_BACKGROUNDS: BackgroundId[] = BACKGROUNDS.map((b) => b.id).filter((id) => id !== DAILY_BACKGROUND);
 
-/** A random Round Table background, never the same as `last` so it always feels fresh. */
+/**
+ * Behavior: Picks a random Round Table background, never the same as the last one so it always
+ *   feels fresh.
+ * Exceptions: None.
+ * Returns: The background's id.
+ * Parameters:
+ *   rand - gives random numbers from 0 up to 1
+ *   last - the one shown last, or null
+ */
 export function randomMatchBackground(rand: () => number = Math.random, last: BackgroundId | null = null): BackgroundId {
   const pool = MATCH_BACKGROUNDS.filter((id) => id !== last);
   return pool[Math.floor(rand() * pool.length)] ?? MATCH_BACKGROUNDS[0];
 }
 
+/**
+ * Behavior: Gives a background's name for showing on screen.
+ * Exceptions: None.
+ * Returns: Its name, or the id if it isn't in the list.
+ * Parameters:
+ *   id - the background's id
+ */
 export function backgroundName(id: BackgroundId): string {
   return BACKGROUNDS.find((b) => b.id === id)?.name ?? id;
 }
