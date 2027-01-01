@@ -580,6 +580,89 @@ $$;
 create or replace view private.errors as
   select total, last_seen, message, place, version, first_seen from private.error_reports order by last_seen desc;
 
+-- Who has the game open right now. Each open tab has a random number, says once a minute that it's
+-- still there, and is forgotten a few minutes after it stops.
+create table if not exists private.here_now (
+  visit uuid primary key,
+  doing text not null,
+  seen_at timestamptz not null default now()
+);
+create index if not exists here_now_seen on private.here_now (seen_at);
+
+create or replace function public.still_here(visit uuid, doing text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if still_here.visit is null or still_here.doing is null or still_here.doing not in ('daily', 'infinite', 'round_table', 'looking') then return; end if;
+  delete from private.here_now h where h.seen_at < now() - interval '5 minutes';
+  -- Full: nobody can fill the database with made-up visits.
+  if (select count(*) from private.here_now) >= 20000 then return; end if;
+  insert into private.here_now as h (visit, doing) values (still_here.visit, still_here.doing)
+    on conflict on constraint here_now_pkey do update set doing = excluded.doing, seen_at = now();
+end;
+$$;
+
+-- --------------------------------------------------------------- the owner's page
+-- Who may open /stats. Make yourself an owner once, in the SQL Editor:
+--   select private.make_owner('YourUsername');
+create table if not exists private.owners (
+  user_id uuid primary key references auth.users (id) on delete cascade
+);
+
+create or replace function private.make_owner(name text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  them uuid;
+begin
+  select p.id into them from public.profiles p where lower(p.username) = lower(name);
+  if them is null then return 'There is no player called ' || name; end if;
+  insert into private.owners (user_id) values (them) on conflict do nothing;
+  return name || ' can now open /stats';
+end;
+$$;
+
+create or replace function private.is_owner() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from private.owners o where o.user_id = (select auth.uid()));
+$$;
+
+-- Everything on the owner's page, or null for anyone else. Days are UTC.
+create or replace function public.owner_stats() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.is_owner() then return null; end if;
+  return jsonb_build_object(
+    -- A tab that missed one signal still counts.
+    'now', (select jsonb_build_object(
+        'daily', count(*) filter (where h.doing = 'daily'),
+        'infinite', count(*) filter (where h.doing = 'infinite'),
+        'round_table', count(*) filter (where h.doing = 'round_table'),
+        'looking', count(*) filter (where h.doing = 'looking'))
+      from private.here_now h where h.seen_at > now() - interval '130 seconds'),
+    'totals', (select jsonb_build_object('games', coalesce(sum(u.games), 0), 'players', coalesce(sum(u.new_players), 0),
+        'daily', coalesce(sum(u.daily), 0), 'infinite', coalesce(sum(u.infinite), 0), 'round_table', coalesce(sum(u.round_table), 0),
+        'since', min(u.day))
+      from private.usage u),
+    'accounts', (select count(*) from public.profiles),
+    'new_accounts', (select count(*) from public.profiles p where (p.created_at at time zone 'utc')::date = (now() at time zone 'utc')::date),
+    'days', (select jsonb_agg(jsonb_build_object('day', d.day::date, 'games', coalesce(u.games, 0), 'players', coalesce(u.players, 0), 'new_players', coalesce(u.new_players, 0)) order by d.day desc)
+      from generate_series((now() at time zone 'utc')::date - 29, (now() at time zone 'utc')::date, interval '1 day') as d(day)
+      left join private.usage u on u.day = d.day::date),
+    'reports', (select coalesce(jsonb_agg(jsonb_build_object('username', r.username, 'reports', r.reports)), '[]'::jsonb) from private.reported_names r),
+    'problems', (select coalesce(jsonb_agg(jsonb_build_object('message', e.message, 'place', e.place, 'total', e.total, 'last_seen', e.last_seen) order by e.last_seen desc), '[]'::jsonb)
+      from (select * from private.errors e where e.last_seen > now() - interval '7 days' order by e.last_seen desc limit 10) e)
+  );
+end;
+$$;
+
+-- The owner's decision about a reported name.
+create or replace function public.decide_name(name text, keep boolean) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not private.is_owner() then raise exception 'Only for the owner'; end if;
+  if keep then perform private.keep_name(name); else perform private.rename_player(name); end if;
+end;
+$$;
+
 -- ---------------------------------------------------------- deleting an account
 -- A player can delete their own account and nobody else's: it takes no name or id, only whoever
 -- is logged in. Their profile and saved games go with it (on delete cascade).
@@ -622,3 +705,9 @@ revoke execute on function private.find_player(text), private.standing(uuid), pr
 grant execute on function public.player_profile(text) to anon, authenticated;
 grant execute on function public.add_friend(text), public.remove_friend(text), public.block_player(text), public.unblock_player(text),
   public.my_friends(), public.friend_requests(), public.report_name(text) to authenticated;
+
+revoke all on private.here_now, private.owners from public, anon, authenticated;
+revoke execute on function private.make_owner(text), private.is_owner(), public.still_here(uuid, text), public.owner_stats(), public.decide_name(text, boolean)
+  from public, anon, authenticated;
+grant execute on function public.still_here(uuid, text) to anon, authenticated;
+grant execute on function public.owner_stats(), public.decide_name(text, boolean) to authenticated;

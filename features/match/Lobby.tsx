@@ -10,6 +10,7 @@ import { randomMatchBackground } from "@/lib/backgrounds";
 import { CHAIN_SECONDS } from "@/lib/gameLength";
 import { setPlayerName } from "@/lib/player";
 import { nameProblem } from "@/lib/nameFilter";
+import { nowPlaying } from "@/lib/usage";
 import { recordResult } from "@/lib/results";
 import { useAccount } from "@/shared/useAccount";
 import { isBotLikeName } from "./rules";
@@ -76,7 +77,13 @@ export function Lobby({ me }: { me: { id: string; name: string } }) {
   const inGame = status.stage === "match" && view;
   // From queueing until the podium, you're committed to this game.
   const locked = status.stage === "queue" || (status.stage === "match" && view?.phase !== "done");
-  useLeaveWarning(status.stage === "match" && view !== null && view.phase !== "done");
+  const playing = status.stage === "match" && view !== null && view.phase !== "done";
+  useLeaveWarning(playing);
+  useEffect(() => {
+    if (!playing) return;
+    nowPlaying("round_table");
+    return () => nowPlaying(null);
+  }, [playing]);
   const mood = !inGame ? "full" : view.phase === "done" ? "finale" : "calm";
   const background = <Background id={inGame ? view.background : lobbyBackground} mood={mood} />;
 

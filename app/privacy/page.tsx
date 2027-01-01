@@ -50,6 +50,11 @@ export default function Privacy() {
             &quot;Do Not Track&quot; or Global Privacy Control signal, we don&apos;t collect even that.
           </p>
           <p>
+            To see how many people are playing at the moment, an open game tells us once a minute that it&apos;s open and which mode is being
+            played. It sends a random number with it, so that nobody is counted twice. The number isn&apos;t linked to you or your
+            account, your browser forgets it when you close the tab, and we delete it a few minutes later.
+          </p>
+          <p>
             Like every website, ours receives your internet (IP) address and browser type when you load a page. We use them to send you
             the page and to stop abuse, not to work out who you are.
           </p>
