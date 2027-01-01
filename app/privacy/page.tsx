@@ -44,6 +44,11 @@ export default function Privacy() {
             don&apos;t receive them. You can remove them by clearing your browser&apos;s data for this site.
           </p>
           <p>
+            We count how many games are finished and how many browsers play each day, and if something breaks, the site reports what went
+            wrong and on which page. We only keep totals and error messages, without anything that says who you are. If your browser sends a
+            &quot;Do Not Track&quot; or Global Privacy Control signal, we don&apos;t collect even that.
+          </p>
+          <p>
             Like every website, ours receives your internet (IP) address and browser type when you load a page. We use them to send you
             the page and to stop abuse, not to work out who you are.
           </p>
@@ -95,8 +100,8 @@ export default function Privacy() {
         <Section title="Cookies and tracking">
           <p>
             We don&apos;t use advertising or tracking cookies. Your browser&apos;s storage remembers your settings and keeps you logged in.
-            Nobody else collects information about you on our site to follow you to other sites, so there&apos;s nothing to switch off when
-            your browser sends a &quot;Do Not Track&quot; signal.
+            It also remembers the last day you played, so that we count each browser once a day. That date stays in your browser. Nobody else
+            collects information about you on our site to follow you to other sites.
           </p>
         </Section>
 

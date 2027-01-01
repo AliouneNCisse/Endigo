@@ -284,6 +284,63 @@ language sql security definer set search_path = '' as $$
   update public.profiles set on_leaderboard = coalesce(show, false) where id = (select auth.uid());
 $$;
 
+-- --------------------------------------------------- how many play, what breaks
+-- Totals only, so there's nothing here about any one player. Look at them in the SQL Editor:
+--   select * from private.usage;    select * from private.errors;
+create table if not exists private.daily_totals (
+  day date not null default (now() at time zone 'utc')::date,
+  event text not null,
+  total bigint not null default 1,
+  primary key (day, event)
+);
+
+create or replace function public.count_event(event text) returns void
+language sql security definer set search_path = '' as $$
+  insert into private.daily_totals as t (event)
+    select count_event.event
+    where count_event.event in ('player', 'new_player', 'daily_finished', 'infinite_finished', 'round_table_finished')
+  on conflict (day, event) do update set total = t.total + 1;
+$$;
+
+create or replace view private.usage as
+  select day,
+    coalesce(sum(total) filter (where event = 'player'), 0) as players,
+    coalesce(sum(total) filter (where event = 'new_player'), 0) as new_players,
+    coalesce(sum(total) filter (where event like '%\_finished'), 0) as games,
+    coalesce(sum(total) filter (where event = 'daily_finished'), 0) as daily,
+    coalesce(sum(total) filter (where event = 'infinite_finished'), 0) as infinite,
+    coalesce(sum(total) filter (where event = 'round_table_finished'), 0) as round_table
+  from private.daily_totals group by day order by day desc;
+
+-- The same problem is one row, however many times it happens.
+create table if not exists private.error_reports (
+  message text not null,
+  place text not null,
+  version text not null,
+  total bigint not null default 1,
+  first_seen timestamptz not null default now(),
+  last_seen timestamptz not null default now(),
+  primary key (message, place, version)
+);
+
+create or replace function public.report_error(message text, place text, version text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  -- Full: known problems still count, but nobody can fill the database with made-up ones.
+  if (select count(*) from private.error_reports) >= 1000 then
+    update private.error_reports r set total = r.total + 1, last_seen = now()
+      where r.message = left(report_error.message, 300) and r.place = left(report_error.place, 300) and r.version = left(report_error.version, 20);
+    return;
+  end if;
+  insert into private.error_reports as r (message, place, version)
+    values (left(coalesce(report_error.message, ''), 300), left(coalesce(report_error.place, ''), 300), left(coalesce(report_error.version, ''), 20))
+  on conflict on constraint error_reports_pkey do update set total = r.total + 1, last_seen = now();
+end;
+$$;
+
+create or replace view private.errors as
+  select total, last_seen, message, place, version, first_seen from private.error_reports order by last_seen desc;
+
 -- ---------------------------------------------------------- deleting an account
 -- A player can delete their own account and nobody else's: it takes no name or id, only whoever
 -- is logged in. Their profile and saved games go with it (on delete cascade).
@@ -313,3 +370,7 @@ revoke execute on function private.puzzle_at(timestamptz), public.start_daily(in
   public.save_daily_score(integer, integer, integer, integer, text) from public, anon, authenticated;
 grant execute on function public.daily_leaderboard(integer) to anon, authenticated;
 grant execute on function public.start_daily(integer), public.show_on_leaderboard(boolean), public.save_daily_score(integer, integer, integer, integer, text) to authenticated;
+
+revoke all on private.daily_totals, private.error_reports, private.usage, private.errors from public, anon, authenticated;
+revoke execute on function public.count_event(text), public.report_error(text, text, text) from public, anon, authenticated;
+grant execute on function public.count_event(text), public.report_error(text, text, text) to anon, authenticated;

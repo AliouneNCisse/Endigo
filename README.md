@@ -217,6 +217,7 @@ The browser holds only a publishable key, so the database assumes any request co
 - **Usernames are decided by the database.** Uniqueness (ignoring capitals), length, reserved names and the profanity filter are all enforced there. The browser's checks only make the form friendlier.
 - **Account emails give nothing away.** Password and username recovery answer the same whether or not an address has an account.
 - **Accounts are for players 13 and over.** The birthday is checked in the browser and never sent or saved. Younger players can play everything without an account.
+- **Usage numbers are anonymous.** The live site keeps daily totals and error messages in its own database, with no ids or third-party scripts, and sends nothing from browsers with Do Not Track or Global Privacy Control on.
 - **Players can delete their account themselves**, which removes their profile and games with it.
 - **Response headers** stop other sites framing the game, and turn off browser features it doesn't use, such as the camera, microphone and location.
 

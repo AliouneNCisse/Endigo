@@ -6,6 +6,7 @@
  */
 import { client, getAccount } from "./account";
 import type { Tier } from "./scoring";
+import { countGame } from "./usage";
 import { gamesFor, loadWaiting, sameGame, storeWaiting, type Waiting } from "./waitingGames";
 
 export type ModeKey = "daily" | "infinite" | "round_table";
@@ -31,13 +32,15 @@ export type ModeStats = {
 
 /**
  * Behavior: Saves a finished game: in this browser first, then to the account if the player is
- *   logged in. Only the first try at a game counts. Does nothing if accounts are off.
+ *   logged in. Only the first try at a game counts. Nothing is saved if accounts are off. Also adds
+ *   it to the day's anonymous totals.
  * Exceptions: None.
  * Returns: Nothing.
  * Parameters:
  *   result - how the game went
  */
 export function recordResult(result: GameResult): void {
+  countGame(result.mode, result.gameKey);
   const { status, userId } = getAccount();
   if (status === "off") return;
   const entry: Waiting = { owner: userId, at: Date.now(), result };
