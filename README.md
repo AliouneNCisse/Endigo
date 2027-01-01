@@ -171,7 +171,8 @@ features/
   account/              Sign-up, login, username recovery, profile, deletion
   categories/           Loads the word lists and nicknames
 lib/                    Logic with no UI: scoring, validation, spelling, sound, music, saved rounds
-shared/                 Pieces used by every mode: backgrounds, settings, keyboard, Wendy
+shared/                 Pieces used by every mode: settings, keyboard, Wendy
+  scenery/              The moving backgrounds: sky, forest, owls, bats, night animals
 data/                   Generated word lists, definitions and starting words
 scripts/                Builds everything in data/
 scripts/curated/        Hand-written words and definitions, the source to edit
@@ -249,7 +250,7 @@ python scripts/build_definitions.py
 ## Testing
 
 ```bash
-npm test            # 370 unit tests, a few seconds
+npm test            # unit tests, a few seconds
 
 npx playwright install chromium   # once
 npm run build && npm run test:e2e # plays the built site in a real browser

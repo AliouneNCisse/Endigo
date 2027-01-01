@@ -2,7 +2,9 @@
 
 import { memo, useRef } from "react";
 import type { BackgroundId } from "@/lib/backgrounds";
-import { Ambient, AuroraRibbons, type WordGust } from "./Ambient";
+import { Ambient } from "./Ambient";
+import { AuroraRibbons } from "./scenery/Aurora";
+import type { WordGust } from "./scenery/scene";
 import { useSteppedScenery } from "./useSteppedScenery";
 import { WendyGlow } from "./WendyLight";
 import { Snowfall, Winter } from "./Winter";
