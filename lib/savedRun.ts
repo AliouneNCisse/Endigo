@@ -3,7 +3,7 @@
  * The clock never stops: what's saved is the time it runs out, so refreshing, closing the page
  * or leaving it for a while gives no extra time to think.
  */
-import { SKIPS, type Entry, type ResumableRun } from "@/features/game/reducer";
+import { SKIPS, type Entry, type Move, type ResumableRun } from "@/features/game/reducer";
 
 export type SavedRun = ResumableRun & {
   /** Which puzzle this run belongs to: the daily's number (a run from another day is ignored), or an Infinite round's id. */
@@ -35,6 +35,24 @@ export function isChain(chain: unknown): chain is Entry[] {
         TIERS.has(tier) &&
         (combo === undefined || Number.isInteger(combo))
       );
+    })
+  );
+}
+
+/**
+ * Behavior: Checks that something is really a list of moves.
+ * Exceptions: None.
+ * Returns: True if it is.
+ * Parameters:
+ *   moves - anything
+ */
+export function isMoves(moves: unknown): moves is Move[] {
+  return (
+    Array.isArray(moves) &&
+    moves.every((m: Record<string, unknown> | null) => {
+      if (typeof m !== "object" || m === null || !Number.isInteger(m.at) || (m.at as number) < 0) return false;
+      if ("word" in m) return typeof m.word === "string" && /^[A-Z]{3,15}$/.test(m.word);
+      return typeof m.roll === "number" && m.roll >= 0 && m.roll < 1;
     })
   );
 }
@@ -75,6 +93,8 @@ export function loadSavedRun(slot: RunSlot): SavedRun | null {
       skipsUsed: count(run.skipsUsed, SKIPS),
       combo: count(run.combo, run.chain.length - 1),
       letterOverride: /^[A-Z]$/.test(String(run.letterOverride)) ? run.letterOverride : null,
+      startedAt: Number.isFinite(run.startedAt) ? run.startedAt : undefined,
+      moves: isMoves(run.moves) ? run.moves : null,
     };
   } catch {
     return null;

@@ -176,6 +176,114 @@ language sql stable security invoker set search_path = '' as $$
   group by g.mode;
 $$;
 
+-- -------------------------------------------------------- daily leaderboard
+-- Scores here are never the browser's word. The website's server plays the round again, works out
+-- the score and signs it; save_daily_score() only takes a score with that signature. So nobody
+-- needs this project's secret key, and a player calling these functions directly gets nowhere.
+
+-- Not reachable from the browser: Supabase only publishes the "public" schema.
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+create extension if not exists pgcrypto with schema extensions;
+
+-- The key that signs scores, made here once. Copy it into Vercel as SCORE_SECRET (see README.md).
+create table if not exists private.score_key (
+  only_one boolean primary key default true check (only_one),
+  secret text not null default encode(extensions.gen_random_bytes(32), 'hex')
+);
+insert into private.score_key default values on conflict do nothing;
+
+-- Nobody's username is shown to others until they ask for it.
+alter table public.profiles add column if not exists on_leaderboard boolean not null default false;
+
+create table if not exists public.daily_scores (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  puzzle integer not null,
+  started_at timestamptz not null default now(),
+  -- Empty until the round is over and checked.
+  score integer,
+  words smallint,
+  finished_at timestamptz,
+  primary key (user_id, puzzle)
+);
+create index if not exists daily_scores_by_puzzle on public.daily_scores (puzzle, score desc) where score is not null;
+-- No rules, so nobody can read or write it directly: only through the functions below.
+alter table public.daily_scores enable row level security;
+
+-- Which puzzle is live, as in lib/daily.ts: #1 came out on November 30, 2026 at 22:00 UTC.
+create or replace function private.puzzle_at(moment timestamptz) returns integer
+language sql immutable set search_path = '' as $$
+  select greatest(1, floor(extract(epoch from moment - timestamptz '2026-11-30 22:00:00+00') / 86400)::integer + 1);
+$$;
+
+-- The player pressed Play. Only the first time counts, so starting again gives no second try.
+create or replace function public.start_daily(puzzle integer) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Not logged in';
+  end if;
+  -- A minute early is fine: players' clocks can be a little fast.
+  if start_daily.puzzle is null or start_daily.puzzle not in (private.puzzle_at(now()), private.puzzle_at(now() + interval '1 minute')) then
+    raise exception 'That puzzle is not live';
+  end if;
+  insert into public.daily_scores (user_id, puzzle) values ((select auth.uid()), start_daily.puzzle) on conflict do nothing;
+end;
+$$;
+
+-- Saves a score the server has checked. The time between start_daily() and now has to fit how
+-- long the round took, so a round can't be worked out slowly and sent in afterwards.
+create or replace function public.save_daily_score(puzzle integer, score integer, words integer, took_ms integer, signature text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  me constant uuid := (select auth.uid());
+  expected text;
+  began timestamptz;
+begin
+  select encode(extensions.hmac(concat_ws('|', me, save_daily_score.puzzle, save_daily_score.score, save_daily_score.words, took_ms), k.secret, 'sha256'), 'hex')
+    into expected from private.score_key k;
+  if me is null or signature is distinct from expected then
+    raise exception 'Not signed by the server';
+  end if;
+  select d.started_at into began from public.daily_scores d
+    where d.user_id = me and d.puzzle = save_daily_score.puzzle and d.score is null for update;
+  if began is null then
+    raise exception 'That round was not started, or already counted';
+  end if;
+  if now() - began not between make_interval(secs => took_ms / 1000.0 - 5) and make_interval(secs => took_ms / 1000.0 + 90) then
+    raise exception 'The time does not fit';
+  end if;
+  update public.daily_scores d
+    set score = save_daily_score.score, words = save_daily_score.words, finished_at = now()
+    where d.user_id = me and d.puzzle = save_daily_score.puzzle;
+end;
+$$;
+
+-- The day's best 50 among players who chose to be shown, and the player asking if they did too.
+create or replace function public.daily_leaderboard(puzzle integer)
+returns table (place bigint, username text, score integer, words smallint, you boolean)
+language sql stable security definer set search_path = '' as $$
+  select r.place, r.username, r.score, r.words, r.you
+  from (
+    select
+      -- The same score shares a place.
+      rank() over (order by d.score desc) as place,
+      p.username, d.score, d.words,
+      d.user_id is not distinct from (select auth.uid()) as you,
+      row_number() over (order by d.score desc, d.finished_at) as nth
+    from public.daily_scores d join public.profiles p on p.id = d.user_id
+    where d.puzzle = daily_leaderboard.puzzle and d.score is not null and p.on_leaderboard
+  ) r
+  where r.nth <= 50 or r.you
+  order by r.nth;
+$$;
+
+-- A player joins the leaderboard, or leaves it again.
+create or replace function public.show_on_leaderboard(show boolean) returns void
+language sql security definer set search_path = '' as $$
+  update public.profiles set on_leaderboard = coalesce(show, false) where id = (select auth.uid());
+$$;
+
 -- ---------------------------------------------------------- deleting an account
 -- A player can delete their own account and nobody else's: it takes no name or id, only whoever
 -- is logged in. Their profile and saved games go with it (on delete cascade).
@@ -190,7 +298,8 @@ end;
 $$;
 
 -- ------------------------------------------------------------- who may do what
-revoke all on public.profiles, public.game_results from anon, authenticated;
+revoke all on public.profiles, public.game_results, public.daily_scores from anon, authenticated;
+revoke all on private.score_key from public, anon, authenticated;
 grant select on public.profiles to authenticated;
 grant select on public.game_results to authenticated;
 grant insert (mode, game_key, score, category, place, words) on public.game_results to authenticated;
@@ -199,3 +308,8 @@ revoke execute on function public.handle_new_user(), public.username_allowed(tex
 revoke execute on function public.username_available(text), public.my_stats(), public.delete_my_account(), public.change_username(text) from public, anon, authenticated;
 grant execute on function public.username_available(text) to anon, authenticated;
 grant execute on function public.my_stats(), public.delete_my_account(), public.change_username(text) to authenticated;
+
+revoke execute on function private.puzzle_at(timestamptz), public.start_daily(integer), public.daily_leaderboard(integer), public.show_on_leaderboard(boolean),
+  public.save_daily_score(integer, integer, integer, integer, text) from public, anon, authenticated;
+grant execute on function public.daily_leaderboard(integer) to anon, authenticated;
+grant execute on function public.start_daily(integer), public.show_on_leaderboard(boolean), public.save_daily_score(integer, integer, integer, integer, text) to authenticated;

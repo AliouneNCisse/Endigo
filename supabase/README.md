@@ -31,6 +31,19 @@ Supabase's built-in email only reaches members of your own Supabase team, at 2 m
 For everyone else's confirmation and reset emails, connect a mail service under
 **Authentication -> Emails -> SMTP Settings**.
 
+## Daily leaderboard
+
+The website's server plays each daily again, works out the score and signs it, and the database only takes signed
+scores. Both need the same key, which `schema.sql` makes for you:
+
+1. Run the latest `schema.sql`.
+2. In the SQL Editor, run `select secret from private.score_key;` and copy the answer.
+3. In Vercel, add it as the environment variable `SCORE_SECRET`, for **Production** only, and redeploy.
+
+Keep it private: whoever has it can sign any score for their own account. To change it, run
+`update private.score_key set secret = encode(extensions.gen_random_bytes(32), 'hex');` and repeat steps 2 and 3.
+Without the variable, everything else works and no scores are added.
+
 ## Good to know
 
 - Players can delete their account from the account page (`delete_my_account()` in `schema.sql`). If someone
@@ -40,7 +53,7 @@ For everyone else's confirmation and reset emails, connect a mail service under
 - New accounts are for players of 13 and over. The age is checked in the browser and never saved.
 - `app/privacy/page.tsx` has to match what the game really does. Update it when that changes.
 - One account per email, and one per username (capitals don't matter). The database enforces both.
-- The browser sends the scores, so a determined player could fake their own stats. That's fine for
-  personal stats, but a public leaderboard would need the server to check each game first.
+- The browser sends the scores for personal stats, so a determined player could fake their own. The leaderboard
+  doesn't use them: its scores are checked by the server.
 - Games finished while logged out wait in the browser for a day, and join the first account that
   logs in there.

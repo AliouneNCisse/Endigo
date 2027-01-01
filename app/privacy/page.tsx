@@ -8,7 +8,7 @@ import { SUPPORT_EMAIL } from "@/lib/contact";
  * This has to stay true. Update it (and the date) before adding ads, analytics, the live Round
  * Table server, or any new service that handles players' information.
  */
-const UPDATED = "December 26, 2026";
+const UPDATED = "December 31, 2026";
 
 export const metadata: Metadata = { title: "Endigo: Privacy policy" };
 
@@ -68,7 +68,8 @@ export default function Privacy() {
           </ul>
           <p>
             Games you finished in the last day without an account are added when you log in. In Round Table, the players at your table can
-            see the name you use.
+            see the name you use. On the daily leaderboard, everyone can see your username and daily scores, but only if you choose to
+            join it. You can leave it again at any time.
           </p>
         </Section>
 

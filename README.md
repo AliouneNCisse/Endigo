@@ -31,6 +31,7 @@ Around the game itself:
 - **Forgiving input.** Misspellings get a "Did you mean…?" suggestion, and nicknames count (RHINO is accepted, and is the same animal as RHINOCEROS).
 - **Refresh-proof rounds.** Reloading returns you to the same round with the clock where it would have been.
 - **Accounts, if you want them.** Usernames, saved games, and stats for each mode. Games played before signing up can join the new account.
+- **Daily leaderboard.** The server replays every round before it counts, and nobody is listed until they choose to be.
 - **Atmosphere.** Five illustrated animated backgrounds, six original music tracks, a combo meter that catches fire, and Wendy, a small guide who shares facts between rounds.
 - **Settings.** Autocorrect, longer reading time, on-screen keyboard, music and volume, and motion. The system's reduced-motion preference is respected.
 
@@ -92,6 +93,7 @@ That's enough to play every mode. The game runs without any of these settings:
 | `NEXT_PUBLIC_SUPABASE_URL` | `.env.local`, Vercel | Accounts are off and the account button is hidden |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `.env.local`, Vercel | Same as above. Use the publishable key, never the secret one |
 | `DAILY_SECRET` | Vercel, Production only | The game works, but upcoming daily puzzles can be worked out |
+| `SCORE_SECRET` | Vercel, Production only | No scores are added to the daily leaderboard. [How to get it](supabase/README.md#daily-leaderboard) |
 | `NEXT_PUBLIC_ROUND_TABLE_LIVE` | Vercel | Round Table is practice against bots. Set to `1` for online play |
 | `NEXT_PUBLIC_PARTY_HOST` | Vercel | Online play looks for a game server on `localhost:8787` |
 
@@ -129,6 +131,8 @@ flowchart LR
     daily["GET /api/daily"]
     schedule["Puzzle schedule<br/>server only"]
     daily --> schedule
+    check["POST /api/daily/score<br/>replays and signs"]
+    check --> schedule
   end
 
   subgraph supabase["Supabase"]
@@ -144,6 +148,8 @@ flowchart LR
 
   pages --> ui
   ui -->|"today's puzzle"| daily
+  ui -->|"finished daily"| check
+  check -->|"signed score"| db
   ui -->|"log in, save games, stats"| auth
   auth --- db
   ui <-.->|WebSocket| lobby
@@ -190,6 +196,8 @@ docs/                   Credits, ideas, images
 **The clock is a deadline, not a countdown.** A round stores the moment its time ends. Refreshing, sleeping the computer or switching tabs can't buy extra thinking time, and restoring a round is a comparison with the current time.
 
 **Tomorrow's puzzle stays on the server.** This repository is public, so a schedule shipped to the browser, or computed from a seed anyone can read, would leak every future puzzle. [`schedule.ts`](features/game/schedule.ts) runs only on the server and mixes in `DAILY_SECRET`, and [`/api/daily`](app/api/daily/route.ts) decides what's live by the server's clock. Ask for a future day and you get today's. A test fails if anything other than the API route uses the schedule.
+
+**The leaderboard never takes the browser's word for a score.** The browser sends what the player did and when, not a number. The server [replays the round](features/game/replay.ts) through the same reducer, works out the score, and signs it. The [database](supabase/schema.sql) accepts only signed scores, once per player per day, and only if the time since they pressed Play fits how long the round took. Because of the signature, the server doesn't need the database's all-powerful key.
 
 **Published days never change.** The seven newer categories join the daily from puzzle #33, and the no-repeat rules apply from #30. Both cut-offs are written into the schedule, so adding content can't rewrite a puzzle people have already played.
 
@@ -259,6 +267,7 @@ npm run build && npm run test:e2e # plays the built site in a real browser
 The unit tests aim at what would be expensive to get wrong:
 
 - **Rules under abuse.** Random keys, submissions, skips and clock jumps are thrown at the reducer to check that no sequence breaks the rules.
+- **Fake scores.** Rounds that are too fast, too slow, out of order or made up are refused, by the replay and by the database rules, which run in a real Postgres.
 - **Damaged saves.** Old, edited or corrupted browser data has to be repaired or ignored, never crash the game.
 - **The puzzle schedule.** Past puzzles stay the same, future ones stay hidden, and words and categories don't return too soon.
 - **Content.** Every playable word has a definition, and every nickname leads to a real word.
@@ -281,7 +290,8 @@ Every push and pull request runs lint, unit tests, a production build and the br
 
 ## Known limitations
 
-- **Daily and Infinite scores are reported by the browser.** A determined player could fake their own stats. That's acceptable for personal stats, but a public leaderboard would need the server to replay each game first.
+- **Personal stats are reported by the browser.** A determined player could fake their own. The daily leaderboard doesn't use them.
+- **The leaderboard proves a round was possible, not that a person played it.** The word lists are public, so a script could still find good words in time.
 - **"One try a day" is kept in the browser.** A private window gets another go.
 - **The word lists are public**, both here and in the browser, because words are checked on the device for instant feedback.
 - **Browser tests run in Chromium only,** and don't cover accounts or online Round Table, which need live services.

@@ -51,6 +51,12 @@ export type Entry = {
   aliasOf?: string;
 };
 
+/**
+ * One thing the player did, `at` milliseconds into the round. A round can be played again from
+ * these alone, which is how the server checks a score (see replay.ts).
+ */
+export type Move = { at: number; word: string } | { at: number; roll: number };
+
 export type Phase = "ready" | "reveal" | "playing" | "done";
 
 export type GameState = {
@@ -83,6 +89,10 @@ export type GameState = {
   revealEndsAt: number;
   endAt: number;
   now: number;
+  /** When the clock first started. */
+  startedAt: number;
+  /** Every accepted word and skip, in order. Null if part of the round wasn't recorded. */
+  moves: Move[] | null;
 };
 
 /** What's needed to pick a round up again. `endsAt` is when its countdown or clock runs out. */
@@ -93,6 +103,9 @@ export type ResumableRun = {
   combo: number;
   letterOverride: string | null;
   endsAt: number;
+  /** Missing from rounds saved by an older version. */
+  startedAt?: number;
+  moves?: Move[] | null;
 };
 
 export type Action =
@@ -134,6 +147,8 @@ export function initialState(startWord: string): GameState {
     revealEndsAt: 0,
     endAt: 0,
     now: 0,
+    startedAt: 0,
+    moves: [],
   };
 }
 
@@ -185,7 +200,7 @@ export function totalScore(chain: Entry[]): number {
 function passTime(state: GameState, now: number): GameState {
   let next = state;
   if (next.phase === "reveal" && now >= next.revealEndsAt) {
-    next = { ...next, phase: "playing", endAt: next.revealEndsAt + WORD_MS };
+    next = { ...next, phase: "playing", endAt: next.revealEndsAt + WORD_MS, startedAt: next.revealEndsAt };
   }
   if (next.phase === "playing" && now >= next.endAt) next = { ...next, phase: "done" };
   return next.phase === "ready" || state.phase === "done" ? state : { ...next, now };
@@ -257,7 +272,7 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
 
       case "start":
         if (state.phase !== "ready" && state.phase !== "reveal") return state;
-        return { ...state, phase: "playing", endAt: action.now + WORD_MS, now: action.now };
+        return { ...state, phase: "playing", endAt: action.now + WORD_MS, startedAt: action.now, now: action.now };
 
       case "resume": {
         if (state.phase !== "ready") return state;
@@ -270,6 +285,8 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
         return passTime(
           {
             ...back,
+            startedAt: action.run.startedAt ?? 0,
+            moves: (action.run.startedAt && action.run.moves) || null,
             endAt: Math.min(endsAt, action.now + WORD_MS),
             message: "Welcome back! The clock kept running",
             messageKind: "info",
@@ -383,6 +400,7 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
               ...(main !== result.word ? { aliasOf: main } : {}),
             },
           ],
+          moves: state.moves && [...state.moves, { at: action.now - state.startedAt, word: result.word }],
           input: "",
           letterOverride: freeLetter,
           skippedLetters: [],
@@ -416,6 +434,7 @@ export function createReducer(category: Category, options: GameOptions = DEFAULT
           combo: 0,
           endAt: action.now + WORD_MS,
           letterOverride: next,
+          moves: state.moves && [...state.moves, { at: action.now - state.startedAt, roll: action.roll }],
           skippedLetters: [...state.skippedLetters, current],
           input: "",
           suggestion: null,
