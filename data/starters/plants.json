@@ -1,7 +1,7 @@
 {
   "BAMBOO": {
     "partOfSpeech": "noun",
-    "definition": "A fast-growing giant grass with hollow, woody stems, loved by pandas.",
+    "definition": "Giant grass with hollow, woody stems, loved by pandas. Some kinds grow almost three feet in a day.",
     "pronunciation": {
       "syllables": [
         "bam",
@@ -13,7 +13,7 @@
   },
   "BASIL": {
     "partOfSpeech": "noun",
-    "definition": "A fragrant herb used in pesto and on pizza.",
+    "definition": "Tender herb with glossy, sweet-smelling leaves, crushed into pesto and scattered on pizza.",
     "pronunciation": {
       "syllables": [
         "ba",
@@ -25,7 +25,7 @@
   },
   "BIRCH": {
     "partOfSpeech": "noun",
-    "definition": "A slim tree with papery white bark.",
+    "definition": "Slim, graceful tree with white bark that peels like paper and once covered canoes.",
     "pronunciation": {
       "syllables": [
         "burch"
@@ -36,7 +36,7 @@
   },
   "CACTUS": {
     "partOfSpeech": "noun",
-    "definition": "A spiny desert plant that stores water in its thick stem.",
+    "definition": "Spiny desert plant that stores water in its thick green stem and has needles instead of leaves.",
     "pronunciation": {
       "syllables": [
         "kak",
@@ -48,7 +48,7 @@
   },
   "CEDAR": {
     "partOfSpeech": "noun",
-    "definition": "A large evergreen with sweet-smelling wood that keeps moths away.",
+    "definition": "Grand evergreen with fragrant wood that keeps moths away. One grows on Lebanon's flag.",
     "pronunciation": {
       "syllables": [
         "see",
@@ -60,7 +60,7 @@
   },
   "CLOVER": {
     "partOfSpeech": "noun",
-    "definition": "A small green plant with three leaves, or four if you're lucky.",
+    "definition": "Low green plant with leaves in threes and round flowers bees love. A four-leaved one brings luck.",
     "pronunciation": {
       "syllables": [
         "kloh",
@@ -72,7 +72,7 @@
   },
   "CYPRESS": {
     "partOfSpeech": "noun",
-    "definition": "A tall, narrow evergreen common around the Mediterranean.",
+    "definition": "Tall, pencil-slim evergreen that lines the roads of Tuscany and swirls in Van Gogh's paintings.",
     "pronunciation": {
       "syllables": [
         "sahy",
@@ -84,7 +84,7 @@
   },
   "DAFFODIL": {
     "partOfSpeech": "noun",
-    "definition": "A yellow spring flower with a trumpet-shaped center.",
+    "definition": "Golden spring flower with a trumpet at its center, the national flower of Wales.",
     "pronunciation": {
       "syllables": [
         "da",
@@ -97,7 +97,7 @@
   },
   "HYACINTH": {
     "partOfSpeech": "noun",
-    "definition": "A spring bulb with a dense spike of strongly scented flowers.",
+    "definition": "Spring bulb with a dense spike of waxy flowers so strongly scented that one can perfume a room.",
     "pronunciation": {
       "syllables": [
         "hahy",
@@ -110,7 +110,7 @@
   },
   "IRIS": {
     "partOfSpeech": "noun",
-    "definition": "A tall garden flower with drooping petals, named after the Greek goddess of the rainbow.",
+    "definition": "Tall flower with drooping, tongue-like petals, named after the Greek goddess of the rainbow.",
     "pronunciation": {
       "syllables": [
         "ahy",
@@ -122,7 +122,7 @@
   },
   "JASMINE": {
     "partOfSpeech": "noun",
-    "definition": "A climbing shrub with small, fragrant white flowers, used to scent tea.",
+    "definition": "Climbing shrub with small white flowers that smell strongest at night, used to scent tea.",
     "pronunciation": {
       "syllables": [
         "jaz",
@@ -134,7 +134,7 @@
   },
   "JUNIPER": {
     "partOfSpeech": "noun",
-    "definition": "An evergreen shrub whose berries flavor gin.",
+    "definition": "Prickly evergreen shrub whose blue, berry-like cones give gin its flavor.",
     "pronunciation": {
       "syllables": [
         "joo",
@@ -147,7 +147,7 @@
   },
   "LAVENDER": {
     "partOfSpeech": "noun",
-    "definition": "A purple-flowered shrub known for its calming scent.",
+    "definition": "Silvery shrub with fragrant purple spikes, grown in long rows in southern France and used for calm.",
     "pronunciation": {
       "syllables": [
         "la",
@@ -172,7 +172,7 @@
   },
   "LOTUS": {
     "partOfSpeech": "noun",
-    "definition": "Water plant with large pink or white flowers.",
+    "definition": "Water plant that rises spotless from muddy ponds, sacred to Hindus and Buddhists.",
     "pronunciation": {
       "syllables": [
         "loh",
@@ -184,7 +184,7 @@
   },
   "MAGNOLIA": {
     "partOfSpeech": "noun",
-    "definition": "A tree with large, waxy white or pink blossoms.",
+    "definition": "Ancient kind of tree with large, waxy, cup-shaped blossoms, first pollinated by beetles, not bees.",
     "pronunciation": {
       "syllables": [
         "mag",
@@ -197,7 +197,7 @@
   },
   "MAPLE": {
     "partOfSpeech": "noun",
-    "definition": "A tree with pointed leaves that turn red in autumn, tapped for syrup.",
+    "definition": "Tree with pointed, hand-shaped leaves that blaze red in fall. Its sap is boiled into syrup.",
     "pronunciation": {
       "syllables": [
         "mey",
@@ -209,7 +209,7 @@
   },
   "MARIGOLD": {
     "partOfSpeech": "noun",
-    "definition": "A garden flower with bright orange or yellow petals.",
+    "definition": "Ruffled orange or yellow flower strewn on altars for Mexico's Day of the Dead.",
     "pronunciation": {
       "syllables": [
         "me",
@@ -222,7 +222,7 @@
   },
   "MINT": {
     "partOfSpeech": "noun",
-    "definition": "A fresh-tasting herb used in tea, gum and toothpaste.",
+    "definition": "Fast-spreading herb with cool, fresh-tasting leaves, used in tea, gum and toothpaste.",
     "pronunciation": {
       "syllables": [
         "mint"
@@ -233,7 +233,7 @@
   },
   "MISTLETOE": {
     "partOfSpeech": "noun",
-    "definition": "Plant with white berries that grows on trees, hung up at Christmas.",
+    "definition": "Plant with white berries that grows on tree branches. People kiss under it at Christmas.",
     "pronunciation": {
       "syllables": [
         "mi",
@@ -246,7 +246,7 @@
   },
   "MOSS": {
     "partOfSpeech": "noun",
-    "definition": "Tiny, soft green plant that grows in damp, shady places.",
+    "definition": "Tiny, velvety green plant without roots or flowers that carpets damp stones and logs.",
     "pronunciation": {
       "syllables": [
         "maws"
@@ -257,7 +257,7 @@
   },
   "ORCHID": {
     "partOfSpeech": "noun",
-    "definition": "An elegant, exotic flower often grown in pots.",
+    "definition": "Exotic flower with a lip-like petal. Some imitate bees to trick insects into visiting.",
     "pronunciation": {
       "syllables": [
         "awr",
@@ -269,7 +269,7 @@
   },
   "PALM": {
     "partOfSpeech": "noun",
-    "definition": "A tropical tree with a bare trunk and a crown of large leaves.",
+    "definition": "Tropical tree with a tall, bare trunk and a crown of huge leaves, swaying on many a beach postcard.",
     "pronunciation": {
       "syllables": [
         "pahm"
@@ -280,7 +280,7 @@
   },
   "PETUNIA": {
     "partOfSpeech": "noun",
-    "definition": "A garden plant with colorful trumpet-shaped flowers.",
+    "definition": "Popular summer flower with wide, velvety trumpets in nearly every color, spilling from hanging baskets.",
     "pronunciation": {
       "syllables": [
         "puh",
@@ -294,7 +294,7 @@
   },
   "REDWOOD": {
     "partOfSpeech": "noun",
-    "definition": "A giant Californian tree, one of the tallest living things on Earth.",
+    "definition": "Californian giant, the tallest kind of tree on Earth, which can top 370 feet and live 2,000 years.",
     "pronunciation": {
       "syllables": [
         "red",
@@ -306,7 +306,7 @@
   },
   "ROSE": {
     "partOfSpeech": "noun",
-    "definition": "A sweet-smelling flower with thorny stems, a symbol of love.",
+    "definition": "Velvety, sweet-smelling flower on a thorny stem, given in red as a symbol of love.",
     "pronunciation": {
       "syllables": [
         "rohz"
@@ -317,7 +317,7 @@
   },
   "SAGE": {
     "partOfSpeech": "noun",
-    "definition": "A soft, grey-green herb often used in stuffing.",
+    "definition": "Soft, grey-green, velvety-leaved herb with an earthy smell, used in stuffing.",
     "pronunciation": {
       "syllables": [
         "seyj"
@@ -328,7 +328,7 @@
   },
   "SPRUCE": {
     "partOfSpeech": "noun",
-    "definition": "An evergreen with short needles, often used as a Christmas tree.",
+    "definition": "Pointed evergreen with sharp, four-sided needles and hanging cones, a classic Christmas tree.",
     "pronunciation": {
       "syllables": [
         "sproos"
@@ -339,7 +339,7 @@
   },
   "SUNFLOWER": {
     "partOfSpeech": "noun",
-    "definition": "A tall plant with a huge yellow bloom that turns toward the light.",
+    "definition": "Towering plant with a huge golden head packed with seeds. Young ones turn to follow the sun.",
     "pronunciation": {
       "syllables": [
         "suhn",
@@ -352,7 +352,7 @@
   },
   "THISTLE": {
     "partOfSpeech": "noun",
-    "definition": "A prickly plant with purple flowers, the emblem of Scotland.",
+    "definition": "Prickly plant with a purple tuft of a flower, the emblem of Scotland.",
     "pronunciation": {
       "syllables": [
         "thi",
@@ -364,7 +364,7 @@
   },
   "TULIP": {
     "partOfSpeech": "noun",
-    "definition": "A cup-shaped spring flower that grows from a bulb, famous in the Netherlands.",
+    "definition": "Cup-shaped spring flower from Central Asia. In 1630s Holland, one bulb could cost as much as a house.",
     "pronunciation": {
       "syllables": [
         "too",
@@ -376,7 +376,7 @@
   },
   "VANILLA": {
     "partOfSpeech": "noun",
-    "definition": "A climbing orchid whose pods flavor ice cream and cakes.",
+    "definition": "Climbing orchid whose long, cured pods flavor ice cream. Most are pollinated by hand.",
     "pronunciation": {
       "syllables": [
         "vuh",
@@ -389,7 +389,7 @@
   },
   "VIOLET": {
     "partOfSpeech": "noun",
-    "definition": "A small, delicate purple flower.",
+    "definition": "Small, shy, sweet-scented purple flower with heart-shaped leaves that grows in the shade.",
     "pronunciation": {
       "syllables": [
         "vahy",
@@ -402,7 +402,7 @@
   },
   "WALNUT": {
     "partOfSpeech": "noun",
-    "definition": "A tree grown for its wrinkled nuts and dark wood.",
+    "definition": "Spreading tree grown for its wrinkled nuts and rich dark wood. Little grows in its shade.",
     "pronunciation": {
       "syllables": [
         "wawl",
@@ -414,7 +414,7 @@
   },
   "WHEAT": {
     "partOfSpeech": "noun",
-    "definition": "A golden cereal crop ground into flour.",
+    "definition": "Golden cereal grass, farmed for 10,000 years, whose grain becomes bread and pasta.",
     "pronunciation": {
       "syllables": [
         "weet"
@@ -425,7 +425,7 @@
   },
   "WILLOW": {
     "partOfSpeech": "noun",
-    "definition": "A tree with long, drooping branches, often found near water.",
+    "definition": "Waterside tree with slender leaves. The weeping kind trails its long branches in the river.",
     "pronunciation": {
       "syllables": [
         "wi",

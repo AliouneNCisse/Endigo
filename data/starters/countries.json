@@ -1,7 +1,7 @@
 {
   "BAHAMAS": {
     "partOfSpeech": "noun",
-    "definition": "Country of hundreds of islands in the Atlantic, near Florida. Capital: Nassau.",
+    "definition": "Country of some 700 sunny Atlantic islands near Florida, known for clear water and swimming pigs. Capital: Nassau.",
     "pronunciation": {
       "syllables": [
         "buh",
@@ -14,7 +14,7 @@
   },
   "BARBADOS": {
     "partOfSpeech": "noun",
-    "definition": "Island country in the eastern Caribbean. Capital: Bridgetown.",
+    "definition": "Easternmost Caribbean island, known for rum, cricket and as the birthplace of Rihanna. Capital: Bridgetown.",
     "pronunciation": {
       "syllables": [
         "bahr",
@@ -27,7 +27,7 @@
   },
   "BELARUS": {
     "partOfSpeech": "noun",
-    "definition": "Country in eastern Europe, west of Russia. Capital: Minsk.",
+    "definition": "Flat, forested country between Poland and Russia, home to wild European bison. Capital: Minsk.",
     "pronunciation": {
       "syllables": [
         "be",
@@ -40,7 +40,7 @@
   },
   "BELGIUM": {
     "partOfSpeech": "noun",
-    "definition": "Country in western Europe, known for chocolate and waffles. Capital: Brussels.",
+    "definition": "Country in western Europe, known for chocolate, waffles and comic books such as Tintin. Capital: Brussels.",
     "pronunciation": {
       "syllables": [
         "bel",
@@ -52,7 +52,7 @@
   },
   "CYPRUS": {
     "partOfSpeech": "noun",
-    "definition": "Island country in the eastern Mediterranean. Capital: Nicosia.",
+    "definition": "Mediterranean island said to be the birthplace of the goddess Aphrodite. Capital: Nicosia.",
     "pronunciation": {
       "syllables": [
         "sahyp",
@@ -64,7 +64,7 @@
   },
   "HONDURAS": {
     "partOfSpeech": "noun",
-    "definition": "Country in Central America, on the Caribbean Sea. Capital: Tegucigalpa.",
+    "definition": "Central American country with Caribbean reefs and the carved Maya ruins of Copán. Capital: Tegucigalpa.",
     "pronunciation": {
       "syllables": [
         "hahn",
@@ -77,7 +77,7 @@
   },
   "LAOS": {
     "partOfSpeech": "noun",
-    "definition": "Landlocked country in Southeast Asia, on the Mekong River. Capital: Vientiane.",
+    "definition": "Landlocked country of temples and jungle on the Mekong River in Southeast Asia. Capital: Vientiane.",
     "pronunciation": {
       "syllables": [
         "lah",
@@ -89,7 +89,7 @@
   },
   "MALDIVES": {
     "partOfSpeech": "noun",
-    "definition": "Country of low coral islands in the Indian Ocean. Capital: Malé.",
+    "definition": "The lowest country on Earth, a chain of coral islands in the Indian Ocean with luxury beaches. Capital: Malé.",
     "pronunciation": {
       "syllables": [
         "mawl",
@@ -101,7 +101,7 @@
   },
   "MAURITIUS": {
     "partOfSpeech": "noun",
-    "definition": "Island country in the Indian Ocean, once home of the dodo. Capital: Port Louis.",
+    "definition": "Island country in the Indian Ocean, famous for beaches and as the only home of the dodo. Capital: Port Louis.",
     "pronunciation": {
       "syllables": [
         "maw",
@@ -115,7 +115,7 @@
   },
   "VIETNAM": {
     "partOfSpeech": "noun",
-    "definition": "Long, narrow country in Southeast Asia. Capital: Hanoi.",
+    "definition": "Long, S-shaped Southeast Asian country of rice fields, pho and misty Ha Long Bay. Capital: Hanoi.",
     "pronunciation": {
       "syllables": [
         "vee",

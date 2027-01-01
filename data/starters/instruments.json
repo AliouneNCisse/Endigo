@@ -1,7 +1,7 @@
 {
   "BAGPIPES": {
     "partOfSpeech": "noun",
-    "definition": "Pipes sounded by squeezing air from a bag, famous in Scotland.",
+    "definition": "Droning pipes fed by a bag of air under the player's arm, famous in Scotland with a kilt.",
     "pronunciation": {
       "syllables": [
         "bag",
@@ -13,7 +13,7 @@
   },
   "BANJO": {
     "partOfSpeech": "noun",
-    "definition": "String instrument with a round, drum-like body.",
+    "definition": "Twangy string instrument with a drum-like body, rooted in Africa and the heart of bluegrass.",
     "pronunciation": {
       "syllables": [
         "ban",
@@ -25,7 +25,7 @@
   },
   "BASS": {
     "partOfSpeech": "noun",
-    "definition": "The largest, deepest string instrument, or a deep-sounding guitar.",
+    "definition": "The largest, deepest string instrument, taller than its player, or a deep electric guitar.",
     "pronunciation": {
       "syllables": [
         "beys"
@@ -36,7 +36,7 @@
   },
   "BONGO": {
     "partOfSpeech": "noun",
-    "definition": "One of a pair of small joined drums played with the hands.",
+    "definition": "One of a pair of small joined Cuban drums held between the knees and tapped with the fingers.",
     "pronunciation": {
       "syllables": [
         "bahng",
@@ -48,7 +48,7 @@
   },
   "CASTANETS": {
     "partOfSpeech": "noun",
-    "definition": "Pair of small shells clicked together in the hand by Spanish dancers.",
+    "definition": "Pair of small wooden shells clicked in the palm by flamenco dancers.",
     "pronunciation": {
       "syllables": [
         "kas",
@@ -61,7 +61,7 @@
   },
   "CELLO": {
     "partOfSpeech": "noun",
-    "definition": "Large string instrument held between the knees and played with a bow.",
+    "definition": "Large relative of the violin held between the knees, with a rich, warm voice much like a human's.",
     "pronunciation": {
       "syllables": [
         "che",
@@ -73,7 +73,7 @@
   },
   "CLARINET": {
     "partOfSpeech": "noun",
-    "definition": "Woodwind instrument with a single reed.",
+    "definition": "Black woodwind with a single reed, smooth and woody, loved in orchestras and swing bands.",
     "pronunciation": {
       "syllables": [
         "kle",
@@ -86,7 +86,7 @@
   },
   "CLAVICHORD": {
     "partOfSpeech": "noun",
-    "definition": "Small, quiet keyboard instrument from before the piano.",
+    "definition": "Small, whisper-quiet keyboard from before the piano, often used for practice at home.",
     "pronunciation": {
       "syllables": [
         "kla",
@@ -99,7 +99,7 @@
   },
   "CORNET": {
     "partOfSpeech": "noun",
-    "definition": "Brass instrument like a short, mellow trumpet.",
+    "definition": "Compact cousin of the trumpet with a mellower sound, played in brass bands and early jazz.",
     "pronunciation": {
       "syllables": [
         "kawr",
@@ -111,7 +111,7 @@
   },
   "DRUM": {
     "partOfSpeech": "noun",
-    "definition": "Hollow instrument with a stretched skin, played by hitting it.",
+    "definition": "Hollow shell with a skin stretched over it, beaten with sticks or hands, and very ancient.",
     "pronunciation": {
       "syllables": [
         "druhm"
@@ -122,7 +122,7 @@
   },
   "GONG": {
     "partOfSpeech": "noun",
-    "definition": "Large metal disk that booms when struck.",
+    "definition": "Large bronze disk from Asia that gives a deep, shimmering boom when struck.",
     "pronunciation": {
       "syllables": [
         "gawng"
@@ -133,7 +133,7 @@
   },
   "HARMONICA": {
     "partOfSpeech": "noun",
-    "definition": "Small instrument played by blowing in and out through its holes.",
+    "definition": "Pocket-sized instrument played by blowing and sucking through its holes, a classic of the blues.",
     "pronunciation": {
       "syllables": [
         "hahr",
@@ -147,7 +147,7 @@
   },
   "HARP": {
     "partOfSpeech": "noun",
-    "definition": "Tall instrument with many strings, plucked with the fingers.",
+    "definition": "Tall, curved frame of many strings plucked with the fingers, heard at weddings and drawn with angels.",
     "pronunciation": {
       "syllables": [
         "hahrp"
@@ -158,7 +158,7 @@
   },
   "HARPSICHORD": {
     "partOfSpeech": "noun",
-    "definition": "Keyboard instrument that plucks its strings, popular before the piano.",
+    "definition": "Keyboard that plucks its strings with tiny quills, giving the jangly sound of Bach's day.",
     "pronunciation": {
       "syllables": [
         "hahrp",
@@ -171,7 +171,7 @@
   },
   "KEYBOARD": {
     "partOfSpeech": "noun",
-    "definition": "Electronic instrument with keys like a piano's.",
+    "definition": "Electronic instrument with piano-style keys that can sound like many others.",
     "pronunciation": {
       "syllables": [
         "kee",
@@ -183,7 +183,7 @@
   },
   "MARACAS": {
     "partOfSpeech": "noun",
-    "definition": "Pair of rattles filled with beans or beads.",
+    "definition": "Pair of rattles, once dried gourds filled with seeds, shaken to the beat of Latin music.",
     "pronunciation": {
       "syllables": [
         "mer",
@@ -196,7 +196,7 @@
   },
   "MARIMBA": {
     "partOfSpeech": "noun",
-    "definition": "Large wooden xylophone with tubes under the bars.",
+    "definition": "Large wooden xylophone with tubes under the bars that give a warm, mellow sound.",
     "pronunciation": {
       "syllables": [
         "mer",
@@ -209,7 +209,7 @@
   },
   "PIANO": {
     "partOfSpeech": "noun",
-    "definition": "Large keyboard instrument whose hammers strike strings.",
+    "definition": "Large keyboard with 88 keys whose hammers strike strings. Its full name means soft and loud.",
     "pronunciation": {
       "syllables": [
         "pee",
@@ -222,7 +222,7 @@
   },
   "PICCOLO": {
     "partOfSpeech": "noun",
-    "definition": "Half-size flute, the highest instrument in the orchestra.",
+    "definition": "Tiny flute that plays an octave higher than the usual one and can be heard over a whole orchestra.",
     "pronunciation": {
       "syllables": [
         "pi",
@@ -235,7 +235,7 @@
   },
   "TRUMPET": {
     "partOfSpeech": "noun",
-    "definition": "Bright-sounding brass instrument with three valves.",
+    "definition": "Bright, bold brass instrument with three valves, played for kings, battles and jazz solos.",
     "pronunciation": {
       "syllables": [
         "truhm",
@@ -247,7 +247,7 @@
   },
   "TUBA": {
     "partOfSpeech": "noun",
-    "definition": "The largest and lowest brass instrument.",
+    "definition": "The largest and lowest brass instrument, with an oom-pah sound like a friendly elephant.",
     "pronunciation": {
       "syllables": [
         "too",
@@ -259,7 +259,7 @@
   },
   "VIOLA": {
     "partOfSpeech": "noun",
-    "definition": "String instrument slightly larger and deeper than a violin.",
+    "definition": "Slightly larger sister of the violin with a darker, warmer voice, and the target of orchestra jokes.",
     "pronunciation": {
       "syllables": [
         "vee",
@@ -272,7 +272,7 @@
   },
   "WASHBOARD": {
     "partOfSpeech": "noun",
-    "definition": "Ridged board for scrubbing clothes, scraped to make rhythm.",
+    "definition": "Ridged laundry board scraped with thimbles or spoons in zydeco and jug bands.",
     "pronunciation": {
       "syllables": [
         "wahsh",

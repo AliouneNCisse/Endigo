@@ -1,116 +1,392 @@
-EMPANADA: Folded pastry filled with meat, cheese or vegetables, popular in Latin America.
-GELATO: Rich, dense Italian ice cream.
-ICING: Sweet, sugary coating for cakes.
-JICAMA: Crisp, juicy Mexican root vegetable.
-KIMCHI: Spicy Korean dish of fermented cabbage.
-QUINOA: Small, protein-rich South American seeds cooked like rice.
-RAMEN: Japanese noodles served in broth.
-UDON: Thick Japanese wheat noodles.
-YUZU: Sour, fragrant Asian citrus fruit.
-BARLEY: Grain used in soups, bread and beer.
-CARAWAY: Seeds with a sharp flavor, used in rye bread.
-CORN: Yellow or white kernels that grow on a cob.
-CORIANDER: Herb and spice also known as cilantro.
-GUMBO: Thick stew from Louisiana, often with okra and shrimp.
-HAGGIS: Scottish dish of minced sheep's organs, oats and spices.
-HOCK: Lower part of a pig's leg, used in soups.
-LEEK: Long, mild vegetable related to the onion.
-MARROW: Soft, rich tissue inside bones, or a large squash.
-MASH: Potatoes boiled and crushed until soft.
-MAYONNAISE: Creamy sauce of egg yolks, oil and vinegar.
+ADOBO: Filipino favorite of meat simmered in vinegar, soy sauce and garlic, or a tangy Latin American marinade.
+AIOLI: Thick, garlicky Mediterranean sauce, like mayonnaise with a punch.
+ALLSPICE: Dried Caribbean berry that tastes like cinnamon, nutmeg and cloves all at once.
+AMARETTO: Sweet Italian liqueur that tastes of almonds.
+AMBROSIA: Fluffy fruit salad with coconut and marshmallows, named after the food of the Greek gods.
+ANCHOVY: Tiny, intensely salty fish, packed in oil and loved or hated on pizza.
+ANISE: Seeds that taste of black licorice, used in cookies and strong drinks such as ouzo.
+APPLE: Crisp, juicy fruit with red, green or yellow skin, baked into pies and pressed into cider.
+APRICOT: Small, velvety orange fruit like a tiny peach, often dried or made into jam.
+ARTICHOKE: Giant thistle bud eaten leaf by leaf, down to its tender heart.
+ASPARAGUS: Slender green spears picked in spring, best steamed or grilled until just tender.
+ASPIC: Clear, savory jelly made from meat stock, with pieces of meat, egg or vegetables set inside.
+AVOCADO: Buttery green fruit with a big round stone, mashed into guacamole or spread on toast.
+BACON: Thin strips of salted, smoked pork that sizzle and turn crisp in the pan.
+BAGEL: Chewy bread ring that is boiled before it's baked, often eaten with cream cheese.
+BAGUETTE: Long, thin French loaf with a crackly golden crust and a soft middle.
+BAKLAVA: Sticky pastry of paper-thin layers, chopped nuts and honey, loved from Greece to the Middle East.
+BANANA: Curved yellow fruit that grows in bunches and comes in its own easy-to-peel wrapper.
+BANNOCK: Flat, round Scottish loaf, also a pan-fried bread of Indigenous peoples in Canada.
+BARLEY: Chewy, nutty grain used in soups and bread and to make beer and whisky.
+BASIL: Fragrant green herb with a sweet, peppery smell, the heart of pesto and a friend of tomatoes.
+BEAN: Protein-packed seed from a pod, such as the kidney, black or pinto, eaten in chili and stews.
+BEEF: Meat from cattle, turned into steaks, roasts and burgers.
+BEEFSTEAK: Thick slice of beef for grilling or frying, or a big, meaty kind of tomato.
+BEET: Sweet, earthy root with deep crimson juice that stains everything it touches.
+BIRYANI: Fragrant South Asian dish of spiced rice layered with meat or vegetables and perfumed with saffron.
+BISCUIT: Soft, flaky roll served with gravy in America, or a crisp cookie dunked in tea in Britain.
+BISQUE: Velvety French cream soup, usually made from lobster, crab or shrimp.
+BLOWFISH: Risky Japanese delicacy called fugu, so poisonous that only licensed chefs may prepare it.
+BLUEBERRY: Small, sweet blue berry with a dusty bloom that bursts in muffins and pancakes.
+BORSCHT: Ruby-red beet soup from Ukraine and eastern Europe, served with a spoonful of sour cream.
+BREAD: Baked dough of flour and water, usually raised with yeast, and one of the oldest foods people make.
+BREADFRUIT: Big, green, bumpy tropical fruit that smells and tastes like fresh bread when cooked.
+BRIE: Soft French cheese with a white, velvety rind and a creamy center that oozes when warm.
+BRIOCHE: Golden French bread so rich in butter and eggs that it's almost cake.
+BRISKET: Tough cut from a cow's chest that turns meltingly tender when smoked or braised for hours.
+BROCCOLI: Green vegetable shaped like a tiny tree, made up of hundreds of unopened flower buds.
+BROTH: Light, savory liquid made by simmering meat, bones or vegetables, good for soups and colds.
+BROWNIE: Dense, fudgy square of chocolate cake with a crackly top.
+BUN: Small, soft round bread, used for burgers or baked sweet with sugar and raisins.
+BURGER: Grilled patty in a soft bun, piled with cheese, lettuce, pickles and sauce.
+BURRITO: Large flour tortilla rolled tightly around beans, rice, meat and salsa.
+BUTTER: Creamy yellow spread made by churning cream until the fat clumps together.
+CABBAGE: Round head of tightly packed green or purple leaves, shredded for coleslaw or fermented into sauerkraut.
+CAKE: Soft, sweet baked treat, often layered and iced, with candles on top for birthdays.
+CAMEMBERT: Small, round French cheese with a white rind, runny middle and mushroomy smell.
+CANDY: Sweet treat made mostly of sugar, from lollipops and gummies to chocolate bars.
+CANTALOUPE: Round melon with a netted tan rind and sweet, juicy orange flesh.
+CARAWAY: Crescent-shaped seeds with a sharp, licorice-like flavor, baked into rye bread.
+CARBONARA: Roman pasta sauce of egg, sharp cheese, black pepper and crisp cured pork, traditionally with no cream.
+CARDAMOM: Green pods full of sweet, lemony seeds that flavor Indian chai and Swedish buns.
+CARROT: Long, crunchy orange root, good raw, roasted or in cake. The earliest farmed kinds were purple.
+CASHEW: Creamy, kidney-shaped nut that dangles from the bottom of a juicy tropical fruit.
+CAULIFLOWER: Pale, knobbly cousin of broccoli that can be roasted, mashed or even turned into rice.
+CELERIAC: Knobbly, hairy root that looks odd but tastes like a nutty, mild celery.
+CELERY: Crisp, stringy, watery green stalks, crunched raw with dip or cooked in soups.
+CEREAL: Crunchy flakes, puffs or loops made from grain and eaten with cold milk at breakfast.
+CHALLAH: Shiny, braided Jewish egg bread eaten on the Sabbath and holidays.
+CHARD: Leafy green vegetable with thick stems in white, yellow or bright red.
+CHEDDAR: Firm English cheese that grows sharper and crumblier with age, sometimes dyed orange.
+CHEESE: Milk curds pressed and aged into anything from soft, mild rounds to hard, smelly wheels.
+CHEESEBURGER: Hamburger topped with a slice of cheese that melts over the hot patty.
+CHERRY: Small, glossy red fruit on a long stem, with a hard stone in the middle and a place on top of sundaes.
+CHESTNUT: Glossy brown nut, sweet and soft when roasted over an open fire in winter.
+CHICKEN: The world's favorite poultry, eaten fried, roasted, grilled or in soup.
+CHICKPEA: Round, nutty, beige bean mashed into hummus and fried as falafel.
+CHILI: Thick, spicy stew of beef, beans and hot peppers, the official state dish of Texas.
+CHIPOTLE: Smoke-dried jalapeño pepper with a deep, earthy heat, much used in Mexican cooking.
+CHIPS: Thin, crunchy potato slices from a bag in America, or thick hot fries served with fish in Britain.
+CHOCOLATE: Rich, melting sweet made from roasted cocoa beans. The Maya and Aztecs drank it, unsweetened.
+CHOWDER: Thick, chunky, creamy soup, usually of clams or corn with potatoes, loved in New England.
+CINNAMON: Sweet, warm spice made from curled tree bark, sprinkled on toast, apples and buns.
+CITRON: Large, lumpy citrus fruit that is nearly all thick rind, which is usually candied.
+CLAM: Chewy shellfish steamed in its shell, tossed with pasta or simmered in chowder.
+CLEMENTINE: Small, sweet, seedless orange that peels in seconds, a winter favorite.
+CLOVE: Dried flower bud shaped like a tiny nail, with a strong, warm taste, stuck into hams and oranges.
+COCONUT: Hard, hairy brown shell with sweet white flesh and refreshing water inside.
+COLESLAW: Crunchy salad of shredded raw cabbage and carrot in a creamy or tangy dressing.
+COMPOTE: Fruit gently stewed in sugar syrup, eaten warm or cold as a dessert.
+CONGEE: Silky Asian rice porridge, a comforting breakfast topped with egg, pork or scallions.
+COOKIE: Small, sweet baked treat, crisp or chewy, often with chocolate chips and best with cold milk.
+CORIANDER: Herb with citrusy leaves, also called cilantro, which taste like soap to some people.
+CORN: Sweet yellow kernels in rows on a cob, eaten buttered, popped or ground into meal.
+CORNBREAD: Golden, crumbly bread made from cornmeal, a classic of the American South.
+COUSCOUS: Tiny, fluffy grains of rolled wheat, steamed and served under stews in North Africa.
+CRAB: Sweet, delicate meat dug from a hard shell and claws, or made into crab cakes.
+CRACKER: Thin, crisp, salty wafer, just right for a slice of cheese.
+CRANBERRY: Very tart red berry harvested from flooded bogs, served as sauce with Thanksgiving turkey.
+CRAYFISH: Freshwater shellfish like a mini lobster, boiled with spices and eaten with the fingers.
+CREPE: Paper-thin French pancake folded around sweet or savory fillings.
+CRISP: Baked fruit under a crunchy, buttery oat topping, or the British word for a potato chip.
+CROISSANT: Flaky, buttery French pastry shaped like a crescent moon and made of dozens of thin layers.
+CUCUMBER: Long, cool, watery green fruit sliced into salads and sandwiches or pickled.
+CUPCAKE: Single-serving cake baked in a paper cup and topped with a swirl of frosting.
+CURRY: Spiced, saucy dish from South and Southeast Asia, from mild and creamy to fiery hot, eaten with rice.
+CUSTARD: Smooth, sweet yellow cream of milk and eggs, baked until wobbly or poured warm over pudding.
+DAMSON: Small, dark purple plum, too sour to eat raw but wonderful in jam.
+DATE: Wrinkly brown palm fruit, chewy and as sweet as caramel, eaten for thousands of years in desert lands.
+DESSERT: Sweet last course of a meal, such as cake, pie or ice cream.
+DILL: Feathery green herb with a fresh, tangy taste, the classic flavor of pickles and salmon.
+DONUT: Sweet fried ring of dough, glazed, sugared or covered in sprinkles.
+DRESSING: Flavored sauce tossed through a salad, such as ranch or oil and vinegar.
+DUFF: Heavy British pudding with dried fruit, boiled or steamed in a cloth bag.
+DUMPLING: Small ball or pocket of dough, steamed, boiled or fried, often with a tasty filling inside.
+DURIAN: Spiky Asian fruit with creamy flesh and a smell so strong that many hotels ban it.
+ECLAIR: Finger-shaped pastry filled with cream and topped with chocolate icing.
+EGG: Oval food laid by hens that can be boiled, fried, scrambled or whipped into a meringue.
+EGGPLANT: Glossy purple vegetable with soft, spongy flesh that soaks up flavor, as in moussaka.
+EMPANADA: Half-moon pastry with crimped edges, stuffed with meat, cheese or vegetables, from Spain and Latin America.
+ENCHILADA: Rolled corn tortilla filled with meat or cheese and covered in chili sauce.
+ENDIVE: Slightly bitter salad leaves, either curly and green or packed into a pale, pointed bud.
+ESCARGOT: French dish of snails baked in their shells with garlic and parsley butter.
+ESPRESSO: Tiny, strong Italian coffee with a golden foam, made by forcing hot water through fine grounds.
+FALAFEL: Crunchy fried ball of ground chickpeas and herbs, tucked into pita with tahini.
+FARINA: Fine, milled wheat cooked into a smooth, hot breakfast cereal.
+FENNEL: Crunchy white bulb with feathery green tops and a fresh licorice taste.
+FENUGREEK: Small, bitter golden seeds that give curry powder its smell, which is oddly like maple syrup.
+FETTUCCINE: Flat ribbons of egg pasta, best known with creamy Alfredo sauce.
+FIG: Soft, honey-sweet fruit with hundreds of tiny crunchy seeds inside, eaten fresh or dried.
+FLAN: Silky baked custard with a shiny caramel top, a favorite dessert across Latin America and Spain.
+FLAPJACK: Thick American pancake, or a chewy British bar of oats and golden syrup.
+FLATBREAD: Thin bread, often made without yeast, such as tortilla, lavash or roti.
+FLOUR: Fine white or brown powder of ground wheat or other grain, the base of bread, cake and pasta.
+FONDANT: Smooth sugar paste rolled over wedding cakes or used as a soft candy filling.
+FONDUE: Swiss pot of melted cheese shared around the table, with cubes of bread for dipping.
+FREESTONE: Peach or plum whose flesh comes cleanly away from the stone, unlike a clingstone.
+FRITTER: Piece of fruit, corn or meat dipped in batter and deep-fried until golden.
+FUDGE: Rich, creamy square of boiled sugar, butter and milk, often flavored with chocolate.
+GARLIC: Papery white bulb of pungent cloves that flavors food, lingers on the breath and scares off vampires.
+GAZPACHO: Cold Spanish soup of raw blended tomatoes, cucumber and peppers, made for hot summer days.
+GELATO: Italian ice cream, denser and silkier than the usual kind because less air is whipped in.
+GHERKIN: Small, bumpy cucumber pickled in vinegar, often tucked into burgers.
+GIBLETS: Heart, liver, gizzard and neck of a chicken or turkey, often simmered to make gravy.
+GINGER: Knobbly root with a warm, spicy bite, used in stir-fries, cookies and fizzy drinks.
+GNOCCHI: Soft, pillowy little Italian dumplings made from mashed potato.
+GORGONZOLA: Creamy Italian cheese with blue-green veins and a sharp, salty tang.
+GOUDA: Mild, buttery Dutch cheese sold in big wheels, often coated in yellow or red wax.
+GOULASH: Hearty Hungarian beef stew, deep red with paprika.
+GRAIN: Edible seed of a grass such as wheat, rice, oats or corn, the staple food of most of the world.
+GRANOLA: Crunchy clusters of toasted oats, nuts and honey, eaten with yogurt or milk.
+GRAPE: Small, juicy green or purple fruit that grows in bunches and becomes wine or raisins.
+GRAPEFRUIT: Large, tangy, slightly bitter citrus fruit with pink or yellow flesh, often halved for breakfast.
+GRAVY: Thick, savory brown sauce made from meat juices, poured over roasts and mashed potatoes.
+GREENS: Leafy vegetables such as collards or kale, often slow-cooked with smoked meat in the American South.
+GRITS: Creamy porridge of ground corn from the American South, often served with butter, cheese or shrimp.
+GRUEL: Thin, watery porridge, famously the food Oliver Twist asked for more of.
+GUACAMOLE: Mashed avocado with lime, onion and cilantro, a dip first made by the Aztecs.
+GUAVA: Perfumed tropical fruit with pink or white flesh, made into juice, jam and sweet paste.
+GUMBO: Thick, spicy Louisiana stew of shrimp, sausage and okra, served over rice.
+GYRO: Greek pita wrap of meat shaved from a turning spit, with tomato, onion and yogurt sauce.
+HAGGIS: Scottish dish of minced sheep's organs, oats and spices, traditionally cooked in the animal's stomach.
+HAM: Pork leg that has been salted, smoked or cured, sliced for sandwiches or glazed at Christmas.
+HAMBURGER: Grilled ground-beef patty in a bun, named after the German city of Hamburg.
+HASH: Chopped meat and potatoes fried together until crisp, often topped with an egg.
+HAZELNUT: Small, round nut with a sweet, toasty taste, blended with chocolate into spreads.
+HOAGIE: Philadelphia's name for a long roll stuffed with cold cuts, cheese and salad.
+HOCK: Joint at the bottom of a pig's leg, simmered to give soups and beans a smoky flavor.
+HONEY: Thick golden syrup that bees make from flower nectar. Sealed in a jar, it almost never spoils.
+HONEYDEW: Smooth, pale melon with cool, sweet, light green flesh.
+HOTPOT: Bubbling pot of broth at the table in which diners cook their own food, or an English lamb stew.
+HUMMUS: Smooth Middle Eastern dip of mashed chickpeas, sesame paste, lemon and garlic.
+ICING: Sweet sugar coating spread or piped onto cakes and cookies.
+JACKFRUIT: Largest fruit that grows on a tree. When young, it shreds like pulled pork.
+JAM: Crushed fruit boiled with sugar until thick, then spread on toast.
+JAMBALAYA: Louisiana one-pot rice dish with sausage, chicken, shrimp and plenty of spice.
+JELLY: Clear fruit spread for peanut butter sandwiches, or a wobbly gelatin dessert in Britain.
+JERKY: Chewy strips of dried, seasoned meat that keep for months, a snack for hikers and cowboys.
+JICAMA: Brown-skinned Mexican root with crisp white flesh, like a cross between an apple and a potato.
+KALE: Curly, dark green cabbage leaves, tough and healthy, eaten in salads, soups or as chips.
+KEBAB: Chunks of meat and vegetables grilled on a skewer, or spit-roasted meat in flatbread.
+KETCHUP: Sweet, tangy red tomato sauce squirted on burgers and fries. It began as an Asian fish sauce.
+KIMCHI: Spicy, sour fermented cabbage eaten at almost every meal in Korea.
+KIPPER: Herring split open, salted and smoked, a traditional British breakfast.
+KIWI: Fuzzy brown fruit with bright green flesh and a ring of tiny black seeds.
+KUMQUAT: Grape-sized citrus fruit eaten whole, with a sweet skin and a sour middle.
+LAMB: Tender meat from a young sheep, roasted with rosemary or grilled as chops.
+LASAGNA: Wide sheets of pasta layered with meat sauce, cheese and white sauce, then baked until bubbling.
+LEEK: Long, mild cousin of the onion, good in soups, and the national emblem of Wales.
+LEMON: Bright yellow citrus fruit, mouth-puckeringly sour, squeezed over fish or into lemonade.
+LENTIL: Tiny, lens-shaped bean in red, green or brown that cooks quickly into soups and Indian dal.
+LETTUCE: Crisp, cool green leaves, such as iceberg or romaine, that form the base of most salads.
+LICORICE: Chewy black candy flavored with a naturally sweet root. People tend to love it or hate it.
+LIME: Small, sharp green citrus fruit squeezed over tacos and into drinks.
+LINGUINE: Long, slim, flattened pasta whose name means little tongues, often served with clams.
+LIVER: Rich, strong-tasting organ meat, fried with onions or made into pâté.
+LOBSTER: Sweet white meat from the tail and claws of a large shellfish, dipped in melted butter.
+LOIN: Tender, lean cut of meat from along an animal's back.
+LYCHEE: Chinese fruit with a bumpy red shell and pearly, perfumed flesh around a shiny seed.
+MACARONI: Short, curved pasta tubes, best known smothered in cheese sauce.
+MACE: Lacy red covering of the nutmeg seed, dried as a delicate, warm spice.
+MANDARIN: Small, flattened orange with loose skin and sweet segments, a symbol of luck at Chinese New Year.
+MANGO: Juicy golden tropical fruit with a large flat stone, beloved in India, where it's the national fruit.
+MARINADE: Tangy mix of oil, vinegar or citrus and spices in which food soaks before cooking.
+MARINARA: Simple Italian tomato sauce with garlic and herbs, served on pasta or for dipping.
+MARJORAM: Sweet, gentle cousin of oregano, used with meats, soups and stuffing.
+MARMALADE: Bittersweet jam with shreds of orange peel, Paddington Bear's favorite.
+MARROW: Rich, buttery tissue from inside bones, spread on toast, or a large overgrown zucchini.
+MARSHMALLOW: Puffy sugar cloud that turns gooey when toasted over a campfire.
+MASCARPONE: Thick, rich Italian cream cheese, the creamy part of tiramisu.
+MASH: Boiled potatoes crushed with butter and milk until smooth, served with sausages in Britain.
+MATZO: Flat, crisp Jewish bread made without yeast and eaten at Passover.
+MAYONNAISE: Creamy white sauce made by whisking oil drop by drop into egg yolks.
+MEAT: Animal flesh eaten as food, such as beef, pork, lamb or chicken.
+MEATBALL: Ball of seasoned ground meat, served with spaghetti or, in Sweden, with gravy and lingonberries.
+MEATLOAF: Seasoned ground meat shaped and baked like a loaf of bread, often under a ketchup glaze.
+MELON: Large, sweet, juicy fruit with a hard rind and a middle full of seeds, such as a cantaloupe.
+MILK: White drink from cows, goats or sheep, full of calcium, and the start of butter, cheese and yogurt.
 MILT: Soft roe from a male fish.
-PASTRY: Baked dough, or a sweet treat made with it.
-SOYBEAN: Bean used to make tofu, soy sauce and oil.
-SPINACH: Dark green leaves eaten raw or cooked.
-VANILLA: Sweet flavoring from the pods of an orchid.
-TUNA: Large sea fish, often sold in cans.
-WASABI: Hot green paste eaten with sushi.
-STEAMER: Clam that is usually steamed in its shell.
-GINGER: Spicy root used in cooking and baking.
-COLESLAW: Salad of shredded cabbage with dressing.
-ENDIVE: Slightly bitter, leafy salad vegetable.
-SHORTBREAD: Rich, crumbly butter cookie.
-ONION: Round vegetable with layers that can make you cry when cut.
-BASIL: Fragrant green herb used in Italian cooking.
-CEREAL: Grain food often eaten with milk for breakfast.
-FLATBREAD: Thin bread made without yeast.
-CAKE: Sweet baked treat made with flour, eggs and sugar, often iced.
-CANTALOUPE: Round melon with sweet orange flesh.
-CHILI: Spicy stew of beef, beans and hot peppers.
-CHOCOLATE: Sweet brown treat made from cocoa beans.
-CRAYFISH: Small freshwater shellfish cooked like lobster.
-CRISP: Dessert of baked fruit with a crunchy topping, or a thin potato chip.
-DRESSING: Sauce poured over a salad.
-FONDUE: Melted cheese or chocolate for dipping food into.
-FREESTONE: Peach whose stone comes away easily.
-FRITTER: Piece of fruit, meat or vegetable fried in batter.
-JELLY: Clear, wobbly or spreadable sweet made with fruit juice.
-MACE: Spice made from the covering of the nutmeg seed.
-MATZO: Flat, crisp bread eaten at Passover.
-MILK: White drink from cows, goats or sheep.
-NACHOS: Tortilla chips topped with melted cheese and salsa.
-NACHO: Tortilla chip topped with melted cheese and salsa.
-OLIVE: Small, oily green or black fruit.
-PATE: Smooth spread made from liver or meat.
-PESTO: Green Italian sauce of basil, garlic, pine nuts and cheese.
-POTATO: Starchy root vegetable used for fries and chips.
-SPAGHETTI: Long, thin strings of pasta.
-SUB: Long sandwich on a crusty roll.
-SUSHI: Japanese rice rolls or bites, often with raw fish.
-THYME: Small-leaved herb used in soups and stews.
-TRUFFLE: Expensive underground fungus, or a soft chocolate.
-VEGETABLE: Plant, or part of one, eaten as food.
+MINCE: Meat ground into tiny pieces, used for burgers, chili and shepherd's pie.
+MINCEMEAT: Spiced mixture of raisins, apples and sugar for holiday pies, which once did contain meat.
+MOLASSES: Thick, dark, bittersweet syrup left over from making sugar, the taste of gingerbread.
+MOUSSE: Light, airy French dessert of whipped cream or egg whites, often chocolate.
+MOZZARELLA: Soft, milky white Italian cheese that melts into long strings on pizza.
+MUFFIN: Small, domed quick bread baked in a cup, often studded with blueberries or chocolate chips.
+MULBERRY: Sweet, dark berry that looks like a long blackberry and stains fingers purple.
+MUSHROOM: Edible fungus with a cap and stem and an earthy, meaty taste. Only some wild ones are safe.
+MUSSEL: Orange-fleshed shellfish in a shiny blue-black shell, steamed in wine and served with fries in Belgium.
+MUSTARD: Hot, tangy yellow paste of ground seeds, squeezed on hot dogs and pretzels.
+MUTTON: Strong-flavored meat from a grown sheep, best cooked slowly in stews and curries.
+NAAN: Soft, puffy Indian flatbread slapped onto the wall of a hot clay oven.
+NACHO: Tortilla chip under melted cheese, named after Ignacio "Nacho" Anaya, the Mexican who invented it.
+NACHOS: Tortilla chips piled with melted cheese, jalapeños, beans and salsa.
+NECTARINE: Smooth-skinned twin of the peach, just as sweet and juicy but without the fuzz.
+NOODLE: Long strip of dough made from wheat, rice or buckwheat, slurped in soups and stir-fries.
+NOUGAT: Chewy white candy of whipped egg white and honey with nuts, a holiday treat in Spain and Italy.
+NUTMEG: Warm, sweet spice grated from a hard brown seed onto eggnog and custard.
+OATMEAL: Warm, filling porridge of rolled oats, topped with brown sugar, fruit or honey.
+OKRA: Ridged green pod that turns silky when cooked and thickens gumbo. Also eaten fried.
+OLIVE: Small, oily, bitter fruit that is cured in salt to eat or pressed into golden oil.
+OMELET: Beaten eggs fried into a round and folded over cheese, ham or vegetables.
+ONION: Round bulb of many layers, sharp when raw and sweet when fried, that makes you cry when cut.
+ORANGE: Juicy, sweet citrus fruit packed with vitamin C and squeezed for breakfast juice.
+OREGANO: Strong, earthy herb that gives pizza and Greek salads their smell.
+OREO: Two dark chocolate cookies with white cream between them, twisted apart and dunked in milk.
+OYSTER: Briny, slippery shellfish often swallowed raw from its shell with a squeeze of lemon.
+PAELLA: Golden saffron rice from Valencia, Spain, cooked in a wide pan with seafood, chicken or beans.
+PANCAKE: Flat, round cake of batter cooked on a griddle and stacked with butter and syrup.
+PAPAYA: Soft orange tropical fruit with a middle full of shiny black, peppery seeds.
+PAPRIKA: Bright red powder of dried peppers, sweet or smoky, the key spice of Hungary.
+PARFAIT: Tall glass of pretty layers, such as yogurt, fruit and granola or ice cream and syrup.
+PARMESAN: Hard, salty, crumbly Italian cheese aged for at least a year and grated over pasta.
+PARSLEY: Fresh green herb, curly or flat, often left on the plate as decoration.
+PARSNIP: Cream-colored root like a pale carrot that turns sweet and nutty when roasted.
+PASTA: Italian dough of wheat and water made in hundreds of shapes, from spaghetti to bow ties.
+PASTRAMI: Beef that is cured, rubbed with pepper and smoked, then piled high on rye bread.
+PASTRY: Buttery, flaky dough, or a sweet treat made with it, such as a Danish or tart.
+PATE: Rich, smooth spread of liver or meat, served cold on toast.
+PAVLOVA: Crisp meringue shell with a marshmallow middle, heaped with cream and fruit and named after a ballerina.
+PAWPAW: North American fruit with soft, custardy flesh that tastes of banana and mango.
+PEA: Small, round, sweet green seed that pops out of a pod.
+PEACH: Fuzzy-skinned summer fruit with sweet, dripping golden flesh around a wrinkled stone.
+PEANUT: Nut-like seed that ripens underground in a papery shell, roasted or ground into peanut butter.
+PEAR: Sweet, juicy fruit with a narrow top and round bottom that ripens after it's picked.
+PECAN: Buttery, grooved brown nut from North America, baked into sticky pies.
+PENNE: Short pasta tubes cut at a slant like the nib of an old pen, which is what the name means.
+PEPPER: Hot black spice of ground, dried berries, or a hollow, crunchy vegetable in red, green or yellow.
+PEPPERMINT: Cool, strong mint that flavors candy canes, gum and toothpaste.
+PERSIMMON: Glossy orange fruit like a tomato, honey-sweet when ripe and mouth-drying when it isn't.
+PESTO: Bright green sauce from Genoa, Italy, of crushed basil, garlic, pine nuts, cheese and olive oil.
+PICKLE: Cucumber or other vegetable left to soak in vinegar or brine until sour and crunchy.
+PIE: Pastry crust filled with fruit, cream or meat, then baked until golden.
+PILAF: Fluffy rice cooked in spiced broth, often with onions, nuts or dried fruit.
+PINEAPPLE: Spiky tropical fruit with a leafy crown and tangy gold flesh that can make your tongue tingle.
+PISTACHIO: Small green nut in a shell that splits open as if smiling.
+PITA: Round Middle Eastern flatbread that puffs up in the oven and opens into a pocket.
+PIZZA: Round, flat dough from Naples, Italy, baked with tomato sauce, stretchy cheese and endless toppings.
+PLANTAIN: Starchy cousin of the banana that is cooked, not eaten raw, and often fried into chips.
+PLUM: Round, smooth-skinned purple or yellow fruit, tart at the skin and sweet inside. Dried, it's a prune.
+POMEGRANATE: Leathery red fruit packed with hundreds of jewel-like seeds that burst with tart juice.
+POPCORN: Corn kernels that explode into fluffy white puffs when heated, the classic movie snack.
+POPSICLE: Frozen, fruity ice on a stick, first made by accident by an 11-year-old boy.
+PORK: Meat from a pig, eaten as chops, ribs, roasts, ham and bacon.
+PORRIDGE: Thick, hot bowl of oats boiled in milk or water, which Goldilocks wanted just right.
+PORTERHOUSE: Huge steak with a T-shaped bone, sirloin on one side and tender fillet on the other.
+POTATO: Starchy underground vegetable from the Andes, baked, mashed or cut into fries.
+POULTRY: Meat from farm birds such as chicken, turkey, duck and goose.
+PRAWN: Large, sweet shellfish like a big shrimp, grilled, curried or served in cocktail sauce.
+PRETZEL: Salty baked dough twisted into a knot, crunchy and small or big and soft.
+PROSCIUTTO: Salty-sweet Italian ham, air-dried for months, sliced paper-thin and wrapped around melon.
+PRUNE: Dried plum, wrinkled, sticky and sweet, famous for keeping people regular.
+PUDDING: Soft, creamy dessert in America. In Britain, any dessert, or a steamed cake.
+PUMPKIN: Big, ribbed orange squash, baked into pies or carved into lanterns at Halloween.
+PUREE: Cooked fruit or vegetables blended until perfectly smooth.
+QUARK: Soft, mild, spoonable German cheese, a little like thick yogurt.
+QUESADILLA: Tortilla folded over melted cheese and toasted until crisp.
+QUICHE: Savory French tart filled with eggs and cream, classically with bacon.
+QUINCE: Hard, fragrant yellow fruit that turns rosy pink when cooked into jelly.
+QUINOA: Tiny Andean seed, rich in protein, that cooks up fluffy with little curly tails.
+RADISH: Small, crunchy pink-and-white root with a peppery bite, sliced into salads.
+RAISIN: Grape dried in the sun until wrinkled, chewy and very sweet.
+RAMEN: Japanese wheat noodles in rich broth, topped with pork and a soft egg, or the instant kind.
+RASPBERRY: Soft red berry made of tiny juicy beads, hollow where it came off its stem.
+RAVIOLI: Little square pillows of pasta stuffed with cheese, meat or spinach.
+RELISH: Chopped pickles or vegetables in a sweet, tangy sauce, spooned onto hot dogs.
+RHUBARB: Sour pink stalks cooked with lots of sugar in pies. The leaves are poisonous.
+RICE: Small grain from flooded fields that feeds more than half the world.
+RICOTTA: Soft, fluffy, slightly sweet Italian cheese used in lasagna and cannoli.
+RISOTTO: Creamy Italian rice made by slowly stirring in hot broth a ladle at a time.
+ROAST: Large piece of meat cooked in the oven, the center of a traditional Sunday dinner.
+ROE: Fish eggs, from tiny orange beads on sushi to expensive black caviar.
+ROLL: Small, round bread for one, served warm with butter.
+RUSK: Slice of bread baked twice until hard and dry, often given to teething babies.
+SAFFRON: The world's most expensive spice, red threads picked by hand from crocus flowers that turn rice gold.
+SALAD: Bowl of mixed greens and vegetables, or chopped pasta, potato or fruit, tossed in dressing.
+SALAMI: Dry, garlicky Italian sausage marbled with white fat and sliced thin.
+SALMON: Rich, pink-fleshed fish, grilled, smoked thin for bagels or served raw as sushi.
+SALSA: Spicy Mexican sauce of chopped tomatoes, onions, chilies and lime, scooped up with chips.
+SAMOSA: Crisp, triangular Indian pastry stuffed with spiced potatoes, peas or meat.
+SANDWICH: Filling between slices of bread, named after an earl who is said to have wanted to eat while playing cards.
+SARDINE: Small, oily, silver fish packed in tins or grilled fresh by the sea.
+SATSUMA: Loose-skinned, seedless Japanese orange, often found in British Christmas stockings.
+SAUCE: Flavorful liquid poured over or served beside food, from gravy to hot chili.
+SAUSAGE: Ground, seasoned meat in a skin, from breakfast links to German bratwurst.
+SCALLION: Slim green onion with a mild bite, chopped over soups and stir-fries.
+SCALLOP: Sweet, round white muscle of a fan-shaped shellfish, seared until golden.
+SCAMPI: Large shrimp cooked in garlic and butter, or breaded and fried in Britain.
+SCHNITZEL: Thin slice of veal or pork, breaded and fried crisp, the pride of Austria.
+SCONE: Crumbly British bake split open and spread with jam and thick cream at teatime.
+SCOUSE: Sailors' stew of meat, potatoes and onions that gave people from Liverpool their nickname.
+SEAFOOD: Fish and shellfish from the sea, such as shrimp, crab, salmon and squid.
+SHELLFISH: Sea creatures eaten from their shells, such as crab, clams, oysters and shrimp.
+SHORTBREAD: Rich, crumbly Scottish cookie made from just butter, sugar and flour.
+SHRIMP: Small, curled pink shellfish, boiled, grilled or dipped in cocktail sauce.
+SIRLOIN: Lean, flavorful steak from a cow's lower back.
+SNOWBALL: Scoop of ice cream or a small cake rolled in white coconut, or shaved ice with syrup.
+SORBET: Smooth frozen dessert of fruit, sugar and water, with no milk or cream.
+SORREL: Leafy green with a sharp, lemony taste, used in soups and salads.
+SOUP: Warm, spoonable dish of broth with meat, beans or vegetables, good for cold days.
+SOYBEAN: Protein-rich bean that becomes tofu, soy sauce, soy milk and cooking oil.
+SPAGHETTI: Long, thin strings of pasta, twirled on a fork with tomato sauce and meatballs.
+SPINACH: Dark green leaves that shrink to almost nothing when cooked, and gave Popeye his strength.
+SQUASH: Firm vegetable of the pumpkin family, such as sweet, orange-fleshed butternut.
+STEAK: Thick slice of beef, grilled anywhere from rare to well done.
+STEAMER: Soft-shelled clam steamed open and dipped in broth and butter, a New England treat.
+STEW: Meat and vegetables simmered slowly in one pot until tender and thick.
+STRAWBERRY: Heart-shaped red fruit that wears its seeds on the outside, perfect with cream.
+STRUDEL: Austrian roll of paper-thin pastry, usually filled with apples, raisins and cinnamon.
+STUFFING: Seasoned bread, herbs and onions baked inside a turkey or in a dish beside it.
+SUB: Long roll filled with meat, cheese and salad, short for submarine because of its shape.
+SUNDAE: Ice cream with hot fudge or syrup, whipped cream, nuts and a cherry on top.
+SUSHI: Japanese bites of vinegared rice with raw fish, or wrapped in seaweed.
+SYRUP: Thick, sticky, sweet liquid. The maple kind is boiled down from tree sap and poured on pancakes.
+TACO: Small Mexican tortilla folded around meat, beans, salsa and lime, and eaten by hand.
+TAFFY: Chewy candy pulled and stretched until it's light and glossy, a seaside favorite.
+TAHINI: Smooth, nutty paste of ground sesame seeds, stirred into hummus.
+TAMALE: Corn dough with a meat or cheese filling, steamed in a corn husk that you unwrap.
+TAMARIND: Sticky brown pulp from a pod, sweet and very sour, used in pad thai and Worcestershire sauce.
+TANGERINE: Small, sweet, easy-to-peel orange named after the Moroccan port of Tangier.
+TAPIOCA: Chewy little pearls of cassava starch, found in puddings and at the bottom of bubble tea.
+TARO: Starchy tropical root, pale with purple flecks, mashed into Hawaiian poi.
+TART: Open pastry case with a sweet or savory filling, such as lemon or fruit.
+TEMPURA: Japanese shrimp and vegetables fried in a feather-light, crisp batter.
+TENDERLOIN: The most tender cut of beef or pork, from a muscle that hardly does any work.
+TERRINE: Coarse, layered loaf of meat or vegetables, baked in a deep dish and served cold in slices.
+THYME: Herb with tiny, earthy leaves, stripped from the stem into soups, stews and roasts.
+TIDBIT: Small, tasty morsel, or a juicy bit of gossip.
+TIRAMISU: Italian dessert of coffee-soaked sponge and mascarpone whose name means pick me up.
+TOAST: Sliced bread browned until crisp and spread with butter or jam.
+TOFU: Mild white block of pressed soybean curd that soaks up whatever flavor it's cooked in.
+TOMATO: Juicy red fruit, used as a vegetable, that makes ketchup, salsa and pizza sauce.
+TORTELLINI: Ring-shaped stuffed pasta from Bologna, said to be modeled on Venus's navel.
+TORTILLA: Thin, round Mexican flatbread of corn or wheat, the wrapper for tacos and burritos.
+TRIFLE: British dessert of sponge, fruit, custard and cream layered in a glass bowl.
+TRIPE: Chewy, honeycomb-textured stomach lining of a cow, slow-cooked in soups and stews.
+TRUFFLE: Precious, pungent fungus sniffed out underground by dogs or pigs, or a soft chocolate.
+TUNA: Large, meaty sea fish, sold in cans for sandwiches or served raw as sushi.
+TURKEY: Large, lean bird roasted whole for Thanksgiving and Christmas dinners.
+TURMERIC: Earthy, bright orange-yellow root, ground to color curries, which stains fingers and spoons.
+TURNIP: Round white root with a purple top and a peppery taste, the original Irish Halloween lantern.
+TURNOVER: Square of pastry folded over a filling, such as apple, into a triangle and baked.
+UDON: Thick, chewy white Japanese wheat noodles, often served in hot broth.
+UNDERCUT: British name for the tender underside of a sirloin of beef.
+VANILLA: Sweet, creamy flavor from the cured pods of a climbing orchid, a favorite in ice cream.
+VEAL: Pale, tender meat from a young calf, used in Italian and Austrian dishes.
+VEGETABLE: Edible plant part, such as a root, leaf or stem, that's savory rather than sweet.
 VEGGIE: Playful word for a vegetable.
-ZEP: Large sandwich on a long roll, short for zeppelin.
-ZUCCHINI: Long green summer squash.
-RICE: Small white or brown grains eaten all over the world.
-EGG: Oval food laid by hens.
-BEAN: Seed of a pod plant, eaten as a vegetable.
-CABBAGE: Round vegetable with thick green or purple leaves.
-CARROT: Long, crunchy orange root vegetable.
-CHESTNUT: Shiny brown nut, often roasted in winter.
-COOKIE: Small, flat, sweet baked treat.
-CRAB: Sweet meat from a shellfish with claws.
-GHERKIN: Small pickled cucumber.
-GRAPE: Small, juicy green or purple fruit that grows in bunches.
-GREENS: Leafy vegetables such as kale or collards.
-HAZELNUT: Small, round, sweet nut used in chocolate spreads.
-JACKFRUIT: Huge tropical fruit, sometimes used in place of meat.
-LETTUCE: Crisp green leaves used in salads.
-LIME: Small, sour green citrus fruit.
-MELON: Large, sweet, juicy fruit with a hard rind.
-MULBERRY: Sweet, dark berry that looks like a blackberry.
-MUSHROOM: Edible fungus with a stem and cap.
-ORANGE: Round, juicy citrus fruit.
-OYSTER: Shellfish often eaten raw.
-PLUM: Round, juicy fruit with smooth purple or yellow skin.
-PRAWN: Shellfish like a large shrimp.
-PUDDING: Soft, creamy dessert.
-PUMPKIN: Large orange squash used in pies and soups.
-SALMON: Pink-fleshed fish, often grilled or smoked.
-SHRIMP: Small, curled pink shellfish.
-TANGERINE: Small, sweet orange that peels easily.
-TURNIP: Round white and purple root vegetable.
-WALNUT: Wrinkled nut with a hard, round shell.
-YAM: Large, starchy root vegetable.
-AVOCADO: Creamy green fruit used to make guacamole.
-BREAD: Food made from baked dough.
-BURGER: Cooked patty served in a bun.
-HAMBURGER: Cooked beef patty served in a bun.
-CARDAMOM: Sweet, fragrant spice from India.
-DUFF: Heavy boiled or steamed pudding with dried fruit.
-DURIAN: Spiky Asian fruit famous for its terrible smell.
-EGGPLANT: Large, shiny purple vegetable.
-ESPRESSO: Small, strong coffee.
-GNOCCHI: Small Italian potato dumplings.
-GRAVY: Sauce made from meat juices.
-JAMBALAYA: Spicy rice dish from Louisiana with meat and shellfish.
-PILAF: Rice cooked in seasoned broth.
-PIZZA: Flat, round dough baked with tomato sauce, cheese and toppings.
-PORTERHOUSE: Large steak with a T-shaped bone.
-SOUP: Liquid food made from meat, fish or vegetables.
-TAMARIND: Sour, sticky brown fruit from a pod.
-TIRAMISU: Italian dessert of coffee-soaked cake and creamy cheese.
-VINEGAR: Sour liquid used for dressings and pickling.
-WATERMELON: Huge green fruit with sweet, watery red flesh.
-BAGEL: Chewy, ring-shaped bread roll, often eaten with cream cheese.
+VENISON: Lean, dark, rich-tasting meat from deer.
+VERMICELLI: Very thin pasta or rice noodles whose Italian name means little worms.
+VINEGAR: Sharp, sour liquid made when wine or cider ferments a second time, splashed on fries and salads.
+WAFER: Very thin, crisp cookie, often layered with cream or stuck in ice cream.
+WAFFLE: Crisp batter cake cooked between hot plates that stamp in little squares to hold syrup.
+WALNUT: Nut shaped like a tiny brain inside a hard, round shell, good in cakes and salads.
+WASABI: Fiery green paste served with sushi that goes straight up your nose.
+WATERCRESS: Peppery green leaves that grow in clear streams, used in soups and tea sandwiches.
+WATERMELON: Huge, striped green fruit with crisp pink flesh that's more than 90 percent water.
+WONTON: Thin-skinned Chinese dumpling of pork or shrimp, floated in soup or fried crisp.
+YAM: Large, starchy tropical root with rough, bark-like skin, a staple food in West Africa.
+YOGURT: Thick, tangy food made by letting friendly bacteria turn milk sour.
+YUZU: Bumpy yellow citrus fruit from East Asia with an intense, flowery sourness.
+ZEP: Large sandwich on a long roll from Norristown, Pennsylvania, short for zeppelin.
+ZITI: Smooth pasta tubes baked with tomato sauce and cheese, a favorite at Italian-American parties.
+ZUCCHINI: Long green summer squash that can be grilled, baked into bread or spiraled into noodles.

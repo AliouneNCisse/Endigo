@@ -1,7 +1,7 @@
 {
   "ACTOR": {
     "partOfSpeech": "noun",
-    "definition": "A theatrical performer.",
+    "definition": "Person who plays characters on stage or screen, learning lines and becoming someone else.",
     "pronunciation": {
       "syllables": [
         "ak",
@@ -13,7 +13,7 @@
   },
   "ACTRESS": {
     "partOfSpeech": "noun",
-    "definition": "A female actor.",
+    "definition": "Woman who plays characters on stage or screen.",
     "pronunciation": {
       "syllables": [
         "ak",
@@ -25,7 +25,7 @@
   },
   "AMBASSADOR": {
     "partOfSpeech": "noun",
-    "definition": "A diplomat of the highest rank.",
+    "definition": "Top diplomat who lives abroad and speaks for their country there.",
     "pronunciation": {
       "syllables": [
         "am",
@@ -39,7 +39,7 @@
   },
   "ANALYST": {
     "partOfSpeech": "noun",
-    "definition": "Someone who is skilled at analyzing data.",
+    "definition": "Person who studies numbers and information to spot patterns and give advice.",
     "pronunciation": {
       "syllables": [
         "a",
@@ -52,7 +52,7 @@
   },
   "ARCHER": {
     "partOfSpeech": "noun",
-    "definition": "A person who is expert in the use of a bow and arrow.",
+    "definition": "Person who shoots with a bow and arrow, once a feared soldier in medieval armies.",
     "pronunciation": {
       "syllables": [
         "ahr",
@@ -64,7 +64,7 @@
   },
   "ARCHITECT": {
     "partOfSpeech": "noun",
-    "definition": "Someone who creates plans to be used in making something (such as buildings).",
+    "definition": "Person who designs buildings, drawing plans that are both beautiful and safe.",
     "pronunciation": {
       "syllables": [
         "ahr",
@@ -77,7 +77,7 @@
   },
   "ARTIST": {
     "partOfSpeech": "noun",
-    "definition": "A person whose creative work shows sensitivity and imagination.",
+    "definition": "Person who creates paintings, sculptures, music or other works of imagination.",
     "pronunciation": {
       "syllables": [
         "ahr",
@@ -89,7 +89,7 @@
   },
   "AUCTIONEER": {
     "partOfSpeech": "noun",
-    "definition": "An agent who conducts an auction.",
+    "definition": "Fast-talking seller who takes bids and bangs a gavel when something is sold.",
     "pronunciation": {
       "syllables": [
         "ahk",
@@ -102,7 +102,7 @@
   },
   "AUTHOR": {
     "partOfSpeech": "noun",
-    "definition": "Someone who originates or causes or initiates something.",
+    "definition": "Person who writes books, from picture books to thick novels.",
     "pronunciation": {
       "syllables": [
         "aw",
@@ -114,7 +114,7 @@
   },
   "BAILIFF": {
     "partOfSpeech": "noun",
-    "definition": "An officer of the court who is employed to execute writs and processes and make arrests etc.",
+    "definition": "Court officer who keeps order during trials and looks after the jury.",
     "pronunciation": {
       "syllables": [
         "bey",
@@ -126,7 +126,7 @@
   },
   "BAKER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who bakes bread or cake.",
+    "definition": "Person who makes bread, cakes and pastries, often starting work before dawn.",
     "pronunciation": {
       "syllables": [
         "bey",
@@ -138,7 +138,7 @@
   },
   "BALLERINA": {
     "partOfSpeech": "noun",
-    "definition": "A female ballet dancer.",
+    "definition": "Female ballet dancer who spins and leaps in a tutu on the tips of her toes.",
     "pronunciation": {
       "syllables": [
         "ba",
@@ -152,7 +152,7 @@
   },
   "BARBER": {
     "partOfSpeech": "noun",
-    "definition": "United States composer (1910-1981).",
+    "definition": "Person who cuts hair and trims beards, traditionally in a shop with a red-and-white striped pole.",
     "pronunciation": {
       "syllables": [
         "bahr",
@@ -164,7 +164,7 @@
   },
   "BARTENDER": {
     "partOfSpeech": "noun",
-    "definition": "An employee who mixes and serves alcoholic drinks at a bar.",
+    "definition": "Person who mixes and pours drinks behind a bar, and often listens to people's troubles.",
     "pronunciation": {
       "syllables": [
         "bahr",
@@ -177,7 +177,7 @@
   },
   "BLACKSMITH": {
     "partOfSpeech": "noun",
-    "definition": "A smith who forges and shapes iron with a hammer and anvil.",
+    "definition": "Craftsperson who heats iron until it glows, then hammers it into shape on an anvil.",
     "pronunciation": {
       "syllables": [
         "blak",
@@ -189,7 +189,7 @@
   },
   "BREEDER": {
     "partOfSpeech": "noun",
-    "definition": "A person who breeds animals.",
+    "definition": "Person who raises animals or plants to produce the best young, such as pedigree dogs.",
     "pronunciation": {
       "syllables": [
         "bree",
@@ -201,7 +201,7 @@
   },
   "BUILDER": {
     "partOfSpeech": "noun",
-    "definition": "A person who creates a business or who organizes and develops a country.",
+    "definition": "Person who constructs or repairs houses and other buildings.",
     "pronunciation": {
       "syllables": [
         "bil",
@@ -213,7 +213,7 @@
   },
   "BUTCHER": {
     "partOfSpeech": "noun",
-    "definition": "A person who slaughters or dresses meat for market.",
+    "definition": "Person who cuts up meat and sells it, from steaks and chops to sausages.",
     "pronunciation": {
       "syllables": [
         "boo",
@@ -225,7 +225,7 @@
   },
   "BUTLER": {
     "partOfSpeech": "noun",
-    "definition": "A manservant (usually the head servant of a household) who has charge of wines and the table.",
+    "definition": "Head servant of a grand house, in charge of the wine, the silver and answering the door.",
     "pronunciation": {
       "syllables": [
         "buht",
@@ -237,7 +237,7 @@
   },
   "CAREGIVER": {
     "partOfSpeech": "noun",
-    "definition": "A person who helps in identifying or preventing or treating illness or disability.",
+    "definition": "Person who looks after someone who is old, ill or disabled.",
     "pronunciation": {
       "syllables": [
         "ker",
@@ -250,7 +250,7 @@
   },
   "CARETAKER": {
     "partOfSpeech": "noun",
-    "definition": "An official who performs the duties of an office temporarily.",
+    "definition": "Person who looks after a building, garden or property while the owner is away.",
     "pronunciation": {
       "syllables": [
         "ker",
@@ -263,7 +263,7 @@
   },
   "CARPENTER": {
     "partOfSpeech": "noun",
-    "definition": "A woodworker who makes or repairs wooden objects.",
+    "definition": "Woodworker who cuts, joins and nails timber to make houses, doors and furniture.",
     "pronunciation": {
       "syllables": [
         "kahr",
@@ -276,7 +276,7 @@
   },
   "CARTOONIST": {
     "partOfSpeech": "noun",
-    "definition": "A person who draws cartoons.",
+    "definition": "Artist who draws funny pictures or comic strips, such as Peanuts.",
     "pronunciation": {
       "syllables": [
         "kahr",
@@ -289,7 +289,7 @@
   },
   "CARTWRIGHT": {
     "partOfSpeech": "noun",
-    "definition": "English clergyman who invented the power loom (1743-1823).",
+    "definition": "Craftsperson who built and repaired wooden carts.",
     "pronunciation": {
       "syllables": [
         "kahr",
@@ -301,7 +301,7 @@
   },
   "CENSOR": {
     "partOfSpeech": "noun",
-    "definition": "Person who removes parts of books, films or letters that aren't allowed.",
+    "definition": "Official who cuts or bans parts of books, films or letters that aren't allowed.",
     "pronunciation": {
       "syllables": [
         "sen",
@@ -313,7 +313,7 @@
   },
   "CHANCELLOR": {
     "partOfSpeech": "noun",
-    "definition": "The British cabinet minister responsible for finance.",
+    "definition": "Head of government in Germany, head of some universities, or Britain's finance minister.",
     "pronunciation": {
       "syllables": [
         "chan",
@@ -326,7 +326,7 @@
   },
   "CHEF": {
     "partOfSpeech": "noun",
-    "definition": "A professional cook.",
+    "definition": "Trained cook in a tall white hat who runs a restaurant kitchen and creates its dishes.",
     "pronunciation": {
       "syllables": [
         "shef"
@@ -337,7 +337,7 @@
   },
   "CHEMIST": {
     "partOfSpeech": "noun",
-    "definition": "A scientist who specializes in chemistry.",
+    "definition": "Scientist who mixes and studies substances, or a pharmacist in Britain.",
     "pronunciation": {
       "syllables": [
         "ke",
@@ -349,7 +349,7 @@
   },
   "CLEANER": {
     "partOfSpeech": "noun",
-    "definition": "Someone whose occupation is cleaning.",
+    "definition": "Person who sweeps, mops and dusts homes or offices for a living.",
     "pronunciation": {
       "syllables": [
         "klee",
@@ -361,7 +361,7 @@
   },
   "COACH": {
     "partOfSpeech": "noun",
-    "definition": "Person who trains athletes or a team.",
+    "definition": "Person who trains a team or athlete, plans tactics and shouts from the sidelines.",
     "pronunciation": {
       "syllables": [
         "kohch"
@@ -372,7 +372,7 @@
   },
   "COLLIER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who works in a coal mine.",
+    "definition": "Coal miner who once worked deep underground by lamplight.",
     "pronunciation": {
       "syllables": [
         "kahl",
@@ -384,7 +384,7 @@
   },
   "COMIC": {
     "partOfSpeech": "noun",
-    "definition": "A professional performer who tells jokes and performs comical acts.",
+    "definition": "Stand-up performer who tells jokes for a living.",
     "pronunciation": {
       "syllables": [
         "kah",
@@ -396,7 +396,7 @@
   },
   "COMPOSER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who composes music as a profession.",
+    "definition": "Person who writes music, such as Mozart or Beethoven.",
     "pronunciation": {
       "syllables": [
         "kuhm",
@@ -409,7 +409,7 @@
   },
   "CONSULTANT": {
     "partOfSpeech": "noun",
-    "definition": "An expert who gives advice.",
+    "definition": "Outside expert hired to give a business advice.",
     "pronunciation": {
       "syllables": [
         "kuhn",
@@ -422,7 +422,7 @@
   },
   "COOPER": {
     "partOfSpeech": "noun",
-    "definition": "United States film actor noted for his portrayals of strong silent heroes (1901-1961).",
+    "definition": "Craftsperson who makes wooden barrels by bending strips of wood and binding them with hoops.",
     "pronunciation": {
       "syllables": [
         "koo",
@@ -434,7 +434,7 @@
   },
   "CORONER": {
     "partOfSpeech": "noun",
-    "definition": "A public official who investigates by inquest any death not due to natural causes.",
+    "definition": "Official who finds out how and why someone died when a death is sudden or suspicious.",
     "pronunciation": {
       "syllables": [
         "kaw",
@@ -447,7 +447,7 @@
   },
   "COUNSELOR": {
     "partOfSpeech": "noun",
-    "definition": "Someone who gives advice about problems.",
+    "definition": "Person trained to listen and help people with problems, or who supervises kids at summer camp.",
     "pronunciation": {
       "syllables": [
         "koun",
@@ -460,7 +460,7 @@
   },
   "CRITIC": {
     "partOfSpeech": "noun",
-    "definition": "A person who is professionally engaged in the analysis and interpretation of works of art.",
+    "definition": "Person who reviews films, books, food or art and says what's good and bad about them.",
     "pronunciation": {
       "syllables": [
         "kri",
@@ -472,7 +472,7 @@
   },
   "DANCER": {
     "partOfSpeech": "noun",
-    "definition": "A performer who dances professionally.",
+    "definition": "Person who performs to music, from ballet and tap to hip-hop.",
     "pronunciation": {
       "syllables": [
         "dan",
@@ -484,7 +484,7 @@
   },
   "DENTIST": {
     "partOfSpeech": "noun",
-    "definition": "A person qualified to practice dentistry.",
+    "definition": "Tooth doctor who fills cavities, pulls bad teeth and tells you to floss.",
     "pronunciation": {
       "syllables": [
         "den",
@@ -496,7 +496,7 @@
   },
   "DESIGNER": {
     "partOfSpeech": "noun",
-    "definition": "A person who specializes in designing architectural interiors and their furnishings.",
+    "definition": "Person who plans how things look and work, such as clothes, websites or furniture.",
     "pronunciation": {
       "syllables": [
         "di",
@@ -523,7 +523,7 @@
   },
   "DIRECTOR": {
     "partOfSpeech": "noun",
-    "definition": "Someone who controls resources and expenditures.",
+    "definition": "Person in charge of a film or play who tells the actors and crew what to do, or a company leader.",
     "pronunciation": {
       "syllables": [
         "der",
@@ -536,7 +536,7 @@
   },
   "DISHWASHER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who washes dishes.",
+    "definition": "Kitchen worker who scrubs the plates, pots and pans in a restaurant.",
     "pronunciation": {
       "syllables": [
         "dish",
@@ -549,7 +549,7 @@
   },
   "DISPATCHER": {
     "partOfSpeech": "noun",
-    "definition": "Person who sends out vehicles or emergency crews.",
+    "definition": "Calm voice on the radio who sends out ambulances, police cars, taxis or trucks.",
     "pronunciation": {
       "syllables": [
         "dis",
@@ -562,7 +562,7 @@
   },
   "DOCTOR": {
     "partOfSpeech": "noun",
-    "definition": "A licensed medical practitioner.",
+    "definition": "Person trained to find out what's making you ill and help you get better.",
     "pronunciation": {
       "syllables": [
         "dahk",
@@ -574,7 +574,7 @@
   },
   "DRAWER": {
     "partOfSpeech": "noun",
-    "definition": "An artist skilled at drawing.",
+    "definition": "Person who draws pictures or plans.",
     "pronunciation": {
       "syllables": [
         "drawr"
@@ -585,7 +585,7 @@
   },
   "DRESSER": {
     "partOfSpeech": "noun",
-    "definition": "A wardrobe assistant for an actor.",
+    "definition": "Backstage helper who gets actors into their costumes, sometimes in seconds.",
     "pronunciation": {
       "syllables": [
         "dre",
@@ -597,7 +597,7 @@
   },
   "DRIVER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who drives animals that pull a vehicle.",
+    "definition": "Person who drives a bus, taxi, truck or other vehicle for a living.",
     "pronunciation": {
       "syllables": [
         "drahy",
@@ -609,7 +609,7 @@
   },
   "DRUMMER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who plays a drum.",
+    "definition": "Musician who keeps the beat for a band on drums and cymbals.",
     "pronunciation": {
       "syllables": [
         "druh",
@@ -621,7 +621,7 @@
   },
   "DYER": {
     "partOfSpeech": "noun",
-    "definition": "Someone whose job is to dye cloth.",
+    "definition": "Person who colors cloth or yarn by dipping it in vats of dye.",
     "pronunciation": {
       "syllables": [
         "dahy",
@@ -633,7 +633,7 @@
   },
   "EDITOR": {
     "partOfSpeech": "noun",
-    "definition": "A person responsible for the editorial aspects of publication.",
+    "definition": "Person who improves and corrects writing before it's published, or cuts a film together.",
     "pronunciation": {
       "syllables": [
         "e",
@@ -646,7 +646,7 @@
   },
   "EDUCATOR": {
     "partOfSpeech": "noun",
-    "definition": "Someone who educates young people.",
+    "definition": "Teacher or other person whose work is helping people learn.",
     "pronunciation": {
       "syllables": [
         "e",
@@ -672,7 +672,7 @@
   },
   "FARMER": {
     "partOfSpeech": "noun",
-    "definition": "A person who operates a farm.",
+    "definition": "Person who grows crops or raises animals, working with the seasons and the weather.",
     "pronunciation": {
       "syllables": [
         "fahr",
@@ -684,7 +684,7 @@
   },
   "FILMMAKER": {
     "partOfSpeech": "noun",
-    "definition": "A producer of motion pictures.",
+    "definition": "Person who creates movies, from the first idea to the finished picture.",
     "pronunciation": {
       "syllables": [
         "fil",
@@ -697,7 +697,7 @@
   },
   "FISHER": {
     "partOfSpeech": "noun",
-    "definition": "Someone whose occupation is catching fish.",
+    "definition": "Person who catches fish for a living with nets, lines or traps.",
     "pronunciation": {
       "syllables": [
         "fi",
@@ -709,7 +709,7 @@
   },
   "FITTER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who fits a garment to a particular person.",
+    "definition": "Person who installs or adjusts things, such as pipes, kitchens or a customer's clothes.",
     "pronunciation": {
       "syllables": [
         "fi",
@@ -721,7 +721,7 @@
   },
   "FOWLER": {
     "partOfSpeech": "noun",
-    "definition": "English lexicographer who wrote a well-known book on English usage (1858-1933).",
+    "definition": "Hunter who once caught wild birds with nets and snares.",
     "pronunciation": {
       "syllables": [
         "fou",
@@ -746,7 +746,7 @@
   },
   "FULLER": {
     "partOfSpeech": "noun",
-    "definition": "United States jurist and chief justice of the United States Supreme Court (1833-1910).",
+    "definition": "Medieval worker who cleaned and thickened wool cloth, often by stamping on it in tubs.",
     "pronunciation": {
       "syllables": [
         "foo",
@@ -758,7 +758,7 @@
   },
   "GARDENER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who takes care of a garden.",
+    "definition": "Person who plants flowers, mows lawns and pulls weeds to keep gardens beautiful.",
     "pronunciation": {
       "syllables": [
         "gahr",
@@ -771,7 +771,7 @@
   },
   "GEOLOGIST": {
     "partOfSpeech": "noun",
-    "definition": "A specialist in geology.",
+    "definition": "Scientist who reads the Earth's history in rocks, fossils and volcanoes.",
     "pronunciation": {
       "syllables": [
         "jee",
@@ -785,7 +785,7 @@
   },
   "GUARD": {
     "partOfSpeech": "noun",
-    "definition": "The person who plays that position on a football team.",
+    "definition": "Person who keeps watch over a building, prisoner or important person.",
     "pronunciation": {
       "syllables": [
         "gahrd"
@@ -796,7 +796,7 @@
   },
   "GUITARIST": {
     "partOfSpeech": "noun",
-    "definition": "A musician who plays the guitar.",
+    "definition": "Musician who strums or plucks a guitar, from gentle folk to screaming rock solos.",
     "pronunciation": {
       "syllables": [
         "gi",
@@ -809,7 +809,7 @@
   },
   "HEADMASTER": {
     "partOfSpeech": "noun",
-    "definition": "Presiding officer of a school.",
+    "definition": "Man in charge of a school, especially a private one.",
     "pronunciation": {
       "syllables": [
         "hed",
@@ -822,7 +822,7 @@
   },
   "HOST": {
     "partOfSpeech": "noun",
-    "definition": "Person who welcomes guests or presents a show.",
+    "definition": "Person who welcomes guests, or who presents a television show.",
     "pronunciation": {
       "syllables": [
         "hohst"
@@ -833,7 +833,7 @@
   },
   "HOSTESS": {
     "partOfSpeech": "noun",
-    "definition": "A woman steward on an airplane.",
+    "definition": "Woman who welcomes guests and shows them to their table.",
     "pronunciation": {
       "syllables": [
         "hohs",
@@ -845,7 +845,7 @@
   },
   "HUNTER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who hunts game.",
+    "definition": "Person who tracks and catches wild animals for food or sport.",
     "pronunciation": {
       "syllables": [
         "huhn",
@@ -857,7 +857,7 @@
   },
   "INSPECTOR": {
     "partOfSpeech": "noun",
-    "definition": "An investigator who observes carefully.",
+    "definition": "Official who checks that food, buildings or schools are safe, or a senior police detective.",
     "pronunciation": {
       "syllables": [
         "in",
@@ -870,7 +870,7 @@
   },
   "INSTRUCTOR": {
     "partOfSpeech": "noun",
-    "definition": "A person whose occupation is teaching.",
+    "definition": "Person who teaches a skill, such as skiing, driving or yoga.",
     "pronunciation": {
       "syllables": [
         "in",
@@ -883,7 +883,7 @@
   },
   "KING": {
     "partOfSpeech": "noun",
-    "definition": "United States woman tennis player (born in 1943).",
+    "definition": "Man who rules a country by birth, with a crown and a throne.",
     "pronunciation": {
       "syllables": [
         "king"
@@ -894,7 +894,7 @@
   },
   "LAWYER": {
     "partOfSpeech": "noun",
-    "definition": "A professional person authorized to practice law.",
+    "definition": "Person who knows the law, advises clients and defends them in court.",
     "pronunciation": {
       "syllables": [
         "law",
@@ -906,7 +906,7 @@
   },
   "LECTURER": {
     "partOfSpeech": "noun",
-    "definition": "A public lecturer at certain universities.",
+    "definition": "Person who teaches at a university by giving talks to rooms full of students.",
     "pronunciation": {
       "syllables": [
         "lek",
@@ -919,7 +919,7 @@
   },
   "LIFEGUARD": {
     "partOfSpeech": "noun",
-    "definition": "An attendant employed at a beach or pool to protect swimmers from accidents.",
+    "definition": "Strong swimmer who watches over a beach or pool and dives in to save people.",
     "pronunciation": {
       "syllables": [
         "lahyf",
@@ -931,7 +931,7 @@
   },
   "MAID": {
     "partOfSpeech": "noun",
-    "definition": "A female domestic.",
+    "definition": "Woman paid to clean and do housework in a home or hotel.",
     "pronunciation": {
       "syllables": [
         "meyd"
@@ -942,7 +942,7 @@
   },
   "MANAGER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who controls resources and expenditures.",
+    "definition": "Person in charge of a shop, team or office who plans the work and leads the staff.",
     "pronunciation": {
       "syllables": [
         "ma",
@@ -955,7 +955,7 @@
   },
   "MAYOR": {
     "partOfSpeech": "noun",
-    "definition": "The head of a city government.",
+    "definition": "Elected leader of a town or city who cuts the ribbons and runs city hall.",
     "pronunciation": {
       "syllables": [
         "mey",
@@ -967,7 +967,7 @@
   },
   "MECHANIC": {
     "partOfSpeech": "noun",
-    "definition": "Person who repairs engines and machines.",
+    "definition": "Person with oily hands who finds out what's wrong with a car and fixes it.",
     "pronunciation": {
       "syllables": [
         "muh",
@@ -980,7 +980,7 @@
   },
   "MEDIC": {
     "partOfSpeech": "noun",
-    "definition": "A medical practitioner in the armed forces.",
+    "definition": "Soldier trained to treat the wounded on the battlefield.",
     "pronunciation": {
       "syllables": [
         "me",
@@ -992,7 +992,7 @@
   },
   "MILLER": {
     "partOfSpeech": "noun",
-    "definition": "United States bandleader of a popular big band (1909-1944).",
+    "definition": "Person who grinds grain into flour, once in a windmill or watermill.",
     "pronunciation": {
       "syllables": [
         "mi",
@@ -1004,7 +1004,7 @@
   },
   "MINER": {
     "partOfSpeech": "noun",
-    "definition": "Laborer who works in a mine.",
+    "definition": "Person who digs coal, gold or other minerals from deep underground.",
     "pronunciation": {
       "syllables": [
         "mahy",
@@ -1016,7 +1016,7 @@
   },
   "MINISTER": {
     "partOfSpeech": "noun",
-    "definition": "A person authorized to conduct religious worship.",
+    "definition": "Church leader who preaches and performs weddings, or a senior member of a government.",
     "pronunciation": {
       "syllables": [
         "mi",
@@ -1029,7 +1029,7 @@
   },
   "NAVIGATOR": {
     "partOfSpeech": "noun",
-    "definition": "The ship's officer in charge of navigation.",
+    "definition": "Person who plots the course of a ship or plane, once by the stars.",
     "pronunciation": {
       "syllables": [
         "na",
@@ -1043,7 +1043,7 @@
   },
   "OFFICER": {
     "partOfSpeech": "noun",
-    "definition": "Any person in the armed services who holds a position of authority or command.",
+    "definition": "Person with rank and authority in the army, navy or police.",
     "pronunciation": {
       "syllables": [
         "aw",
@@ -1056,7 +1056,7 @@
   },
   "PAINTER": {
     "partOfSpeech": "noun",
-    "definition": "An artist who paints.",
+    "definition": "Artist who works in oils or watercolors, or a worker who paints walls and houses.",
     "pronunciation": {
       "syllables": [
         "peyn",
@@ -1068,7 +1068,7 @@
   },
   "PARAMEDIC": {
     "partOfSpeech": "noun",
-    "definition": "A person trained to assist medical professionals and to give emergency medical treatment.",
+    "definition": "Medical worker who races to emergencies by ambulance and treats people on the spot.",
     "pronunciation": {
       "syllables": [
         "pe",
@@ -1082,7 +1082,7 @@
   },
   "PASTOR": {
     "partOfSpeech": "noun",
-    "definition": "A person authorized to conduct religious worship.",
+    "definition": "Church leader who preaches and cares for a congregation. The word means shepherd in Latin.",
     "pronunciation": {
       "syllables": [
         "pas",
@@ -1094,7 +1094,7 @@
   },
   "PERFORMER": {
     "partOfSpeech": "noun",
-    "definition": "An entertainer who performs a dramatic or musical work for an audience.",
+    "definition": "Person who sings, dances, acts or does tricks in front of an audience.",
     "pronunciation": {
       "syllables": [
         "per",
@@ -1107,7 +1107,7 @@
   },
   "PHARMACIST": {
     "partOfSpeech": "noun",
-    "definition": "A health professional trained in the art of preparing and dispensing drugs.",
+    "definition": "Medicine expert who prepares your prescription and explains how to take it safely.",
     "pronunciation": {
       "syllables": [
         "fahr",
@@ -1120,7 +1120,7 @@
   },
   "PIANIST": {
     "partOfSpeech": "noun",
-    "definition": "A person who plays the piano.",
+    "definition": "Musician who plays the piano, from classical concerts to smoky jazz clubs.",
     "pronunciation": {
       "syllables": [
         "pee",
@@ -1133,7 +1133,7 @@
   },
   "PILOT": {
     "partOfSpeech": "noun",
-    "definition": "Someone who is licensed to operate an aircraft in flight.",
+    "definition": "Person who flies a plane, or who guides ships safely into harbor.",
     "pronunciation": {
       "syllables": [
         "pahy",
@@ -1145,7 +1145,7 @@
   },
   "PLUMBER": {
     "partOfSpeech": "noun",
-    "definition": "A craftsman who installs and repairs pipes and fixtures and appliances.",
+    "definition": "Person who fixes leaky pipes, blocked drains and broken toilets.",
     "pronunciation": {
       "syllables": [
         "pluh",
@@ -1157,7 +1157,7 @@
   },
   "PORTER": {
     "partOfSpeech": "noun",
-    "definition": "A person employed to carry luggage and supplies.",
+    "definition": "Person who carries luggage at a station, hotel or up a mountain.",
     "pronunciation": {
       "syllables": [
         "pawr",
@@ -1169,7 +1169,7 @@
   },
   "POSTMASTER": {
     "partOfSpeech": "noun",
-    "definition": "The person in charge of a post office.",
+    "definition": "Person in charge of a post office. Benjamin Franklin was America's first.",
     "pronunciation": {
       "syllables": [
         "pohs",
@@ -1182,7 +1182,7 @@
   },
   "PREACHER": {
     "partOfSpeech": "noun",
-    "definition": "Someone whose occupation is preaching the gospel.",
+    "definition": "Person who gives sermons, sometimes thundering ones, about faith.",
     "pronunciation": {
       "syllables": [
         "pree",
@@ -1194,7 +1194,7 @@
   },
   "PRIEST": {
     "partOfSpeech": "noun",
-    "definition": "Person who leads worship and religious ceremonies.",
+    "definition": "Religious leader who performs holy ceremonies, hears confessions or serves in a temple.",
     "pronunciation": {
       "syllables": [
         "preest"
@@ -1205,7 +1205,7 @@
   },
   "PRINTER": {
     "partOfSpeech": "noun",
-    "definition": "Someone whose occupation is printing.",
+    "definition": "Person who prints books, newspapers or posters.",
     "pronunciation": {
       "syllables": [
         "prin",
@@ -1217,7 +1217,7 @@
   },
   "PRODUCER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who manufactures something.",
+    "definition": "Person who finds the money and people to make a film, show or record.",
     "pronunciation": {
       "syllables": [
         "pruh",
@@ -1230,7 +1230,7 @@
   },
   "PROFESSOR": {
     "partOfSpeech": "noun",
-    "definition": "Someone who is a member of the faculty at a college or university.",
+    "definition": "Senior university teacher who gives lectures and does research.",
     "pronunciation": {
       "syllables": [
         "pruh",
@@ -1243,7 +1243,7 @@
   },
   "PUBLISHER": {
     "partOfSpeech": "noun",
-    "definition": "A person engaged in publishing periodicals or books or music.",
+    "definition": "Person or company that prints and sells books, magazines or music.",
     "pronunciation": {
       "syllables": [
         "puhb",
@@ -1256,7 +1256,7 @@
   },
   "RANCHER": {
     "partOfSpeech": "noun",
-    "definition": "A person who owns or operates a ranch.",
+    "definition": "Person who raises cattle or sheep on a big stretch of land.",
     "pronunciation": {
       "syllables": [
         "ran",
@@ -1268,7 +1268,7 @@
   },
   "REALTOR": {
     "partOfSpeech": "noun",
-    "definition": "A real estate agent who is a member of the National Association of Realtors.",
+    "definition": "Person who helps people buy and sell houses.",
     "pronunciation": {
       "syllables": [
         "ree",
@@ -1281,7 +1281,7 @@
   },
   "RECEIVER": {
     "partOfSpeech": "noun",
-    "definition": "The tennis player who receives the serve.",
+    "definition": "Football player who runs downfield to catch passes, or a person who takes over a bankrupt firm.",
     "pronunciation": {
       "syllables": [
         "ruh",
@@ -1294,7 +1294,7 @@
   },
   "REGISTRAR": {
     "partOfSpeech": "noun",
-    "definition": "A person employed to keep a record of the owners of stocks and bonds issued by the company.",
+    "definition": "Official who keeps records, such as a college's grades or a town's births and marriages.",
     "pronunciation": {
       "syllables": [
         "re",
@@ -1307,7 +1307,7 @@
   },
   "RESEARCHER": {
     "partOfSpeech": "noun",
-    "definition": "A scientist who devotes himself to doing research.",
+    "definition": "Person who carries out careful studies to discover new facts.",
     "pronunciation": {
       "syllables": [
         "ree",
@@ -1320,7 +1320,7 @@
   },
   "REVIEWER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who reads manuscripts and judges their suitability for publication.",
+    "definition": "Person who tries a book, film or product and tells others what they think.",
     "pronunciation": {
       "syllables": [
         "reev",
@@ -1333,7 +1333,7 @@
   },
   "RUNNER": {
     "partOfSpeech": "noun",
-    "definition": "A baseball player on the team at bat who is on base (or attempting to reach a base).",
+    "definition": "Messenger or helper who dashes around on errands, such as on a film set.",
     "pronunciation": {
       "syllables": [
         "ruh",
@@ -1345,7 +1345,7 @@
   },
   "SAILOR": {
     "partOfSpeech": "noun",
-    "definition": "Any member of a ship's crew.",
+    "definition": "Person who works on a ship, handling ropes and sails or serving in the navy.",
     "pronunciation": {
       "syllables": [
         "sey",
@@ -1357,7 +1357,7 @@
   },
   "SAWYER": {
     "partOfSpeech": "noun",
-    "definition": "One who is employed to saw wood.",
+    "definition": "Person who saws logs into boards, and the surname of Mark Twain's famous Tom.",
     "pronunciation": {
       "syllables": [
         "saw",
@@ -1369,7 +1369,7 @@
   },
   "SCIENTIST": {
     "partOfSpeech": "noun",
-    "definition": "A person with advanced knowledge of one or more sciences.",
+    "definition": "Person who asks questions about the world and tests the answers with experiments.",
     "pronunciation": {
       "syllables": [
         "sahy",
@@ -1382,7 +1382,7 @@
   },
   "SCULPTOR": {
     "partOfSpeech": "noun",
-    "definition": "An artist who creates sculptures.",
+    "definition": "Artist who carves stone or wood, or shapes clay and bronze, into figures.",
     "pronunciation": {
       "syllables": [
         "skuhl",
@@ -1394,7 +1394,7 @@
   },
   "SENATOR": {
     "partOfSpeech": "noun",
-    "definition": "A member of a senate.",
+    "definition": "Member of a senate. In the United States, each state elects two.",
     "pronunciation": {
       "syllables": [
         "se",
@@ -1407,7 +1407,7 @@
   },
   "SERVANT": {
     "partOfSpeech": "noun",
-    "definition": "A person working in the service of another (especially in the household).",
+    "definition": "Person paid to cook, clean and wait on a household.",
     "pronunciation": {
       "syllables": [
         "sur",
@@ -1419,7 +1419,7 @@
   },
   "SEWER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who sews.",
+    "definition": "Person who sews clothes, quilts or curtains with a needle and thread.",
     "pronunciation": {
       "syllables": [
         "soo",
@@ -1431,7 +1431,7 @@
   },
   "SHEPHERD": {
     "partOfSpeech": "noun",
-    "definition": "A clergyman who watches over a group of people.",
+    "definition": "Person who watches over a flock of sheep, often with a crook and a clever dog.",
     "pronunciation": {
       "syllables": [
         "she",
@@ -1443,7 +1443,7 @@
   },
   "SHOEMAKER": {
     "partOfSpeech": "noun",
-    "definition": "A person who makes or repairs shoes.",
+    "definition": "Craftsperson who makes shoes by hand, helped in one fairy tale by elves.",
     "pronunciation": {
       "syllables": [
         "shoo",
@@ -1456,7 +1456,7 @@
   },
   "SINGER": {
     "partOfSpeech": "noun",
-    "definition": "A person who sings.",
+    "definition": "Person who performs songs with their voice, from opera arias to pop hits.",
     "pronunciation": {
       "syllables": [
         "si",
@@ -1468,7 +1468,7 @@
   },
   "SKINNER": {
     "partOfSpeech": "noun",
-    "definition": "United States actor (1858-1942).",
+    "definition": "Person who removes animal hides to sell or turn into leather.",
     "pronunciation": {
       "syllables": [
         "ski",
@@ -1480,7 +1480,7 @@
   },
   "SMITH": {
     "partOfSpeech": "noun",
-    "definition": "Rhodesian statesman who declared independence of Zimbabwe from Great Britain (born in 1919).",
+    "definition": "Person who hammers hot metal into tools, horseshoes or swords.",
     "pronunciation": {
       "syllables": [
         "smith"
@@ -1491,7 +1491,7 @@
   },
   "SOLDIER": {
     "partOfSpeech": "noun",
-    "definition": "An enlisted man or woman who serves in an army.",
+    "definition": "Person who serves in an army, trained to march, fight and follow orders.",
     "pronunciation": {
       "syllables": [
         "sohl",
@@ -1503,7 +1503,7 @@
   },
   "SONGWRITER": {
     "partOfSpeech": "noun",
-    "definition": "A composer of words or music for popular songs.",
+    "definition": "Person who writes the words and tunes of songs, often for others to sing.",
     "pronunciation": {
       "syllables": [
         "sawng",
@@ -1516,7 +1516,7 @@
   },
   "SPEAKER": {
     "partOfSpeech": "noun",
-    "definition": "The presiding officer of a deliberative assembly.",
+    "definition": "Person who gives talks to an audience, or who keeps order in a parliament.",
     "pronunciation": {
       "syllables": [
         "spee",
@@ -1528,7 +1528,7 @@
   },
   "SPECIALIST": {
     "partOfSpeech": "noun",
-    "definition": "An expert who is devoted to one occupation or branch of learning.",
+    "definition": "Expert in one particular thing, such as a heart doctor.",
     "pronunciation": {
       "syllables": [
         "spe",
@@ -1553,7 +1553,7 @@
   },
   "SPINNER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who spins (who twists fibers into threads).",
+    "definition": "Person who twists wool or cotton into thread, once on a spinning wheel.",
     "pronunciation": {
       "syllables": [
         "spi",
@@ -1565,7 +1565,7 @@
   },
   "STEWARD": {
     "partOfSpeech": "noun",
-    "definition": "The ship's officer who is in charge of provisions and dining arrangements.",
+    "definition": "Person who serves passengers on a ship or plane, or manages a large estate.",
     "pronunciation": {
       "syllables": [
         "stoo",
@@ -1577,7 +1577,7 @@
   },
   "STYLIST": {
     "partOfSpeech": "noun",
-    "definition": "An artist who is a master of a particular style.",
+    "definition": "Person who chooses clothes or hairstyles so that others look their best.",
     "pronunciation": {
       "syllables": [
         "stahy",
@@ -1589,7 +1589,7 @@
   },
   "SURVEYOR": {
     "partOfSpeech": "noun",
-    "definition": "Someone who conducts a statistical survey.",
+    "definition": "Person who measures land with a tripod and instruments before roads or houses are built.",
     "pronunciation": {
       "syllables": [
         "ser",
@@ -1602,7 +1602,7 @@
   },
   "TAILOR": {
     "partOfSpeech": "noun",
-    "definition": "A person whose occupation is making and altering garments.",
+    "definition": "Person who measures, cuts and sews suits to fit perfectly.",
     "pronunciation": {
       "syllables": [
         "tey",
@@ -1614,7 +1614,7 @@
   },
   "TEACHER": {
     "partOfSpeech": "noun",
-    "definition": "A person whose occupation is teaching.",
+    "definition": "Person who helps students learn, in a classroom full of books, questions and noise.",
     "pronunciation": {
       "syllables": [
         "tee",
@@ -1638,7 +1638,7 @@
   },
   "THATCHER": {
     "partOfSpeech": "noun",
-    "definition": "British stateswoman.",
+    "definition": "Person who makes cozy roofs out of bundles of straw or reeds.",
     "pronunciation": {
       "syllables": [
         "tha",
@@ -1650,7 +1650,7 @@
   },
   "THERAPIST": {
     "partOfSpeech": "noun",
-    "definition": "A person skilled in a particular type of therapy.",
+    "definition": "Person who helps people heal, by talking through their feelings or exercising an injured body.",
     "pronunciation": {
       "syllables": [
         "the",
@@ -1663,7 +1663,7 @@
   },
   "TINKER": {
     "partOfSpeech": "noun",
-    "definition": "Person who once traveled around mending pots and pans.",
+    "definition": "Person who once wandered from village to village mending pots and pans.",
     "pronunciation": {
       "syllables": [
         "ting",
@@ -1675,7 +1675,7 @@
   },
   "TRAINER": {
     "partOfSpeech": "noun",
-    "definition": "One who trains other persons or animals.",
+    "definition": "Person who coaches people at the gym, or teaches animals to obey or perform.",
     "pronunciation": {
       "syllables": [
         "trey",
@@ -1687,7 +1687,7 @@
   },
   "TUTOR": {
     "partOfSpeech": "noun",
-    "definition": "A person who gives private instruction (as in singing, acting, etc.).",
+    "definition": "Private teacher who helps one student at a time.",
     "pronunciation": {
       "syllables": [
         "too",
@@ -1699,7 +1699,7 @@
   },
   "UNDERTAKER": {
     "partOfSpeech": "noun",
-    "definition": "One whose business is the management of funerals.",
+    "definition": "Person who arranges funerals and prepares the dead for burial.",
     "pronunciation": {
       "syllables": [
         "uhn",
@@ -1713,7 +1713,7 @@
   },
   "USHER": {
     "partOfSpeech": "noun",
-    "definition": "Person who shows people to their seats.",
+    "definition": "Person with a small flashlight who shows people to their seats in a theater.",
     "pronunciation": {
       "syllables": [
         "uh",
@@ -1725,7 +1725,7 @@
   },
   "VALET": {
     "partOfSpeech": "noun",
-    "definition": "A manservant who acts as a personal attendant to his employer.",
+    "definition": "Man's personal servant who looks after his clothes, or a person who parks guests' cars.",
     "pronunciation": {
       "syllables": [
         "va",
@@ -1737,7 +1737,7 @@
   },
   "VIOLINIST": {
     "partOfSpeech": "noun",
-    "definition": "A musician who plays the violin.",
+    "definition": "Musician who plays the violin with a bow, alone or in an orchestra.",
     "pronunciation": {
       "syllables": [
         "vahy",
@@ -1751,7 +1751,7 @@
   },
   "WAINWRIGHT": {
     "partOfSpeech": "noun",
-    "definition": "A wagon maker.",
+    "definition": "Craftsperson who built and repaired wagons.",
     "pronunciation": {
       "syllables": [
         "weyn",
@@ -1763,7 +1763,7 @@
   },
   "WAITER": {
     "partOfSpeech": "noun",
-    "definition": "A person whose occupation is to serve at table (as in a restaurant).",
+    "definition": "Man who takes orders and brings food to the table in a restaurant.",
     "pronunciation": {
       "syllables": [
         "wey",
@@ -1775,7 +1775,7 @@
   },
   "WAITRESS": {
     "partOfSpeech": "noun",
-    "definition": "A woman waiter.",
+    "definition": "Woman who takes orders and brings food to the table in a restaurant.",
     "pronunciation": {
       "syllables": [
         "weyt",
@@ -1799,7 +1799,7 @@
   },
   "WASHER": {
     "partOfSpeech": "noun",
-    "definition": "Someone who washes things for a living.",
+    "definition": "Person who washes things for a living, such as windows, cars or dishes.",
     "pronunciation": {
       "syllables": [
         "wah",
@@ -1811,7 +1811,7 @@
   },
   "WEAVER": {
     "partOfSpeech": "noun",
-    "definition": "A craftsman who weaves cloth.",
+    "definition": "Craftsperson who crosses threads on a loom to make cloth, rugs or tapestries.",
     "pronunciation": {
       "syllables": [
         "wee",
@@ -1823,7 +1823,7 @@
   },
   "WHIP": {
     "partOfSpeech": "noun",
-    "definition": "A legislator appointed by the party to enforce discipline.",
+    "definition": "Politician who makes sure party members turn up and vote the right way.",
     "pronunciation": {
       "syllables": [
         "wip"
@@ -1834,7 +1834,7 @@
   },
   "WORKER": {
     "partOfSpeech": "noun",
-    "definition": "A person who works at a specific occupation.",
+    "definition": "Person who does a job to earn a living.",
     "pronunciation": {
       "syllables": [
         "wur",

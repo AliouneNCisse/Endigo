@@ -1,7 +1,7 @@
 {
   "ANKLE": {
     "partOfSpeech": "noun",
-    "definition": "The joint that connects the foot to the leg.",
+    "definition": "Joint between the foot and leg, easily twisted in sports.",
     "pronunciation": {
       "syllables": [
         "ang",
@@ -13,7 +13,7 @@
   },
   "BICEPS": {
     "partOfSpeech": "noun",
-    "definition": "The muscle at the front of the upper arm that bulges when you flex.",
+    "definition": "Muscle at the front of the upper arm that bulges when you show off your strength.",
     "pronunciation": {
       "syllables": [
         "bahy",
@@ -25,7 +25,7 @@
   },
   "BRAIN": {
     "partOfSpeech": "noun",
-    "definition": "Organ in the head that controls the body and thinks.",
+    "definition": "Wrinkled, three-pound organ in the skull that thinks, remembers, dreams and runs the whole body.",
     "pronunciation": {
       "syllables": [
         "breyn"
@@ -36,7 +36,7 @@
   },
   "CALF": {
     "partOfSpeech": "noun",
-    "definition": "Muscle at the back of the lower leg.",
+    "definition": "Muscle at the back of the lower leg that pushes you up onto your toes and sometimes cramps.",
     "pronunciation": {
       "syllables": [
         "kaf"
@@ -58,7 +58,7 @@
   },
   "CHIN": {
     "partOfSpeech": "noun",
-    "definition": "The part of the face below the mouth.",
+    "definition": "The point of the face below the mouth. Humans are the only animals with a true one.",
     "pronunciation": {
       "syllables": [
         "chin"
@@ -69,7 +69,7 @@
   },
   "ELBOW": {
     "partOfSpeech": "noun",
-    "definition": "The joint in the middle of the arm.",
+    "definition": "Bendy joint in the middle of the arm, home of the funny bone.",
     "pronunciation": {
       "syllables": [
         "el",
@@ -81,7 +81,7 @@
   },
   "EYEBROW": {
     "partOfSpeech": "noun",
-    "definition": "The strip of hair above each eye.",
+    "definition": "Arch of hair that keeps sweat out of the eye and shows surprise or anger.",
     "pronunciation": {
       "syllables": [
         "ahy",
@@ -93,7 +93,7 @@
   },
   "EYELASH": {
     "partOfSpeech": "noun",
-    "definition": "One of the short hairs along the edge of an eyelid.",
+    "definition": "One of the curved hairs that guard the eye from dust. A fallen one is for making wishes.",
     "pronunciation": {
       "syllables": [
         "ahy",
@@ -105,7 +105,7 @@
   },
   "FINGERNAIL": {
     "partOfSpeech": "noun",
-    "definition": "The hard plate at the tip of each finger.",
+    "definition": "Hard plate at the tip of a finger that protects it, scratches itches and grows a tenth of an inch a month.",
     "pronunciation": {
       "syllables": [
         "fing",
@@ -130,7 +130,7 @@
   },
   "HAMSTRING": {
     "partOfSpeech": "noun",
-    "definition": "Tendon or muscle at the back of the thigh.",
+    "definition": "Tendon or muscle at the back of the thigh, often pulled by sprinters.",
     "pronunciation": {
       "syllables": [
         "ham",
@@ -142,7 +142,7 @@
   },
   "HEART": {
     "partOfSpeech": "noun",
-    "definition": "The muscle in the chest that pumps blood around the body.",
+    "definition": "Fist-sized muscle that beats about 100,000 times a day, pumping blood around the body.",
     "pronunciation": {
       "syllables": [
         "hahrt"
@@ -153,7 +153,7 @@
   },
   "KNEE": {
     "partOfSpeech": "noun",
-    "definition": "The joint in the middle of the leg.",
+    "definition": "The body's largest joint, in the middle of the leg, often scraped by children.",
     "pronunciation": {
       "syllables": [
         "nee"
@@ -164,7 +164,7 @@
   },
   "KNUCKLE": {
     "partOfSpeech": "noun",
-    "definition": "A finger joint, easiest to see when you make a fist.",
+    "definition": "Joint of a finger that shows when you make a fist and can be cracked with a pop.",
     "pronunciation": {
       "syllables": [
         "nuh",
@@ -176,7 +176,7 @@
   },
   "LUNG": {
     "partOfSpeech": "noun",
-    "definition": "One of the two organs in the chest that take in air.",
+    "definition": "Spongy, air-filled organ for breathing. The left one is smaller, to leave room for the heart.",
     "pronunciation": {
       "syllables": [
         "luhng"
@@ -187,7 +187,7 @@
   },
   "MOUTH": {
     "partOfSpeech": "noun",
-    "definition": "Opening in the face used for eating and speaking.",
+    "definition": "Opening in the face for eating, talking, singing and smiling.",
     "pronunciation": {
       "syllables": [
         "mouth"
@@ -198,7 +198,7 @@
   },
   "MUSTACHE": {
     "partOfSpeech": "noun",
-    "definition": "Hair grown on the upper lip.",
+    "definition": "Hair on the upper lip, from a neat pencil line to a grand handlebar.",
     "pronunciation": {
       "syllables": [
         "muhs",
@@ -210,7 +210,7 @@
   },
   "NOSE": {
     "partOfSpeech": "noun",
-    "definition": "The part of the face used for breathing and smelling.",
+    "definition": "Part of the face that breathes, smells, runs when you have a cold and itches at bad moments.",
     "pronunciation": {
       "syllables": [
         "nohz"
@@ -233,7 +233,7 @@
   },
   "PALM": {
     "partOfSpeech": "noun",
-    "definition": "The inside of the hand.",
+    "definition": "Inside of the hand, crossed with lines that fortune-tellers claim to read.",
     "pronunciation": {
       "syllables": [
         "pahm"
@@ -244,7 +244,7 @@
   },
   "PATELLA": {
     "partOfSpeech": "noun",
-    "definition": "The small bone that covers the front of the knee.",
+    "definition": "Kneecap, the small, rounded bone that guards the front of the knee.",
     "pronunciation": {
       "syllables": [
         "puh",
@@ -257,7 +257,7 @@
   },
   "RIB": {
     "partOfSpeech": "noun",
-    "definition": "One of the curved bones that protect the heart and lungs.",
+    "definition": "One of 24 curved bones that form a cage around the heart and lungs.",
     "pronunciation": {
       "syllables": [
         "rib"
@@ -268,7 +268,7 @@
   },
   "SCALP": {
     "partOfSpeech": "noun",
-    "definition": "The skin on top of the head, where hair grows.",
+    "definition": "Skin on top of the head, where about 100,000 hairs grow.",
     "pronunciation": {
       "syllables": [
         "skalp"
@@ -279,7 +279,7 @@
   },
   "SHIN": {
     "partOfSpeech": "noun",
-    "definition": "The front of the leg below the knee.",
+    "definition": "Bony front of the lower leg, very painful when it's kicked.",
     "pronunciation": {
       "syllables": [
         "shin"
@@ -290,7 +290,7 @@
   },
   "SKELETON": {
     "partOfSpeech": "noun",
-    "definition": "The full framework of bones that supports the body.",
+    "definition": "Framework of 206 bones that holds you up, and a favorite Halloween decoration.",
     "pronunciation": {
       "syllables": [
         "ske",
@@ -303,7 +303,7 @@
   },
   "SKULL": {
     "partOfSpeech": "noun",
-    "definition": "The set of bones that forms the head and protects the brain.",
+    "definition": "The bones of the head, which protect the brain and appear on pirate flags.",
     "pronunciation": {
       "syllables": [
         "skuhl"
@@ -314,7 +314,7 @@
   },
   "SPINE": {
     "partOfSpeech": "noun",
-    "definition": "The column of bones running down the back.",
+    "definition": "Column of stacked bones down the back that protects the spinal cord and keeps you upright.",
     "pronunciation": {
       "syllables": [
         "spahyn"
@@ -325,7 +325,7 @@
   },
   "STOMACH": {
     "partOfSpeech": "noun",
-    "definition": "The organ where food goes after you swallow it.",
+    "definition": "Stretchy bag that churns food in strong acid. It growls when you're hungry.",
     "pronunciation": {
       "syllables": [
         "stuh",
@@ -359,7 +359,7 @@
   },
   "THUMB": {
     "partOfSpeech": "noun",
-    "definition": "Short, thick first finger of the hand.",
+    "definition": "Short, thick digit that can touch every other finger, which lets us grip tools.",
     "pronunciation": {
       "syllables": [
         "thuhm"
@@ -370,7 +370,7 @@
   },
   "TONGUE": {
     "partOfSpeech": "noun",
-    "definition": "Muscle in the mouth used for tasting, licking and talking.",
+    "definition": "Strong, stretchy muscle covered in taste buds that helps you eat, talk and lick ice cream.",
     "pronunciation": {
       "syllables": [
         "tuhng"
@@ -381,7 +381,7 @@
   },
   "TOOTH": {
     "partOfSpeech": "noun",
-    "definition": "One of the hard white structures used for biting and chewing.",
+    "definition": "Hard white structure for biting and chewing. Children lose 20 and grow a bigger set.",
     "pronunciation": {
       "syllables": [
         "tooth"
@@ -392,7 +392,7 @@
   },
   "TRICEPS": {
     "partOfSpeech": "noun",
-    "definition": "The muscle at the back of the upper arm that straightens it.",
+    "definition": "Muscle at the back of the upper arm that straightens it, worked hard by push-ups.",
     "pronunciation": {
       "syllables": [
         "trahy",
@@ -415,7 +415,7 @@
   },
   "WRIST": {
     "partOfSpeech": "noun",
-    "definition": "The joint between the hand and the forearm.",
+    "definition": "Bendy joint between hand and forearm, where you wear a watch or feel your pulse.",
     "pronunciation": {
       "syllables": [
         "rist"

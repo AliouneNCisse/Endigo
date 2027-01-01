@@ -1,157 +1,269 @@
-AXON: Long thread of a nerve cell that carries signals away from it.
-BELLYBUTTON: Small hollow in the middle of the belly, where the cord was before birth.
-CAROTID: Either of two large arteries in the neck that carry blood to the head.
-CROWN: Top of the head, or the part of a tooth you can see.
-DERMIS: Thick inner layer of the skin.
-DIMPLE: Small natural hollow in the cheek or chin.
-EPIDERMIS: Outer layer of the skin.
-FINGERTIP: Very end of a finger.
-FRECKLE: Small brown spot on the skin.
-HAIRLINE: Edge where the hair begins on the forehead.
-JAWLINE: Outline of the lower jaw.
-MOLE: Small dark spot on the skin.
-NAPE: Back of the neck.
-NAVEL: Another name for the bellybutton.
-NEURON: Nerve cell that carries signals through the body.
-PALATE: Roof of the mouth.
-PAROTID: Large gland near the ear that makes saliva.
-PATE: Top of the head.
-PEC: Chest muscle, short for pectoral.
-PINEAL: Tiny gland in the brain that helps control sleep.
-PUPIL: Black opening in the middle of the eye that lets in light.
-UMBILICUS: Medical name for the bellybutton.
-XIPHOID: Small, pointed bottom end of the breastbone.
-ANVIL: Small bone in the middle ear, between the hammer and the stirrup.
-APPENDIX: Small, finger-shaped tube attached to the large intestine.
-ATRIUM: Either of the two upper chambers of the heart.
-AURICLE: Outer part of the ear.
-BACKBONE: Column of small bones down the middle of the back.
-BEAK: Hard, pointed mouth of a bird.
-BLADDER: Bag inside the body that holds urine.
-BRAIN: Organ in the head that controls the body and thinks.
-BUTTOCK: Either of the two rounded parts you sit on.
-CALF: Muscle at the back of the lower leg.
-CALLUS: Patch of hard, thick skin.
-CARTILAGE: Tough, bendy tissue found in the ears, nose and joints.
-CONCHA: Hollow part of the outer ear, shaped like a shell.
-FANG: Long, sharp tooth.
-FOLLICLE: Tiny hole in the skin that a hair grows from.
-GROIN: Area where the thighs meet the belly.
-GUT: Stomach and intestines.
-HAMMER: Small bone in the middle ear, attached to the eardrum.
-HAMSTRING: Tendon or muscle at the back of the thigh.
-HIPPOCAMPUS: Part of the brain that helps make memories.
-HYPOTHALAMUS: Part of the brain that controls temperature, hunger and sleep.
-LARYNX: Voice box in the throat.
-LYMPH: Clear fluid that helps the body fight illness.
-MEDULLA: Lowest part of the brain, which controls breathing and heartbeat.
-MOUTH: Opening in the face used for eating and speaking.
-PHARYNX: Part of the throat behind the nose and mouth.
-PLACENTA: Organ that feeds a baby before it is born.
-PROBOSCIS: Long, bendy snout, like an elephant's trunk.
-PERINEUM: Area at the very bottom of the trunk, between the legs.
-RETINA: Layer at the back of the eye that senses light.
-STIRRUP: Smallest bone in the body, in the middle ear.
-THALAMUS: Part of the brain that passes on signals from the senses.
-THROAT: Front of the neck, or the passage inside it.
-THUMB: Short, thick first finger of the hand.
-TONGUE: Muscle in the mouth used for tasting, licking and talking.
-URETHRA: Tube that carries urine out of the body.
-VENTRICLE: Either of the two lower chambers of the heart.
-WISHBONE: Forked bone at the front of a bird's breast.
-NOGGIN: Playful word for the head.
-ABDOMEN: Part of the body between the chest and the hips.
-ADRENAL: Gland above each kidney that makes adrenaline.
-ARM: Part of the body between the shoulder and the hand.
-AORTA: The body's largest artery, which carries blood from the heart.
+ABDOMEN: Part of the body between chest and hips that holds the stomach, liver and intestines.
+ABDUCTOR: Muscle that moves a limb away from the body, as when you lift your leg out to the side.
+ABS: Stomach muscles that show as a six-pack in very fit people.
+ACETABULUM: Cup-shaped socket in the hip that holds the thighbone.
+ADDUCTOR: Muscle that pulls a limb toward the body, such as those that squeeze the thighs together.
+ADENOID: Lump of germ-fighting tissue behind the nose, which is sometimes removed from children who snore.
+ADRENAL: Gland on top of each kidney that makes adrenaline, the rush you feel when you're scared.
+ALVEOLUS: Tiny, balloon-like air sac in the lungs where oxygen passes into the blood. You have hundreds of millions.
+ANKLE: Joint between the foot and leg, easily twisted in sports.
+ANTENNA: Feeler on the head of an insect or lobster, used to touch, smell and taste the world.
+ANTLER: Branching bony growth on a male deer's head that falls off and regrows every year.
+ANVIL: Tiny middle-ear bone, also called the incus, struck by the hammer to pass on sound.
+AORTA: The body's largest artery, as wide as a garden hose, arching out of the heart.
+APPENDIX: Small, finger-shaped tube on the large intestine, best known for when it swells and is removed.
+ARM: Limb from the shoulder to the hand, used for hugging, lifting and throwing.
+ARMPIT: Hollow under the arm, ticklish, hairy and often sweaty.
+ARTERY: Strong, springy tube that carries blood away from the heart. You can feel one beat at your wrist.
+ATRIUM: Either of the two upper chambers of the heart, where blood arrives.
+AURICLE: The outer, visible part of the ear.
+AXILLA: Medical name for the armpit.
+AXON: Long thread of a nerve cell that carries signals away from it. The longest runs from spine to toe.
 BACK: Rear part of the body, from neck to waist.
+BACKBONE: Column of 33 small bones that holds you upright, and another word for courage.
 BACKSIDE: The part of the body you sit on.
-BELLY: Front of the body below the chest.
+BEAK: A bird's hard, toothless mouth, shaped for cracking seeds, tearing meat or sipping nectar.
+BEARD: Hair on a man's cheeks and chin, long and white on Santa and wizards.
+BELLY: Soft front of the body that rumbles when it's empty.
+BELLYBUTTON: Small hollow, an innie or an outie, left where the cord joined you to your mother.
+BICEPS: Muscle at the front of the upper arm that bulges when you show off your strength.
 BICUSPID: Tooth with two points.
-BOTTOM: The part of the body you sit on.
-BUTT: The part of the body you sit on.
+BLADDER: Stretchy bag that stores urine until you need the bathroom.
 BOSOM: The chest.
+BOTTOM: The part of the body you sit on.
 BOWEL: Long tube that food passes through after the stomach.
-CANINE: Pointed tooth near the front of the mouth.
-CAPILLARY: Tiniest kind of blood vessel.
-CARPAL: One of the eight small bones in the wrist.
+BRAIN: Wrinkled, three-pound organ in the skull that thinks, remembers, dreams and runs the whole body.
+BRONCHUS: One of the two big tubes that branch from the windpipe into the lungs.
+BROW: Forehead, which wrinkles when you're puzzled, or the strip of hair above the eye.
+BURSA: Small, fluid-filled cushion that stops bones and tendons from rubbing at a joint.
+BUTT: The part of the body you sit on.
+BUTTOCK: Either of the two rounded parts you sit on.
+CALCANEUS: Heel bone, the largest bone in the foot.
+CALF: Muscle at the back of the lower leg that pushes you up onto your toes and sometimes cramps.
+CALLUS: Patch of hard, thick skin made by rubbing, as on a guitarist's fingertips.
+CANINE: Pointed tooth for tearing food, dramatically long in dogs, cats and vampires.
+CAPILLARY: The tiniest blood vessel, so narrow that blood cells pass through in single file.
+CARAPACE: Hard upper shell of a turtle, crab or beetle.
+CAROTID: Artery on each side of the neck that feeds the brain, where you can feel your pulse.
+CARPAL: One of eight pebble-like bones that let the wrist bend and twist.
 CARPUS: The wrist.
-CEREBELLUM: Part of the brain that controls balance and movement.
-CEREBRUM: Largest part of the brain, used for thinking.
+CARTILAGE: Tough, bendy tissue that shapes the ears and nose, cushions joints and makes up a shark's skeleton.
+CEREBELLUM: Small, wrinkled part at the back of the brain that keeps you balanced and coordinated.
+CEREBRUM: The biggest part of the brain, split into two halves, where thoughts, memories and plans are made.
 CERVIX: Narrow lower end of the womb.
-COLON: Main part of the large intestine.
-CORNEA: Clear front layer of the eye.
-DENTIN: Hard layer of a tooth beneath the enamel.
-DIAPHRAGM: Muscle under the lungs that helps you breathe.
-EPIGLOTTIS: Flap that covers the windpipe when you swallow.
-ESOPHAGUS: Tube that carries food from the throat to the stomach.
+CHEEK: Soft side of the face that turns pink when you blush and squashes up when you smile.
+CHIN: The point of the face below the mouth. Humans are the only animals with a true one.
+CLAVICLE: Collarbone, the thin bone from neck to shoulder that's often broken in falls.
+CLAW: Sharp, curved nail on the toe of an animal such as a cat, bear or bird.
+COCCYX: Tailbone at the bottom of the spine, the last trace of a tail our ancestors had.
+COCHLEA: Spiral, snail-shaped tube in the inner ear that turns vibrations into what we hear.
+COLON: Main part of the large intestine, which soaks up water from waste.
+CONCHA: Hollow part of the outer ear, shaped like a shell.
+CORNEA: Clear dome at the front of the eye, among the few body parts with no blood supply.
+CRANIUM: The rounded, bony part of the skull that protects the brain like a helmet.
+CROWN: The top of the head, or the part of a tooth you can see.
+CUTICLE: Thin rim of dead skin where a nail meets the finger.
+DELTOID: Thick, triangular muscle that caps the shoulder and lifts the arm.
+DENTIN: Hard, yellowish layer beneath a tooth's enamel. Elephant ivory is made of it.
+DERMIS: Thick inner layer of skin that holds hair roots, nerves and sweat glands.
+DIAPHRAGM: Dome-shaped muscle under the lungs that pulls in air, and causes hiccups when it jerks.
+DIMPLE: Little hollow that appears in some people's cheeks when they smile.
+DUODENUM: First part of the small intestine, just past the stomach.
+EAR: Organ that hears sounds and also keeps you balanced.
+EARDRUM: Thin, tight skin inside the ear that shakes like a drum when sound hits it.
+EARLOBE: Soft, fleshy bottom of the ear, where earrings are worn.
+ELBOW: Bendy joint in the middle of the arm, home of the funny bone.
+ENAMEL: Shiny white coating on teeth, the hardest substance in the human body.
+EPIDERMIS: Thin, waterproof outer layer of skin that renews itself about once a month.
+EPIGLOTTIS: Little flap in the throat that closes when you swallow so food doesn't go down the wrong way.
+ESOPHAGUS: Muscular tube that squeezes food from the throat down to the stomach.
 EXTREMITY: Hand or foot.
+EYE: Ball-shaped organ that turns light into sight, with a colored ring around its black center.
+EYEBROW: Arch of hair that keeps sweat out of the eye and shows surprise or anger.
+EYELASH: One of the curved hairs that guard the eye from dust. A fallen one is for making wishes.
+EYELID: Fold of skin that blinks about 15 times a minute to keep the eye clean and wet.
 EYETOOTH: Pointed upper tooth below the eye.
 FACE: Front of the head, with the eyes, nose and mouth.
-FINGER: One of the five parts at the end of the hand.
-FLESH: Soft part of the body between the skin and bones.
-FONTANELLE: Soft spot on a baby's skull.
-FOOT: Part of the leg you stand on.
-FOREHEAD: Part of the face above the eyes.
-GANGLION: Bundle of nerve cells.
-GASTROCNEMIUS: The large calf muscle.
-GILL: Part of a fish used for breathing underwater.
-GUM: Firm pink flesh around the teeth.
-HAIR: Fine threads that grow from the skin.
-HAND: End of the arm, with four fingers and a thumb.
-HEAD: Top part of the body, with the brain and face.
-HINDQUARTERS: Back end of a four-legged animal.
-HORN: Hard, pointed growth on an animal's head.
-INTESTINE: Long, coiled tube that digests food.
-IRIS: Colored part of the eye.
-JAW: Bones that hold the teeth.
-JOWL: Loose flesh along the lower jaw.
-LAP: Top of the thighs when you sit down.
-LEG: Part of the body used for standing and walking.
-LENS: Clear part of the eye that focuses light.
-LIP: Soft edge of the mouth.
-LIVER: Large organ that cleans the blood.
-MANDIBLE: Lower jaw.
-MARROW: Soft tissue inside bones that makes blood cells.
-MAXILLA: Upper jaw.
-METATARSUS: Middle part of the foot.
-MUZZLE: Nose and mouth of an animal.
-NAIL: Hard covering at the end of a finger or toe.
-NECK: Part of the body that joins the head to the shoulders.
-OVARY: Organ in females that makes eggs.
-PANCREAS: Organ that helps digest food and control blood sugar.
-PARATHYROID: One of four tiny glands in the neck.
-PINNA: Outer part of the ear.
-PITUITARY: Tiny gland at the base of the brain that controls growth.
-POSTERIOR: The part of the body you sit on.
-PROSTATE: Small gland found in males.
-SINUS: Hollow space in the bones of the face.
-TARSUS: Bones of the ankle and heel.
-THYROID: Gland in the neck that controls how the body uses energy.
-THYMUS: Gland in the chest that helps fight disease.
-TOE: One of the five parts at the end of the foot.
-TONSIL: One of two lumps at the back of the throat.
-TORSO: Body without the head, arms and legs.
-TRUNK: Body without the head, arms and legs, or an elephant's nose.
-UTERUS: Organ in females where a baby grows.
-UVULA: Small piece of flesh that hangs at the back of the throat.
-WING: Part of a bird or insect used for flying.
-SHANK: Lower part of the leg.
-SKIN: Outer covering of the body.
-TEMPLE: Flat area on each side of the forehead.
-PELVIS: Ring of bones that joins the spine to the legs.
-RECTUS: Straight muscle, such as the one down the front of the belly.
-TENTACLE: Long, bendy arm of an animal such as an octopus.
-ACETABULUM: Cup-shaped socket in the hip that holds the thighbone.
-COCHLEA: Snail-shaped part of the inner ear used for hearing.
-DELTOID: Triangular muscle that covers the shoulder.
+FANG: Long, sharp tooth of a wolf, vampire or snake. A snake's can inject venom.
 FASCIA: Thin tissue that wraps around muscles.
-KIDNEY: One of two bean-shaped organs that clean the blood.
-LIGAMENT: Strong band that joins bones together.
+FEMUR: Thighbone, the longest and strongest bone in the body.
+FETLOCK: Ankle-like joint above a horse's hoof, often with a tuft of hair.
+FIBULA: The thin outer bone of the lower leg, beside the shinbone.
+FIN: Flat flap a fish uses to swim, steer and balance, like the triangle on a shark's back.
+FINGER: One of the five slim, bendy digits of the hand. Each has its own unique print.
+FINGERNAIL: Hard plate at the tip of a finger that protects it, scratches itches and grows a tenth of an inch a month.
+FINGERTIP: Very end of a finger.
+FIST: Hand with the fingers curled tight, ready to punch, bump or knock.
+FLESH: Soft part of the body between the skin and bones.
+FLIPPER: Broad, flat limb that seals, penguins and turtles use for swimming.
+FOLLICLE: Tiny pocket in the skin from which a single hair grows.
+FONTANELLE: Soft spot on a baby's head where the skull bones haven't yet joined.
+FOOT: Body part at the end of the leg that you stand on, with 26 bones in each.
+FOREFINGER: Pointing finger, next to the thumb.
+FOREHEAD: Part of the face above the eyes.
+FRECKLE: Small brown spot on the skin that darkens in the sun, common on redheads.
+GALLBLADDER: Small, pear-shaped sac under the liver that stores green bile for digesting fat.
+GANGLION: Bundle of nerve cells.
+GASTROCNEMIUS: The big, bulging muscle of the calf, used for running and jumping.
+GILL: Feathery slit that fish use to take oxygen from water.
+GIZZARD: Muscular second stomach of a bird, which grinds food with swallowed grit because birds have no teeth.
+GLUTEUS: One of three muscles that form the buttock. The biggest is the largest muscle in the body.
+GROIN: Area where the thighs meet the belly.
+GUM: Firm pink flesh that holds the teeth in place.
+GUT: Stomach and intestines, home to trillions of helpful bacteria, and the place where you feel nervous.
+HAIR: Fine strands of dead protein that grow from the skin about half an inch a month.
+HAIRLINE: Edge where the hair begins on the forehead, which creeps back in some men.
+HAMMER: Tiny middle-ear bone, also called the malleus, attached to the eardrum.
+HAMSTRING: Tendon or muscle at the back of the thigh, often pulled by sprinters.
+HAND: Body part with four fingers and a thumb, used to grip, write, wave and clap.
+HEAD: Top part of the body, which holds the brain, eyes, ears, nose and mouth.
+HEART: Fist-sized muscle that beats about 100,000 times a day, pumping blood around the body.
+HEEL: Rounded back part of the foot, the one weak spot of the Greek hero Achilles.
+HINDQUARTERS: Back end of a four-legged animal.
+HIP: Ball-and-socket joint where the leg meets the body, and where you rest your hands.
+HIPPOCAMPUS: Curled part of the brain, named after the seahorse for its shape, that stores new memories.
+HOCK: Backward-bending joint in the middle of a horse's or dog's hind leg.
+HOOF: Hard, horny foot of a horse, cow or deer that clip-clops as it walks.
+HORN: Hard, pointed growth on the head of a bull, goat or rhinoceros, kept for life.
+HUMERUS: Long bone of the upper arm. Bumping the nerve beside it makes your funny bone tingle.
+HYOID: U-shaped bone under the tongue, the only one not joined to any other bone.
+HYPOTHALAMUS: Almond-sized part of the brain that controls hunger, thirst, sleep and temperature.
+INCISOR: Flat, sharp front tooth for biting, which never stops growing in beavers and rats.
+INCUS: Middle-ear bone shaped like an anvil that sits between the hammer and the stirrup.
+INTESTINE: Long, coiled tube that digests food. An adult's small one is about 20 feet long.
+IRIS: Colored ring of the eye, brown, blue, green or hazel, that opens and closes the pupil.
+JAW: Hinged bones that hold the teeth and let you bite, chew and talk.
+JAWLINE: Outline of the lower jaw.
+JOWL: Loose flesh along the lower jaw.
+JUGULAR: Large vein in the neck that carries blood back from the head.
+KIDNEY: One of two bean-shaped organs that filter the blood and make urine.
+KNEE: The body's largest joint, in the middle of the leg, often scraped by children.
+KNUCKLE: Joint of a finger that shows when you make a fist and can be cracked with a pop.
+LAP: Top of the thighs when you sit down.
+LARYNX: Voice box in the throat, where two folds vibrate to make speech and song.
+LATS: Wide, wing-like back muscles that swimmers and climbers build up.
+LEG: Limb for standing, walking, running and kicking.
+LENS: Clear, flexible disk behind the pupil that focuses light onto the back of the eye.
+LIGAMENT: Strong, stretchy band that ties bone to bone at a joint and can tear in sports.
+LIP: Soft, pink edge of the mouth, used for kissing, whistling and speaking.
+LIVER: The largest organ inside the body, which cleans the blood and can regrow after being cut.
+LOBE: Rounded part of an organ, such as the ear, brain or lung.
+LUNG: Spongy, air-filled organ for breathing. The left one is smaller, to leave room for the heart.
+LYMPH: Clear fluid that helps the body fight illness.
+MALLEUS: Hammer-shaped bone of the middle ear that touches the eardrum.
+MANDIBLE: Lower jaw.
+MANE: Long hair on the neck of a horse or around the face of a male lion.
+MARROW: Soft filling of bones that makes hundreds of billions of new blood cells every day.
+MAXILLA: Upper jaw.
+MEDULLA: Lowest part of the brain, which keeps you breathing and your heart beating even while you sleep.
+MENISCUS: C-shaped pad of cartilage that cushions the knee and is often torn by athletes.
+METATARSUS: Middle part of the foot.
+MOLAR: Broad back tooth for grinding food. The last ones to arrive are the wisdom teeth.
+MOLE: Small dark spot on the skin.
+MOUTH: Opening in the face for eating, talking, singing and smiling.
+MUSTACHE: Hair on the upper lip, from a neat pencil line to a grand handlebar.
+MUZZLE: Nose and mouth of a dog, horse or other animal that sticks out in front.
+NAIL: Hard plate that protects the tip of a finger or toe, made of the same stuff as hair.
+NAPE: Back of the neck, where the hair stands up when you're scared.
+NAVEL: Another name for the bellybutton, the scar left by your first lifeline.
+NECK: Part that holds up the head. A giraffe's has just seven bones, the same number as yours.
+NERVE: Bundle of fibers that carries messages between brain and body at lightning speed.
+NEURON: Cell that carries electrical signals. The brain has about 86 billion of them.
+NOGGIN: Playful word for the head.
+NOSE: Part of the face that breathes, smells, runs when you have a cold and itches at bad moments.
+ORBIT: Bony, cup-shaped socket in the skull that holds the eyeball.
+OSSICLE: Any of the three tiny bones of the middle ear, the smallest in the body.
+OVARY: Organ in females that holds and releases eggs.
+PALATE: Roof of the mouth, hard in front and soft behind, also linked with a sense of taste.
+PALM: Inside of the hand, crossed with lines that fortune-tellers claim to read.
+PANCREAS: Organ behind the stomach that makes insulin to control blood sugar.
+PARATHYROID: One of four tiny glands in the neck.
+PAROTID: Large gland near the ear that makes saliva.
+PATE: Top of the head.
+PATELLA: Kneecap, the small, rounded bone that guards the front of the knee.
+PAUNCH: Big, round stomach that sticks out over the belt.
+PAW: Soft, padded foot of a cat, dog or bear, with claws.
+PEC: Chest muscle, short for pectoral.
+PELVIS: Bowl of bone that joins the spine to the legs. Elvis was famous for swinging his.
+PERICARDIUM: Tough, two-layered bag that surrounds and protects the heart.
+PERINEUM: Area at the very bottom of the trunk, between the legs.
 PERITONEUM: Thin lining of the belly.
-SARTORIUS: The longest muscle in the body, across the front of the thigh.
-SCLERA: White part of the eye.
-TAIL: Part at the back end of an animal that it can often wag or swing.
-TRACHEA: Windpipe, the tube that carries air to the lungs.
-TRAPEZIUS: Large muscle across the upper back and shoulders.
+PHARYNX: Part of the throat behind the nose and mouth.
+PINEAL: Pea-sized gland deep in the brain that makes you sleepy when it gets dark.
+PINKY: The little finger, hooked with a friend's to seal a promise.
+PINNA: Outer part of the ear.
+PITUITARY: Pea-sized gland at the base of the brain that controls growth and bosses other glands.
+PLACENTA: Organ that grows during pregnancy to pass food and oxygen from mother to baby.
+PORE: Tiny opening in the skin that lets out sweat and oil. A blocked one becomes a pimple.
+POSTERIOR: The part of the body you sit on.
+PROBOSCIS: Long, bendy snout such as an elephant's trunk, or the tube a butterfly sips nectar through.
+PROSTATE: Walnut-sized gland found in males, just below the bladder.
+PUPIL: Black opening in the eye that shrinks in bright light and widens in the dark.
+QUADRICEPS: Four-part muscle at the front of the thigh that straightens the knee, used for kicking.
+RADIUS: The shorter of the two forearm bones, on the thumb side.
+RECTUS: Straight muscle, such as the one down the front of the belly.
+RETINA: Light-sensitive screen at the back of the eye that sends pictures to the brain.
+RIB: One of 24 curved bones that form a cage around the heart and lungs.
+SACRUM: Shield-shaped bone at the base of the spine, made of five bones fused into one.
+SARTORIUS: The body's longest muscle, crossing the thigh, used to sit cross-legged like a tailor.
+SCALP: Skin on top of the head, where about 100,000 hairs grow.
+SCAPULA: Shoulder blade, the flat, triangular bone on each side of the upper back.
+SCLERA: The white part of the eye, which looks red when you're tired.
+SHANK: Lower part of the leg.
+SHIN: Bony front of the lower leg, very painful when it's kicked.
+SHOULDER: The body's most movable joint, where the arm meets the body, handy for carrying and crying on.
+SIDEBURNS: Strips of hair down the sides of a man's face, named after General Ambrose Burnside.
+SINEW: Tough cord that joins muscle to bone, once used for bowstrings and thread.
+SINUS: Hollow space in the bones of the face that gets blocked and aches when you have a cold.
+SKELETON: Framework of 206 bones that holds you up, and a favorite Halloween decoration.
+SKIN: The body's largest organ, a waterproof cover that feels touch, heat and pain.
+SKULL: The bones of the head, which protect the brain and appear on pirate flags.
+SNOUT: Long, sticking-out nose and mouth of an animal such as a pig or crocodile.
+SOLEUS: Flat calf muscle beneath the larger one, which helps keep you standing.
+SPHINCTER: Ring of muscle that squeezes shut to close an opening, like a drawstring bag.
+SPINE: Column of stacked bones down the back that protects the spinal cord and keeps you upright.
+SPLEEN: Purple, fist-sized organ on the left side that filters old blood cells and fights germs.
+STAPES: Stirrup-shaped bone in the middle ear, the smallest in the body at about the size of a grain of rice.
+STERNUM: Breastbone, the flat, tie-shaped bone in the middle of the chest that joins the ribs.
+STIRRUP: The smallest bone in the body, a tiny hoop in the middle ear, also called the stapes.
+STOMACH: Stretchy bag that churns food in strong acid. It growls when you're hungry.
+STUBBLE: Short, scratchy hairs that grow back a day or two after shaving.
+TAIL: Part at an animal's rear that wags, swishes, grips or helps it balance.
+TALON: Long, hooked claw of an eagle, owl or other bird of prey.
+TALUS: Ankle bone that links the leg to the foot and carries the whole weight of the body.
+TARSUS: Bones of the ankle and heel.
+TEMPLE: Flat spot on each side of the forehead that people rub when they have a headache.
+TENDON: Strong cord joining muscle to bone. The biggest, at the heel, is named after Achilles.
+TENTACLE: Long, bendy, feeling arm of an animal such as a squid, jellyfish or sea anemone.
+THALAMUS: Part of the brain that passes on signals from the senses.
+THROAT: Front of the neck, or the passage inside it.
+THUMB: Short, thick digit that can touch every other finger, which lets us grip tools.
+THYMUS: Gland behind the breastbone that trains germ-fighting cells and shrinks as you grow up.
+THYROID: Butterfly-shaped gland in the neck that sets how fast your body uses energy.
+TIBIA: Shinbone, the thicker of the two bones in the lower leg.
+TOE: One of the five digits of the foot, good for balance and for stubbing on furniture.
+TONGUE: Strong, stretchy muscle covered in taste buds that helps you eat, talk and lick ice cream.
+TONSIL: One of two lumps at the back of the throat that trap germs and can become sore.
+TOOTH: Hard white structure for biting and chewing. Children lose 20 and grow a bigger set.
+TORSO: Body without the head, arms and legs.
+TRACHEA: Windpipe, the ridged tube that carries air from the throat to the lungs.
+TRAPEZIUS: Kite-shaped muscle across the neck and upper back that you use to shrug.
+TRICEPS: Muscle at the back of the upper arm that straightens it, worked hard by push-ups.
+TRUNK: Body without the head, arms and legs, or an elephant's nose.
+TUSK: Very long tooth that sticks out of the mouth of an elephant, walrus or wild boar.
+UDDER: Bag-like milk gland hanging beneath a cow, goat or sheep.
+ULNA: The longer of the two forearm bones, on the pinky side, whose end forms the point of the elbow.
+UMBILICUS: Medical name for the bellybutton.
+URETHRA: Tube that carries urine out of the body.
+UTERUS: Muscular, pear-shaped organ in females, also called the womb, where a baby grows.
+UVULA: Little fleshy drop that dangles at the back of the throat and wobbles when you say "aah."
+VEIN: Thin-walled vessel that carries blood back to the heart, seen as a blue line under the skin.
+VENTRICLE: Either of the two strong lower chambers of the heart that pump blood out.
+VERTEBRA: One of the small, knobbly bones stacked up to form the spine.
 VOMER: Thin bone that divides the inside of the nose.
+WHISKER: Long, stiff, sensitive hair on the face of a cat, mouse or seal that feels its way in the dark.
+WING: Flat limb that lets a bird, bat or insect fly.
+WISHBONE: Forked bone in a bird's chest that two people pull apart, the bigger piece winning a wish.
+WRIST: Bendy joint between hand and forearm, where you wear a watch or feel your pulse.
+XIPHOID: Small, pointed bottom end of the breastbone.
+ZYGOMATIC: Cheekbone, which shapes the face below the eye.

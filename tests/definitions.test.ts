@@ -10,6 +10,8 @@ describe("definitions", () => {
     for (const [word, text] of Object.entries(definitions)) {
       expect(text, word).toMatch(/^[A-Z'"].*[.!?]['"]?$/);
       expect(text.length, word).toBeLessThanOrEqual(150);
+      // KING is a ruler here, not "a tennis player (born in 1943)".
+      expect(text, word).not.toMatch(/\((?:born|\d{4})/);
     }
   });
 
